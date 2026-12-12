@@ -23,6 +23,18 @@ export function primary(order) {
   }
 }
 
+// Keep each discovery in place when another action becomes unavailable.
+export function discover(previous, available, seen) {
+  const slots = previous.map(name => available.includes(name) ? name : null)
+  for (const name of seen) {
+    if (!available.includes(name) || slots.includes(name)) continue
+    const gap = slots.indexOf(null)
+    if (gap === -1) slots.push(name)
+    else slots[gap] = name
+  }
+  return slots.length === previous.length && slots.every((name, i) => name === previous[i]) ? previous : slots
+}
+
 export function canRestore(order) {
   const last = current(order)
   return last?.type === 'QuantityChanged' && !last.undo
@@ -49,19 +61,20 @@ export function edit(order, quantity) {
   return preview(order, 'quantity', quantity)
 }
 
-export function commit(action) {
-  if (action.step !== 2) return action
-  let command
+function intentOf(action) {
   switch (action.choice) {
     case 'quantity':
-    case 'undo':
-      if (!valid(action.proposed) || action.proposed === action.count) return action
-      command = 'ChangeQuantity'
-      break
-    case 'approve': command = 'Approve'; break
-    case 'send': command = primary(action); break
-    default: return action
+    case 'undo': return 'ChangeQuantity'
+    case 'approve': return 'Approve'
+    case 'send': return primary(action)
   }
+}
+
+export function commit(action) {
+  if (action.step !== 2) return action
+  const command = intentOf(action)
+  if (!command) return action
+  if (command === 'ChangeQuantity' && (!valid(action.proposed) || action.proposed === action.count)) return action
   return {...action, step: 3, command}
 }
 
@@ -163,17 +176,14 @@ export function trace(order) {
   const {step, count, proposed, events, choice} = order
   const last = events.at(-1)
   const completed = step === 5 || step < 2
-  const inProgress = step === 2 || step === 3
-  const decision = inProgress ? undefined : last
-  const source = step === 5 ? {count: last.from, status: events.at(-2)?.next ?? 'draft'} :
-    {count, status: statusOf(order)}
-  let intent = decision?.command ?? order.command
-  if (step === 2) intent = proposed !== undefined ? 'ChangeQuantity' :
-    choice === 'approve' ? 'Approve' : primary(order)
+  const decision = step === 2 || step === 3 ? undefined : last
+  const now = {count, status: statusOf(order)}
+  const origin = decision ? {count: decision.from, status: events.at(-2)?.next ?? 'draft'} : now
+  const intent = step === 2 ? intentOf(order) : order.command ?? decision?.command
   return {
-    source,
+    source: step === 5 ? origin : now,
     action: intent ? {
-      intent, from: decision?.from ?? count, to: decision?.quantity ?? (proposed === undefined ? count : proposed),
+      intent, origin, to: decision?.quantity ?? (proposed === undefined ? count : proposed),
       undo: decision?.undo ?? choice === 'undo'
     } : undefined,
     command: order.command ?? decision?.command,

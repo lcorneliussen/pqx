@@ -83,18 +83,20 @@ h1,h2,h3{hyphens:auto}
 .phase-button span{font:500 13px/1 monospace}
 .phase-button b{font-weight:550;letter-spacing:-.025em}
 .choices{display:flex;flex-direction:column;gap:1px;width:100%;margin-top:5px}
-#cycle .choices button{font-size:14px;height:24px;color:var(--green);border-radius:5px}
-#cycle .choices button span+span,.compact-history{display:none}
+#cycle .choices>*{font-size:14px;height:24px;color:var(--green);border-radius:5px}
+#cycle .choices>*>span+span,.compact-history{display:none}
+.choices .retired{display:grid;place-items:center;opacity:0;pointer-events:none;line-height:1.2}
 .fact{color:var(--ink);font-size:14px;line-height:24px;text-align:center;margin-top:5px;max-width:100%;overflow-wrap:anywhere;opacity:0;font-variant-numeric:tabular-nums;pointer-events:none}
 .fact[data-shown=true]{opacity:1}
-#flow[data-last=true] li:nth-child(n+3) .fact,#flow[data-last=true] .compact-history .fact:not(:first-child){color:var(--muted)}
+#flow[data-last=true] li:nth-child(n+3) .fact,#flow[data-last=true] .compact-history .fact:not(:last-child){color:var(--muted)}
 @media(min-width:721px){
  #cycle .phase-button:has(+.fact[data-shown=true]):after{content:"";position:absolute;inset:100% 0 -29px}
 }
 /* Playback stays quiet. A reader pointing at a control gets stronger feedback. */
 #cycle{--here:color-mix(in srgb,var(--green) 4%,var(--soft));--pointed:color-mix(in srgb,var(--green) 27%,var(--soft))}
-#cycle [aria-current],#cycle .choices button[data-lit=true]{color:var(--green)}
+#cycle [aria-current]{color:var(--green)}
 #cycle .phase-button[aria-current]:before{background:var(--here)}
+#cycle .choices button[data-lit=true]{background:color-mix(in srgb,var(--green) 9%,transparent)}
 #cycle .phase-button span,.choices span{position:relative}
 #cycle .phase-button span:after,.choices span:after{content:"";position:absolute;left:50%;bottom:-5px;width:10px;height:2px;background:currentColor;border-radius:1px;transform:translateX(-50%);opacity:0}
 #cycle [aria-current] span:after,.choices[data-active=true] [data-lit=true] span:after{opacity:.75}
@@ -110,6 +112,8 @@ h1,h2,h3{hyphens:auto}
  #cycle button:is(:hover,:focus-visible),#cycle button:is(:hover,:focus-visible):before{transition-duration:.25s}
  .fact{transition:opacity .32s ease,color .4s ease}
  .choices button{animation:reveal .32s ease-out}
+ .choices .retired{animation:dissolve .32s ease-out}
+ @keyframes dissolve{from{opacity:1}}
  .notice{animation:fade 3.9s both}
  @keyframes fade{80%{opacity:1}to{opacity:0}}
 }
@@ -205,7 +209,7 @@ figcaption{grid-area:caption;display:flex;flex-direction:column;align-items:star
 @media(max-width:960px){
  #cycle .phase-button{flex-direction:column;font-size:12px}
  #cycle .phase-button span:after{bottom:auto;top:-5px}
- #cycle .choices button,.fact{font-size:12px}
+ #cycle .choices>*,.fact{font-size:12px}
 }
 @media(max-width:900px){section{display:block}section h2{position:static;margin-bottom:32px}header{gap:14px}header span,header .grow{display:none}header b{margin-right:auto}nav{display:grid}#lead>p{font-size:16px}}
 @media(max-width:759px){
@@ -214,7 +218,7 @@ figcaption{grid-area:caption;display:flex;flex-direction:column;align-items:star
  #lead p{margin:8px 0 0;text-wrap:pretty;font-size:15px}
  #example figure{grid-template-areas:"flow" "caption" "stage";grid-template-columns:minmax(0,1fr)}
  #flow{margin:0 0 10px;--tip:8px}
- #cycle .phase-button,#cycle .choices button,.fact{font-size:11px}
+ #cycle .phase-button,#cycle .choices>*,.fact{font-size:11px}
  .back{height:13px;border-radius:8px 8px 0 0}
  figcaption{position:relative;gap:0;padding:0;min-height:104px}
  #play{position:absolute;right:0;top:-4px}
@@ -225,12 +229,12 @@ figcaption{grid-area:caption;display:flex;flex-direction:column;align-items:star
 @media(max-width:720px){
  #flow{--columns:repeat(6,1fr);--track:44px}
  #cycle{height:calc(var(--track) + 38px)}
- #cycle .phase-button b,#cycle .choices button span:first-child,#cycle .fact{display:none}
+ #cycle .phase-button b,#cycle .choices>*>span:first-child,#cycle .fact{display:none}
  #cycle .phase-button span{font:600 16px/1 system-ui}
  #cycle .phase-button span:after{top:auto;bottom:-4px}
  #cycle .choices{position:absolute;left:0;top:var(--track);display:grid;grid-template-columns:repeat(3,1fr);margin-top:2px}
- #cycle .choices button{font-size:13px;height:34px}
- #cycle .choices button span+span{display:inline}
+ #cycle .choices>*{font-size:13px;height:34px}
+ #cycle .choices>*>span+span{display:inline}
  .compact-history{display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(2,20px)}
  .compact-history .fact{margin:0;line-height:20px;font-size:clamp(12px,3.3vw,14px);grid-column:span 2;position:relative}
  .compact-history .fact:nth-child(3),.compact-history .fact:nth-child(4){grid-row:2;grid-column:span 3;color:var(--muted)}

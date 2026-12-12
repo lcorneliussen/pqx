@@ -1,11 +1,25 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {
-  draft, read, edit, preview, commit, record, represent,
-  primary, statusOf, canRestore, scene, seek, trace
+  draft, read, offer, edit, preview, commit, record, represent,
+  primary, statusOf, canRestore, scene, seek, trace, discover
 } from '../src/order.mjs'
 
 const decide = action => represent(record(commit(action)))
+
+test('new choices appear only when found and existing choices stay in place', () => {
+  const before = ['quantity', 'SendToPrint']
+  const after = ['quantity', 'undo', 'RequestApproval']
+  const first = discover([], before, ['SendToPrint'])
+  assert.deepEqual(first, ['SendToPrint'])
+  const both = discover(first, before, ['quantity'])
+  assert.deepEqual(both, ['SendToPrint', 'quantity'])
+  assert.equal(discover(both, before, []), both)
+  const changed = discover(both, after, [])
+  assert.deepEqual(changed, [null, 'quantity'])
+  assert.deepEqual(discover(changed, after, ['undo']), ['undo', 'quantity'])
+  assert.deepEqual(discover(changed, after, ['RequestApproval']), ['RequestApproval', 'quantity'])
+})
 
 test('three steps produce one quantity command and one server decision', () => {
   const eight = draft()
@@ -105,6 +119,8 @@ test('the trace fills in as each step runs and releases the previous result on a
   const updated = represent(event)
   const shown = o => Object.entries(trace(o)).filter(([,v])=>v !== undefined).map(([k])=>k)
   assert.deepEqual(shown(start), ['source'])
+  assert.deepEqual(shown(offer(start,'quantity')), ['source'])
+  assert.equal(trace(edit(start,null)).action.to, null)
   assert.deepEqual(shown(action), ['source', 'action'])
   assert.deepEqual(shown(command), ['source', 'action', 'command'])
   assert.deepEqual(shown(event), ['source', 'action', 'command', 'event'])
@@ -113,6 +129,25 @@ test('the trace fills in as each step runs and releases the previous result on a
   assert.equal(trace(updated).result.count, 11)
   assert.equal(trace(read(updated)).event, 'QuantityChanged')
   assert.equal(trace(read(updated)).source.count, 11)
+  assert.equal(trace(read(updated)).action.origin.count, 8)
+  assert.equal(trace(offer(updated,'undo')).action.to, 11)
   assert.deepEqual(shown(preview(updated, 'undo')), ['source', 'action'])
   assert.equal(trace(preview(updated, 'undo')).action.to, 8)
+})
+
+test('a new action keeps its own starting point through the server decision and the next read', () => {
+  const eleven = decide(edit(draft(), 11))
+  const request = preview(eleven, 'send')
+  const waiting = decide(request)
+  const approval = preview(waiting, 'approve')
+  const approved = decide(approval)
+  assert.equal(trace(request).action.intent, 'RequestApproval')
+  assert.equal(trace(request).command, undefined)
+  assert.equal(trace(waiting).result.status, 'waiting')
+  assert.equal(trace(approval).action.intent, 'Approve')
+  assert.equal(trace(approval).event, undefined)
+  assert.equal(trace(approved).source.status, 'waiting')
+  assert.equal(trace(approved).event, 'OrderApproved')
+  assert.equal(trace(read(approved)).source.status, 'approved')
+  assert.equal(trace(read(approved)).action.origin.status, 'waiting')
 })

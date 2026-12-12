@@ -4,7 +4,7 @@ import {NumberInput, NumberInputGroup, NumberInputControl, NumberInputIncrement,
 
 import {
   draft, read, current, statusOf, canRestore, primary, valid, needsApproval,
-  preview, edit, commit, record, represent, timeline, seek, scene, trace
+  preview, edit, commit, record, represent, timeline, seek, scene, trace, discover
 } from './order.mjs'
 
 const de = document.documentElement.lang === 'de'
@@ -77,7 +77,7 @@ function describe(order){
  }[v.status])
  let change,short
  if(action){
-   const {intent,from,to,undo}=action
+   const {intent,origin:{count:from},to,undo}=action
    if(intent==='ChangeQuantity'){
      const diff=to-from
      change=valid(to)?(undo?t('Restore ','Zurück auf ')+to:from+' → '+prints(to)):labels.quantity
@@ -93,17 +93,32 @@ function describe(order){
  }
  return {
    full:[view(source),null,change,command,event,view(result)],
-   compact:[compact(source),null,short,command,event,compact(result)]
+   // The compact history reads as one equation, even after step six loops to one.
+   compact:[compact(action?.origin??source),null,short,command,event,compact(result)]
  }
 }
 
 // A fixed space for each name lets it fade without moving neighbouring stages.
-function Name({value}){
+function useLastName(value){
  const [previous,setPrevious]=useState(value)
  useEffect(()=>{if(value)setPrevious(value)},[value])
+ return value||previous
+}
+
+function Name({value}){
+ const label=useLastName(value)
  return <span className="fact" data-shown={!!value} aria-hidden={!value}>
-   {value||previous}
+   {label}
  </span>
+}
+
+function Choice({action,control,lit,link,choose}){
+ const label=useLastName(action)
+ const text=<><span>{labels[label]}</span><span>{shortLabels[label]}</span></>
+ if(!action)return <span className="retired" aria-hidden="true">{text}</span>
+ return <button id={'branch-'+control} type="button" aria-controls={control}
+   aria-label={t('Show ','Zeigen · ')+labels[action]} data-lit={lit===control||lit==='all'}
+   {...link(control)} onClick={()=>choose(control)}>{text}</button>
 }
 
 function Cycle({order,step,choices,lit,link,onSeek,choose,send,found}){
@@ -129,14 +144,10 @@ function Cycle({order,step,choices,lit,link,onSeek,choose,send,found}){
          <span>{i+1}</span><b>{name}</b>
        </button>
        {i!==1?<Name value={names.full[i]}/>:<div className="choices" data-active={step===1}>
-         {found.map(action=>{
-           const key=action===send?'send':action
-           if(!choices.includes(key))return null
-           return <button id={'branch-'+key} key={action} type="button" aria-controls={key}
-              aria-label={t('Show ','Zeigen · ')+labels[action]} data-lit={lit===key||lit==='all'}
-              {...link(key)} onClick={()=>choose(key)}>
-              <span>{labels[action]}</span><span>{shortLabels[action]}</span>
-           </button>
+         {found.map((action,slot)=>{
+           const control=action===send?'send':action
+           return <Choice key={slot} action={choices.includes(control)?action:null}
+             control={control} lit={lit} link={link} choose={choose}/>
          })}
        </div>}
      </li>)}
@@ -236,11 +247,7 @@ function Order(){
  useLayoutEffect(()=>{
    const seen=hover==='all'?available:[hover,step>=1&&(step<=4||choice==='quantity')?choice:null]
      .filter(Boolean).map(key=>key==='send'?send:key)
-   setFound(previous=>{
-     const names=previous.filter(action=>available.includes(action))
-     for(const action of seen)if(available.includes(action)&&!names.includes(action))names.push(action)
-     return previous.length===names.length&&names.every((n,i)=>n===previous[i])?previous:names
-   })
+   setFound(previous=>discover(previous,available,seen))
  },[hover,choice,step,offered,frames])
 
  // A branch and its control share one highlight. Looking never submits anything.
@@ -286,7 +293,7 @@ function Order(){
  }
  function jump(to){
    if(to===0&&step!==5)setFound([])
-   if(to===1)setFound(previous=>[...new Set([...previous,...available])])
+   if(to===1)setFound(previous=>discover(previous,available,available))
    setRunning(false)
    setNotice(false)
    if(frame){
@@ -394,8 +401,10 @@ function Order(){
    const position=()=>{
      const rect=target.getBoundingClientRect()
      const box=stage.current.getBoundingClientRect()
-     const x=rect.x+rect.width*.55
-     point.style.transform='translate('+(x-box.x)+'px,'+(rect.y-box.y+rect.height*.6)+'px)'
+     // Keep the pointer clear of the quantity just below the plus sign.
+     const x=rect.x+rect.width*(aim==='plus' ? .69 : .55)
+     const y=rect.y+rect.height*(aim==='plus' ? .42 : .6)
+     point.style.transform='translate('+(x-box.x)+'px,'+(y-box.y)+'px)'
    }
    position()
    const observer=new ResizeObserver(position)
