@@ -61,7 +61,9 @@ button{color:inherit;background:var(--card);border:1px solid var(--edge);font:in
 #theme span.current{visibility:visible}
 #theme svg{width:17px;height:17px;fill:currentColor}
 header{border:0;gap:22px;color:var(--muted)}
-header b{color:var(--green)}header b:after{content:" · {{draft|Entwurf}}";font:12px system-ui;letter-spacing:0;color:var(--muted)}
+header .brand{display:flex;align-items:baseline;gap:10px}
+header b{color:var(--green)}
+header .draft{font:12px system-ui;color:var(--muted)}
 header a{text-decoration:none}
 header a:hover{text-decoration:underline}
 #theme{border:none;background:none;padding:0}
@@ -236,7 +238,7 @@ figcaption{grid-area:caption;display:flex;flex-direction:column;align-items:star
  #cycle .phase-button span:after{bottom:auto;top:-5px}
  #cycle .choices>*,.fact{font-size:12px}
 }
-@media(max-width:900px){section{display:block}section h2{position:static;margin-bottom:32px}header{gap:14px}header span,header .grow{display:none}header b{margin-right:auto}nav{display:grid}#lead>p{font-size:16px}}
+@media(max-width:900px){section{display:block}section h2{position:static;margin-bottom:32px}header{gap:14px}header span,header .grow{display:none}header .brand{margin-right:auto}nav{display:grid}#lead>p{font-size:16px}}
 @media(max-width:759px){
  #hero{padding:12px 0 28px;max-width:640px;margin:auto}
  #lead{text-align:left;margin-bottom:22px}
@@ -268,6 +270,8 @@ figcaption{grid-area:caption;display:flex;flex-direction:column;align-items:star
 }
 @media(max-width:540px){
  header a.grow+a{display:none}
+ header{gap:10px}
+ header .brand{gap:7px}
  .entry{font-size:12px}
  .mira{max-width:43%;line-height:1.15}
  #prints{width:17%}
@@ -334,7 +338,7 @@ function paint(){
 }
 paint();system.addEventListener('change',paint)
 </script>
-<header id="top"><b>pqx</b><span>@tagline</span>
+<header id="top"><div class="brand"><b>pqx</b><div class="draft">{{draft|Entwurf}}</div></div><span>@tagline</span>
 <a class="grow" href="#principles">{{Principles|Prinzipien}}</a>
 <a href="./{{guide.md|guide.de.md}}">Markdown ↗</a>
 <a id="language" href="./{{de|index}}.html" lang="{{de|en}}">{{Deutsch|English}}</a>

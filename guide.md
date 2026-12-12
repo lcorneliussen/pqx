@@ -104,11 +104,20 @@ Why do I have to click Next to see item 26?
 
 - Show me what I can change right where I’m reading. Hover, focus, tap or zoom can reveal a handle.
 - Let me point anywhere in the row to find its controls. I shouldn’t have to guess where they’ll appear.
-- Nothing jumps when the handle appears or disappears.
 - Hide the controls. Would you still put the content there?
 - Let me see the effect and back out.
 
-> Point at the artwork or the price. Move off the row. Does the 8 stay put as + and − appear and disappear? <!-- try quantity 1 -->
+> Point at the artwork or the price. How close do you have to get to the 8 before you can change it? <!-- try quantity 1 -->
+
+### The principle of least movement
+
+I’m about to click “Orders” and it moves. Now I have to find it again.
+
+- Keep every link in place when I switch tabs. If the active label gets wider in bold, leave room for it or underline it.
+- Reveal controls without pushing the content aside. Hide them again. Does everything still line up?
+- When a change needs movement, let me follow it. Keep the rest still.
+
+> Point anywhere in the row. The + and − appear above and below the 8. The 8 stays put. <!-- try quantity 1 -->
 
 ### Let me follow the change
 

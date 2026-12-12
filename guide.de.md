@@ -104,11 +104,20 @@ Warum muss ich für Eintrag 26 auf „Weiter“ klicken?
 
 - Zeige mir beim Lesen, was ich an Ort und Stelle ändern kann. Dafür reichen oft Mauszeiger, Tastaturfokus, Antippen oder Zoomen.
 - Zeig mir die Bedienelemente, sobald ich auf die Zeile zeige. Ich will nicht raten, wo sie auftauchen.
-- Nichts springt, wenn ein Griff erscheint oder verschwindet.
 - Blende die Bedienelemente aus. Würdest du den Inhalt immer noch so anordnen?
 - Lass mich die Wirkung sehen und den Versuch rückgängig machen.
 
-> Zeig auf das Bild oder den Preis. Beweg die Maus wieder aus der Zeile. Bleibt die 8 an ihrem Platz, wenn + und − erscheinen und verschwinden? <!-- try quantity 1 -->
+> Zeig auf das Bild oder den Preis. Wie nahe musst du der 8 kommen, bis du die Menge ändern kannst? <!-- try quantity 1 -->
+
+### So wenig Bewegung wie möglich
+
+Ich will gerade auf „Bestellungen“ klicken, da springt der Link weg. Jetzt muss ich ihn wieder suchen.
+
+- Lass beim Wechsel alle Menüpunkte an ihrem Platz. Wird der aktive Eintrag in Fettschrift breiter? Plane den Platz ein oder unterstreiche ihn.
+- Blende Bedienelemente ein, ohne den Inhalt zu verschieben. Blende sie wieder aus. Steht noch alles in einer Linie?
+- Muss sich etwas bewegen, lass mich der Bewegung folgen. Halte den Rest ruhig.
+
+> Zeig irgendwo auf die Zeile. Über der 8 erscheint ein +, darunter ein −. Die 8 bleibt stehen. <!-- try quantity 1 -->
 
 ### Lass mich der Änderung folgen
 
