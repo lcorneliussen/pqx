@@ -819,13 +819,12 @@ q('#language').onclick=e=>{
  const target=here>=0?here:anchors.indexOf(document.getElementById(location.hash.slice(1)));
  const link=new URL(e.currentTarget.href);
  if(target>=0)link.searchParams.set('at',target);
- const quantity=q('#qty')?.value;
- if(quantity)link.searchParams.set('qty',quantity);
+ if(/^#(before|after)-/.test(location.hash))link.hash=location.hash;
  const scene=location.hash.match(/^#try-(\w+)-([1-6])$/);
  if(target<0&&scene&&q('#phase')?.innerText[0]===scene[2])link.hash=location.hash;
  e.currentTarget.href=link
 };
 </script>
-<script src="./order.js?v=8688fc32d2c2"></script>
+<script src="./order.js?v=202d66de5959"></script>
 
 </html>
