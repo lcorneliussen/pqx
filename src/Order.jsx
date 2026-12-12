@@ -161,6 +161,17 @@ function Cycle({order,step,choices,lit,link,onSeek,choose,send,found}){
  </div>
 }
 
+function SaveMark({saved}){
+ return <span id={saved?'saved':'saving'} className="save-mark" role="status"
+    aria-label={saved?t('Quantity saved','Menge gespeichert'):t('Saving quantity','Menge wird gespeichert')}>
+   <svg viewBox="0 0 24 20" aria-hidden="true">
+     <circle cx="4" cy="10" r="1.7"/><circle cx="11" cy="10" r="1.7"/><circle cx="18" cy="10" r="1.7"/>
+     <path d="M4 10l5.5 5.5L20 4.5" pathLength="1" fill="none" stroke="currentColor"
+       strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"/>
+   </svg>
+ </span>
+}
+
 function Quantity({order,lit,update,confirm,cancel}){
  const {count,proposed,step}=order
  const [typing,setTyping]=useState(false)
@@ -171,6 +182,7 @@ function Quantity({order,lit,update,confirm,cancel}){
  const target=proposed===undefined?count:proposed
  const value=editing?target:displayedCount(order)
  const saving=!editing&&value!==count
+ const saved=!editing&&step===5&&current(order)?.type==='QuantityChanged'
 
  function change(n,details){
    if(pending||details.reason==='input-commit')return details.cancel()
@@ -213,7 +225,7 @@ function Quantity({order,lit,update,confirm,cancel}){
        }} aria-invalid={!valid(target)} aria-busy={saving}
        aria-label={t('Quantity','Menge')} aria-describedby="rule"/>
      <NumberInputDecrement id="minus" disabled={target!==null&&target<=1} aria-label={t('One fewer print','Ein Druck weniger')}>−</NumberInputDecrement>
-     {saving&&<span id="saving" role="status" aria-label={t('Saving quantity','Menge wird gespeichert')}>…</span>}
+     {(saving||saved)&&<SaveMark saved={saved}/>}
    </NumberInputGroup>
  </NumberInput>
 }

@@ -24,7 +24,7 @@ I can change the quantity or send the order to print. I point anywhere in the ro
 
 What happens if I add three?
 
-I press + three times. The 8 becomes 11 and the total rises to €550. Over €500, I need approval. A small spinner tells me the app is saving.
+I press + three times. The 8 becomes 11 and the total rises to €550. Over €500, I need approval. Three dots beside the number tell me the app is saving.
 
 ### Command
 
@@ -42,7 +42,7 @@ The server checks the request and records `QuantityChanged`. That event is the p
 
 What’s true now?
 
-The spinner disappears. The draft now holds eleven prints for €550. I can request approval. Mira hasn’t received a request yet.
+The dots turn into a checkmark. The draft now holds eleven prints for €550. I can request approval. Mira hasn’t received a request yet.
 
 This is step one again. I can ask Mira for approval, change the quantity or undo my edit. Undo goes through the same cycle. The server records a second change, from eleven back to eight. Both events stay in the history.
 

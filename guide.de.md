@@ -24,7 +24,7 @@ Ich kann die Menge ändern oder den Druck starten. Ich zeige auf eine beliebige 
 
 Was passiert, wenn ich drei hinzufüge?
 
-Ich drücke dreimal auf +. Aus der 8 wird eine 11 und die Summe steigt auf 550 €. Über 500 € brauche ich eine Freigabe. Ein kleiner Kreis dreht sich, solange die App speichert.
+Ich drücke dreimal auf +. Aus der 8 wird eine 11 und die Summe steigt auf 550 €. Über 500 € brauche ich eine Freigabe. Drei Punkte neben der Zahl zeigen mir, dass die App speichert.
 
 ### Auftrag
 
@@ -42,7 +42,7 @@ Der Server prüft den Auftrag und hält seine Entscheidung fest. Das Ereignis `Q
 
 Was gilt jetzt?
 
-Der Kreis verschwindet. Im Entwurf stehen jetzt elf Drucke für 550 €. Ich kann die Freigabe anfragen. Mira hat noch keine Anfrage bekommen.
+Aus den Punkten wird ein Häkchen. Im Entwurf stehen jetzt elf Drucke für 550 €. Ich kann die Freigabe anfragen. Mira hat noch keine Anfrage bekommen.
 
 Damit bin ich wieder bei Schritt eins. Ich kann Mira um Freigabe bitten, die Menge ändern oder meine Änderung zurücknehmen. Auch „Rückgängig“ durchläuft den ganzen Zyklus. Der Server hält die zweite Änderung fest, von elf zurück auf acht. Beide Ereignisse bleiben im Verlauf.
 
