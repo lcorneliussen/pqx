@@ -2,7 +2,7 @@ import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {
   draft, read, offer, edit, preview, commit, record, represent,
-  primary, statusOf, canRestore, scene, seek, trace, discover, displayedCount, rejectChange
+  primary, statusOf, canRestore, scene, seek, history, discover, displayedCount, rejectChange
 } from '../src/order.mjs'
 
 const decide = action => represent(record(commit(action)))
@@ -128,43 +128,54 @@ test('the animated pointer only visits the order, never the reader’s controls'
   }
 })
 
-test('the trace fills in as each step runs and releases the previous result on a new action', () => {
-  const start = draft()
-  const action = edit(start, 11)
+test('a line fills as each step runs and stays intact throughout the next change', () => {
+  const eight = draft()
+  const action = edit(eight, 11)
   const command = commit(action)
   const event = record(command)
-  const updated = represent(event)
-  const shown = o => Object.entries(trace(o)).filter(([,v])=>v !== undefined).map(([k])=>k)
-  assert.deepEqual(shown(start), ['source'])
-  assert.deepEqual(shown(offer(start,'quantity')), ['source'])
-  assert.equal(trace(edit(start,null)).action.to, null)
+  const result = represent(event)
+  const shown = order => Object.keys(history(order).active)
+  assert.deepEqual(shown(eight), ['source'])
+  assert.deepEqual(shown(offer(eight,'quantity')), ['source'])
+  assert.equal(history(edit(eight,null)).active.action.to, null)
   assert.deepEqual(shown(action), ['source', 'action'])
   assert.deepEqual(shown(command), ['source', 'action', 'command'])
   assert.deepEqual(shown(event), ['source', 'action', 'command', 'event'])
-  assert.deepEqual(shown(updated), ['source', 'action', 'command', 'event', 'result'])
-  assert.equal(trace(updated).source.count, 8)
-  assert.equal(trace(updated).result.count, 11)
-  assert.equal(trace(read(updated)).event, 'QuantityChanged')
-  assert.equal(trace(read(updated)).source.count, 11)
-  assert.equal(trace(read(updated)).action.origin.count, 8)
-  assert.equal(trace(offer(updated,'undo')).action.to, 11)
-  assert.deepEqual(shown(preview(updated, 'undo')), ['source', 'action'])
-  assert.equal(trace(preview(updated, 'undo')).action.to, 8)
+  assert.equal(history(event).last, undefined)
+  const {last, active} = history(result)
+  assert.equal(last.source.count, 8)
+  assert.equal(last.result.count, 11)
+  assert.deepEqual(active, {source: last.result})
+  const undo = preview(result, 'undo')
+  const undone = record(commit(undo))
+  for (const order of [read(result),offer(result,'undo'),undo,commit(undo),undone]) {
+    assert.deepEqual(history(order).last, last)
+    assert.deepEqual(history(order).active.source, last.result)
+    assert.equal(history(order).leaving, undefined)
+  }
+  assert.equal(history(undo).active.action.affordance, 'undo')
+  assert.equal(history(undo).active.action.to, 8)
+  const final = represent(undone)
+  assert.deepEqual(history(final).leaving, last)
+  assert.equal(history(final).last.result.count, 8)
+  assert.equal(history(read(final)).leaving, undefined)
+  assert.equal(history(read(final)).last.action.affordance, 'undo')
 })
 
-test('a new action keeps its own starting point through the server decision and the next read', () => {
-  const eleven = decide(edit(draft(), 11))
-  const request = preview(eleven, 'send')
-  const waiting = decide(request)
-  const approval = preview(waiting, 'approve')
-  const approved = decide(approval)
-  assert.equal(trace(request).action.intent, 'RequestApproval')
-  assert.equal(trace(request).command, undefined)
-  assert.equal(trace(waiting).result.status, 'waiting')
-  assert.equal(trace(approval).action.intent, 'Approve')
-  assert.equal(trace(approval).event, undefined)
-  assert.equal(trace(approved).source.status, 'waiting')
-  assert.equal(trace(approved).event, 'OrderApproved')
-  assert.equal(trace(read(approved)).source.status, 'approved')
-  assert.equal(trace(read(approved)).action.origin.status, 'waiting')
+test('the original affordance comes from the decision, even when the button changes', () => {
+  let order = draft(10)
+  for (const [choice,affordance,status] of [
+    ['send','SendToPrint','queued'], ['send','CancelPrint','draft'],
+    ['quantity','quantity','draft'], ['send','RequestApproval','waiting'],
+    ['approve','approve','approved'], ['send','SendToPrint','queued']
+  ]) {
+    const next = decide(preview(order, choice, 11))
+    const {last, active} = history(next)
+    assert.equal(last.action.affordance, affordance)
+    assert.equal(last.source.status, statusOf(order))
+    assert.equal(last.result.status, status)
+    assert.deepEqual(active.source, last.result)
+    assert.equal(active.action, undefined)
+    order = next
+  }
 })

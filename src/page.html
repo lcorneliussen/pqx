@@ -72,8 +72,8 @@ h1{font-size:clamp(36px,5.3vw,72px);letter-spacing:-.055em}
 h1,h2,h3{hyphens:auto}
 #example figure{display:grid;grid-template-columns:30% minmax(0,1fr);grid-template-areas:"flow flow" "caption stage";column-gap:5%;max-width:1010px;margin:auto}
 #stage{grid-area:stage}
-#flow{grid-area:flow;--tip:11px;--track:46px;--columns:1.04fr 1.15fr .85fr 1fr 1.12fr 1.04fr}
-#cycle{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:var(--columns);position:relative;height:calc(var(--track) + 79px)}
+#flow{grid-area:flow;--line-height:30px;--offset:0px;--tip:11px;--track:46px;--columns:1.04fr 1.15fr .85fr 1fr 1.12fr 1.04fr}
+#cycle{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:var(--columns);position:relative;height:var(--track)}
 #cycle li{margin:0;display:flex;flex-direction:column;align-items:center;min-width:0}
 #cycle button{border:0;border-radius:0;background:none;color:var(--muted);padding:0;line-height:1.2}
 #cycle .phase-button{width:100%;height:var(--track);position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;flex:none}
@@ -82,16 +82,19 @@ h1,h2,h3{hyphens:auto}
 #cycle li:last-child button:before{right:0}
 .phase-button span{font:500 13px/1 monospace}
 .phase-button b{font-weight:550;letter-spacing:-.025em}
-.choices{display:flex;flex-direction:column;gap:1px;width:100%;margin-top:5px}
+#flow[data-last=true]{--offset:var(--line-height)}
+.fork{position:relative}
+.choices{position:absolute;left:0;top:calc(var(--track) + 5px + var(--offset));display:flex;flex-direction:column;gap:1px;width:100%}
 #cycle .choices>*{font-size:14px;height:24px;color:var(--green);border-radius:5px}
-#cycle .choices>*>span+span,.compact-history{display:none}
+#cycle .choices>*>span+span,.fact span+span{display:none}
 .choices .retired{display:grid;place-items:center;opacity:0;pointer-events:none;line-height:1.2}
-.fact{color:var(--ink);font-size:14px;line-height:24px;text-align:center;margin-top:5px;max-width:100%;overflow-wrap:anywhere;opacity:0;font-variant-numeric:tabular-nums;pointer-events:none}
+#history{position:relative;height:105px;pointer-events:none;margin-top:5px}
+.history-line{display:grid;grid-template-columns:var(--columns);position:absolute;inset:0 0 auto;min-height:var(--line-height)}
+.history-line[data-line=active]{top:var(--offset)}
+.history-line[data-line=leaving]{display:none}
+.history-line[data-line=leaving],#flow[data-complete=false] [data-line=last]{color:var(--muted)}
+.fact{font-size:14px;line-height:24px;text-align:center;min-width:0;overflow-wrap:anywhere;opacity:0;font-variant-numeric:tabular-nums}
 .fact[data-shown=true]{opacity:1}
-#flow[data-last=true] li:nth-child(n+3) .fact,#flow[data-last=true] .compact-history .fact:not(:last-child){color:var(--muted)}
-@media(min-width:721px){
- #cycle .phase-button:has(+.fact[data-shown=true]):after{content:"";position:absolute;inset:100% 0 -29px}
-}
 /* Playback stays quiet. A reader pointing at a control gets stronger feedback. */
 #cycle{--here:color-mix(in srgb,var(--green) 4%,var(--soft));--pointed:color-mix(in srgb,var(--green) 27%,var(--soft))}
 #cycle [aria-current]{color:var(--green)}
@@ -110,7 +113,15 @@ h1,h2,h3{hyphens:auto}
 @media(prefers-reduced-motion:no-preference){
  #cycle button,#cycle button:before,#cycle span:after{transition:background-color .42s ease,color .35s ease,opacity .38s ease}
  #cycle button:is(:hover,:focus-visible),#cycle button:is(:hover,:focus-visible):before{transition-duration:.25s}
- .fact{transition:opacity .32s ease,color .4s ease}
+ .fact{transition:opacity .32s ease}
+ .history-line{transition:color .4s ease}
+ .history-line[data-line=leaving]{display:grid;animation:retire .3s .55s ease both}
+ #flow[data-rolling=true] [data-line=last]{animation:promote .38s .85s ease-in-out both}
+ #flow[data-rolling=true] :is([data-line=active],.choices){animation:arrive .25s 1.23s both}
+ [data-line=active] .fact:first-child{animation:reveal .32s}
+ @keyframes retire{to{opacity:0;visibility:hidden}}
+ @keyframes promote{from{transform:translateY(var(--line-height))}to{transform:translateY(0)}}
+ @keyframes arrive{from{opacity:0;visibility:hidden}to{opacity:1;visibility:visible}}
  .choices button{animation:reveal .32s ease-out}
  .choices .retired{animation:dissolve .32s ease-out}
  @keyframes dissolve{from{opacity:1}}
@@ -230,18 +241,18 @@ figcaption{grid-area:caption;display:flex;flex-direction:column;align-items:star
  #product{padding-block:12px}
 }
 @media(max-width:720px){
- #flow{--columns:repeat(6,1fr);--track:44px}
- #cycle{height:calc(var(--track) + 38px)}
- #cycle .phase-button b,#cycle .choices>*>span:first-child,#cycle .fact{display:none}
+ #flow{--columns:repeat(6,1fr);--track:44px;--line-height:48px}
+ #cycle .phase-button b,#cycle .choices>*>span:first-child,.fact span:first-child,.fact:nth-child(2){display:none}
  #cycle .phase-button span{font:600 16px/1 system-ui}
  #cycle .phase-button span:after{top:auto;bottom:-4px}
- #cycle .choices{position:absolute;left:0;top:var(--track);display:grid;grid-template-columns:repeat(3,1fr);margin-top:2px}
+ .fork{position:static}
+ #cycle .choices{top:calc(var(--track) + var(--offset) + 26px);display:grid;grid-template-columns:repeat(3,1fr)}
  #cycle .choices>*{font-size:13px;height:34px}
- #cycle .choices>*>span+span{display:inline}
- .compact-history{display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(2,20px)}
- .compact-history .fact{margin:0;line-height:20px;font-size:clamp(12px,3.3vw,14px);grid-column:span 2;position:relative}
- .compact-history .fact:nth-child(3),.compact-history .fact:nth-child(4){grid-row:2;grid-column:span 3;color:var(--muted)}
- .compact-history .fact:not(:first-child,:nth-child(3)):before{content:'→';position:absolute;left:0;transform:translateX(-50%);color:var(--edge)}
+ #cycle .choices>*>span+span,.fact span+span{display:inline}
+ .history-line{grid-template-rows:repeat(2,20px)}
+ .history-line .fact{line-height:20px;font-size:clamp(12px,3.3vw,14px);grid-column:span 2;position:relative}
+ .history-line .fact:nth-child(4),.history-line .fact:nth-child(5){grid-row:2;grid-column:span 3;color:var(--muted)}
+ .history-line .fact:not(:first-child,:nth-child(4)):before{content:'→';position:absolute;left:0;transform:translateX(-50%);color:var(--edge)}
  .back{height:10px}
 }
 @media(max-width:540px){

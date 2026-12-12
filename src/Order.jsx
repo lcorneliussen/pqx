@@ -4,7 +4,7 @@ import {NumberInput, NumberInputGroup, NumberInputControl, NumberInputIncrement,
 
 import {
   draft, read, current, statusOf, canRestore, primary, valid, needsApproval,
-  preview, edit, commit, record, represent, timeline, seek, scene, trace, discover,
+  preview, edit, commit, record, represent, timeline, seek, scene, history, discover,
   displayedCount, rejectChange
 } from './order.mjs'
 
@@ -70,52 +70,46 @@ const statuses={
  draft:t('Draft','Entwurf'),waiting:t('Awaiting approval','Wartet auf Freigabe'),
  approved:t('Approved','Freigegeben'),queued:t('In print queue','Druck vorgemerkt')
 }
-function describe(order){
- const {source,action,command,event,result}=trace(order)
+function describe({source,action,command,event,result}){
  const view=v=>v&&(v.status==='draft'?prints(v.count)+' · '+money(v.count):statuses[v.status])
  const compact=v=>v&&({
    draft:v.count+' · '+money(v.count),waiting:t('Pending','Angefragt'),
-   approved:statuses.approved,queued:t('In queue','In Druckliste')
+   approved:statuses.approved,queued:t('In queue','Vorgemerkt')
  }[v.status])
  let change,short
  if(action){
-   const {intent,origin:{count:from},to,undo}=action
+   const {intent,from,to,undo,affordance}=action
    if(intent==='ChangeQuantity'){
-     const diff=to-from
      change=valid(to)?(undo?t('Restore ','Zurück auf ')+to:from+' → '+prints(to)):labels.quantity
-     short=valid(to)?(diff>0?'+':'−')+Math.abs(diff):'…'
+     short=valid(to)?undo?t('Undo to ','Zurück auf ')+to:prints(to):shortLabels.quantity
    }else{
      change={
        RequestApproval:t('Ask Mira','Mira fragen'),SendToPrint:t('Print ','Drucke ')+from,
        Approve:t('Mira approves','Mira stimmt zu'),Withdraw:labels.Withdraw,
-       CancelPrint:labels.CancelPrint
+       CancelPrint:t('Cancel job 018','Auftrag 018 stoppen')
      }[intent]
-     short=shortLabels[intent==='Approve'?'approve':intent]
+     short=intent==='SendToPrint'?change:shortLabels[affordance]
    }
  }
  return {
-   full:[view(source),null,change,command,event,view(result)],
-   // The compact history reads as one equation, even after step six loops to one.
-   compact:[compact(action?.origin??source),null,short,command,event,compact(result)]
+   full:[view(source),labels[action?.affordance],change,command,event,view(result)],
+   compact:[compact(source),null,short,command,event,compact(result)]
  }
 }
 
-// A fixed space for each name lets it fade without moving neighbouring stages.
-function useLastName(value){
- const [previous,setPrevious]=useState(value)
- useEffect(()=>{if(value)setPrevious(value)},[value])
- return value||previous
-}
-
-function Name({value}){
- const label=useLastName(value)
- return <span className="fact" data-shown={!!value} aria-hidden={!value}>
-   {label}
- </span>
+function Line({kind,line}){
+ const {full,compact}=describe(line)
+ return <div className="history-line" data-line={kind} aria-hidden={kind==='leaving'}>
+   {full.map((value,i)=><div key={i} className="fact" data-shown={!!value}>
+     {compact[i]===value?value:<><span>{value}</span><span>{compact[i]}</span></>}
+   </div>)}
+ </div>
 }
 
 function Choice({action,control,lit,link,choose}){
- const label=useLastName(action)
+ const [previous,setPrevious]=useState(action)
+ useEffect(()=>{if(action)setPrevious(action)},[action])
+ const label=action||previous
  const text=<><span>{labels[label]}</span><span>{shortLabels[label]}</span></>
  if(!action)return <span className="retired" aria-hidden="true">{text}</span>
  return <button id={'branch-'+control} type="button" aria-controls={control}
@@ -124,7 +118,12 @@ function Choice({action,control,lit,link,choose}){
 }
 
 function Cycle({order,step,choices,lit,link,onSeek,choose,send,found}){
- const names=describe(order)
+ const {leaving,last,active}=history(order)
+ const complete=order.step===5
+ const showActive=!complete||!!lit||found.some(Boolean)
+ const picking=showActive&&!active.action
+ const names=describe(complete?last:active).full
+ const index=order.events.length-(order.step===4?1:0)
  function navigate(event, i){
    const last=stages.length-1
    const target={
@@ -136,16 +135,16 @@ function Cycle({order,step,choices,lit,link,onSeek,choose,send,found}){
    event.currentTarget.closest('ol').querySelectorAll('.phase-button')[target].focus({preventScroll:true})
    onSeek(target)
  }
- return <div id="flow" data-last={order.step<2&&!!names.full[5]}>
+ return <div id="flow" data-last={!!last} data-rolling={!!leaving} data-complete={complete}>
    <div className="back" aria-hidden="true"/>
    <ol id="cycle" aria-label={t('Affordance cycle','Affordance Cycle')}>
      {stages.map((name,i)=><li key={i} className={i===1?'fork':''}>
        <button className="phase-button" type="button" {...(i===1?link('all'):{})} aria-current={i===step?'step':undefined} aria-controls="stage caption"
-         aria-label={t('Show step ','Schritt ')+(i+1)+' · '+name+(names.full[i]?' · '+names.full[i]:'')}
+         aria-label={t('Show step ','Schritt ')+(i+1)+' · '+name+(names[i]?' · '+names[i]:'')}
          onKeyDown={e=>navigate(e,i)} onClick={()=>onSeek(i)}>
          <span>{i+1}</span><b>{name}</b>
        </button>
-       {i!==1?<Name value={names.full[i]}/>:<div className="choices" data-active={step===1}>
+       {i===1&&picking&&<div className="choices" data-active={step===1}>
          {found.map((action,slot)=>{
            const control=action===send?'send':action
            return <Choice key={slot} action={choices.includes(control)?action:null}
@@ -154,8 +153,10 @@ function Cycle({order,step,choices,lit,link,onSeek,choose,send,found}){
        </div>}
      </li>)}
    </ol>
-   <div className="compact-history" aria-hidden="true">
-     {names.compact.map((value,i)=>i===1?null:<Name key={i} value={value}/>)}
+   <div id="history">
+     {leaving&&<Line kind="leaving" key={index-2} line={leaving}/>}
+     {last&&<Line kind="last" key={index-1} line={last}/>}
+     {showActive&&<Line kind="active" key={index} line={active}/>}
    </div>
  </div>
 }

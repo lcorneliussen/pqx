@@ -180,24 +180,40 @@ export function scene(name) {
   if (name === 'undo') return timeline(eleven, 'undo')
 }
 
-// Keep the last trip through the cycle until the next action starts.
-// A command name only appears once the request leaves the order.
-export function trace(order) {
-  const {step, count, proposed, events, choice} = order
-  const last = events.at(-1)
-  const completed = step === 5 || step < 2
-  const decision = step === 2 || step === 3 ? undefined : last
-  const now = {count, status: statusOf(order)}
-  const origin = decision ? {count: decision.from, status: events.at(-2)?.next ?? 'draft'} : now
-  const intent = step === 2 ? intentOf(order) : order.command ?? decision?.command
+
+// A completed line always gets its affordance from the decision that produced it.
+// The order's current primary action can already be something else.
+function describeAction(intent, from, to, undo) {
+  const affordance = intent === 'ChangeQuantity' ? (undo ? 'undo' : 'quantity') :
+    intent === 'Approve' ? 'approve' : intent
+  return {intent, affordance, from, to, undo}
+}
+
+function completed(events, index) {
+  if (index < 0) return
+  const {from, quantity, next, command, type, undo} = events[index]
   return {
-    source: step === 5 ? origin : now,
-    action: intent ? {
-      intent, origin, to: decision?.quantity ?? (proposed === undefined ? count : proposed),
-      undo: decision?.undo ?? choice === 'undo'
-    } : undefined,
-    command: order.command ?? decision?.command,
-    event: decision?.type,
-    result: completed && last ? {count: last.quantity, status: last.next} : undefined
+    source: {count: from, status: events[index-1]?.next ?? 'draft'},
+    action: describeAction(command, from, quantity, undo),
+    command,
+    event: type,
+    result: {count: quantity, status: next}
   }
+}
+
+export function history(order) {
+  const {step, count, events, choice, proposed} = order
+  // The event arrives in step five. Its result completes the line in step six.
+  const length = events.length - (step === 4 ? 1 : 0)
+  const last = completed(events, length - 1)
+  const leaving = step === 5 ? completed(events, length - 2) : undefined
+  const active = {source: {count, status: statusOf(order)}}
+  if (step === 4) {
+    const {action, command, event} = completed(events, length)
+    Object.assign(active, {action, command, event})
+  } else if (step === 2 || step === 3) {
+    active.action = describeAction(intentOf(order), count, proposed === undefined ? count : proposed, choice === 'undo')
+    if (step === 3) active.command = order.command
+  }
+  return {leaving, last, active}
 }
