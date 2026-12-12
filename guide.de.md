@@ -1,0 +1,244 @@
+# pqx
+
+So fortschrittlich wie möglich und trotzdem sympathisch.
+
+Entwurf. Nutze die Prinzipien als Fragen beim Entwerfen und Prüfen. Welche Entscheidung hat sich dadurch geändert? Was würde dich umstimmen?
+
+## Der Affordance Cycle
+
+Was ist gerade der Stand? Was kann ich daran ändern? Nach jeder Änderung sehe ich, was jetzt gilt und was ich als Nächstes tun kann.
+
+### Darstellung
+
+Was liegt vor mir?
+
+Acht Kunstdrucke zu je 50 €. Mein Entwurf kommt auf 400 €.
+
+### Möglichkeiten
+
+Was kann ich ändern?
+
+Ich kann die Menge ändern oder den Druck starten. Ich zeige auf eine beliebige Stelle in der Zeile. Über der 8 erscheint ein +, darunter ein −.
+
+### Handlung
+
+Was passiert, wenn ich drei hinzufüge?
+
+Ich drücke dreimal auf +. Aus der 8 wird eine 11 und die Summe steigt auf 550 €. Über 500 € brauche ich eine Freigabe. Ein kleiner Kreis dreht sich, solange die App speichert.
+
+### Auftrag
+
+Wann lege ich mich fest?
+
+Ich höre auf, + zu drücken. Nach einer kurzen Pause schickt die App einen einzigen Auftrag für elf Drucke ab, `ChangeQuantity`. Den Druck starte ich mit einem eigenen Klick.
+
+### Ereignis
+
+Was hat der Server entschieden?
+
+Der Server prüft den Auftrag und hält seine Entscheidung fest. Das Ereignis `QuantityChanged` ist der maßgebliche Eintrag.
+
+### Darstellung
+
+Was gilt jetzt?
+
+Der Kreis verschwindet. Im Entwurf stehen jetzt elf Drucke für 550 €. Ich kann die Freigabe anfragen. Mira hat noch keine Anfrage bekommen.
+
+Damit bin ich wieder bei Schritt eins. Ich kann Mira um Freigabe bitten, die Menge ändern oder meine Änderung zurücknehmen. Auch „Rückgängig“ durchläuft den ganzen Zyklus. Der Server hält die zweite Änderung fest, von elf zurück auf acht. Beide Ereignisse bleiben im Verlauf.
+
+## Zur Arbeit finden
+
+### Direkt zur Sache
+
+Wer ein leeres Blatt will, bekommt ein leeres Blatt.
+
+- ~~Konto anlegen → Team einrichten → Einführung überspringen~~
+- Lass mich sofort schreiben, etwas einfügen oder ein Foto ablegen.
+- Frag erst nach einem Namen, wenn ich einen brauche.
+
+> Öffne die Bestellung. Du kannst sofort die Menge ändern. <!-- try quantity 1 -->
+
+### Zeig, was zusammengehört
+
+Wozu gehört die Überschrift? Zur App oder zum Rezept?
+
+- Rück die Überschrift näher an den Inhalt als an die Leiste darüber. Oft reicht es, den Abstand darunter zu verkleinern.
+- Richte gleichrangige Einträge an derselben Kante aus. Rück eine Anmerkung unter der Zutat ein, zu der sie gehört.
+- Heb den Titel des Rezepts hervor. Eine hohe Leiste, eine durchgehende Linie und ein auffälliger „Drucken“-Button ziehen den Blick auf sich. Ich will erst mal kochen.
+
+<!-- hierarchy -->
+
+Kneif die Augen zusammen. Was fällt zuerst auf? Was gehört zusammen?
+
+> Schau auf die 8 über den 400 €. Menge und Summe schließen rechts bündig ab. <!-- try quantity 1 -->
+
+### Die Navigation ist kein Datenbankeditor
+
+Ich will eine Präsentation bearbeiten. Wieso muss ich dafür zwischen Folien, Textfeldern und Bildern hin und her wechseln?
+
+- Lass mich die Folie dort bearbeiten, wo ich sie sehe.
+- Gib Bildern einen eigenen Platz, wenn ich meine Bildersammlung verwalten will.
+- Lass die API meine Frage beantworten und meinen Auftrag entgegennehmen. Wenn ich eine Folie kopiere, will ich die Textfelder nicht einzeln kopieren.
+
+> Ändere die Menge, prüfe den Preis und bitte Mira um Freigabe. Alles in derselben Bestellung. <!-- try approval 2 -->
+
+### Niemand will blättern
+
+~~1–25 von 12.480 · Zurück · Weiter~~
+
+Warum muss ich für Eintrag 26 auf „Weiter“ klicken?
+
+- Lass mich durchscrollen. Lade die nächsten Einträge im Hintergrund.
+- Nutze für lange Listen **Virtualisierung**. Halte nur die sichtbaren Zeilen und ein paar davor und danach im DOM.
+- Durchsuche, sortiere und filtere die ganze Liste. Sag mir, wie viele Einträge „Alle auswählen“ erfasst.
+- Lass mich per Tastatur ans Ende springen. Wenn ich einen Eintrag öffne und zurückkehre, will ich genau dort weiterlesen.
+
+### Mehrere Sprachen und Hell- und Dunkelmodus ab Tag zwei
+
+- Unterstütze mehrere Sprachen. Beim Wechsel bleiben Text, Auswahl und Leseposition erhalten.
+- Plane Platz für längere Wörter ein. Prüfe Mehrzahl, Schreibrichtung, Datums- und Zahlenformate.
+- Ein Knopf. Jeder Druck schaltet weiter. Automatisch → Hell → Dunkel → Automatisch. Zeig die aktuelle Wahl und merke sie dir. Automatisch folgt dem System.
+- Prüfe jede Farbe und jeden Kontrast in beiden Modi. Erkenne ich Fokus, Auswahl und Fehler auch ohne Farbe?
+
+### Erst lesen, dann ausprobieren
+
+- Zeige mir beim Lesen, was ich an Ort und Stelle ändern kann. Dafür reichen oft Mauszeiger, Tastaturfokus, Antippen oder Zoomen.
+- Zeig mir die Bedienelemente, sobald ich auf die Zeile zeige. Ich will nicht raten, wo sie auftauchen.
+- Nichts springt, wenn ein Griff erscheint oder verschwindet.
+- Blende die Bedienelemente aus. Würdest du den Inhalt immer noch so anordnen?
+- Lass mich die Wirkung sehen und den Versuch rückgängig machen.
+
+> Zeig auf das Bild oder den Preis. Beweg die Maus wieder aus der Zeile. Bleibt die 8 an ihrem Platz, wenn + und − erscheinen und verschwinden? <!-- try quantity 1 -->
+
+### Lass mich der Änderung folgen
+
+- Lass die Bestellung an ihrem Platz. Zeig mir direkt daran, was sich geändert hat und wer es war.
+- Wenn Mira die Bestellung freigibt, wechselt der Status zu „Freigegeben“. An derselben Stelle, an der ich die Anfrage zurückziehen konnte, kann ich jetzt drucken.
+- Behalte meine Leseposition, meine Eingaben und den Tastaturfokus. Auch ohne Animation muss ich erkennen, was jetzt gilt.
+
+> Wähle „Als Mira freigeben“. Beobachte, wie sich Status und Handlungsmöglichkeit gemeinsam ändern. <!-- try approval 6 -->
+
+### Zeig mir, was ich als Nächstes tun kann
+
+- Gib mit dem aktuellen Stand die möglichen Aktionen zurück. Was fehlt noch? Was ändert sich? Wer darf das?
+- Prüfe die Rechte bei der Ausführung erneut.
+- Lass mich Änderungen vorab prüfen und nach einem Verbindungsabbruch feststellen, ob der Auftrag schon durchging.
+
+> Zeig auf das Bild, dann auf „Drucken“. Unter „Möglichkeiten“ erscheinen nacheinander beide Aktionen. <!-- try quantity 1 -->
+
+## Eine Handlung gestalten
+
+### Zeig, was gerade gilt
+
+~~Dunkel~~ – Ist es jetzt dunkel oder wird es dunkel, wenn ich drücke?
+
+- Markiere die aktuelle Wahl, auch bei nur zwei Möglichkeiten. Ein Häkchen bei „Notizen anzeigen“ heißt, dass ich die Notizen sehe.
+- Eine Schaltfläche für eine Aktion sagt, was sie tut. „Notizen ausblenden“.
+- Wenn ich „Automatisch“ wähle, zeig „Automatisch“, auch wenn es gerade dunkel ist. Gib dieselbe Auswahl an den Screenreader weiter.
+
+> „Entwurf“ sagt mir, wo die Bestellung steht. „Drucken“ sagt mir, was der Knopf tut. <!-- try print 2 -->
+
+### Einfach losbearbeiten
+
+**Wie viel Platz brauche ich?**
+
+1. Ändere Text direkt. Bei Zahlen hilft oft ein Feld mit Einheit. Lass mich + oder − drücken, ohne das Feld zu öffnen. Klicke ich zum Tippen auf die Zahl, blende + und − aus.
+2. Fehlt eine Angabe? Zeig das zusätzliche Feld direkt daneben. Erkläre Fehler dort, wo ich sie korrigieren kann.
+3. Braucht eine Freigabe mehr Platz? Öffne einen Dialog oder eine Seitenleiste. Lass meine Arbeit sichtbar.
+4. Eine eigene Seite brauche ich selten.
+
+**Wie ausdrücklich muss ich bestätigen?**
+
+- Eine kleine Korrektur darf beim Verlassen des Felds speichern. Wegtippen bedeutet keine Zustimmung.
+- Enter oder „Speichern“ reicht oft.
+- Ändere ich mit einer Zahl zwölf Einträge? Schreib „Auf alle 12 Einträge anwenden“. Dafür brauche ich keinen Dialog.
+
+> Ändere ich mit + meinen Entwurf oder bestelle ich schon? Das will ich vor dem ersten Klick wissen. Hier speichert die App die Menge nach einer kurzen Pause. Den Druck starte ich ausdrücklich. <!-- try quantity 2 -->
+
+### Sag, wann die Änderung gilt
+
+- Lass mich die Folgen vorab sehen. Frag nur nach dem, was noch fehlt.
+- Wenn du die Änderung ablehnst, behalte meine Eingabe und zeig mir, was ich korrigieren kann.
+- Weißt du noch nicht, ob die Änderung durchging? Zeig das.
+
+> Drück dreimal schnell auf +. Die Menge ändert sich dreimal. Wie viele Aufträge kommen beim Server an? <!-- try quantity 2 -->
+
+### Fake it until you make it (aber halte, was du versprichst)
+
+- Ich drücke auf +. Zeig mir sofort die neue Menge und den neuen Preis.
+- Zeig mir, solange du speicherst, dass du noch dran bist. Klappt es nicht, stell die alte Menge und den alten Preis wieder her. Sag mir, was passiert ist, und lass mich es noch einmal versuchen.
+- Wann darf da „Druck vorgemerkt“ stehen? Sobald der Druckauftrag in der Warteschlange steht.
+
+> Diesmal schlägt das Speichern fehl. Drück auf + und beobachte, was mit Menge und Preis passiert. <!-- try failure 2 -->
+
+### Sag direkt, wer entscheidet
+
+~~`RecordAcceptance`~~ → `Accept` → `Accepted`
+
+- Trifft dieses System die Entscheidung? `AcceptInvitation` → `InvitationAccepted`.
+- Hat ein anderes System schon entschieden? `ObserveAcceptance` → `AcceptanceObserved`. Prüfe die Meldung. Entscheide nicht noch einmal.
+
+> Die App schickt den Auftrag `ChangeQuantity`. Der Server hält die Entscheidung mit `QuantityChanged` fest. <!-- try quantity 4 -->
+
+## Folgen verstehen
+
+### Zeig, wie weit eine Änderung reicht
+
+Ändere ich diesen Termin oder die ganze Serie?
+
+- Zeig vorab, welche Änderungen zusammen gelingen oder scheitern und welche unabhängig voneinander sind.
+- Welche Fakten müssen noch stimmen, wenn der Auftrag ankommt? Bei Event Sourcing helfen dynamische Konsistenzgrenzen, genau diese Fakten zu prüfen, auch über mehrere Objekte hinweg.
+- Jemand korrigiert den Titel, während ich den Ort ändere. Geht beides durch? Was passiert, wenn wir beide den Ort ändern?
+
+> Elf Drucke brauchen eine Freigabe. Mit der Menge ändern sich Preis und Möglichkeiten. Erst „Freigabe anfragen“ schickt die Anfrage an Mira. <!-- try quantity 6 -->
+
+### Mach Änderungen rückgängig
+
+~~×~~ – Abbrechen, archivieren oder löschen?
+
+- „Abbrechen“ verwirft den Entwurf. „Archivieren“ hält den Eintrag auffindbar. „Löschen“ entfernt ihn.
+- Lass mich meine Änderung zurücknehmen, ohne spätere Beiträge anderer zu überschreiben.
+- Zeig mir vorher, was sich nicht zurückholen lässt. Einen Link kann ich sperren, eine Kopie bleibt.
+
+> Mach die Änderung der Menge rückgängig. In der Bestellung stehen wieder acht Drucke. Der Server behält beide Ereignisse. <!-- try undo 2 -->
+
+### Schütze jeden Beitrag
+
+- Behalte Entwurf und Fokus, wenn jemand anders etwas ändert.
+- Führe unabhängige Änderungen zusammen. Bei einem Konflikt behalte beide Fassungen.
+- Probiere das mit zwei Personen aus. Eine davon geht kurz offline.
+
+## Gemeinsam wachsen
+
+### Teilen fängt mit einem Link an
+
+- Lass mich für jeden Link Rechte prüfen, ändern und entziehen.
+- Zeig weitere Einstellungen, sobald ich sie brauche. Auch wenn später eine Organisation dazukommt, bleiben Arbeit und Links erhalten.
+
+### Zeig mir, was beim Empfänger ankommt
+
+- Lass mich den Link mit den Rechten des Empfängers prüfen.
+- Prüfe dieselben Rechte bei Vorschauen, Live-Änderungen, verknüpften Inhalten und Exporten.
+
+### Denk das zweite Exemplar mit
+
+- Wenn es Konten gibt, plane von Anfang an mehrere Menschen pro Organisation und mehrere Organisationen pro Person ein. Die Rolle gehört zur Mitgliedschaft.
+- Kann ich einen zweiten Eintrag hinzufügen, ohne den ersten zu ersetzen oder alles umzubauen?
+
+### Links überleben Umbenennungen
+
+- Zählt die ID? Finde den Inhalt über die ID und aktualisiere den Namen in der Adresse.
+- Zählt der Name? Reserviere frühere Namen und leite sie weiter. Ein alter Link darf nie bei jemand anderem landen.
+
+## Feldnotizen
+
+### Woher diese Ideen kommen
+
+Ich bin Ingenieur und Generalist. Seit zwanzig Jahren löse ich Probleme in unterschiedlichen Bereichen, schaue zu, wie Menschen meine Software nutzen und probiere es noch einmal.
+
+### Zum Weiterlesen
+
+Ich weiß nicht mehr, wo mir der Begriff Affordanz zuerst begegnet ist. „Affordance Cycle“ ist mein Ausdruck für den Kreislauf, den ich hier beschreibe.
+
+- [Don Norman über Signale](https://jnd.org/signifiers-not-affordances/) unterscheidet die Möglichkeit zu handeln von dem Hinweis, der sie sichtbar macht.
+- [Juan Fernando Pacheco über Affordanzen im UX-Design](https://juanfernandopacheco.com/affordances-in-ux-design/) erläutert anhand von Beispielen, wie Hinweise, Rückmeldungen und Einschränkungen zusammenspielen.

@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pqx · The affordance cycle</title>
+<link rel="icon" href="./favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="alternate" type="text/markdown" href="./guide.md">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172a27;--green:#006456;--paper:#f8f7f0;--line:#c9cfc5;--hot:#b53516}
+body{margin:0 auto;width:min(91%,1240px);background:var(--paper);color:var(--ink);font:17px/1.55 system-ui,sans-serif}
+header,footer,.row,nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+header,footer{padding:18px 0;border-bottom:1px solid var(--line);font-size:14px}
+header b{font:bold 34px/1 Georgia;letter-spacing:-3px}
+header .grow{margin-left:auto}
+a{color:inherit;text-underline-offset:4px}
+a:hover,button:hover{color:var(--hot)}
+button{cursor:pointer;background:none;color:inherit;border:0;font:inherit;padding:9px 14px}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+h1,h2,h3,p{margin:0}
+h1,h2{font:normal clamp(38px,4.6vw,72px)/1.01 Georgia,serif;letter-spacing:-.05em}
+h3{font-size:23px;line-height:1.2;letter-spacing:-.03em}
+h3 a{text-decoration:none}
+small,nav,.tag,footer{font:12px/1.5 monospace;letter-spacing:.07em;text-transform:uppercase}
+.tag{color:var(--green);font-weight:bold}
+nav{border-block:1px solid var(--line);padding:22px 0;justify-content:space-between}
+nav a{text-decoration:none;font-weight:bold}
+section{padding:54px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:33% 1fr;column-gap:5%}
+section h2{font-size:clamp(36px,4vw,55px);position:sticky;top:24px;align-self:start}
+article,section>p{grid-column:2;max-width:70ch}
+article{padding:26px 0;scroll-margin-top:12px}
+article+article{border-top:1px solid var(--line)}
+section h2+article{padding-top:0}
+article p,li+li{margin-top:12px}
+ul,ol{padding-left:22px}
+li::marker{color:var(--green)}
+code{background:var(--soft);overflow-wrap:anywhere}
+del{text-decoration-color:var(--hot);text-decoration-thickness:2px}
+footer{justify-content:space-between}
+blockquote{margin:18px 0 0;padding-left:16px;border-left:3px solid var(--green);color:var(--muted)}
+.try,.return-link{color:var(--green);font-weight:550;font-size:15px}
+.try{white-space:nowrap;margin-left:.35em}
+.return-link{display:inline-block;margin-top:12px}
+#hero[hidden]~section .try{display:none}
+#example{scroll-margin-top:52px}
+.compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:16px;margin:22px 0}
+.recipe{background:var(--card);border:1px solid var(--line);margin-top:7px;padding:0 16px 18px;font-size:15px}
+.tools{display:flex;align-items:center;justify-content:space-between;height:42px;font-size:14px;color:var(--muted)}
+.recipe strong{display:block;font:normal 28px/1.2 Georgia;margin:30px 0 10px}
+.recipe em{display:block;font-size:14px;color:var(--muted);padding-left:22px}
+.before .tools{height:68px;border-bottom:1px solid var(--edge);font-size:19px;font-weight:bold;color:var(--ink)}
+.before .tools span{background:var(--green);color:var(--card);padding:6px 12px;border-radius:20px;font-size:15px}
+.before strong{margin:6px 0 34px;font:normal 18px/1.2 Georgia}
+.before em{padding-left:0}
+[hidden]{display:none!important}
+:root{color-scheme:light;--soft:#e5eee7;--card:#fffef9;--muted:#465953;--edge:#73847d}
+:root[data-tone=dark]{color-scheme:dark;--ink:#f3f5ec;--paper:#121b1a;--green:#87e8cb;--line:#455957;--hot:#ffab83;--soft:#253b36;--card:#192725;--muted:#bdcfc9;--edge:#8fa7a1}
+header{gap:14px}
+header .grow{margin-left:auto}
+button{color:inherit;background:var(--card);border:1px solid var(--edge);font:inherit;border-radius:22px;padding:8px 13px}
+#theme{display:grid;min-height:44px}
+#theme span{grid-area:1/1;display:flex;align-items:center;justify-content:center;gap:7px;visibility:hidden}
+#theme span.current{visibility:visible}
+#theme svg{width:17px;height:17px;fill:currentColor}
+header{border:0;gap:22px;color:var(--muted)}
+header b{color:var(--green)}header b:after{content:" · draft";font:12px system-ui;letter-spacing:0;color:var(--muted)}
+header a{text-decoration:none}
+header a:hover{text-decoration:underline}
+#theme{border:none;background:none;padding:0}
+#hero{padding:clamp(12px,2.4vw,36px) 0 clamp(28px,4vw,62px)}
+#lead{max-width:760px;margin:0 auto 30px;text-align:center}
+#lead p{margin:12px auto 0;color:var(--muted);max-width:54ch;text-wrap:balance}
+h1{font-size:clamp(36px,5.3vw,72px);letter-spacing:-.055em}
+h1,h2,h3{hyphens:auto}
+#example figure{display:grid;grid-template-columns:30% minmax(0,1fr);grid-template-areas:"flow flow" "caption stage";column-gap:5%;max-width:1010px;margin:auto}
+#stage{grid-area:stage}
+#flow{grid-area:flow;--line-height:30px;--offset:0px;--tip:11px;--track:46px;--columns:1.04fr 1.15fr .85fr 1fr 1.12fr 1.04fr}
+#cycle{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:var(--columns);position:relative;height:var(--track)}
+#cycle li{margin:0;display:flex;flex-direction:column;align-items:center;min-width:0}
+#cycle button{border:0;border-radius:0;background:none;color:var(--muted);padding:0;line-height:1.2}
+#cycle .phase-button{width:100%;height:var(--track);position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;flex:none}
+#cycle .phase-button:before{content:"";position:absolute;inset:0 calc(1.5px - var(--tip)/2);background:var(--soft);clip-path:polygon(0 0,calc(100% - var(--tip)) 0,100% 50%,calc(100% - var(--tip)) 100%,0 100%,var(--tip) 50%);z-index:-1}
+#cycle li:first-child button:before{left:0;clip-path:polygon(0 0,calc(100% - var(--tip)) 0,100% 50%,calc(100% - var(--tip)) 100%,0 100%);border-radius:8px 0 0 8px}
+#cycle li:last-child button:before{right:0}
+.phase-button span{font:500 13px/1 monospace}
+.phase-button b{font-weight:550;letter-spacing:-.025em}
+#flow[data-last=true]{--offset:var(--line-height)}
+.fork{position:relative}
+.choices{position:absolute;left:0;top:calc(var(--track) + 5px + var(--offset));display:flex;flex-direction:column;gap:1px;width:100%}
+#cycle .choices>*{font-size:14px;height:24px;color:var(--green);border-radius:5px}
+#cycle .choices>*>span+span,.fact span+span{display:none}
+.choices .retired{display:grid;place-items:center;opacity:0;pointer-events:none;line-height:1.2}
+#history{position:relative;height:105px;pointer-events:none;margin-top:5px}
+.history-line{display:grid;grid-template-columns:var(--columns);position:absolute;inset:0 0 auto;min-height:var(--line-height)}
+.history-line[data-line=active]{top:var(--offset)}
+.history-line[data-line=leaving]{display:none}
+.history-line[data-line=leaving],#flow[data-complete=false] [data-line=last]{color:var(--muted)}
+.fact{font-size:14px;line-height:24px;text-align:center;min-width:0;overflow-wrap:anywhere;opacity:0;font-variant-numeric:tabular-nums}
+.fact[data-shown=true]{opacity:1}
+/* Playback stays quiet. A reader pointing at a control gets stronger feedback. */
+#cycle{--here:color-mix(in srgb,var(--green) 4%,var(--soft));--pointed:color-mix(in srgb,var(--green) 27%,var(--soft))}
+#cycle [aria-current]{color:var(--green)}
+#cycle .phase-button[aria-current]:before{background:var(--here)}
+#cycle .choices button[data-lit=true]{background:color-mix(in srgb,var(--green) 9%,transparent)}
+#cycle .phase-button span,.choices span{position:relative}
+#cycle .phase-button span:after,.choices span:after{content:"";position:absolute;left:50%;bottom:-5px;width:10px;height:2px;background:currentColor;border-radius:1px;transform:translateX(-50%);opacity:0}
+#cycle [aria-current] span:after,.choices[data-active=true] [data-lit=true] span:after{opacity:.75}
+#cycle button:is(:hover,:focus-visible){color:var(--ink)}
+#cycle .phase-button:is(:hover,:focus-visible):before,#cycle .choices button:is(:hover,:focus-visible){background:var(--pointed)}
+#cycle .choices span:after{bottom:-3px}
+#example :focus-visible{outline-color:var(--green)}
+#cycle button:focus-visible{outline:2px solid var(--green);outline-offset:-3px}
+.back{height:16px;margin:0 8.4% 3px;border:1px solid var(--edge);border-bottom:0;border-radius:12px 12px 0 0;position:relative;color:var(--edge)}
+.back:before{content:"";position:absolute;width:7px;height:7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;left:-.5px;bottom:2px;transform:translateX(-50%) rotate(45deg)}
+@media(prefers-reduced-motion:no-preference){
+ #cycle button,#cycle button:before,#cycle span:after{transition:background-color .42s ease,color .35s ease,opacity .38s ease}
+ #cycle button:is(:hover,:focus-visible),#cycle button:is(:hover,:focus-visible):before{transition-duration:.25s}
+ .fact{transition:opacity .32s ease}
+ .history-line{transition:color .4s ease}
+ .history-line[data-line=leaving]{display:grid;animation:retire .3s .55s ease both}
+ #flow[data-rolling=true] [data-line=last]{animation:promote .38s .85s ease-in-out both}
+ #flow[data-rolling=true] :is([data-line=active],.choices){animation:arrive .25s 1.23s both}
+ [data-line=active] .fact:first-child{animation:reveal .32s}
+ @keyframes retire{to{opacity:0;visibility:hidden}}
+ @keyframes promote{from{transform:translateY(var(--line-height))}to{transform:translateY(0)}}
+ @keyframes arrive{from{opacity:0;visibility:hidden}to{opacity:1;visibility:visible}}
+ .choices button{animation:reveal .32s ease-out}
+ .choices .retired{animation:dissolve .32s ease-out}
+ @keyframes dissolve{from{opacity:1}}
+ .notice{animation:fade 3.9s both}
+ @keyframes fade{80%{opacity:1}to{opacity:0}}
+}
+#example,figure{margin:0;min-width:0}
+#stage{position:relative;font-size:15px}
+#order{--inset:clamp(15px,2.4vw,32px);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:var(--inset);box-shadow:0 6px 16px #172a2705;position:relative;z-index:1}
+#order .row{justify-content:space-between;gap:8px}
+#order small{font-size:11px}
+#product{display:flex;align-items:center;gap:16px;margin-inline:calc(-1 * var(--inset));padding:18px var(--inset)}
+#prints{width:clamp(78px,8vw,106px);flex-shrink:0;filter:drop-shadow(2px 3px 1px #0001)}
+#product strong{display:block;font:normal clamp(25px,2.5vw,36px)/1.15 Georgia;letter-spacing:-.035em;margin-bottom:4px}
+#product div>span{color:var(--muted)}
+.quantity,.fixed-count{margin-left:auto;flex:none}
+.quantity{position:relative;display:grid;align-items:center;justify-items:end;width:50px;height:110px}
+.quantity-group{display:flex;align-items:center;position:absolute;inset:0;justify-content:end}
+#qty,.fixed-count{width:44px;font:600 23px/38px system-ui;font-variant-numeric:tabular-nums;text-align:right;color:var(--ink);height:38px}
+#qty{padding:0;background:none;border:none}
+#qty:focus-visible{outline-offset:0;border-radius:5px}
+.quantity[data-editing=false] #qty{outline:none;caret-color:transparent}
+.quantity[data-editing=false] #qty::selection{background:transparent}
+.quantity[data-editing=false]:not(.stepping) #qty:focus-visible{text-decoration:underline 2px var(--green);text-underline-offset:5px}
+.quantity[data-editing=true] #qty{background:var(--soft);border-radius:4px;box-shadow:0 0 0 2px var(--soft)}
+#example #qty[aria-invalid=true]{outline:2px solid var(--hot)}
+.quantity button{position:absolute;right:-8px;height:36px;width:36px;font-size:22px;line-height:1;padding:0;border:0;background:var(--soft);color:var(--green);opacity:0;pointer-events:none}
+#plus{top:0}
+#minus{bottom:0}
+.quantity[data-editing=false]:is(.reveal,:not(.stepping):focus-within,:hover) button{opacity:1;pointer-events:auto}
+.quantity button:is(:hover,:focus-visible):not(:disabled){background:var(--green);color:var(--paper)}
+.quantity button:is(:disabled,[aria-disabled=true]){cursor:default;color:var(--edge)}
+#product #saving{position:absolute;right:calc(100% - 6px);color:var(--green);line-height:1;pointer-events:none}
+#order:is([data-lit=quantity],[data-lit=all]) #qty{color:var(--green)}
+#order:is([data-lit=quantity],[data-lit=all]) .quantity button{background:color-mix(in srgb,var(--green) 14%,var(--card))}
+#order:is([data-lit=quantity],[data-lit=all]) .quantity button:is(:hover,:focus-visible):not(:disabled){color:var(--paper);background:var(--green)}
+#order #undo{border:0;background:none;color:var(--green);padding:0 6px;min-height:44px;font-size:14px}
+#order:is([data-lit=send],[data-lit=all]) #send:not([aria-disabled=true]),#order:is([data-lit=undo],[data-lit=all]) #undo,#order:is([data-lit=approve],[data-lit=all]) #approve{background:var(--green);color:var(--paper);box-shadow:0 0 0 4px var(--soft)}
+@media(prefers-reduced-motion:no-preference){
+ .quantity button,#qty,#order #send,#order #undo,#approve{transition:opacity .2s,background-color .26s,color .22s,box-shadow .3s}
+ #saving,#undo{animation:reveal .2s ease-out}
+ #product #saving{width:14px;height:14px;font-size:0;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:reveal .2s ease-out,spin .85s linear infinite}
+ @keyframes spin{to{transform:rotate(1turn)}}
+}
+@media(pointer:coarse){#qty{text-decoration:underline dotted var(--edge) 1px;text-underline-offset:5px}}
+#total{font-size:26px;font-weight:550;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+#rule{font-size:14px;max-width:70%;color:var(--muted)}
+#rule.warn{color:var(--hot);font-weight:600}
+#sum{min-height:72px;border-top:1px solid var(--line)}
+#order #send{background:var(--soft);color:var(--green);border:0;border-radius:8px;min-height:44px;font-weight:600;padding:8px 18px}
+#send[aria-disabled=true]{cursor:default;color:var(--muted)}
+#order #send:is(.aim,:hover,:focus-visible):not([aria-disabled=true]){background:var(--green);color:var(--paper)}
+#reset,#retry{border:none;background:none;padding:0;text-align:left;min-height:44px;font-size:14px;color:var(--green)}
+#reset:hover,#retry:hover{text-decoration:underline;text-underline-offset:4px}
+#hint{font-size:14px;color:var(--muted);max-width:47%;line-height:1.3}
+#order .controls{min-height:54px}
+#order>.row:first-child{min-height:28px;color:var(--muted)}
+#order .status{overflow-wrap:anywhere;line-height:1.25;font:600 14px/1.3 system-ui;text-transform:none;letter-spacing:0;color:var(--green);font-weight:600}
+#journal{position:relative}
+#journal:before{content:"";position:absolute;left:50%;top:0;height:31px;border-left:1px solid var(--edge)}
+#journal.transit:after{content:"";position:absolute;left:calc(50% - 4px);top:0;width:9px;height:9px;border-radius:50%;background:var(--green)}
+#journal.return:after{animation:deliver .45s ease-in-out reverse both}
+#journal.out:after{animation:deliver .65s ease-in-out both}
+@keyframes deliver{to{transform:translateY(31px)}}
+#journal .row{justify-content:space-between;flex-wrap:nowrap;gap:6px}
+#journal .row small{max-width:48%}
+#journal .row small:last-child{text-align:right}
+#order .status{max-width:51%;text-align:right}
+.mira{color:var(--green);font-size:14px;padding:8px 10px}
+#journal{margin:0 auto;padding:34px 6px 0;min-height:100px;color:var(--muted)}
+#journal small{font-size:11px}
+.entry{margin-top:5px;font:14px/1.5 monospace;overflow-wrap:anywhere}
+.entry b{color:var(--green)}
+#send span{display:inline-block}
+@media(prefers-reduced-motion:no-preference){
+ .entry,.status,#rule,#send span{animation:reveal .28s ease-out}
+ @keyframes reveal{from{opacity:0}}
+}
+#cursor{position:absolute;z-index:2;pointer-events:none;width:29px;left:0;top:0;transition:transform .75s cubic-bezier(.33,0,.2,1);filter:drop-shadow(1px 3px 3px #0003)}
+#cursor path{transform-origin:top left}
+figcaption{grid-area:caption;display:flex;flex-direction:column;align-items:start;gap:20px;padding:clamp(15px,2.4vw,32px) 0}
+#play{flex:none;padding:0;height:44px;display:flex;align-items:center;gap:8px;background:none;border:none;font-size:14px;color:var(--green)}
+#play:hover{text-decoration:underline;text-underline-offset:4px}
+#play:disabled{opacity:.5;cursor:default}
+#play svg{width:16px;fill:currentColor}
+@media(min-width:760px){
+ figcaption{position:relative}
+ #play{position:absolute;top:calc(clamp(15px,2.4vw,32px) - 7px);right:0;width:44px;justify-content:center;border:1px solid var(--line);border-radius:50%}
+ #play span{display:none}
+ #play:is(:hover,:focus-visible){background:var(--soft)}
+}
+#phase{display:block;font-size:clamp(11px,1.3vw,13px);margin:5px 0 16px}
+#caption{display:block;font-size:clamp(18px,1.8vw,22px);line-height:1.4;text-wrap:pretty;letter-spacing:-.02em;min-height:7em}
+@media(max-width:1080px){
+ #cycle .phase-button{font-size:clamp(12px,1.45vw,15px);gap:4px}
+ #flow{--tip:9px}
+}
+@media(min-width:760px) and (max-width:960px){#example figure{grid-template-columns:33% minmax(0,1fr);column-gap:4%}}
+@media(max-width:960px){
+ #cycle .phase-button{flex-direction:column;font-size:12px}
+ #cycle .phase-button span:after{bottom:auto;top:-5px}
+ #cycle .choices>*,.fact{font-size:12px}
+}
+@media(max-width:900px){section{display:block}section h2{position:static;margin-bottom:32px}header{gap:14px}header span,header .grow{display:none}header b{margin-right:auto}nav{display:grid}#lead>p{font-size:16px}}
+@media(max-width:759px){
+ #hero{padding:12px 0 28px;max-width:640px;margin:auto}
+ #lead{text-align:left;margin-bottom:22px}
+ #lead p{margin:8px 0 0;text-wrap:pretty;font-size:15px}
+ #example figure{grid-template-areas:"flow" "caption" "stage";grid-template-columns:minmax(0,1fr)}
+ #flow{margin:0 0 10px;--tip:8px}
+ #cycle .phase-button,#cycle .choices>*,.fact{font-size:11px}
+ .back{height:13px;border-radius:8px 8px 0 0}
+ figcaption{position:relative;gap:0;padding:0;min-height:104px}
+ #play{position:absolute;right:0;top:-4px}
+ #phase{font-size:12px;line-height:36px;margin:0 0 1px}
+ #caption{font-size:16px;min-height:0;letter-spacing:0}
+ #product{padding-block:12px}
+}
+@media(max-width:720px){
+ #flow{--columns:repeat(6,1fr);--track:44px;--line-height:48px}
+ #cycle .phase-button b,#cycle .choices>*>span:first-child,.fact span:first-child,.fact:nth-child(2){display:none}
+ #cycle .phase-button span{font:600 16px/1 system-ui}
+ #cycle .phase-button span:after{top:auto;bottom:-4px}
+ .fork{position:static}
+ #cycle .choices{top:calc(var(--track) + var(--offset) + 26px);display:grid;grid-template-columns:repeat(3,1fr)}
+ #cycle .choices>*{font-size:13px;height:34px}
+ #cycle .choices>*>span+span,.fact span+span{display:inline}
+ .history-line{grid-template-rows:repeat(2,20px)}
+ .history-line .fact{line-height:20px;font-size:clamp(12px,3.3vw,14px);grid-column:span 2;position:relative}
+ .history-line .fact:nth-child(4),.history-line .fact:nth-child(5){grid-row:2;grid-column:span 3;color:var(--muted)}
+ .history-line .fact:not(:first-child,:nth-child(4)):before{content:'→';position:absolute;left:0;transform:translateX(-50%);color:var(--edge)}
+ .back{height:10px}
+}
+@media(max-width:540px){
+ header a.grow+a{display:none}
+ .entry{font-size:12px}
+ .mira{max-width:43%;line-height:1.15}
+ #prints{width:17%}
+ #order>.row:first-child{min-height:40px}
+ #order .status{font-size:13px;text-wrap:balance}
+ #product{gap:8px}
+ #product strong{font-size:clamp(18px,5.3vw,24px)}
+ #product div>span,#hint,#rule,#order #send,.mira,#reset{font-size:13px}
+ #order #send{padding:6px 10px}
+ #order .row{flex-wrap:nowrap}
+ #qty,.fixed-count{font-size:21px}
+ #order #undo{font-size:13px}
+ #order{padding-block:10px}
+ #product{padding-block:5px 12px}
+ #total{font-size:22px}
+ #caption{font-size:15px}
+ #rule{max-width:64%}
+ #sum{min-height:68px}
+}
+@media(max-width:365px){
+ #prints{width:14%}
+ #product strong{font-size:17px}
+ #product div>span{font-size:12px}
+ #order small{letter-spacing:0;font-size:10px}
+ #hint{max-width:40%}
+ #play{font-size:13px;gap:3px}
+ #phase{font-size:11px;letter-spacing:.045em}
+ figcaption{min-height:112px}
+}
+@media(min-width:760px) and (max-height:840px){
+ header{padding:9px 0}
+ #hero{padding-top:6px}
+ h1{font-size:clamp(36px,6.6vh,54px)}
+ #lead{margin-bottom:20px}
+ #lead p{margin-top:8px;max-width:66ch;font-size:16px}
+ #flow{--track:44px}
+ #product{padding-block:12px}
+ #prints{width:clamp(65px,10.5vh,88px)}
+ #order{--inset:clamp(16px,2.4vh,24px)}
+ #sum{min-height:60px}
+ figcaption{padding-top:clamp(16px,2.4vh,24px)}
+ #play{top:calc(clamp(16px,2.4vh,24px) - 7px)}
+}
+@media(min-width:760px) and (max-height:745px){
+ header{padding:3px 0}
+ #hero{padding-top:1px}
+ #lead{margin-bottom:18px}
+ #lead p{margin-top:5px}
+ #product{padding-block:5px 10px}
+ #order{padding-block:12px}
+ #sum{min-height:54px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}#journal.transit:after{display:none}}
+@media print{#hero,header{display:none}section{display:block}section h2{position:static}article{break-inside:avoid}}
+</style>
+<script>
+const q=s=>document.querySelector(s), system=matchMedia('(prefers-color-scheme: dark)');
+const modes=['auto','light','dark'];
+let mode='auto';
+try{mode=localStorage.getItem('pqx.theme')||mode}catch{}
+if(!modes.includes(mode))mode='auto';
+function paint(){
+ document.documentElement.dataset.tone=mode==='auto'?(system.matches?'dark':'light'):mode
+}
+paint();system.addEventListener('change',paint)
+</script>
+<header id="top"><b>pqx</b><span>Most advanced, yet likable.</span>
+<a class="grow" href="#principles">Principles</a>
+<a href="./guide.md">Markdown ↗</a>
+<a id="language" href="./de.html" lang="de">Deutsch</a>
+<button id="theme" type="button" aria-live="polite" aria-atomic="true" aria-description="Press to cycle through Auto, Light and Dark.">
+<span data-mode="auto" class="current"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke="currentColor" fill="none" stroke-width="2"/><path d="M12 3a9 9 0 0 0 0 18Z"/></svg>Auto</span>
+<span data-mode="light"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>Light</span>
+<span data-mode="dark"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 15A10 10 0 0 1 9 3a10 10 0 1 0 12 12Z"/></svg>Dark</span>
+</button></header>
+<main>
+<div id="hero" hidden>
+<div id="lead">
+<h1></h1><p></p>
+</div>
+<div id="example"></div>
+</div>
+<nav id="principles" aria-label="Principles"><a href="#finding-the-work">01 &nbsp; Finding the work</a>
+<a href="#shaping-an-action">02 &nbsp; Shaping an action</a>
+<a href="#understanding-consequences">03 &nbsp; Understanding consequences</a>
+<a href="#growing-together">04 &nbsp; Growing together</a>
+<a href="#field-notes">05 &nbsp; Field notes</a></nav>
+<section id="the-affordance-cycle"><h2>The affordance cycle</h2><p>What’s here? What can I change? After each change, show me what’s true now and what I can do next.</p>
+<article id="representation"><h3><a href="#representation">Representation</a></h3><p>What’s here?</p>
+<p>Eight art prints at €50 each. My draft comes to €400.</p>
+</article>
+<article id="affordances"><h3><a href="#affordances">Affordances</a></h3><p>What can I change?</p>
+<p>I can change the quantity or send the order to print. I point anywhere in the row. A + appears above the 8 and a − below it.</p>
+</article>
+<article id="action"><h3><a href="#action">Action</a></h3><p>What happens if I add three?</p>
+<p>I press + three times. The 8 becomes 11 and the total rises to €550. Over €500, I need approval. A small spinner tells me the app is saving.</p>
+</article>
+<article id="command"><h3><a href="#command">Command</a></h3><p>When do I commit?</p>
+<p>I stop pressing +. After a short pause, the app sends one <code>ChangeQuantity</code> command for eleven prints. Sending the order to print takes a separate click.</p>
+</article>
+<article id="event"><h3><a href="#event">Event</a></h3><p>What did the server decide?</p>
+<p>The server checks the request and records <code>QuantityChanged</code>. That event is the primary record of its decision.</p>
+</article>
+<article id="representation-2"><h3><a href="#representation-2">Representation</a></h3><p>What’s true now?</p>
+<p>The spinner disappears. The draft now holds eleven prints for €550. I can request approval. Mira hasn’t received a request yet.</p>
+<p>This is step one again. I can ask Mira for approval, change the quantity or undo my edit. Undo goes through the same cycle. The server records a second change, from eleven back to eight. Both events stay in the history.</p>
+</article></section>
+<section id="finding-the-work"><h2>Finding the work</h2><article id="dont-start-a-funeral-with-logistics"><h3><a href="#dont-start-a-funeral-with-logistics">Don’t start a funeral with logistics</a></h3><p>If I came for a blank canvas, give me a blank canvas.</p>
+<ul>
+<li><del>Create an account → Set up a team → Skip the tour</del></li>
+<li>Let me write, paste or drop a photo straight away.</li>
+<li>Ask for a name when I need one.</li>
+</ul>
+<blockquote>
+<p>Open the order. You can already change the quantity. <a class="try" href="#try-quantity-1">Try it ↑</a></p>
+</blockquote>
+</article>
+<article id="show-what-belongs-together"><h3><a href="#show-what-belongs-together">Show what belongs together</a></h3><p>Does the title belong to the app or the recipe?</p>
+<ul>
+<li>Put the title closer to the recipe than to the toolbar. Often you can just close the gap below the title.</li>
+<li>Line up the ingredients. Indent a note under the ingredient it belongs to.</li>
+<li>Make the recipe title stand out. A tall toolbar, a line across the page and a bold Print button all compete for attention. I came here to cook.</li>
+</ul>
+<div class="compare">
+    <div class="before"><small>Before</small><div class="recipe">
+    <div class="tools">Cookbook<span>Print</span></div>
+    <strong>Lemon cake</strong>
+    2 lemons<em>Zest only</em>
+    150 g sugar
+  </div></div>
+    <div><small>After</small><div class="recipe">
+    <div class="tools">Cookbook<span>Print</span></div>
+    <strong>Lemon cake</strong>
+    2 lemons<em>Zest only</em>
+    150 g sugar
+  </div></div>
+  </div><p>Squint. What do you see first? What looks like it belongs together?</p>
+<blockquote>
+<p>Look at the 8 above €400. The quantity and the total share a right edge. <a class="try" href="#try-quantity-1">Try it ↑</a></p>
+</blockquote>
+</article>
+<article id="your-navigation-shouldnt-read-like-a-list-of-database-tables"><h3><a href="#your-navigation-shouldnt-read-like-a-list-of-database-tables">Your navigation shouldn’t read like a list of database tables</a></h3><p>I’m editing a presentation. Why would I switch between Slides, Text Boxes and Images to do that?</p>
+<ul>
+<li>Let me edit the slide where I see it.</li>
+<li>Give images their own place when I want to manage my image library.</li>
+<li>Let the API answer my question or take my command. When I copy a slide, I shouldn’t have to copy each text box separately.</li>
+</ul>
+<blockquote>
+<p>Change the quantity, check the price and ask for approval on the same order. <a class="try" href="#try-approval-2">Try it ↑</a></p>
+</blockquote>
+</article>
+<article id="nobody-wants-paging"><h3><a href="#nobody-wants-paging">Nobody wants paging</a></h3><p><del>1–25 of 12,480 · Previous · Next</del></p>
+<p>Why do I have to click Next to see item 26?</p>
+<ul>
+<li>Let me scroll continuously. Fetch the next batch in the background.</li>
+<li>For long lists, use <strong>virtual scrolling</strong>. Keep just the visible rows and a few on either side in the DOM.</li>
+<li>Search, sort and filter the whole list. Tell me how many items “Select all” includes.</li>
+<li>Let me jump to the end by keyboard. When I open an item and come back, keep my place.</li>
+</ul>
+</article>
+<article id="multiple-languages-and-light-and-dark-modes-by-day-two"><h3><a href="#multiple-languages-and-light-and-dark-modes-by-day-two">Multiple languages and light and dark modes by day two</a></h3><ul>
+<li>Support multiple languages. Keep my text, selection and reading position when I switch.</li>
+<li>Leave room for longer words. Check plurals, writing direction, dates and numbers.</li>
+<li>One button. Each press cycles through Auto → Light → Dark → Auto. Show the current choice. Auto follows the system. Remember my choice.</li>
+<li>Check every color and contrast in both modes. Can I spot focus, selection and errors without relying on color?</li>
+</ul>
+</article>
+<article id="read-first-invite-experimentation"><h3><a href="#read-first-invite-experimentation">Read first. Invite experimentation.</a></h3><ul>
+<li>Show me what I can change right where I’m reading. Hover, focus, tap or zoom can reveal a handle.</li>
+<li>Let me point anywhere in the row to find its controls. I shouldn’t have to guess where they’ll appear.</li>
+<li>Nothing jumps when the handle appears or disappears.</li>
+<li>Hide the controls. Would you still put the content there?</li>
+<li>Let me see the effect and back out.</li>
+</ul>
+<blockquote>
+<p>Point at the artwork or the price. Move off the row. Does the 8 stay put as + and − appear and disappear? <a class="try" href="#try-quantity-1">Try it ↑</a></p>
+</blockquote>
+</article>
+<article id="let-me-follow-the-change"><h3><a href="#let-me-follow-the-change">Let me follow the change</a></h3><ul>
+<li>Keep the order in place. Show what changed and who changed it right on the order.</li>
+<li>When Mira approves it, “Awaiting approval” becomes “Approved.” Where I could withdraw the request, I can now send it to print.</li>
+<li>Keep my place, my input and my keyboard focus. Make the result clear even if I turn off motion.</li>
+</ul>
+<blockquote>
+<p>Choose “Approve as Mira.” Watch the status and the action change together. <a class="try" href="#try-approval-6">Try it ↑</a></p>
+</blockquote>
+</article>
+<article id="show-me-what-i-can-do-next"><h3><a href="#show-me-what-i-can-do-next">Show me what I can do next</a></h3><ul>
+<li>Return the available actions with the current state. What inputs do I need? What will change? Who can do it?</li>
+<li>Check permissions again when the action runs.</li>
+<li>Let me preview a change. After a lost connection, let me check whether the command went through before retrying.</li>
+</ul>
+<blockquote>
+<p>Point at the artwork, then at “Send to print.” Watch the two actions appear under “Affordances.” <a class="try" href="#try-quantity-1">Try it ↑</a></p>
+</blockquote>
+</article></section>
+<section id="shaping-an-action"><h2>Shaping an action</h2><article id="show-the-current-state"><h3><a href="#show-the-current-state">Show the current state</a></h3><p><del>Dark</del> — Is it dark now, or will it turn dark when I click?</p>
+<ul>
+<li>Mark the current choice even when there are only two. A check beside “Show notes” means I can see the notes.</li>
+<li>Name a command after what it does. “Hide notes” tells me what happens next.</li>
+<li>If I chose Auto, show Auto even when the screen looks dark. Give screen readers the same answer.</li>
+</ul>
+<blockquote>
+<p>“Draft” tells me where the order stands. “Send to print” tells me what the button does. <a class="try" href="#try-print-2">Try it ↑</a></p>
+</blockquote>
+</article>
+<article id="just-edit-it"><h3><a href="#just-edit-it">Just edit it</a></h3><p><strong>How much room do I need?</strong></p>
+<ol>
+<li>Edit text in place. For a number, a field with a unit often helps. Let me press + or − without opening the field. If I click the number to type, fade out + and −.</li>
+<li>Missing something? Add a field beside the edit. Explain errors where I can fix them.</li>
+<li>Need more room for an approval? Open a dialog, pull-up panel or sidebar. Keep the work in view.</li>
+<li>I rarely need a whole page.</li>
+</ol>
+<p><strong>How much confirmation do I need?</strong></p>
+<ul>
+<li>A small correction can save when I leave the field. Tapping away doesn’t mean I approve.</li>
+<li>Enter or an inline Save button often does the job.</li>
+<li>Does one number change twelve entries? Say “Apply to all 12 entries.” That still fits inline.</li>
+</ul>
+<blockquote>
+<p>Does + change my draft or place an order? Make that clear before I press it. Here the quantity saves after a short pause. Printing takes an explicit click. <a class="try" href="#try-quantity-2">Try it ↑</a></p>
+</blockquote>
+</article>
+<article id="show-when-the-change-takes-effect"><h3><a href="#show-when-the-change-takes-effect">Show when the change takes effect</a></h3><ul>
+<li>Let me preview the result. Ask only for what’s missing.</li>
+<li>If you reject my change, keep my input and show me what I can fix.</li>
+<li>If you don’t know whether it went through, say so.</li>
+</ul>
+<blockquote>
+<p>Press + three times quickly. Watch the quantity change three times. How many commands reach the server? <a class="try" href="#try-quantity-2">Try it ↑</a></p>
+</blockquote>
+</article>
+<article id="fake-it-until-you-make-it-but-be-true-to-what-you-promise"><h3><a href="#fake-it-until-you-make-it-but-be-true-to-what-you-promise">Fake it until you make it (but be true to what you promise)</a></h3><ul>
+<li>I press +. Show me the new quantity and price right away.</li>
+<li>While you save, show me you’re working. If the save fails, put the old quantity and price back. Tell me what happened and let me try again.</li>
+<li>When may you say “In print queue”? Once the queue accepts the job.</li>
+</ul>
+<blockquote>
+<p>Try a failed save. Press + and watch what happens to the quantity and price. <a class="try" href="#try-failure-2">Try it ↑</a></p>
+</blockquote>
+</article>
+<article id="say-who-decides"><h3><a href="#say-who-decides">Say who decides</a></h3><p><del><code>RecordAcceptance</code></del> → <code>Accept</code> → <code>Accepted</code></p>
+<ul>
+<li>Does this system decide? <code>AcceptInvitation</code> → <code>InvitationAccepted</code>.</li>
+<li>Did another system already decide? <code>ObserveAcceptance</code> → <code>AcceptanceObserved</code>. Check the report. Leave the decision alone.</li>
+</ul>
+<blockquote>
+<p>The app asks the server to <code>ChangeQuantity</code>. The server records <code>QuantityChanged</code>. <a class="try" href="#try-quantity-4">Try it ↑</a></p>
+</blockquote>
+</article></section>
+<section id="understanding-consequences"><h2>Understanding consequences</h2><article id="show-how-far-a-change-reaches"><h3><a href="#show-how-far-a-change-reaches">Show how far a change reaches</a></h3><p>Am I changing this appointment or the whole series?</p>
+<ul>
+<li>Show which changes succeed or fail together and which can go ahead independently.</li>
+<li>What must still be true when the command arrives? With event sourcing, dynamic consistency boundaries let you check those facts across several entities.</li>
+<li>Someone corrects the title while I change the location. Can both edits go through? What if we both change the location?</li>
+</ul>
+<blockquote>
+<p>Eleven prints need approval. Changing the quantity changes the price and the available actions. Only “Request approval” sends a request to Mira. <a class="try" href="#try-quantity-6">Try it ↑</a></p>
+</blockquote>
+</article>
+<article id="make-actions-reversible"><h3><a href="#make-actions-reversible">Make actions reversible</a></h3><p><del>×</del> — Cancel, archive or delete?</p>
+<ul>
+<li>Cancel drops my draft. Archive keeps the item around. Delete removes it.</li>
+<li>Let me undo my edit without overwriting someone else’s later work.</li>
+<li>Warn me about effects I can’t undo. I can revoke a link. I can’t take back a copy.</li>
+</ul>
+<blockquote>
+<p>Undo the quantity change. The order shows eight again. The server keeps both events. <a class="try" href="#try-undo-2">Try it ↑</a></p>
+</blockquote>
+</article>
+<article id="protect-each-contribution"><h3><a href="#protect-each-contribution">Protect each contribution</a></h3><ul>
+<li>Keep my draft and focus when someone else makes a change.</li>
+<li>Merge independent edits. If two edits conflict, keep both versions.</li>
+<li>Try it with two people. Let one go offline for a while.</li>
+</ul>
+</article></section>
+<section id="growing-together"><h2>Growing together</h2><article id="start-sharing-with-a-link"><h3><a href="#start-sharing-with-a-link">Start sharing with a link</a></h3><ul>
+<li>Let me check, change and revoke permissions for each link.</li>
+<li>Reveal more settings as I need them. Let me add an organization later and keep the work and the links.</li>
+</ul>
+</article>
+<article id="let-me-see-what-the-recipient-sees"><h3><a href="#let-me-see-what-the-recipient-sees">Let me see what the recipient sees</a></h3><ul>
+<li>Let me check a link with the recipient’s permissions.</li>
+<li>Apply those same permissions to previews, live updates, related content and exports.</li>
+</ul>
+</article>
+<article id="plan-for-the-second-one"><h3><a href="#plan-for-the-second-one">Plan for the second one</a></h3><ul>
+<li>If you have accounts, support several people per organization and several organizations per person from day one. The role belongs to the membership.</li>
+<li>Can I add a second item without replacing the first or reorganizing everything?</li>
+</ul>
+</article>
+<article id="keep-links-working-through-renames"><h3><a href="#keep-links-working-through-renames">Keep links working through renames</a></h3><ul>
+<li>Does the ID identify the work? Look it up by ID and update the name in the address.</li>
+<li>Does the name identify it? Reserve old names and redirect them. An old link should never lead to someone else’s work.</li>
+</ul>
+</article></section>
+<section id="field-notes"><h2>Field notes</h2><article id="where-these-ideas-come-from"><h3><a href="#where-these-ideas-come-from">Where these ideas come from</a></h3><p>I’m a generalist engineer. These notes come from twenty years of solving problems in different fields, watching people use what I built and trying again.</p>
+</article>
+<article id="related-reading"><h3><a href="#related-reading">Related reading</a></h3><p>I don’t remember where I first came across the word <em>affordance</em>. The affordance cycle is my term for the pattern I’ve described here.</p>
+<ul>
+<li><a href="https://jnd.org/signifiers-not-affordances/">Don Norman, <em>Signifiers, not affordances</em></a> distinguishes what we can do from the cues that help us discover it.</li>
+<li><a href="https://juanfernandopacheco.com/affordances-in-ux-design/">Juan Fernando Pacheco, <em>Affordances in UX Design</em></a> gives examples of how cues, feedback and constraints work together.</li>
+</ul>
+</article></section>
+</main>
+<footer><a href="./ui-sdk-license.txt">UI SDK · License</a><a href="./react-license.txt">React · License</a><a href="#top">Back to top ↑</a><a href="./guide.md">Markdown ↗</a></footer>
+<script>
+const theme=q('#theme');
+function showMode(){
+ for(const label of theme.children)label.classList.toggle('current',label.dataset.mode===mode);
+ theme.setAttribute('aria-label','Appearance · '+theme.querySelector('.current').textContent);
+}
+showMode();
+theme.onclick=()=>{
+ mode=modes[(modes.indexOf(mode)+1)%modes.length];
+ paint();
+ showMode();
+ try{localStorage.setItem('pqx.theme',mode)}catch{}
+};
+const cycle=q('section');
+q('h1').textContent=cycle.querySelector('h2').textContent;
+q('#lead>p').innerHTML=cycle.querySelector('p').innerHTML;
+const at=new URLSearchParams(location.search).get('at');
+if(at!==null&&!location.hash)document.querySelectorAll('section,article')[Number(at)]?.scrollIntoView();
+q('#language').onclick=e=>{
+ const anchors=[...document.querySelectorAll('section,article')];
+ const target=anchors.findLastIndex(a=>a.getBoundingClientRect().top<=50);
+ const link=new URL(e.currentTarget.href);
+ if(target>=0)link.searchParams.set('at',target);
+ const quantity=q('#qty')?.value;
+ if(quantity)link.searchParams.set('qty',quantity);
+ const scene=location.hash.match(/^#try-(\w+)-([1-6])$/);
+ if(target<0&&scene&&q('#phase')?.innerText[0]===scene[2])link.hash=location.hash;
+ e.currentTarget.href=link
+};
+</script>
+<script src="./order.js"></script>
+
+</html>

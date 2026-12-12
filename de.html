@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pqx · Der Affordance Cycle</title>
+<link rel="icon" href="./favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="alternate" type="text/markdown" href="./guide.de.md">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172a27;--green:#006456;--paper:#f8f7f0;--line:#c9cfc5;--hot:#b53516}
+body{margin:0 auto;width:min(91%,1240px);background:var(--paper);color:var(--ink);font:17px/1.55 system-ui,sans-serif}
+header,footer,.row,nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+header,footer{padding:18px 0;border-bottom:1px solid var(--line);font-size:14px}
+header b{font:bold 34px/1 Georgia;letter-spacing:-3px}
+header .grow{margin-left:auto}
+a{color:inherit;text-underline-offset:4px}
+a:hover,button:hover{color:var(--hot)}
+button{cursor:pointer;background:none;color:inherit;border:0;font:inherit;padding:9px 14px}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+h1,h2,h3,p{margin:0}
+h1,h2{font:normal clamp(38px,4.6vw,72px)/1.01 Georgia,serif;letter-spacing:-.05em}
+h3{font-size:23px;line-height:1.2;letter-spacing:-.03em}
+h3 a{text-decoration:none}
+small,nav,.tag,footer{font:12px/1.5 monospace;letter-spacing:.07em;text-transform:uppercase}
+.tag{color:var(--green);font-weight:bold}
+nav{border-block:1px solid var(--line);padding:22px 0;justify-content:space-between}
+nav a{text-decoration:none;font-weight:bold}
+section{padding:54px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:33% 1fr;column-gap:5%}
+section h2{font-size:clamp(36px,4vw,55px);position:sticky;top:24px;align-self:start}
+article,section>p{grid-column:2;max-width:70ch}
+article{padding:26px 0;scroll-margin-top:12px}
+article+article{border-top:1px solid var(--line)}
+section h2+article{padding-top:0}
+article p,li+li{margin-top:12px}
+ul,ol{padding-left:22px}
+li::marker{color:var(--green)}
+code{background:var(--soft);overflow-wrap:anywhere}
+del{text-decoration-color:var(--hot);text-decoration-thickness:2px}
+footer{justify-content:space-between}
+blockquote{margin:18px 0 0;padding-left:16px;border-left:3px solid var(--green);color:var(--muted)}
+.try,.return-link{color:var(--green);font-weight:550;font-size:15px}
+.try{white-space:nowrap;margin-left:.35em}
+.return-link{display:inline-block;margin-top:12px}
+#hero[hidden]~section .try{display:none}
+#example{scroll-margin-top:52px}
+.compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:16px;margin:22px 0}
+.recipe{background:var(--card);border:1px solid var(--line);margin-top:7px;padding:0 16px 18px;font-size:15px}
+.tools{display:flex;align-items:center;justify-content:space-between;height:42px;font-size:14px;color:var(--muted)}
+.recipe strong{display:block;font:normal 28px/1.2 Georgia;margin:30px 0 10px}
+.recipe em{display:block;font-size:14px;color:var(--muted);padding-left:22px}
+.before .tools{height:68px;border-bottom:1px solid var(--edge);font-size:19px;font-weight:bold;color:var(--ink)}
+.before .tools span{background:var(--green);color:var(--card);padding:6px 12px;border-radius:20px;font-size:15px}
+.before strong{margin:6px 0 34px;font:normal 18px/1.2 Georgia}
+.before em{padding-left:0}
+[hidden]{display:none!important}
+:root{color-scheme:light;--soft:#e5eee7;--card:#fffef9;--muted:#465953;--edge:#73847d}
+:root[data-tone=dark]{color-scheme:dark;--ink:#f3f5ec;--paper:#121b1a;--green:#87e8cb;--line:#455957;--hot:#ffab83;--soft:#253b36;--card:#192725;--muted:#bdcfc9;--edge:#8fa7a1}
+header{gap:14px}
+header .grow{margin-left:auto}
+button{color:inherit;background:var(--card);border:1px solid var(--edge);font:inherit;border-radius:22px;padding:8px 13px}
+#theme{display:grid;min-height:44px}
+#theme span{grid-area:1/1;display:flex;align-items:center;justify-content:center;gap:7px;visibility:hidden}
+#theme span.current{visibility:visible}
+#theme svg{width:17px;height:17px;fill:currentColor}
+header{border:0;gap:22px;color:var(--muted)}
+header b{color:var(--green)}header b:after{content:" · Entwurf";font:12px system-ui;letter-spacing:0;color:var(--muted)}
+header a{text-decoration:none}
+header a:hover{text-decoration:underline}
+#theme{border:none;background:none;padding:0}
+#hero{padding:clamp(12px,2.4vw,36px) 0 clamp(28px,4vw,62px)}
+#lead{max-width:760px;margin:0 auto 30px;text-align:center}
+#lead p{margin:12px auto 0;color:var(--muted);max-width:54ch;text-wrap:balance}
+h1{font-size:clamp(36px,5.3vw,72px);letter-spacing:-.055em}
+h1,h2,h3{hyphens:auto}
+#example figure{display:grid;grid-template-columns:30% minmax(0,1fr);grid-template-areas:"flow flow" "caption stage";column-gap:5%;max-width:1010px;margin:auto}
+#stage{grid-area:stage}
+#flow{grid-area:flow;--line-height:30px;--offset:0px;--tip:11px;--track:46px;--columns:1.04fr 1.15fr .85fr 1fr 1.12fr 1.04fr}
+#cycle{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:var(--columns);position:relative;height:var(--track)}
+#cycle li{margin:0;display:flex;flex-direction:column;align-items:center;min-width:0}
+#cycle button{border:0;border-radius:0;background:none;color:var(--muted);padding:0;line-height:1.2}
+#cycle .phase-button{width:100%;height:var(--track);position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;flex:none}
+#cycle .phase-button:before{content:"";position:absolute;inset:0 calc(1.5px - var(--tip)/2);background:var(--soft);clip-path:polygon(0 0,calc(100% - var(--tip)) 0,100% 50%,calc(100% - var(--tip)) 100%,0 100%,var(--tip) 50%);z-index:-1}
+#cycle li:first-child button:before{left:0;clip-path:polygon(0 0,calc(100% - var(--tip)) 0,100% 50%,calc(100% - var(--tip)) 100%,0 100%);border-radius:8px 0 0 8px}
+#cycle li:last-child button:before{right:0}
+.phase-button span{font:500 13px/1 monospace}
+.phase-button b{font-weight:550;letter-spacing:-.025em}
+#flow[data-last=true]{--offset:var(--line-height)}
+.fork{position:relative}
+.choices{position:absolute;left:0;top:calc(var(--track) + 5px + var(--offset));display:flex;flex-direction:column;gap:1px;width:100%}
+#cycle .choices>*{font-size:14px;height:24px;color:var(--green);border-radius:5px}
+#cycle .choices>*>span+span,.fact span+span{display:none}
+.choices .retired{display:grid;place-items:center;opacity:0;pointer-events:none;line-height:1.2}
+#history{position:relative;height:105px;pointer-events:none;margin-top:5px}
+.history-line{display:grid;grid-template-columns:var(--columns);position:absolute;inset:0 0 auto;min-height:var(--line-height)}
+.history-line[data-line=active]{top:var(--offset)}
+.history-line[data-line=leaving]{display:none}
+.history-line[data-line=leaving],#flow[data-complete=false] [data-line=last]{color:var(--muted)}
+.fact{font-size:14px;line-height:24px;text-align:center;min-width:0;overflow-wrap:anywhere;opacity:0;font-variant-numeric:tabular-nums}
+.fact[data-shown=true]{opacity:1}
+/* Playback stays quiet. A reader pointing at a control gets stronger feedback. */
+#cycle{--here:color-mix(in srgb,var(--green) 4%,var(--soft));--pointed:color-mix(in srgb,var(--green) 27%,var(--soft))}
+#cycle [aria-current]{color:var(--green)}
+#cycle .phase-button[aria-current]:before{background:var(--here)}
+#cycle .choices button[data-lit=true]{background:color-mix(in srgb,var(--green) 9%,transparent)}
+#cycle .phase-button span,.choices span{position:relative}
+#cycle .phase-button span:after,.choices span:after{content:"";position:absolute;left:50%;bottom:-5px;width:10px;height:2px;background:currentColor;border-radius:1px;transform:translateX(-50%);opacity:0}
+#cycle [aria-current] span:after,.choices[data-active=true] [data-lit=true] span:after{opacity:.75}
+#cycle button:is(:hover,:focus-visible){color:var(--ink)}
+#cycle .phase-button:is(:hover,:focus-visible):before,#cycle .choices button:is(:hover,:focus-visible){background:var(--pointed)}
+#cycle .choices span:after{bottom:-3px}
+#example :focus-visible{outline-color:var(--green)}
+#cycle button:focus-visible{outline:2px solid var(--green);outline-offset:-3px}
+.back{height:16px;margin:0 8.4% 3px;border:1px solid var(--edge);border-bottom:0;border-radius:12px 12px 0 0;position:relative;color:var(--edge)}
+.back:before{content:"";position:absolute;width:7px;height:7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;left:-.5px;bottom:2px;transform:translateX(-50%) rotate(45deg)}
+@media(prefers-reduced-motion:no-preference){
+ #cycle button,#cycle button:before,#cycle span:after{transition:background-color .42s ease,color .35s ease,opacity .38s ease}
+ #cycle button:is(:hover,:focus-visible),#cycle button:is(:hover,:focus-visible):before{transition-duration:.25s}
+ .fact{transition:opacity .32s ease}
+ .history-line{transition:color .4s ease}
+ .history-line[data-line=leaving]{display:grid;animation:retire .3s .55s ease both}
+ #flow[data-rolling=true] [data-line=last]{animation:promote .38s .85s ease-in-out both}
+ #flow[data-rolling=true] :is([data-line=active],.choices){animation:arrive .25s 1.23s both}
+ [data-line=active] .fact:first-child{animation:reveal .32s}
+ @keyframes retire{to{opacity:0;visibility:hidden}}
+ @keyframes promote{from{transform:translateY(var(--line-height))}to{transform:translateY(0)}}
+ @keyframes arrive{from{opacity:0;visibility:hidden}to{opacity:1;visibility:visible}}
+ .choices button{animation:reveal .32s ease-out}
+ .choices .retired{animation:dissolve .32s ease-out}
+ @keyframes dissolve{from{opacity:1}}
+ .notice{animation:fade 3.9s both}
+ @keyframes fade{80%{opacity:1}to{opacity:0}}
+}
+#example,figure{margin:0;min-width:0}
+#stage{position:relative;font-size:15px}
+#order{--inset:clamp(15px,2.4vw,32px);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:var(--inset);box-shadow:0 6px 16px #172a2705;position:relative;z-index:1}
+#order .row{justify-content:space-between;gap:8px}
+#order small{font-size:11px}
+#product{display:flex;align-items:center;gap:16px;margin-inline:calc(-1 * var(--inset));padding:18px var(--inset)}
+#prints{width:clamp(78px,8vw,106px);flex-shrink:0;filter:drop-shadow(2px 3px 1px #0001)}
+#product strong{display:block;font:normal clamp(25px,2.5vw,36px)/1.15 Georgia;letter-spacing:-.035em;margin-bottom:4px}
+#product div>span{color:var(--muted)}
+.quantity,.fixed-count{margin-left:auto;flex:none}
+.quantity{position:relative;display:grid;align-items:center;justify-items:end;width:50px;height:110px}
+.quantity-group{display:flex;align-items:center;position:absolute;inset:0;justify-content:end}
+#qty,.fixed-count{width:44px;font:600 23px/38px system-ui;font-variant-numeric:tabular-nums;text-align:right;color:var(--ink);height:38px}
+#qty{padding:0;background:none;border:none}
+#qty:focus-visible{outline-offset:0;border-radius:5px}
+.quantity[data-editing=false] #qty{outline:none;caret-color:transparent}
+.quantity[data-editing=false] #qty::selection{background:transparent}
+.quantity[data-editing=false]:not(.stepping) #qty:focus-visible{text-decoration:underline 2px var(--green);text-underline-offset:5px}
+.quantity[data-editing=true] #qty{background:var(--soft);border-radius:4px;box-shadow:0 0 0 2px var(--soft)}
+#example #qty[aria-invalid=true]{outline:2px solid var(--hot)}
+.quantity button{position:absolute;right:-8px;height:36px;width:36px;font-size:22px;line-height:1;padding:0;border:0;background:var(--soft);color:var(--green);opacity:0;pointer-events:none}
+#plus{top:0}
+#minus{bottom:0}
+.quantity[data-editing=false]:is(.reveal,:not(.stepping):focus-within,:hover) button{opacity:1;pointer-events:auto}
+.quantity button:is(:hover,:focus-visible):not(:disabled){background:var(--green);color:var(--paper)}
+.quantity button:is(:disabled,[aria-disabled=true]){cursor:default;color:var(--edge)}
+#product #saving{position:absolute;right:calc(100% - 6px);color:var(--green);line-height:1;pointer-events:none}
+#order:is([data-lit=quantity],[data-lit=all]) #qty{color:var(--green)}
+#order:is([data-lit=quantity],[data-lit=all]) .quantity button{background:color-mix(in srgb,var(--green) 14%,var(--card))}
+#order:is([data-lit=quantity],[data-lit=all]) .quantity button:is(:hover,:focus-visible):not(:disabled){color:var(--paper);background:var(--green)}
+#order #undo{border:0;background:none;color:var(--green);padding:0 6px;min-height:44px;font-size:14px}
+#order:is([data-lit=send],[data-lit=all]) #send:not([aria-disabled=true]),#order:is([data-lit=undo],[data-lit=all]) #undo,#order:is([data-lit=approve],[data-lit=all]) #approve{background:var(--green);color:var(--paper);box-shadow:0 0 0 4px var(--soft)}
+@media(prefers-reduced-motion:no-preference){
+ .quantity button,#qty,#order #send,#order #undo,#approve{transition:opacity .2s,background-color .26s,color .22s,box-shadow .3s}
+ #saving,#undo{animation:reveal .2s ease-out}
+ #product #saving{width:14px;height:14px;font-size:0;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:reveal .2s ease-out,spin .85s linear infinite}
+ @keyframes spin{to{transform:rotate(1turn)}}
+}
+@media(pointer:coarse){#qty{text-decoration:underline dotted var(--edge) 1px;text-underline-offset:5px}}
+#total{font-size:26px;font-weight:550;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+#rule{font-size:14px;max-width:70%;color:var(--muted)}
+#rule.warn{color:var(--hot);font-weight:600}
+#sum{min-height:72px;border-top:1px solid var(--line)}
+#order #send{background:var(--soft);color:var(--green);border:0;border-radius:8px;min-height:44px;font-weight:600;padding:8px 18px}
+#send[aria-disabled=true]{cursor:default;color:var(--muted)}
+#order #send:is(.aim,:hover,:focus-visible):not([aria-disabled=true]){background:var(--green);color:var(--paper)}
+#reset,#retry{border:none;background:none;padding:0;text-align:left;min-height:44px;font-size:14px;color:var(--green)}
+#reset:hover,#retry:hover{text-decoration:underline;text-underline-offset:4px}
+#hint{font-size:14px;color:var(--muted);max-width:47%;line-height:1.3}
+#order .controls{min-height:54px}
+#order>.row:first-child{min-height:28px;color:var(--muted)}
+#order .status{overflow-wrap:anywhere;line-height:1.25;font:600 14px/1.3 system-ui;text-transform:none;letter-spacing:0;color:var(--green);font-weight:600}
+#journal{position:relative}
+#journal:before{content:"";position:absolute;left:50%;top:0;height:31px;border-left:1px solid var(--edge)}
+#journal.transit:after{content:"";position:absolute;left:calc(50% - 4px);top:0;width:9px;height:9px;border-radius:50%;background:var(--green)}
+#journal.return:after{animation:deliver .45s ease-in-out reverse both}
+#journal.out:after{animation:deliver .65s ease-in-out both}
+@keyframes deliver{to{transform:translateY(31px)}}
+#journal .row{justify-content:space-between;flex-wrap:nowrap;gap:6px}
+#journal .row small{max-width:48%}
+#journal .row small:last-child{text-align:right}
+#order .status{max-width:51%;text-align:right}
+.mira{color:var(--green);font-size:14px;padding:8px 10px}
+#journal{margin:0 auto;padding:34px 6px 0;min-height:100px;color:var(--muted)}
+#journal small{font-size:11px}
+.entry{margin-top:5px;font:14px/1.5 monospace;overflow-wrap:anywhere}
+.entry b{color:var(--green)}
+#send span{display:inline-block}
+@media(prefers-reduced-motion:no-preference){
+ .entry,.status,#rule,#send span{animation:reveal .28s ease-out}
+ @keyframes reveal{from{opacity:0}}
+}
+#cursor{position:absolute;z-index:2;pointer-events:none;width:29px;left:0;top:0;transition:transform .75s cubic-bezier(.33,0,.2,1);filter:drop-shadow(1px 3px 3px #0003)}
+#cursor path{transform-origin:top left}
+figcaption{grid-area:caption;display:flex;flex-direction:column;align-items:start;gap:20px;padding:clamp(15px,2.4vw,32px) 0}
+#play{flex:none;padding:0;height:44px;display:flex;align-items:center;gap:8px;background:none;border:none;font-size:14px;color:var(--green)}
+#play:hover{text-decoration:underline;text-underline-offset:4px}
+#play:disabled{opacity:.5;cursor:default}
+#play svg{width:16px;fill:currentColor}
+@media(min-width:760px){
+ figcaption{position:relative}
+ #play{position:absolute;top:calc(clamp(15px,2.4vw,32px) - 7px);right:0;width:44px;justify-content:center;border:1px solid var(--line);border-radius:50%}
+ #play span{display:none}
+ #play:is(:hover,:focus-visible){background:var(--soft)}
+}
+#phase{display:block;font-size:clamp(11px,1.3vw,13px);margin:5px 0 16px}
+#caption{display:block;font-size:clamp(18px,1.8vw,22px);line-height:1.4;text-wrap:pretty;letter-spacing:-.02em;min-height:7em}
+@media(max-width:1080px){
+ #cycle .phase-button{font-size:clamp(12px,1.45vw,15px);gap:4px}
+ #flow{--tip:9px}
+}
+@media(min-width:760px) and (max-width:960px){#example figure{grid-template-columns:33% minmax(0,1fr);column-gap:4%}}
+@media(max-width:960px){
+ #cycle .phase-button{flex-direction:column;font-size:12px}
+ #cycle .phase-button span:after{bottom:auto;top:-5px}
+ #cycle .choices>*,.fact{font-size:12px}
+}
+@media(max-width:900px){section{display:block}section h2{position:static;margin-bottom:32px}header{gap:14px}header span,header .grow{display:none}header b{margin-right:auto}nav{display:grid}#lead>p{font-size:16px}}
+@media(max-width:759px){
+ #hero{padding:12px 0 28px;max-width:640px;margin:auto}
+ #lead{text-align:left;margin-bottom:22px}
+ #lead p{margin:8px 0 0;text-wrap:pretty;font-size:15px}
+ #example figure{grid-template-areas:"flow" "caption" "stage";grid-template-columns:minmax(0,1fr)}
+ #flow{margin:0 0 10px;--tip:8px}
+ #cycle .phase-button,#cycle .choices>*,.fact{font-size:11px}
+ .back{height:13px;border-radius:8px 8px 0 0}
+ figcaption{position:relative;gap:0;padding:0;min-height:104px}
+ #play{position:absolute;right:0;top:-4px}
+ #phase{font-size:12px;line-height:36px;margin:0 0 1px}
+ #caption{font-size:16px;min-height:0;letter-spacing:0}
+ #product{padding-block:12px}
+}
+@media(max-width:720px){
+ #flow{--columns:repeat(6,1fr);--track:44px;--line-height:48px}
+ #cycle .phase-button b,#cycle .choices>*>span:first-child,.fact span:first-child,.fact:nth-child(2){display:none}
+ #cycle .phase-button span{font:600 16px/1 system-ui}
+ #cycle .phase-button span:after{top:auto;bottom:-4px}
+ .fork{position:static}
+ #cycle .choices{top:calc(var(--track) + var(--offset) + 26px);display:grid;grid-template-columns:repeat(3,1fr)}
+ #cycle .choices>*{font-size:13px;height:34px}
+ #cycle .choices>*>span+span,.fact span+span{display:inline}
+ .history-line{grid-template-rows:repeat(2,20px)}
+ .history-line .fact{line-height:20px;font-size:clamp(12px,3.3vw,14px);grid-column:span 2;position:relative}
+ .history-line .fact:nth-child(4),.history-line .fact:nth-child(5){grid-row:2;grid-column:span 3;color:var(--muted)}
+ .history-line .fact:not(:first-child,:nth-child(4)):before{content:'→';position:absolute;left:0;transform:translateX(-50%);color:var(--edge)}
+ .back{height:10px}
+}
+@media(max-width:540px){
+ header a.grow+a{display:none}
+ .entry{font-size:12px}
+ .mira{max-width:43%;line-height:1.15}
+ #prints{width:17%}
+ #order>.row:first-child{min-height:40px}
+ #order .status{font-size:13px;text-wrap:balance}
+ #product{gap:8px}
+ #product strong{font-size:clamp(18px,5.3vw,24px)}
+ #product div>span,#hint,#rule,#order #send,.mira,#reset{font-size:13px}
+ #order #send{padding:6px 10px}
+ #order .row{flex-wrap:nowrap}
+ #qty,.fixed-count{font-size:21px}
+ #order #undo{font-size:13px}
+ #order{padding-block:10px}
+ #product{padding-block:5px 12px}
+ #total{font-size:22px}
+ #caption{font-size:15px}
+ #rule{max-width:64%}
+ #sum{min-height:68px}
+}
+@media(max-width:365px){
+ #prints{width:14%}
+ #product strong{font-size:17px}
+ #product div>span{font-size:12px}
+ #order small{letter-spacing:0;font-size:10px}
+ #hint{max-width:40%}
+ #play{font-size:13px;gap:3px}
+ #phase{font-size:11px;letter-spacing:.045em}
+ figcaption{min-height:112px}
+}
+@media(min-width:760px) and (max-height:840px){
+ header{padding:9px 0}
+ #hero{padding-top:6px}
+ h1{font-size:clamp(36px,6.6vh,54px)}
+ #lead{margin-bottom:20px}
+ #lead p{margin-top:8px;max-width:66ch;font-size:16px}
+ #flow{--track:44px}
+ #product{padding-block:12px}
+ #prints{width:clamp(65px,10.5vh,88px)}
+ #order{--inset:clamp(16px,2.4vh,24px)}
+ #sum{min-height:60px}
+ figcaption{padding-top:clamp(16px,2.4vh,24px)}
+ #play{top:calc(clamp(16px,2.4vh,24px) - 7px)}
+}
+@media(min-width:760px) and (max-height:745px){
+ header{padding:3px 0}
+ #hero{padding-top:1px}
+ #lead{margin-bottom:18px}
+ #lead p{margin-top:5px}
+ #product{padding-block:5px 10px}
+ #order{padding-block:12px}
+ #sum{min-height:54px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}#journal.transit:after{display:none}}
+@media print{#hero,header{display:none}section{display:block}section h2{position:static}article{break-inside:avoid}}
+</style>
+<script>
+const q=s=>document.querySelector(s), system=matchMedia('(prefers-color-scheme: dark)');
+const modes=['auto','light','dark'];
+let mode='auto';
+try{mode=localStorage.getItem('pqx.theme')||mode}catch{}
+if(!modes.includes(mode))mode='auto';
+function paint(){
+ document.documentElement.dataset.tone=mode==='auto'?(system.matches?'dark':'light'):mode
+}
+paint();system.addEventListener('change',paint)
+</script>
+<header id="top"><b>pqx</b><span>So fortschrittlich wie möglich und trotzdem sympathisch.</span>
+<a class="grow" href="#principles">Prinzipien</a>
+<a href="./guide.de.md">Markdown ↗</a>
+<a id="language" href="./index.html" lang="en">English</a>
+<button id="theme" type="button" aria-live="polite" aria-atomic="true" aria-description="Drücken wechselt zwischen Automatisch, Hell und Dunkel.">
+<span data-mode="auto" class="current"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke="currentColor" fill="none" stroke-width="2"/><path d="M12 3a9 9 0 0 0 0 18Z"/></svg>Automatisch</span>
+<span data-mode="light"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>Hell</span>
+<span data-mode="dark"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 15A10 10 0 0 1 9 3a10 10 0 1 0 12 12Z"/></svg>Dunkel</span>
+</button></header>
+<main>
+<div id="hero" hidden>
+<div id="lead">
+<h1></h1><p></p>
+</div>
+<div id="example"></div>
+</div>
+<nav id="principles" aria-label="Prinzipien"><a href="#zur-arbeit-finden">01 &nbsp; Zur Arbeit finden</a>
+<a href="#eine-handlung-gestalten">02 &nbsp; Eine Handlung gestalten</a>
+<a href="#folgen-verstehen">03 &nbsp; Folgen verstehen</a>
+<a href="#gemeinsam-wachsen">04 &nbsp; Gemeinsam wachsen</a>
+<a href="#feldnotizen">05 &nbsp; Feldnotizen</a></nav>
+<section id="der-affordance-cycle"><h2>Der Affordance Cycle</h2><p>Was ist gerade der Stand? Was kann ich daran ändern? Nach jeder Änderung sehe ich, was jetzt gilt und was ich als Nächstes tun kann.</p>
+<article id="darstellung"><h3><a href="#darstellung">Darstellung</a></h3><p>Was liegt vor mir?</p>
+<p>Acht Kunstdrucke zu je 50 €. Mein Entwurf kommt auf 400 €.</p>
+</article>
+<article id="mglichkeiten"><h3><a href="#mglichkeiten">Möglichkeiten</a></h3><p>Was kann ich ändern?</p>
+<p>Ich kann die Menge ändern oder den Druck starten. Ich zeige auf eine beliebige Stelle in der Zeile. Über der 8 erscheint ein +, darunter ein −.</p>
+</article>
+<article id="handlung"><h3><a href="#handlung">Handlung</a></h3><p>Was passiert, wenn ich drei hinzufüge?</p>
+<p>Ich drücke dreimal auf +. Aus der 8 wird eine 11 und die Summe steigt auf 550 €. Über 500 € brauche ich eine Freigabe. Ein kleiner Kreis dreht sich, solange die App speichert.</p>
+</article>
+<article id="auftrag"><h3><a href="#auftrag">Auftrag</a></h3><p>Wann lege ich mich fest?</p>
+<p>Ich höre auf, + zu drücken. Nach einer kurzen Pause schickt die App einen einzigen Auftrag für elf Drucke ab, <code>ChangeQuantity</code>. Den Druck starte ich mit einem eigenen Klick.</p>
+</article>
+<article id="ereignis"><h3><a href="#ereignis">Ereignis</a></h3><p>Was hat der Server entschieden?</p>
+<p>Der Server prüft den Auftrag und hält seine Entscheidung fest. Das Ereignis <code>QuantityChanged</code> ist der maßgebliche Eintrag.</p>
+</article>
+<article id="darstellung-2"><h3><a href="#darstellung-2">Darstellung</a></h3><p>Was gilt jetzt?</p>
+<p>Der Kreis verschwindet. Im Entwurf stehen jetzt elf Drucke für 550 €. Ich kann die Freigabe anfragen. Mira hat noch keine Anfrage bekommen.</p>
+<p>Damit bin ich wieder bei Schritt eins. Ich kann Mira um Freigabe bitten, die Menge ändern oder meine Änderung zurücknehmen. Auch „Rückgängig“ durchläuft den ganzen Zyklus. Der Server hält die zweite Änderung fest, von elf zurück auf acht. Beide Ereignisse bleiben im Verlauf.</p>
+</article></section>
+<section id="zur-arbeit-finden"><h2>Zur Arbeit finden</h2><article id="direkt-zur-sache"><h3><a href="#direkt-zur-sache">Direkt zur Sache</a></h3><p>Wer ein leeres Blatt will, bekommt ein leeres Blatt.</p>
+<ul>
+<li><del>Konto anlegen → Team einrichten → Einführung überspringen</del></li>
+<li>Lass mich sofort schreiben, etwas einfügen oder ein Foto ablegen.</li>
+<li>Frag erst nach einem Namen, wenn ich einen brauche.</li>
+</ul>
+<blockquote>
+<p>Öffne die Bestellung. Du kannst sofort die Menge ändern. <a class="try" href="#try-quantity-1">Ausprobieren ↑</a></p>
+</blockquote>
+</article>
+<article id="zeig-was-zusammengehrt"><h3><a href="#zeig-was-zusammengehrt">Zeig, was zusammengehört</a></h3><p>Wozu gehört die Überschrift? Zur App oder zum Rezept?</p>
+<ul>
+<li>Rück die Überschrift näher an den Inhalt als an die Leiste darüber. Oft reicht es, den Abstand darunter zu verkleinern.</li>
+<li>Richte gleichrangige Einträge an derselben Kante aus. Rück eine Anmerkung unter der Zutat ein, zu der sie gehört.</li>
+<li>Heb den Titel des Rezepts hervor. Eine hohe Leiste, eine durchgehende Linie und ein auffälliger „Drucken“-Button ziehen den Blick auf sich. Ich will erst mal kochen.</li>
+</ul>
+<div class="compare">
+    <div class="before"><small>Vorher</small><div class="recipe">
+    <div class="tools">Kochbuch<span>Drucken</span></div>
+    <strong>Zitronenkuchen</strong>
+    2 Zitronen<em>Nur die Schale</em>
+    150 g Zucker
+  </div></div>
+    <div><small>Nachher</small><div class="recipe">
+    <div class="tools">Kochbuch<span>Drucken</span></div>
+    <strong>Zitronenkuchen</strong>
+    2 Zitronen<em>Nur die Schale</em>
+    150 g Zucker
+  </div></div>
+  </div><p>Kneif die Augen zusammen. Was fällt zuerst auf? Was gehört zusammen?</p>
+<blockquote>
+<p>Schau auf die 8 über den 400 €. Menge und Summe schließen rechts bündig ab. <a class="try" href="#try-quantity-1">Ausprobieren ↑</a></p>
+</blockquote>
+</article>
+<article id="die-navigation-ist-kein-datenbankeditor"><h3><a href="#die-navigation-ist-kein-datenbankeditor">Die Navigation ist kein Datenbankeditor</a></h3><p>Ich will eine Präsentation bearbeiten. Wieso muss ich dafür zwischen Folien, Textfeldern und Bildern hin und her wechseln?</p>
+<ul>
+<li>Lass mich die Folie dort bearbeiten, wo ich sie sehe.</li>
+<li>Gib Bildern einen eigenen Platz, wenn ich meine Bildersammlung verwalten will.</li>
+<li>Lass die API meine Frage beantworten und meinen Auftrag entgegennehmen. Wenn ich eine Folie kopiere, will ich die Textfelder nicht einzeln kopieren.</li>
+</ul>
+<blockquote>
+<p>Ändere die Menge, prüfe den Preis und bitte Mira um Freigabe. Alles in derselben Bestellung. <a class="try" href="#try-approval-2">Ausprobieren ↑</a></p>
+</blockquote>
+</article>
+<article id="niemand-will-blttern"><h3><a href="#niemand-will-blttern">Niemand will blättern</a></h3><p><del>1–25 von 12.480 · Zurück · Weiter</del></p>
+<p>Warum muss ich für Eintrag 26 auf „Weiter“ klicken?</p>
+<ul>
+<li>Lass mich durchscrollen. Lade die nächsten Einträge im Hintergrund.</li>
+<li>Nutze für lange Listen <strong>Virtualisierung</strong>. Halte nur die sichtbaren Zeilen und ein paar davor und danach im DOM.</li>
+<li>Durchsuche, sortiere und filtere die ganze Liste. Sag mir, wie viele Einträge „Alle auswählen“ erfasst.</li>
+<li>Lass mich per Tastatur ans Ende springen. Wenn ich einen Eintrag öffne und zurückkehre, will ich genau dort weiterlesen.</li>
+</ul>
+</article>
+<article id="mehrere-sprachen-und-hell-und-dunkelmodus-ab-tag-zwei"><h3><a href="#mehrere-sprachen-und-hell-und-dunkelmodus-ab-tag-zwei">Mehrere Sprachen und Hell- und Dunkelmodus ab Tag zwei</a></h3><ul>
+<li>Unterstütze mehrere Sprachen. Beim Wechsel bleiben Text, Auswahl und Leseposition erhalten.</li>
+<li>Plane Platz für längere Wörter ein. Prüfe Mehrzahl, Schreibrichtung, Datums- und Zahlenformate.</li>
+<li>Ein Knopf. Jeder Druck schaltet weiter. Automatisch → Hell → Dunkel → Automatisch. Zeig die aktuelle Wahl und merke sie dir. Automatisch folgt dem System.</li>
+<li>Prüfe jede Farbe und jeden Kontrast in beiden Modi. Erkenne ich Fokus, Auswahl und Fehler auch ohne Farbe?</li>
+</ul>
+</article>
+<article id="erst-lesen-dann-ausprobieren"><h3><a href="#erst-lesen-dann-ausprobieren">Erst lesen, dann ausprobieren</a></h3><ul>
+<li>Zeige mir beim Lesen, was ich an Ort und Stelle ändern kann. Dafür reichen oft Mauszeiger, Tastaturfokus, Antippen oder Zoomen.</li>
+<li>Zeig mir die Bedienelemente, sobald ich auf die Zeile zeige. Ich will nicht raten, wo sie auftauchen.</li>
+<li>Nichts springt, wenn ein Griff erscheint oder verschwindet.</li>
+<li>Blende die Bedienelemente aus. Würdest du den Inhalt immer noch so anordnen?</li>
+<li>Lass mich die Wirkung sehen und den Versuch rückgängig machen.</li>
+</ul>
+<blockquote>
+<p>Zeig auf das Bild oder den Preis. Beweg die Maus wieder aus der Zeile. Bleibt die 8 an ihrem Platz, wenn + und − erscheinen und verschwinden? <a class="try" href="#try-quantity-1">Ausprobieren ↑</a></p>
+</blockquote>
+</article>
+<article id="lass-mich-der-nderung-folgen"><h3><a href="#lass-mich-der-nderung-folgen">Lass mich der Änderung folgen</a></h3><ul>
+<li>Lass die Bestellung an ihrem Platz. Zeig mir direkt daran, was sich geändert hat und wer es war.</li>
+<li>Wenn Mira die Bestellung freigibt, wechselt der Status zu „Freigegeben“. An derselben Stelle, an der ich die Anfrage zurückziehen konnte, kann ich jetzt drucken.</li>
+<li>Behalte meine Leseposition, meine Eingaben und den Tastaturfokus. Auch ohne Animation muss ich erkennen, was jetzt gilt.</li>
+</ul>
+<blockquote>
+<p>Wähle „Als Mira freigeben“. Beobachte, wie sich Status und Handlungsmöglichkeit gemeinsam ändern. <a class="try" href="#try-approval-6">Ausprobieren ↑</a></p>
+</blockquote>
+</article>
+<article id="zeig-mir-was-ich-als-nchstes-tun-kann"><h3><a href="#zeig-mir-was-ich-als-nchstes-tun-kann">Zeig mir, was ich als Nächstes tun kann</a></h3><ul>
+<li>Gib mit dem aktuellen Stand die möglichen Aktionen zurück. Was fehlt noch? Was ändert sich? Wer darf das?</li>
+<li>Prüfe die Rechte bei der Ausführung erneut.</li>
+<li>Lass mich Änderungen vorab prüfen und nach einem Verbindungsabbruch feststellen, ob der Auftrag schon durchging.</li>
+</ul>
+<blockquote>
+<p>Zeig auf das Bild, dann auf „Drucken“. Unter „Möglichkeiten“ erscheinen nacheinander beide Aktionen. <a class="try" href="#try-quantity-1">Ausprobieren ↑</a></p>
+</blockquote>
+</article></section>
+<section id="eine-handlung-gestalten"><h2>Eine Handlung gestalten</h2><article id="zeig-was-gerade-gilt"><h3><a href="#zeig-was-gerade-gilt">Zeig, was gerade gilt</a></h3><p><del>Dunkel</del> – Ist es jetzt dunkel oder wird es dunkel, wenn ich drücke?</p>
+<ul>
+<li>Markiere die aktuelle Wahl, auch bei nur zwei Möglichkeiten. Ein Häkchen bei „Notizen anzeigen“ heißt, dass ich die Notizen sehe.</li>
+<li>Eine Schaltfläche für eine Aktion sagt, was sie tut. „Notizen ausblenden“.</li>
+<li>Wenn ich „Automatisch“ wähle, zeig „Automatisch“, auch wenn es gerade dunkel ist. Gib dieselbe Auswahl an den Screenreader weiter.</li>
+</ul>
+<blockquote>
+<p>„Entwurf“ sagt mir, wo die Bestellung steht. „Drucken“ sagt mir, was der Knopf tut. <a class="try" href="#try-print-2">Ausprobieren ↑</a></p>
+</blockquote>
+</article>
+<article id="einfach-losbearbeiten"><h3><a href="#einfach-losbearbeiten">Einfach losbearbeiten</a></h3><p><strong>Wie viel Platz brauche ich?</strong></p>
+<ol>
+<li>Ändere Text direkt. Bei Zahlen hilft oft ein Feld mit Einheit. Lass mich + oder − drücken, ohne das Feld zu öffnen. Klicke ich zum Tippen auf die Zahl, blende + und − aus.</li>
+<li>Fehlt eine Angabe? Zeig das zusätzliche Feld direkt daneben. Erkläre Fehler dort, wo ich sie korrigieren kann.</li>
+<li>Braucht eine Freigabe mehr Platz? Öffne einen Dialog oder eine Seitenleiste. Lass meine Arbeit sichtbar.</li>
+<li>Eine eigene Seite brauche ich selten.</li>
+</ol>
+<p><strong>Wie ausdrücklich muss ich bestätigen?</strong></p>
+<ul>
+<li>Eine kleine Korrektur darf beim Verlassen des Felds speichern. Wegtippen bedeutet keine Zustimmung.</li>
+<li>Enter oder „Speichern“ reicht oft.</li>
+<li>Ändere ich mit einer Zahl zwölf Einträge? Schreib „Auf alle 12 Einträge anwenden“. Dafür brauche ich keinen Dialog.</li>
+</ul>
+<blockquote>
+<p>Ändere ich mit + meinen Entwurf oder bestelle ich schon? Das will ich vor dem ersten Klick wissen. Hier speichert die App die Menge nach einer kurzen Pause. Den Druck starte ich ausdrücklich. <a class="try" href="#try-quantity-2">Ausprobieren ↑</a></p>
+</blockquote>
+</article>
+<article id="sag-wann-die-nderung-gilt"><h3><a href="#sag-wann-die-nderung-gilt">Sag, wann die Änderung gilt</a></h3><ul>
+<li>Lass mich die Folgen vorab sehen. Frag nur nach dem, was noch fehlt.</li>
+<li>Wenn du die Änderung ablehnst, behalte meine Eingabe und zeig mir, was ich korrigieren kann.</li>
+<li>Weißt du noch nicht, ob die Änderung durchging? Zeig das.</li>
+</ul>
+<blockquote>
+<p>Drück dreimal schnell auf +. Die Menge ändert sich dreimal. Wie viele Aufträge kommen beim Server an? <a class="try" href="#try-quantity-2">Ausprobieren ↑</a></p>
+</blockquote>
+</article>
+<article id="fake-it-until-you-make-it-aber-halte-was-du-versprichst"><h3><a href="#fake-it-until-you-make-it-aber-halte-was-du-versprichst">Fake it until you make it (aber halte, was du versprichst)</a></h3><ul>
+<li>Ich drücke auf +. Zeig mir sofort die neue Menge und den neuen Preis.</li>
+<li>Zeig mir, solange du speicherst, dass du noch dran bist. Klappt es nicht, stell die alte Menge und den alten Preis wieder her. Sag mir, was passiert ist, und lass mich es noch einmal versuchen.</li>
+<li>Wann darf da „Druck vorgemerkt“ stehen? Sobald der Druckauftrag in der Warteschlange steht.</li>
+</ul>
+<blockquote>
+<p>Diesmal schlägt das Speichern fehl. Drück auf + und beobachte, was mit Menge und Preis passiert. <a class="try" href="#try-failure-2">Ausprobieren ↑</a></p>
+</blockquote>
+</article>
+<article id="sag-direkt-wer-entscheidet"><h3><a href="#sag-direkt-wer-entscheidet">Sag direkt, wer entscheidet</a></h3><p><del><code>RecordAcceptance</code></del> → <code>Accept</code> → <code>Accepted</code></p>
+<ul>
+<li>Trifft dieses System die Entscheidung? <code>AcceptInvitation</code> → <code>InvitationAccepted</code>.</li>
+<li>Hat ein anderes System schon entschieden? <code>ObserveAcceptance</code> → <code>AcceptanceObserved</code>. Prüfe die Meldung. Entscheide nicht noch einmal.</li>
+</ul>
+<blockquote>
+<p>Die App schickt den Auftrag <code>ChangeQuantity</code>. Der Server hält die Entscheidung mit <code>QuantityChanged</code> fest. <a class="try" href="#try-quantity-4">Ausprobieren ↑</a></p>
+</blockquote>
+</article></section>
+<section id="folgen-verstehen"><h2>Folgen verstehen</h2><article id="zeig-wie-weit-eine-nderung-reicht"><h3><a href="#zeig-wie-weit-eine-nderung-reicht">Zeig, wie weit eine Änderung reicht</a></h3><p>Ändere ich diesen Termin oder die ganze Serie?</p>
+<ul>
+<li>Zeig vorab, welche Änderungen zusammen gelingen oder scheitern und welche unabhängig voneinander sind.</li>
+<li>Welche Fakten müssen noch stimmen, wenn der Auftrag ankommt? Bei Event Sourcing helfen dynamische Konsistenzgrenzen, genau diese Fakten zu prüfen, auch über mehrere Objekte hinweg.</li>
+<li>Jemand korrigiert den Titel, während ich den Ort ändere. Geht beides durch? Was passiert, wenn wir beide den Ort ändern?</li>
+</ul>
+<blockquote>
+<p>Elf Drucke brauchen eine Freigabe. Mit der Menge ändern sich Preis und Möglichkeiten. Erst „Freigabe anfragen“ schickt die Anfrage an Mira. <a class="try" href="#try-quantity-6">Ausprobieren ↑</a></p>
+</blockquote>
+</article>
+<article id="mach-nderungen-rckgngig"><h3><a href="#mach-nderungen-rckgngig">Mach Änderungen rückgängig</a></h3><p><del>×</del> – Abbrechen, archivieren oder löschen?</p>
+<ul>
+<li>„Abbrechen“ verwirft den Entwurf. „Archivieren“ hält den Eintrag auffindbar. „Löschen“ entfernt ihn.</li>
+<li>Lass mich meine Änderung zurücknehmen, ohne spätere Beiträge anderer zu überschreiben.</li>
+<li>Zeig mir vorher, was sich nicht zurückholen lässt. Einen Link kann ich sperren, eine Kopie bleibt.</li>
+</ul>
+<blockquote>
+<p>Mach die Änderung der Menge rückgängig. In der Bestellung stehen wieder acht Drucke. Der Server behält beide Ereignisse. <a class="try" href="#try-undo-2">Ausprobieren ↑</a></p>
+</blockquote>
+</article>
+<article id="schtze-jeden-beitrag"><h3><a href="#schtze-jeden-beitrag">Schütze jeden Beitrag</a></h3><ul>
+<li>Behalte Entwurf und Fokus, wenn jemand anders etwas ändert.</li>
+<li>Führe unabhängige Änderungen zusammen. Bei einem Konflikt behalte beide Fassungen.</li>
+<li>Probiere das mit zwei Personen aus. Eine davon geht kurz offline.</li>
+</ul>
+</article></section>
+<section id="gemeinsam-wachsen"><h2>Gemeinsam wachsen</h2><article id="teilen-fngt-mit-einem-link-an"><h3><a href="#teilen-fngt-mit-einem-link-an">Teilen fängt mit einem Link an</a></h3><ul>
+<li>Lass mich für jeden Link Rechte prüfen, ändern und entziehen.</li>
+<li>Zeig weitere Einstellungen, sobald ich sie brauche. Auch wenn später eine Organisation dazukommt, bleiben Arbeit und Links erhalten.</li>
+</ul>
+</article>
+<article id="zeig-mir-was-beim-empfnger-ankommt"><h3><a href="#zeig-mir-was-beim-empfnger-ankommt">Zeig mir, was beim Empfänger ankommt</a></h3><ul>
+<li>Lass mich den Link mit den Rechten des Empfängers prüfen.</li>
+<li>Prüfe dieselben Rechte bei Vorschauen, Live-Änderungen, verknüpften Inhalten und Exporten.</li>
+</ul>
+</article>
+<article id="denk-das-zweite-exemplar-mit"><h3><a href="#denk-das-zweite-exemplar-mit">Denk das zweite Exemplar mit</a></h3><ul>
+<li>Wenn es Konten gibt, plane von Anfang an mehrere Menschen pro Organisation und mehrere Organisationen pro Person ein. Die Rolle gehört zur Mitgliedschaft.</li>
+<li>Kann ich einen zweiten Eintrag hinzufügen, ohne den ersten zu ersetzen oder alles umzubauen?</li>
+</ul>
+</article>
+<article id="links-berleben-umbenennungen"><h3><a href="#links-berleben-umbenennungen">Links überleben Umbenennungen</a></h3><ul>
+<li>Zählt die ID? Finde den Inhalt über die ID und aktualisiere den Namen in der Adresse.</li>
+<li>Zählt der Name? Reserviere frühere Namen und leite sie weiter. Ein alter Link darf nie bei jemand anderem landen.</li>
+</ul>
+</article></section>
+<section id="feldnotizen"><h2>Feldnotizen</h2><article id="woher-diese-ideen-kommen"><h3><a href="#woher-diese-ideen-kommen">Woher diese Ideen kommen</a></h3><p>Ich bin Ingenieur und Generalist. Seit zwanzig Jahren löse ich Probleme in unterschiedlichen Bereichen, schaue zu, wie Menschen meine Software nutzen und probiere es noch einmal.</p>
+</article>
+<article id="zum-weiterlesen"><h3><a href="#zum-weiterlesen">Zum Weiterlesen</a></h3><p>Ich weiß nicht mehr, wo mir der Begriff Affordanz zuerst begegnet ist. „Affordance Cycle“ ist mein Ausdruck für den Kreislauf, den ich hier beschreibe.</p>
+<ul>
+<li><a href="https://jnd.org/signifiers-not-affordances/">Don Norman über Signale</a> unterscheidet die Möglichkeit zu handeln von dem Hinweis, der sie sichtbar macht.</li>
+<li><a href="https://juanfernandopacheco.com/affordances-in-ux-design/">Juan Fernando Pacheco über Affordanzen im UX-Design</a> erläutert anhand von Beispielen, wie Hinweise, Rückmeldungen und Einschränkungen zusammenspielen.</li>
+</ul>
+</article></section>
+</main>
+<footer><a href="./ui-sdk-license.txt">UI SDK · Lizenz</a><a href="./react-license.txt">React · Lizenz</a><a href="#top">Nach oben ↑</a><a href="./guide.de.md">Markdown ↗</a></footer>
+<script>
+const theme=q('#theme');
+function showMode(){
+ for(const label of theme.children)label.classList.toggle('current',label.dataset.mode===mode);
+ theme.setAttribute('aria-label','Darstellung · '+theme.querySelector('.current').textContent);
+}
+showMode();
+theme.onclick=()=>{
+ mode=modes[(modes.indexOf(mode)+1)%modes.length];
+ paint();
+ showMode();
+ try{localStorage.setItem('pqx.theme',mode)}catch{}
+};
+const cycle=q('section');
+q('h1').textContent=cycle.querySelector('h2').textContent;
+q('#lead>p').innerHTML=cycle.querySelector('p').innerHTML;
+const at=new URLSearchParams(location.search).get('at');
+if(at!==null&&!location.hash)document.querySelectorAll('section,article')[Number(at)]?.scrollIntoView();
+q('#language').onclick=e=>{
+ const anchors=[...document.querySelectorAll('section,article')];
+ const target=anchors.findLastIndex(a=>a.getBoundingClientRect().top<=50);
+ const link=new URL(e.currentTarget.href);
+ if(target>=0)link.searchParams.set('at',target);
+ const quantity=q('#qty')?.value;
+ if(quantity)link.searchParams.set('qty',quantity);
+ const scene=location.hash.match(/^#try-(\w+)-([1-6])$/);
+ if(target<0&&scene&&q('#phase')?.innerText[0]===scene[2])link.hash=location.hash;
+ e.currentTarget.href=link
+};
+</script>
+<script src="./order.js"></script>
+
+</html>
