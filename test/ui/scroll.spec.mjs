@@ -1,0 +1,115 @@
+import {test, expect} from '@playwright/test'
+
+const address=link=>new URL('../../dist/'+link,import.meta.url).href
+const block=(page,id='canvas')=>page.locator('[data-example="'+id+'"]')
+
+async function moveTo(example,y){
+  await example.locator('.before-scene').evaluate(async(el,y)=>{
+    scrollBy(0,el.getBoundingClientRect().top-y)
+    await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))
+  },y)
+}
+
+test.describe('comparisons follow the reader',()=>{
+  test.use({reducedMotion:'no-preference',viewport:{width:1280,height:840}})
+
+  test('scrolling across a picture reveals the fix and reverses without touching the order or URL',async({page})=>{
+    const url=address('index.html?qty=7')
+    await page.goto(url)
+    const canvas=block(page)
+    const range=canvas.getByRole('slider')
+    await moveTo(canvas,530)
+    await expect(range).toHaveValue('0')
+    await moveTo(canvas,220)
+    const part=Number(await range.inputValue())
+    expect(part).toBeGreaterThan(0)
+    expect(part).toBeLessThan(100)
+    await moveTo(canvas,100)
+    await expect(range).toHaveValue('100')
+    await expect(canvas.locator('#after-canvas')).toBeVisible()
+    await moveTo(canvas,530)
+    await expect(range).toHaveValue('0')
+    await expect(page).toHaveURL(url)
+    await expect(page.locator('#qty')).toHaveValue('7')
+    await expect(page.locator('.entry')).toHaveText('No command yet.')
+  })
+
+  test('a direct drag takes over just that comparison and stays put after scrolling away',async({page})=>{
+    await page.goto(address('index.html#principles'))
+    const canvas=block(page)
+    const slider=canvas.getByRole('slider')
+    await expect(slider).toHaveValue('0')
+    await moveTo(canvas,200)
+    const picture=await canvas.locator('.before-scene').boundingBox()
+    const {x,y,width,height}=picture
+    await page.mouse.move(x+width/2,y+height/2)
+    await page.mouse.down()
+    await page.mouse.move(x+.32*width,y+height/2,{steps:5})
+    await page.mouse.up()
+    await expect(slider).toHaveValue('32')
+    await page.locator('#expand-all').click()
+    await moveTo(block(page,'paging'),80)
+    await expect(block(page,'paging').getByRole('slider')).toHaveValue('100')
+    await moveTo(canvas,80)
+    await expect(slider).toHaveValue('32')
+    await moveTo(canvas,480)
+    await expect(slider).toHaveValue('32')
+    await expect(page).toHaveURL(/#before-canvas$/)
+  })
+
+  test('Next opens on the problem. A button or keyboard choice survives later scrolling',async({page})=>{
+    await page.goto(address('index.html#before-canvas'))
+    const canvas=block(page)
+    await canvas.locator('.flip').click()
+    await page.locator('.next-principle').first().click()
+    const slides=block(page,'slides')
+    const slider=slides.getByRole('slider')
+    await expect(slider).toHaveValue('0')
+    await expect(slides.locator('.before-scene')).toBeInViewport()
+    await moveTo(slides,0)
+    await expect(slider).toHaveValue('100')
+    await slider.press('Home')
+    await slider.press('ArrowRight')
+    await page.keyboard.press('Tab')
+    await moveTo(canvas,550)
+    await expect(canvas.getByRole('slider')).toHaveValue('100')
+    await moveTo(slides,30)
+    await expect(slider).toHaveValue('1')
+  })
+
+  test.describe('touch',()=>{
+    test.use({hasTouch:true,isMobile:true,viewport:{width:390,height:844}})
+    test('a vertical swipe follows the page and tapping a point on the divider stops the automatic reveal',async({page})=>{
+      await page.goto(address('de.html?qty=9#principles'))
+      const canvas=block(page)
+      const slider=canvas.getByRole('slider')
+      const box=await canvas.locator('.before-scene').boundingBox()
+      const finger=await page.context().newCDPSession(page)
+      const touch=(type,x,y)=>finger.send('Input.dispatchTouchEvent',{
+        type,touchPoints:type==='touchEnd'?[]:[{x:box.x+x,y:box.y+y}]
+      })
+      await touch('touchStart',105,215)
+      for(let i=1;i<=12;i++)await touch('touchMove',105+i,215-18*i)
+      await touch('touchEnd')
+      await expect(slider).toHaveValue('100')
+      await expect(page).toHaveURL(/#principles$/)
+      await moveTo(canvas,470)
+      await expect(slider).toHaveValue('0')
+      const spot=await canvas.locator('.before-scene').boundingBox()
+      await page.touchscreen.tap(spot.x+.38*spot.width,spot.y+110)
+      await expect(slider).toHaveValue('38')
+      await moveTo(canvas,5)
+      await expect(slider).toHaveValue('38')
+      await expect(page.locator('#qty')).toHaveValue('9')
+    })
+  })
+})
+
+test('reduced motion leaves scroll passive and keeps manual comparisons available',async({page})=>{
+  await page.goto(address('index.html#principles'))
+  const canvas=block(page)
+  await moveTo(canvas,0)
+  await expect(canvas.getByRole('slider')).toHaveValue('0')
+  await canvas.locator('.flip').click()
+  await expect(canvas.getByRole('slider')).toHaveValue('100')
+})

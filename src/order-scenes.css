@@ -81,10 +81,10 @@
 .ex-check i+i{left:8px}
 .ex-check i+i+i{left:16px}
 @media(prefers-reduced-motion:no-preference){
-  [data-example=saving].swiping.fixed .ex-check i{animation:wait-dot .72s .4s ease-in-out}
-  [data-example=saving].swiping.fixed .ex-check i+i{animation-delay:.48s}
-  [data-example=saving].swiping.fixed .ex-check i+i+i{animation-delay:.56s}
-  [data-example=saving].swiping.fixed .ex-check span{display:inline-block;animation:mark-saved 1.48s ease-out}
+  [data-example=saving]:is(.swiping.fixed,.revealed) .ex-check i{animation:wait-dot .72s .4s ease-in-out}
+  [data-example=saving]:is(.swiping.fixed,.revealed) .ex-check i+i{animation-delay:.48s}
+  [data-example=saving]:is(.swiping.fixed,.revealed) .ex-check i+i+i{animation-delay:.56s}
+  [data-example=saving]:is(.swiping.fixed,.revealed) .ex-check span{display:inline-block;animation:mark-saved 1.48s ease-out}
   @keyframes wait-dot{10%,85%{opacity:.6}45%{transform:translateY(-3px);opacity:1}}
   @keyframes mark-saved{0%,83%{opacity:0;transform:scale(.8)}100%{opacity:1;transform:scale(1)}}
 }

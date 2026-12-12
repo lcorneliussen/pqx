@@ -450,12 +450,16 @@ function followAnchor(){
  if(article)article.open=true;
  const pair=name.match(/^(before|after)-([a-z]+)$/);
  if(pair&&comparisons.has(pair[2])){
-   comparisons.get(pair[2])(pair[1]==='after'?100:0);
    // Keep the entire comparison visible when the browser aligns the caption to its fragment.
    const offset=el.getBoundingClientRect().top-entry.getBoundingClientRect().top;
    el.style.scrollMarginTop=offset+parseFloat(getComputedStyle(entry).scrollMarginTop)+'px';
    entry.scrollIntoView();
- }else el.scrollIntoView();
+   comparisons.get(pair[2]).open(pair[1]==='after'?100:0);
+ }else{
+   el.scrollIntoView();
+   const block=entry.querySelector('[data-example]');
+   if(block)comparisons.get(block.dataset.example).begin();
+ }
 }
 window.addEventListener('load',followAnchor);
 window.addEventListener('hashchange',followAnchor);
