@@ -4,7 +4,7 @@ import {NumberInput, NumberInputGroup, NumberInputControl, NumberInputIncrement,
 
 import {
   draft, read, current, statusOf, canRestore, primary, valid, needsApproval,
-  preview, edit, commit, record, represent, timeline, seek, scene
+  preview, edit, commit, record, represent, timeline, seek, scene, trace
 } from './order.mjs'
 
 const de = document.documentElement.lang === 'de'
@@ -64,7 +64,50 @@ function Journal({order}){
  </div>
 }
 
-function Cycle({step,choices,lit,link,onSeek,choose,send}){
+const statuses={
+ draft:t('Draft','Entwurf'),waiting:t('Awaiting approval','Wartet auf Freigabe'),
+ approved:t('Approved','Freigegeben'),queued:t('In print queue','Druck vorgemerkt')
+}
+function describe(order){
+ const {source,action,command,event,result}=trace(order)
+ const view=v=>v&&(v.status==='draft'?prints(v.count)+' · '+money(v.count):statuses[v.status])
+ const compact=v=>v&&({
+   draft:v.count+' · '+money(v.count),waiting:t('Pending','Angefragt'),
+   approved:statuses.approved,queued:t('In queue','In Druckliste')
+ }[v.status])
+ let change,short
+ if(action){
+   const {intent,from,to,undo}=action
+   if(intent==='ChangeQuantity'){
+     const diff=to-from
+     change=valid(to)?(undo?t('Restore ','Zurück auf ')+to:from+' → '+prints(to)):labels.quantity
+     short=valid(to)?(diff>0?'+':'−')+Math.abs(diff):'…'
+   }else{
+     change={
+       RequestApproval:t('Ask Mira','Mira fragen'),SendToPrint:t('Print ','Drucke ')+from,
+       Approve:t('Mira approves','Mira stimmt zu'),Withdraw:labels.Withdraw,
+       CancelPrint:labels.CancelPrint
+     }[intent]
+     short=shortLabels[intent==='Approve'?'approve':intent]
+   }
+ }
+ return {
+   full:[view(source),null,change,command,event,view(result)],
+   compact:[compact(source),null,short,command,event,compact(result)]
+ }
+}
+
+// A fixed space for each name lets it fade without moving neighbouring stages.
+function Name({value}){
+ const [previous,setPrevious]=useState(value)
+ useEffect(()=>{if(value)setPrevious(value)},[value])
+ return <span className="fact" data-shown={!!value} aria-hidden={!value}>
+   {value||previous}
+ </span>
+}
+
+function Cycle({order,step,choices,lit,link,onSeek,choose,send,found}){
+ const names=describe(order)
  function navigate(event, i){
    const last=stages.length-1
    const target={
@@ -76,17 +119,20 @@ function Cycle({step,choices,lit,link,onSeek,choose,send}){
    event.currentTarget.closest('ol').querySelectorAll('.phase-button')[target].focus({preventScroll:true})
    onSeek(target)
  }
- return <div id="flow">
+ return <div id="flow" data-last={order.step<2&&!!names.full[5]}>
+   <div className="back" aria-hidden="true"/>
    <ol id="cycle" aria-label={t('Affordance cycle','Affordance Cycle')}>
      {stages.map((name,i)=><li key={i} className={i===1?'fork':''}>
        <button className="phase-button" type="button" {...(i===1?link('all'):{})} aria-current={i===step?'step':undefined} aria-controls="stage caption"
-         aria-label={t('Show step ','Schritt ')+(i+1)+' · '+name} onKeyDown={e=>navigate(e,i)} onClick={()=>onSeek(i)}>
+         aria-label={t('Show step ','Schritt ')+(i+1)+' · '+name+(names.full[i]?' · '+names.full[i]:'')}
+         onKeyDown={e=>navigate(e,i)} onClick={()=>onSeek(i)}>
          <span>{i+1}</span><b>{name}</b>
        </button>
-       {i===1&&<div className="choices" data-active={step===1}>
-         {choices.map(key=>{
-           const action=key==='send'?send:key
-           return <button id={'branch-'+key} key={key} type="button" aria-controls={key}
+       {i!==1?<Name value={names.full[i]}/>:<div className="choices" data-active={step===1}>
+         {found.map(action=>{
+           const key=action===send?'send':action
+           if(!choices.includes(key))return null
+           return <button id={'branch-'+key} key={action} type="button" aria-controls={key}
               aria-label={t('Show ','Zeigen · ')+labels[action]} data-lit={lit===key||lit==='all'}
               {...link(key)} onClick={()=>choose(key)}>
               <span>{labels[action]}</span><span>{shortLabels[action]}</span>
@@ -95,7 +141,9 @@ function Cycle({step,choices,lit,link,onSeek,choose,send}){
        </div>}
      </li>)}
    </ol>
-   <div className="back" aria-hidden="true"/>
+   <div className="compact-history" aria-hidden="true">
+     {names.compact.map((value,i)=>i===1?null:<Name key={i} value={value}/>)}
+   </div>
  </div>
 }
 
@@ -158,6 +206,7 @@ function Order(){
  const [index,setIndex]=useState(initialPosition)
  const [running,setRunning]=useState(initialPosition!==null)
  const [exploring,setExploring]=useState(null)
+ const [found,setFound]=useState([])
  const [notice,setNotice]=useState(false)
  const [returnTo,setReturnTo]=useState(null)
  const stage=useRef(null)
@@ -179,6 +228,20 @@ function Order(){
  const active=hover&&step===0?1:step
  const pauseForHover=!!hover&&!pending&&step!==5
  const aim=running&&!pauseForHover?frame.aim:''
+
+ // Remember the actual action. Finding “Send to print” does not reveal
+ // “Request approval” when a larger order replaces that choice.
+ const available=choices.map(key=>key==='send'?send:key)
+ const offered=available.join(',')
+ useLayoutEffect(()=>{
+   const seen=hover==='all'?available:[hover,step>=1&&(step<=4||choice==='quantity')?choice:null]
+     .filter(Boolean).map(key=>key==='send'?send:key)
+   setFound(previous=>{
+     const names=previous.filter(action=>available.includes(action))
+     for(const action of seen)if(available.includes(action)&&!names.includes(action))names.push(action)
+     return previous.length===names.length&&names.every((n,i)=>n===previous[i])?previous:names
+   })
+ },[hover,choice,step,offered,frames])
 
  // A branch and its control share one highlight. Looking never submits anything.
  function link(key){
@@ -222,6 +285,8 @@ function Order(){
    setNotice(false)
  }
  function jump(to){
+   if(to===0&&step!==5)setFound([])
+   if(to===1)setFound(previous=>[...new Set([...previous,...available])])
    setRunning(false)
    setNotice(false)
    if(frame){
@@ -239,6 +304,7 @@ function Order(){
    if(running)return setRunning(false)
    setExploring(null)
    if(!frame||index===frames.length-1){
+     setFound([])
      setFrames(example)
      setIndex(0)
    }
@@ -253,6 +319,7 @@ function Order(){
      const sequence=scene(parts[1])
      if(!sequence)return
      const phase=Number(parts[2])-1
+     setFound([])
      setFrames(sequence)
      setIndex(seek(sequence,0,phase))
      setRunning(false)
@@ -384,13 +451,9 @@ function Order(){
    status==='waiting'?t('Mira has your request.','Mira hat deine Anfrage.'):
    status==='approved'?t('Mira approved this order.','Mira hat die Bestellung freigegeben.'):
    t('Printing hasn’t started.','Der Druck hat noch nicht begonnen.')
- const statuses={
-   draft:t('Draft','Entwurf'),waiting:t('Awaiting approval','Wartet auf Freigabe'),
-   approved:t('Approved','Freigegeben'),queued:t('In print queue','Druck vorgemerkt')
- }
  const block=pending||changing
  return <figure>
-   <Cycle step={active} choices={choices} lit={lit} link={link} onSeek={jump} choose={choose} send={send}/>
+   <Cycle order={order} found={found} step={active} choices={choices} lit={lit} link={link} onSeek={jump} choose={choose} send={send}/>
    <div id="stage" ref={stage}>
      <div id="order" data-lit={lit}>
        <div className="row"><small>{t('Print order','Druckauftrag')} · 018</small><span className="tag status" key={status} role="status">{statuses[status]}</span></div>

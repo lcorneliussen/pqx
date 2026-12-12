@@ -72,38 +72,44 @@ h1{font-size:clamp(36px,5.3vw,72px);letter-spacing:-.055em}
 h1,h2,h3{hyphens:auto}
 #example figure{display:grid;grid-template-columns:30% minmax(0,1fr);grid-template-areas:"flow flow" "caption stage";column-gap:5%;max-width:1010px;margin:auto}
 #stage{grid-area:stage}
-#flow{grid-area:flow;margin:19px 0 20px;--tip:12px;--flow-height:82px;--columns:1.12fr 1.28fr .8fr .95fr .72fr 1.13fr}
-#cycle{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:var(--columns);height:var(--flow-height)}
-#cycle li{margin:0;display:flex;position:relative;min-width:0}
+#flow{grid-area:flow;--tip:11px;--track:46px;--columns:1.04fr 1.15fr .85fr 1fr 1.12fr 1.04fr}
+#cycle{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:var(--columns);position:relative;height:calc(var(--track) + 79px)}
+#cycle li{margin:0;display:flex;flex-direction:column;align-items:center;min-width:0}
 #cycle button{border:0;border-radius:0;background:none;color:var(--muted);padding:0;line-height:1.2}
-#cycle .phase-button{width:100%;position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px}
-#cycle li:not(.fork) button:before,.choices{content:"";position:absolute;inset:0 calc(1.5px - var(--tip)/2);background:var(--soft);clip-path:polygon(0 0,calc(100% - var(--tip)) 0,100% 50%,calc(100% - var(--tip)) 100%,0 100%,var(--tip) 50%)}
-#cycle li:not(.fork) button:before{z-index:-1}
+#cycle .phase-button{width:100%;height:var(--track);position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;flex:none}
+#cycle .phase-button:before{content:"";position:absolute;inset:0 calc(1.5px - var(--tip)/2);background:var(--soft);clip-path:polygon(0 0,calc(100% - var(--tip)) 0,100% 50%,calc(100% - var(--tip)) 100%,0 100%,var(--tip) 50%);z-index:-1}
 #cycle li:first-child button:before{left:0;clip-path:polygon(0 0,calc(100% - var(--tip)) 0,100% 50%,calc(100% - var(--tip)) 100%,0 100%);border-radius:8px 0 0 8px}
 #cycle li:last-child button:before{right:0}
 .phase-button span{font:500 13px/1 monospace}
 .phase-button b{font-weight:550;letter-spacing:-.025em}
-#cycle .fork .phase-button{position:absolute;bottom:100%;height:34px;gap:6px;flex-direction:row}
-.choices{display:flex;flex-direction:column;gap:2px;background:var(--paper)}
-#cycle .choices button{font-size:14px;font-weight:550;background:var(--soft);flex:1}
-#cycle .choices button span+span{display:none}
-/* The flow stays quiet while the reader follows the pointer on the order. */
-#cycle{--here:color-mix(in srgb,var(--green) 4%,var(--soft));--pointed:color-mix(in srgb,var(--green) 12%,var(--soft))}
+.choices{display:flex;flex-direction:column;gap:1px;width:100%;margin-top:5px}
+#cycle .choices button{font-size:14px;height:24px;color:var(--green);border-radius:5px}
+#cycle .choices button span+span,.compact-history{display:none}
+.fact{color:var(--ink);font-size:14px;line-height:24px;text-align:center;margin-top:5px;max-width:100%;overflow-wrap:anywhere;opacity:0;font-variant-numeric:tabular-nums;pointer-events:none}
+.fact[data-shown=true]{opacity:1}
+#flow[data-last=true] li:nth-child(n+3) .fact,#flow[data-last=true] .compact-history .fact:not(:first-child){color:var(--muted)}
+@media(min-width:721px){
+ #cycle .phase-button:has(+.fact[data-shown=true]):after{content:"";position:absolute;inset:100% 0 -29px}
+}
+/* Playback stays quiet. A reader pointing at a control gets stronger feedback. */
+#cycle{--here:color-mix(in srgb,var(--green) 4%,var(--soft));--pointed:color-mix(in srgb,var(--green) 27%,var(--soft))}
 #cycle [aria-current],#cycle .choices button[data-lit=true]{color:var(--green)}
-#cycle li:not(.fork) [aria-current]:before,#cycle .choices[data-active=true] button[data-lit=true]{background:var(--here)}
+#cycle .phase-button[aria-current]:before{background:var(--here)}
 #cycle .phase-button span,.choices span{position:relative}
 #cycle .phase-button span:after,.choices span:after{content:"";position:absolute;left:50%;bottom:-5px;width:10px;height:2px;background:currentColor;border-radius:1px;transform:translateX(-50%);opacity:0}
 #cycle [aria-current] span:after,.choices[data-active=true] [data-lit=true] span:after{opacity:.75}
-#cycle button:is(:hover,:focus-visible){color:var(--green)}
-#cycle li:not(.fork) button:is(:hover,:focus-visible):before,#cycle .choices button:is(:hover,:focus-visible){background:var(--pointed)}
+#cycle button:is(:hover,:focus-visible){color:var(--ink)}
+#cycle .phase-button:is(:hover,:focus-visible):before,#cycle .choices button:is(:hover,:focus-visible){background:var(--pointed)}
 #cycle .choices span:after{bottom:-3px}
 #example :focus-visible{outline-color:var(--green)}
-#cycle button:focus-visible{outline:2px solid var(--green);outline-offset:-4px}
-.back{height:18px;margin:3px 9.4% 0;border:1.5px solid var(--edge);border-top:0;border-radius:0 0 12px 12px;position:relative;color:var(--edge)}
-.back:before{content:"";position:absolute;width:7px;height:7px;border:solid currentColor;border-width:1.5px 1.5px 0 0;left:-.5px;top:2px;transform:translateX(-50%) rotate(-45deg)}
+#cycle button:focus-visible{outline:2px solid var(--green);outline-offset:-3px}
+.back{height:16px;margin:0 8.4% 3px;border:1px solid var(--edge);border-bottom:0;border-radius:12px 12px 0 0;position:relative;color:var(--edge)}
+.back:before{content:"";position:absolute;width:7px;height:7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;left:-.5px;bottom:2px;transform:translateX(-50%) rotate(45deg)}
 @media(prefers-reduced-motion:no-preference){
- #cycle button,#cycle button:before,#cycle span:after{transition:background-color .45s ease,color .4s ease,opacity .45s ease}
- #cycle button:is(:hover,:focus-visible),#cycle button:is(:hover,:focus-visible):before{transition-duration:.18s}
+ #cycle button,#cycle button:before,#cycle span:after{transition:background-color .42s ease,color .35s ease,opacity .38s ease}
+ #cycle button:is(:hover,:focus-visible),#cycle button:is(:hover,:focus-visible):before{transition-duration:.25s}
+ .fact{transition:opacity .32s ease,color .4s ease}
+ .choices button{animation:reveal .32s ease-out}
  .notice{animation:fade 3.9s both}
  @keyframes fade{80%{opacity:1}to{opacity:0}}
 }
@@ -197,8 +203,9 @@ figcaption{grid-area:caption;display:flex;flex-direction:column;align-items:star
 }
 @media(min-width:760px) and (max-width:960px){#example figure{grid-template-columns:33% minmax(0,1fr);column-gap:4%}}
 @media(max-width:960px){
- #cycle .phase-button{flex-direction:column;font-size:13px}
- #cycle li:not(.fork) .phase-button span:after{bottom:auto;top:-6px}
+ #cycle .phase-button{flex-direction:column;font-size:12px}
+ #cycle .phase-button span:after{bottom:auto;top:-5px}
+ #cycle .choices button,.fact{font-size:12px}
 }
 @media(max-width:900px){section{display:block}section h2{position:static;margin-bottom:32px}header{gap:14px}header span,header .grow{display:none}header b{margin-right:auto}nav{display:grid}#lead>p{font-size:16px}}
 @media(max-width:759px){
@@ -206,24 +213,29 @@ figcaption{grid-area:caption;display:flex;flex-direction:column;align-items:star
  #lead{text-align:left;margin-bottom:22px}
  #lead p{margin:8px 0 0;text-wrap:pretty;font-size:15px}
  #example figure{grid-template-areas:"flow" "caption" "stage";grid-template-columns:minmax(0,1fr)}
- #flow{margin:18px 0 10px;--tip:8px}
- #cycle .phase-button,#cycle .choices button{font-size:11px}
- .back{height:13px;border-radius:0 0 8px 8px}
+ #flow{margin:0 0 10px;--tip:8px}
+ #cycle .phase-button,#cycle .choices button,.fact{font-size:11px}
+ .back{height:13px;border-radius:8px 8px 0 0}
  figcaption{position:relative;gap:0;padding:0;min-height:104px}
  #play{position:absolute;right:0;top:-4px}
  #phase{font-size:12px;line-height:36px;margin:0 0 1px}
  #caption{font-size:16px;min-height:0;letter-spacing:0}
  #product{padding-block:12px}
 }
-@media(max-width:660px){
- #flow{--columns:1fr clamp(100px,32vw,155px) repeat(4,1fr)}
- #cycle li:not(.fork) .phase-button b{display:none}
- #cycle li:not(.fork) .phase-button span{font:600 16px/1 system-ui}
- #cycle .fork .phase-button{font-size:12px;gap:4px}
- #cycle .choices button span:first-child{display:none}
+@media(max-width:720px){
+ #flow{--columns:repeat(6,1fr);--track:44px}
+ #cycle{height:calc(var(--track) + 38px)}
+ #cycle .phase-button b,#cycle .choices button span:first-child,#cycle .fact{display:none}
+ #cycle .phase-button span{font:600 16px/1 system-ui}
+ #cycle .phase-button span:after{top:auto;bottom:-4px}
+ #cycle .choices{position:absolute;left:0;top:var(--track);display:grid;grid-template-columns:repeat(3,1fr);margin-top:2px}
+ #cycle .choices button{font-size:13px;height:34px}
  #cycle .choices button span+span{display:inline}
- #cycle .choices button{font-size:12px}
- .back{margin-inline:7%}
+ .compact-history{display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(2,20px)}
+ .compact-history .fact{margin:0;line-height:20px;font-size:clamp(12px,3.3vw,14px);grid-column:span 2;position:relative}
+ .compact-history .fact:nth-child(3),.compact-history .fact:nth-child(4){grid-row:2;grid-column:span 3;color:var(--muted)}
+ .compact-history .fact:not(:first-child,:nth-child(3)):before{content:'→';position:absolute;left:0;transform:translateX(-50%);color:var(--edge)}
+ .back{height:10px}
 }
 @media(max-width:540px){
  header a.grow+a{display:none}
@@ -262,7 +274,7 @@ figcaption{grid-area:caption;display:flex;flex-direction:column;align-items:star
  h1{font-size:clamp(36px,6.6vh,54px)}
  #lead{margin-bottom:20px}
  #lead p{margin-top:8px;max-width:66ch;font-size:16px}
- #flow{--flow-height:78px;margin:24px 0 16px}
+ #flow{--track:44px}
  #product{padding-block:12px}
  #prints{width:clamp(65px,10.5vh,88px)}
  #order{--inset:clamp(16px,2.4vh,24px)}
@@ -275,7 +287,6 @@ figcaption{grid-area:caption;display:flex;flex-direction:column;align-items:star
  #hero{padding-top:1px}
  #lead{margin-bottom:18px}
  #lead p{margin-top:5px}
- #flow{margin-top:22px;margin-bottom:12px}
  #product{padding-block:5px 10px}
  #order{padding-block:12px}
  #sum{min-height:54px}

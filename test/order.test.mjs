@@ -2,7 +2,7 @@ import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {
   draft, read, edit, preview, commit, record, represent,
-  primary, statusOf, canRestore, scene, seek
+  primary, statusOf, canRestore, scene, seek, trace
 } from '../src/order.mjs'
 
 const decide = action => represent(record(commit(action)))
@@ -95,4 +95,24 @@ test('the animated pointer only visits the order, never the reader’s controls'
       assert.equal(scene(name).find(frame => frame.aim === 'prints').order.step, 1)
     }
   }
+})
+
+test('the trace fills in as each step runs and releases the previous result on a new action', () => {
+  const start = draft()
+  const action = edit(start, 11)
+  const command = commit(action)
+  const event = record(command)
+  const updated = represent(event)
+  const shown = o => Object.entries(trace(o)).filter(([,v])=>v !== undefined).map(([k])=>k)
+  assert.deepEqual(shown(start), ['source'])
+  assert.deepEqual(shown(action), ['source', 'action'])
+  assert.deepEqual(shown(command), ['source', 'action', 'command'])
+  assert.deepEqual(shown(event), ['source', 'action', 'command', 'event'])
+  assert.deepEqual(shown(updated), ['source', 'action', 'command', 'event', 'result'])
+  assert.equal(trace(updated).source.count, 8)
+  assert.equal(trace(updated).result.count, 11)
+  assert.equal(trace(read(updated)).event, 'QuantityChanged')
+  assert.equal(trace(read(updated)).source.count, 11)
+  assert.deepEqual(shown(preview(updated, 'undo')), ['source', 'action'])
+  assert.equal(trace(preview(updated, 'undo')).action.to, 8)
 })

@@ -124,7 +124,7 @@ Warum muss ich für Eintrag 26 auf „Weiter“ klicken?
 - Prüfe die Rechte bei der Ausführung erneut.
 - Lass mich Änderungen vorab prüfen und nach einem Verbindungsabbruch feststellen, ob der Auftrag schon durchging.
 
-> Zeig nacheinander auf beide Möglichkeiten. Wo in der Bestellung kannst du sie nutzen? <!-- try quantity 2 -->
+> Zeig auf das Bild, dann auf „Drucken“. Unter „Möglichkeiten“ erscheinen nacheinander beide Aktionen. <!-- try quantity 1 -->
 
 ## Eine Handlung gestalten
 
@@ -142,7 +142,7 @@ Warum muss ich für Eintrag 26 auf „Weiter“ klicken?
 
 **Wie viel Platz brauche ich?**
 
-1. Ändere Text direkt. Bei Zahlen hilft oft ein Feld mit Einheit.
+1. Ändere Text direkt. Bei Zahlen hilft oft ein Feld mit Einheit. Lass mich + oder − drücken, ohne das Feld zu öffnen. Klicke ich zum Tippen auf die Zahl, blende + und − aus.
 2. Fehlt eine Angabe? Zeig das zusätzliche Feld direkt daneben. Erkläre Fehler dort, wo ich sie korrigieren kann.
 3. Braucht eine Freigabe mehr Platz? Öffne einen Dialog oder eine Seitenleiste. Lass meine Arbeit sichtbar.
 4. Eine eigene Seite brauche ich selten.
@@ -161,7 +161,7 @@ Warum muss ich für Eintrag 26 auf „Weiter“ klicken?
 - Wenn du die Änderung ablehnst, behalte meine Eingabe und zeig mir, was ich korrigieren kann.
 - Weißt du noch nicht, ob die Änderung durchging? Zeig das.
 
-> Drück dreimal schnell auf +. Die Vorschau zeigt elf. In der Bestellung stehen noch acht, bis der Server die Änderung bestätigt. <!-- try quantity 2 -->
+> Drück dreimal schnell auf +. Neben der 8 erscheint +3. Sobald der Server die Änderung bestätigt, wird aus der 8 eine 11. <!-- try quantity 2 -->
 
 ### Sag direkt, wer entscheidet
 

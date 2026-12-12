@@ -124,7 +124,7 @@ Why do I have to click Next to see item 26?
 - Check permissions again when the action runs.
 - Let me preview a change. After a lost connection, let me check whether the command went through before retrying.
 
-> Point at each choice under “Affordances.” Where can you act on the order? <!-- try quantity 2 -->
+> Point at the artwork, then at “Send to print.” Watch the two actions appear under “Affordances.” <!-- try quantity 1 -->
 
 ## Shaping an action
 
@@ -142,7 +142,7 @@ Why do I have to click Next to see item 26?
 
 **How much room do I need?**
 
-1. Edit text in place. For a number, a field with a unit often helps.
+1. Edit text in place. For a number, a field with a unit often helps. Let me press + or − without opening the field. If I click the number to type, fade out + and −.
 2. Missing something? Add a field beside the edit. Explain errors where I can fix them.
 3. Need more room for an approval? Open a dialog, pull-up panel or sidebar. Keep the work in view.
 4. I rarely need a whole page.
@@ -161,7 +161,7 @@ Why do I have to click Next to see item 26?
 - If you reject my change, keep my input and show me what I can fix.
 - If you don’t know whether it went through, say so.
 
-> Press + three times quickly. The preview shows eleven. The order still shows eight until the server confirms the change. <!-- try quantity 2 -->
+> Press + three times quickly. You’ll see +3 beside the 8. When the server confirms the change, the 8 becomes 11. <!-- try quantity 2 -->
 
 ### Say who decides
 

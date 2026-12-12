@@ -156,3 +156,28 @@ export function scene(name) {
   if (name === 'approval') return timeline(eleven, 'send')
   if (name === 'undo') return timeline(eleven, 'undo')
 }
+
+// Keep the last trip through the cycle until the next action starts.
+// A command name only appears once the request leaves the order.
+export function trace(order) {
+  const {step, count, proposed, events, choice} = order
+  const last = events.at(-1)
+  const completed = step === 5 || step < 2
+  const inProgress = step === 2 || step === 3
+  const decision = inProgress ? undefined : last
+  const source = step === 5 ? {count: last.from, status: events.at(-2)?.next ?? 'draft'} :
+    {count, status: statusOf(order)}
+  let intent = decision?.command ?? order.command
+  if (step === 2) intent = proposed !== undefined ? 'ChangeQuantity' :
+    choice === 'approve' ? 'Approve' : primary(order)
+  return {
+    source,
+    action: intent ? {
+      intent, from: decision?.from ?? count, to: decision?.quantity ?? (proposed === undefined ? count : proposed),
+      undo: decision?.undo ?? choice === 'undo'
+    } : undefined,
+    command: order.command ?? decision?.command,
+    event: decision?.type,
+    result: completed && last ? {count: last.quantity, status: last.next} : undefined
+  }
+}
