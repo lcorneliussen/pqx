@@ -20,7 +20,7 @@ Eight art prints at €50 each. My draft comes to €400.
 
 What can I change? An affordance is the availability of an action.
 
-I can change the quantity or send the order to print. I point anywhere in the row. A + appears above the 8 and a − below it.
+I can change the quantity or send the order to print. I point at the row or press Tab to reach the 8. On my phone I tap the row or zoom in. A + appears above the 8 and a − below it.
 
 ### Action
 
@@ -32,7 +32,7 @@ I press + three times. The 8 becomes 11 and the total rises to €550. Over €5
 
 When do I commit?
 
-For the quantity, I just stop pressing +. After a short pause, the app sends one `ChangeQuantity` command for eleven prints. Printing takes a separate click.
+For the quantity, I just stop pressing +. After a short pause, the app sends one `ChangeQuantity` command for eleven prints. I choose “Request approval” when I’m ready to ask Mira.
 
 ### Event
 
@@ -146,16 +146,16 @@ Squint. What do you see first? What looks like it belongs together?
 
 ### Read first. Invite experimentation.
 
-- Show me what I can change right where I’m reading. Hover, focus, tap or zoom can reveal a handle.
-- Let me point anywhere in the row to find its controls. I shouldn’t have to guess where they’ll appear.
+- When I get curious, show me what I can do right where I’m reading. Let me look around without changing anything.
+- Reveal the controls when I hover anywhere in the row or Tab to the number. On a phone, let me tap the row or zoom in.
 - Hide the controls. Would you still put the content there?
 - Let me see the effect and back out.
 
 > **Find the +**
 >
-> **[Before](https://pqx.design/#before-reach)** Point at the artwork. Nothing happens. You have to get right up to the 8 to find the +.
+> **[Before](https://pqx.design/#before-reach)** Point at the artwork or tap it. Nothing happens. You have to aim right at the 8 to find the +.
 >
-> **[After](https://pqx.design/#after-reach)** Point anywhere in the row. The + and − appear, even if you start at the other end.
+> **[After](https://pqx.design/#after-reach)** Point anywhere in the row or tap it. The + and − appear without moving the 8.
 
 [Try it](https://pqx.design/#try-quantity-1)
 
@@ -169,7 +169,7 @@ I’m about to click “Orders” and it moves. Now I have to find it again.
 
 > **Watch the order**
 >
-> **[Before](https://pqx.design/#before-quiet)** Move from the prints to the button. The dark flash at the top keeps drawing your eye away.
+> **[Before](https://pqx.design/#before-quiet)** Look at the total. The dark flash at the top keeps drawing your eye away.
 >
 > **[After](https://pqx.design/#after-quiet)** Let the matching action fade in. Keep the 8 and the buttons in place.
 
@@ -185,9 +185,9 @@ I’m about to click “Orders” and it moves. Now I have to find it again.
 >
 > **[Before](https://pqx.design/#before-actions)** The order says “Draft”. I have to guess which changes I can make.
 >
-> **[After](https://pqx.design/#after-actions)** Point at the prints to find the quantity controls. Point at the print button to see the other action.
+> **[After](https://pqx.design/#after-actions)** The row reveals the quantity controls. The total shows me I can send the order to print.
 
-Point at the artwork, then at “Send to print.” Watch the two actions appear under “Affordances.” [Try it](https://pqx.design/#try-quantity-1)
+Point at the artwork, then at the total. On a phone, tap each one. With a keyboard, Tab from the quantity to “Send to print”. [Try it](https://pqx.design/#try-quantity-1)
 
 ### Show the current state
 
@@ -216,7 +216,7 @@ Point at the artwork, then at “Send to print.” Watch the two actions appear 
 >
 > **[Before](https://pqx.design/#before-theme)** I have to open a menu and pick a mode.
 >
-> **[After](https://pqx.design/#after-theme)** One button shows the current choice. Each click takes me to the next one. Remember it in this browser.
+> **[After](https://pqx.design/#after-theme)** One button shows the current choice. Each press takes me to the next one. Remember it in this browser.
 
 ## Make a change
 
@@ -224,7 +224,7 @@ Point at the artwork, then at “Send to print.” Watch the two actions appear 
 
 **How much room do I need?**
 
-1. Edit text in place. For a number, a field with a unit often helps. Let me press + or − without opening the field. If I click the number to type, fade out + and −.
+1. Edit text in place. For a number, a field with a unit often helps. Let me press + or − without opening the field. When I start typing a number, fade out + and −.
 2. Missing something? Add a field beside the edit. Explain errors where I can fix them.
 3. Need more room for an approval? Open a dialog, pull-up panel or sidebar. Keep the work in view.
 4. I rarely need a whole page.
@@ -239,7 +239,7 @@ Point at the artwork, then at “Send to print.” Watch the two actions appear 
 >
 > **[Before](https://pqx.design/#before-edit)** We turned the number into a field. Did we expect you to type something too?
 >
-> **[After](https://pqx.design/#after-edit)** Press + to add one. Click the number to type instead. The controls fade out as you type.
+> **[After](https://pqx.design/#after-edit)** Press + to add one. Select the number to type. Then + and − fade out.
 
 [Try it](https://pqx.design/#try-quantity-2)
 

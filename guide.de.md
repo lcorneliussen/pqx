@@ -20,7 +20,7 @@ Acht Kunstdrucke zu je 50 €. Mein Entwurf kommt auf 400 €.
 
 Was kann ich ändern? Eine Affordanz ist die Möglichkeit, hier und jetzt etwas zu tun.
 
-Ich kann die Menge ändern oder den Druck starten. Ich zeige auf eine beliebige Stelle in der Zeile. Über der 8 erscheint ein +, darunter ein −.
+Ich kann die Menge ändern oder den Druck starten. Ich zeige auf die Zeile oder gehe mit Tab zur 8. Am Handy tippe ich auf die Zeile oder zoome hinein. Über der 8 erscheint ein +, darunter ein −.
 
 ### Handlung
 
@@ -32,7 +32,7 @@ Ich drücke dreimal auf +. Aus der 8 wird eine 11 und die Summe steigt auf 550 �
 
 Wann lege ich mich fest?
 
-Bei der Menge reicht es, wenn ich aufhöre, + zu drücken. Nach einer kurzen Pause schickt die App einen einzigen Auftrag für elf Drucke ab, `ChangeQuantity`. Den Druck starte ich mit einem eigenen Klick.
+Bei der Menge reicht es, wenn ich aufhöre, + zu drücken. Nach einer kurzen Pause schickt die App einen einzigen Auftrag für elf Drucke ab, `ChangeQuantity`. Erst mit „Freigabe anfragen“ bitte ich Mira um ihre Zustimmung.
 
 ### Ereignis
 
@@ -146,16 +146,16 @@ Kneif die Augen zusammen. Was fällt zuerst auf? Was gehört zusammen?
 
 ### Erst lesen, dann ausprobieren
 
-- Zeige mir beim Lesen, was ich an Ort und Stelle ändern kann. Dafür reichen oft Mauszeiger, Tastaturfokus, Antippen oder Zoomen.
-- Zeig mir die Bedienelemente, sobald ich auf die Zeile zeige. Ich will nicht raten, wo sie auftauchen.
+- Wenn ich neugierig werde, zeig mir an Ort und Stelle, was ich tun kann. Lass mich in Ruhe schauen, ohne dass sich dabei etwas ändert.
+- Blende die Bedienelemente ein, sobald ich auf die Zeile zeige oder mit Tab zur Zahl gehe. Am Handy reicht Antippen oder Hineinzoomen.
 - Blende die Bedienelemente aus. Würdest du den Inhalt immer noch so anordnen?
 - Lass mich die Wirkung sehen und den Versuch rückgängig machen.
 
 > **Wo ist das +?**
 >
-> **[Vorher](https://pqx.design/de.html#before-reach)** Zeig auf das Bild. Nichts passiert. Du musst der 8 ganz nahe kommen, bis das + auftaucht.
+> **[Vorher](https://pqx.design/de.html#before-reach)** Zeig auf das Bild oder tipp es an. Nichts passiert. Erst wenn du die 8 triffst, erscheint das +.
 >
-> **[Nachher](https://pqx.design/de.html#after-reach)** Zeig irgendwo auf die Zeile. Das + und das − erscheinen auch dann, wenn du ganz links anfängst.
+> **[Nachher](https://pqx.design/de.html#after-reach)** Zeig irgendwo auf die Zeile oder tipp sie an. Das + und das − erscheinen. Die 8 bleibt an ihrem Platz.
 
 [Ausprobieren](https://pqx.design/de.html#try-quantity-1)
 
@@ -169,7 +169,7 @@ Ich will gerade auf „Bestellungen“ klicken, da springt der Link weg. Jetzt m
 
 > **Schau auf die Bestellung**
 >
-> **[Vorher](https://pqx.design/de.html#before-quiet)** Geh vom Bild zum Knopf. Oben springt dir jedes Mal eine dunkle Fläche ins Auge.
+> **[Vorher](https://pqx.design/de.html#before-quiet)** Schau auf die Summe. Oben springt dir jedes Mal eine dunkle Fläche ins Auge.
 >
 > **[Nachher](https://pqx.design/de.html#after-quiet)** Blende die passende Aktion sanft ein. Lass die 8 und die Knöpfe an ihrem Platz.
 
@@ -185,9 +185,9 @@ Ich will gerade auf „Bestellungen“ klicken, da springt der Link weg. Jetzt m
 >
 > **[Vorher](https://pqx.design/de.html#before-actions)** Da steht „Entwurf“. Was ich daran ändern kann, muss ich erraten.
 >
-> **[Nachher](https://pqx.design/de.html#after-actions)** Zeig auf die Drucke, um die Menge zu ändern. Zeig auf „Drucken“, um die zweite Möglichkeit zu sehen.
+> **[Nachher](https://pqx.design/de.html#after-actions)** In der Zeile entdecke ich, wie ich die Menge ändern kann. Bei der Summe sehe ich, dass ich den Druck starten kann.
 
-Zeig auf das Bild, dann auf „Drucken“. Unter „Möglichkeiten“ erscheinen nacheinander beide Aktionen. [Ausprobieren](https://pqx.design/de.html#try-quantity-1)
+Zeig erst auf das Bild, dann auf die Summe. Am Handy tippst du beides nacheinander an. Mit Tab kommst du von der Menge zu „Drucken“. [Ausprobieren](https://pqx.design/de.html#try-quantity-1)
 
 ### Zeig, was gerade gilt
 
@@ -216,7 +216,7 @@ Zeig auf das Bild, dann auf „Drucken“. Unter „Möglichkeiten“ erscheinen
 >
 > **[Vorher](https://pqx.design/de.html#before-theme)** Ich muss ein Menü öffnen und einen Modus auswählen.
 >
-> **[Nachher](https://pqx.design/de.html#after-theme)** Ein Knopf zeigt die aktuelle Wahl. Jeder Klick schaltet weiter. Merk dir die Wahl in diesem Browser.
+> **[Nachher](https://pqx.design/de.html#after-theme)** Ein Knopf zeigt die aktuelle Wahl. Jeder Druck schaltet weiter. Merk dir die Wahl in diesem Browser.
 
 ## Etwas ändern
 
@@ -224,7 +224,7 @@ Zeig auf das Bild, dann auf „Drucken“. Unter „Möglichkeiten“ erscheinen
 
 **Wie viel Platz brauche ich?**
 
-1. Ändere Text direkt. Bei Zahlen hilft oft ein Feld mit Einheit. Lass mich + oder − drücken, ohne das Feld zu öffnen. Klicke ich zum Tippen auf die Zahl, blende + und − aus.
+1. Ändere Text direkt. Bei Zahlen hilft oft ein Feld mit Einheit. Lass mich + oder − drücken, ohne das Feld zu öffnen. Wenn ich die Zahl eintippe, blende + und − aus.
 2. Fehlt eine Angabe? Zeig das zusätzliche Feld direkt daneben. Erkläre Fehler dort, wo ich sie korrigieren kann.
 3. Braucht eine Freigabe mehr Platz? Öffne einen Dialog oder eine Seitenleiste. Lass meine Arbeit sichtbar.
 4. Eine eigene Seite brauche ich selten.
@@ -239,7 +239,7 @@ Zeig auf das Bild, dann auf „Drucken“. Unter „Möglichkeiten“ erscheinen
 >
 > **[Vorher](https://pqx.design/de.html#before-edit)** Wir haben aus der Zahl ein Eingabefeld gemacht. Solltest du jetzt noch etwas tippen?
 >
-> **[Nachher](https://pqx.design/de.html#after-edit)** Drück auf + für einen weiteren Druck. Klick auf die Zahl, um zu tippen. Dann verschwinden + und −.
+> **[Nachher](https://pqx.design/de.html#after-edit)** Drück auf + für einen Druck mehr. Erst wenn du die Zahl direkt bearbeitest, verschwinden + und −.
 
 [Ausprobieren](https://pqx.design/de.html#try-quantity-2)
 

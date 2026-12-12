@@ -195,7 +195,11 @@ h1,h2,h3{hyphens:auto}
  #saved circle:nth-child(3){transform:translate(2px,-5.5px)}
  #saved path{transition:stroke-dashoffset .32s ease-in-out .1s}
 }
-@media(pointer:coarse){#qty{text-decoration:underline dotted var(--edge) 1px;text-underline-offset:5px}}
+@media(pointer:coarse){
+ #qty{text-decoration:underline dotted var(--edge) 1px;text-underline-offset:5px}
+ .quantity button::after{content:"";position:absolute;inset:-8px -4px 0}
+ .quantity #minus::after{inset:0 -4px -8px}
+}
 #total{font-size:26px;font-weight:550;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
 #rule{font-size:14px;max-width:70%;color:var(--muted)}
 #rule.warn{color:var(--hot);font-weight:600}
@@ -247,6 +251,15 @@ h1,h2,h3{hyphens:auto}
 }
 #cursor{position:absolute;z-index:2;pointer-events:none;width:29px;left:0;top:0;transition:transform .75s cubic-bezier(.33,0,.2,1);filter:drop-shadow(1px 3px 3px #0003)}
 #cursor path{transform-origin:top left}
+#cursor[data-gesture=tap]{
+  width:52px;translate:-50% -50%;transition:none;overflow:visible;
+  stroke:var(--green);stroke-width:2;fill:none;filter:drop-shadow(0 0 1px var(--card))
+}
+#cursor circle{transform-origin:center}
+#cursor circle:first-child{fill:var(--card);fill-opacity:.46;animation:contact .5s ease-out both}
+#cursor circle+circle{animation:ripple .64s ease-out both}
+@keyframes contact{0%{transform:scale(1.2)}32%{transform:scale(.88)}60%{opacity:1}to{opacity:0}}
+@keyframes ripple{from{transform:scale(.54);opacity:.85}to{transform:scale(1.21);opacity:0}}
 figcaption{grid-area:caption;display:flex;flex-direction:column;align-items:start;gap:20px;padding:clamp(15px,2.4vw,32px) 0}
 #play{flex:none;padding:0;height:44px;display:flex;align-items:center;gap:8px;background:none;border:none;font-size:14px;color:var(--green)}
 #play:hover{text-decoration:underline;text-underline-offset:4px}
@@ -466,7 +479,18 @@ figcaption{grid-area:caption;display:flex;flex-direction:column;align-items:star
 }
 .ex-button,.ex-choice{font-weight:550;padding:.62em .9em;line-height:1.25;color:var(--green);background:var(--soft);text-align:center;border-radius:8px}
 .ex-button{flex:none;max-width:57%}
-.ex-button .ex-pointer{top:46%;height:26px}
+.ex-total{position:relative}
+.ex-total .ex-pointer{top:48%;left:98%;height:26px}
+.ex-pointer g{display:none}
+@media(pointer:coarse){
+  .ex-pointer path{display:none}
+  .ex-pointer g{display:block;stroke:var(--green);stroke-width:2;fill:none}
+  .ex-pointer circle:first-child{fill:var(--card);fill-opacity:.23}
+  .ex-pointer circle+circle{opacity:.55}
+  .ex-pointer{translate:-50% -50%;height:38px;filter:drop-shadow(0 0 1px var(--card))}
+  .ex-total .ex-pointer{height:36px;left:calc(100% + 17px)}
+  .ex-plus .ex-pointer g{stroke:currentColor}
+}
 .ex-check,.ex-delta{color:var(--green);font-size:1.12em}
 [data-example=align] .before-scene .ex-quantity{margin-right:clamp(32px,9cqi,50px)}
 [data-example=align] .ex-order{position:relative}
@@ -504,6 +528,10 @@ figcaption{grid-area:caption;display:flex;flex-direction:column;align-items:star
 .after-scene .ex-choices span+span:before{content:'→';padding-right:4px}
 .after-scene .ex-mode{background:#192725;color:#f3f5ec}
 .after-scene .ex-mode .ex-pointer{left:76%;top:67%}
+@media(pointer:coarse){
+  .before-scene .ex-choices .ex-pointer{left:85%}
+  .after-scene .ex-mode .ex-pointer{left:97%;top:91%}
+}
 @container proof (max-width:365px){
   .ex-name{font-size:18px}
   .ex-quantity{gap:4px}
@@ -1001,7 +1029,7 @@ paint();system.addEventListener('change',paint)
   <rect width="53" height="66" fill="#fed392"/><circle cx="32" cy="21" r="13" fill="#e5542e"/>
   <path d="M0 37Q19 22 53 32V66H0Z" fill="#eb8850"/><path d="M0 42Q28 44 53 32V66H0Z" fill="#659891"/>
   <path d="M0 42Q40 50 53 63V66H0Z" fill="#163f40"/><path d="M28 42h14m-19 4h16m-7 4h13" stroke="#ffedc5"/>
-</svg><svg class="ex-pointer" viewBox="0 0 36 44"><path d="M2 2L5 34 13 25 21 41 29 37 21 22 34 21Z" fill="#192523" stroke="white" stroke-width="3" stroke-linejoin="round"/></svg></div>
+</svg><svg class="ex-pointer" viewBox="0 0 36 44"><path d="M2 2L5 34 13 25 21 41 29 37 21 22 34 21Z" fill="#192523" stroke="white" stroke-width="3" stroke-linejoin="round"/><g><circle cx="18" cy="22" r="11"/><circle cx="18" cy="22" r="17"/></g></svg></div>
       <div class="ex-name">Art prints<span>€50 each</span></div>
       <div class="ex-quantity">
         <b>8</b>
@@ -1009,7 +1037,7 @@ paint();system.addEventListener('change',paint)
     </div>
     <div class="ex-bottom"><span>Total</span><b class="ex-total">€400</b></div>
   </div></div>
-      <p class="proof-note" id="before-reach"><b>Before</b> Point at the artwork. Nothing happens. You have to get right up to the 8 to find the +.</p>
+      <p class="proof-note" id="before-reach"><b>Before</b> Point at the artwork or tap it. Nothing happens. You have to aim right at the 8 to find the +.</p>
       <div class="proof-scene after-scene" aria-hidden="true"><div class="ex-order">
     <div class="ex-top"><span>Print order · 018</span><b>Draft</b></div>
     <div class="ex-product">
@@ -1017,7 +1045,7 @@ paint();system.addEventListener('change',paint)
   <rect width="53" height="66" fill="#fed392"/><circle cx="32" cy="21" r="13" fill="#e5542e"/>
   <path d="M0 37Q19 22 53 32V66H0Z" fill="#eb8850"/><path d="M0 42Q28 44 53 32V66H0Z" fill="#659891"/>
   <path d="M0 42Q40 50 53 63V66H0Z" fill="#163f40"/><path d="M28 42h14m-19 4h16m-7 4h13" stroke="#ffedc5"/>
-</svg><svg class="ex-pointer" viewBox="0 0 36 44"><path d="M2 2L5 34 13 25 21 41 29 37 21 22 34 21Z" fill="#192523" stroke="white" stroke-width="3" stroke-linejoin="round"/></svg></div>
+</svg><svg class="ex-pointer" viewBox="0 0 36 44"><path d="M2 2L5 34 13 25 21 41 29 37 21 22 34 21Z" fill="#192523" stroke="white" stroke-width="3" stroke-linejoin="round"/><g><circle cx="18" cy="22" r="11"/><circle cx="18" cy="22" r="17"/></g></svg></div>
       <div class="ex-name">Art prints<span>€50 each</span></div>
       <div class="ex-quantity"><span class="ex-plus">+</span>
         <b>8</b><span class="ex-minus">−</span>
@@ -1025,15 +1053,15 @@ paint();system.addEventListener('change',paint)
     </div>
     <div class="ex-bottom"><span>Total</span><b class="ex-total">€400</b></div>
   </div></div>
-      <p class="proof-note" id="after-reach"><b>After</b> Point anywhere in the row. The + and − appear, even if you start at the other end.</p>
+      <p class="proof-note" id="after-reach"><b>After</b> Point anywhere in the row or tap it. The + and − appear without moving the 8.</p>
       <div class="proof-bar" aria-hidden="true" hidden>
         <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10l-5 5 5 5m6-10 5 5-5 5"/></svg>
       </div>
       <input type="range" class="wipe" min="0" max="100" value="0" aria-label="Compare before and after" hidden>
     </div>
   </div><ul>
-<li>Show me what I can change right where I’m reading. Hover, focus, tap or zoom can reveal a handle.</li>
-<li>Let me point anywhere in the row to find its controls. I shouldn’t have to guess where they’ll appear.</li>
+<li>When I get curious, show me what I can do right where I’m reading. Let me look around without changing anything.</li>
+<li>Reveal the controls when I hover anywhere in the row or Tab to the number. On a phone, let me tap the row or zoom in.</li>
 <li>Hide the controls. Would you still put the content there?</li>
 <li>Let me see the effect and back out.</li>
 </ul>
@@ -1067,9 +1095,9 @@ paint();system.addEventListener('change',paint)
         <b>8</b>
       </div>
     </div>
-    <div class="ex-bottom"><b class="ex-total">€400</b><span class="ex-button">Send to print<svg class="ex-pointer" viewBox="0 0 36 44"><path d="M2 2L5 34 13 25 21 41 29 37 21 22 34 21Z" fill="#192523" stroke="white" stroke-width="3" stroke-linejoin="round"/></svg></span></div>
+    <div class="ex-bottom"><b class="ex-total">€400<svg class="ex-pointer" viewBox="0 0 36 44"><path d="M2 2L5 34 13 25 21 41 29 37 21 22 34 21Z" fill="#192523" stroke="white" stroke-width="3" stroke-linejoin="round"/><g><circle cx="18" cy="22" r="11"/><circle cx="18" cy="22" r="17"/></g></svg></b><span class="ex-button">Send to print</span></div>
   </div></div>
-      <p class="proof-note" id="before-quiet"><b>Before</b> Move from the prints to the button. The dark flash at the top keeps drawing your eye away.</p>
+      <p class="proof-note" id="before-quiet"><b>Before</b> Look at the total. The dark flash at the top keeps drawing your eye away.</p>
       <div class="proof-scene after-scene" aria-hidden="true"><div class="ex-order">
     <div class="ex-top"><div class="ex-choice">Change quantity</div>
          <div class="ex-choice">Send to print</div></div>
@@ -1084,7 +1112,7 @@ paint();system.addEventListener('change',paint)
         <b>8</b>
       </div>
     </div>
-    <div class="ex-bottom"><b class="ex-total">€400</b><span class="ex-button">Send to print<svg class="ex-pointer" viewBox="0 0 36 44"><path d="M2 2L5 34 13 25 21 41 29 37 21 22 34 21Z" fill="#192523" stroke="white" stroke-width="3" stroke-linejoin="round"/></svg></span></div>
+    <div class="ex-bottom"><b class="ex-total">€400<svg class="ex-pointer" viewBox="0 0 36 44"><path d="M2 2L5 34 13 25 21 41 29 37 21 22 34 21Z" fill="#192523" stroke="white" stroke-width="3" stroke-linejoin="round"/><g><circle cx="18" cy="22" r="11"/><circle cx="18" cy="22" r="17"/></g></svg></b><span class="ex-button">Send to print</span></div>
   </div></div>
       <p class="proof-note" id="after-quiet"><b>After</b> Let the matching action fade in. Keep the 8 and the buttons in place.</p>
       <div class="proof-bar" aria-hidden="true" hidden>
@@ -1121,7 +1149,7 @@ paint();system.addEventListener('change',paint)
   <rect width="53" height="66" fill="#fed392"/><circle cx="32" cy="21" r="13" fill="#e5542e"/>
   <path d="M0 37Q19 22 53 32V66H0Z" fill="#eb8850"/><path d="M0 42Q28 44 53 32V66H0Z" fill="#659891"/>
   <path d="M0 42Q40 50 53 63V66H0Z" fill="#163f40"/><path d="M28 42h14m-19 4h16m-7 4h13" stroke="#ffedc5"/>
-</svg><svg class="ex-pointer" viewBox="0 0 36 44"><path d="M2 2L5 34 13 25 21 41 29 37 21 22 34 21Z" fill="#192523" stroke="white" stroke-width="3" stroke-linejoin="round"/></svg></div>
+</svg><svg class="ex-pointer" viewBox="0 0 36 44"><path d="M2 2L5 34 13 25 21 41 29 37 21 22 34 21Z" fill="#192523" stroke="white" stroke-width="3" stroke-linejoin="round"/><g><circle cx="18" cy="22" r="11"/><circle cx="18" cy="22" r="17"/></g></svg></div>
       <div class="ex-name">Art prints<span>€50 each</span></div>
       <div class="ex-quantity">
         <b>8</b>
@@ -1138,7 +1166,7 @@ paint();system.addEventListener('change',paint)
   <rect width="53" height="66" fill="#fed392"/><circle cx="32" cy="21" r="13" fill="#e5542e"/>
   <path d="M0 37Q19 22 53 32V66H0Z" fill="#eb8850"/><path d="M0 42Q28 44 53 32V66H0Z" fill="#659891"/>
   <path d="M0 42Q40 50 53 63V66H0Z" fill="#163f40"/><path d="M28 42h14m-19 4h16m-7 4h13" stroke="#ffedc5"/>
-</svg><svg class="ex-pointer" viewBox="0 0 36 44"><path d="M2 2L5 34 13 25 21 41 29 37 21 22 34 21Z" fill="#192523" stroke="white" stroke-width="3" stroke-linejoin="round"/></svg></div>
+</svg><svg class="ex-pointer" viewBox="0 0 36 44"><path d="M2 2L5 34 13 25 21 41 29 37 21 22 34 21Z" fill="#192523" stroke="white" stroke-width="3" stroke-linejoin="round"/><g><circle cx="18" cy="22" r="11"/><circle cx="18" cy="22" r="17"/></g></svg></div>
       <div class="ex-name">Art prints<span>€50 each</span></div>
       <div class="ex-quantity"><span class="ex-plus">+</span>
         <b>8</b><span class="ex-minus">−</span>
@@ -1146,7 +1174,7 @@ paint();system.addEventListener('change',paint)
     </div>
     <div class="ex-bottom"><b class="ex-total">€400</b><span class="ex-button">Send to print</span></div>
   </div></div>
-      <p class="proof-note" id="after-actions"><b>After</b> Point at the prints to find the quantity controls. Point at the print button to see the other action.</p>
+      <p class="proof-note" id="after-actions"><b>After</b> The row reveals the quantity controls. The total shows me I can send the order to print.</p>
       <div class="proof-bar" aria-hidden="true" hidden>
         <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10l-5 5 5 5m6-10 5 5-5 5"/></svg>
       </div>
@@ -1157,7 +1185,7 @@ paint();system.addEventListener('change',paint)
 <li>Check permissions again when the action runs.</li>
 <li>Let me preview a change. After a lost connection, let me check whether the command went through before retrying.</li>
 </ul>
-<p>Point at the artwork, then at “Send to print.” Watch the two actions appear under “Affordances.” <a class="try" href="#try-quantity-1">Try it ↑</a></p>
+<p>Point at the artwork, then at the total. On a phone, tap each one. With a keyboard, Tab from the quantity to “Send to print”. <a class="try" href="#try-quantity-1">Try it ↑</a></p>
 
         <div class="principle-links">
           <a class="permalink" href="#show-me-what-i-can-do-next">Link to this section</a><a class="next-principle" href="#before-toggle">Next principle ↓</a>
@@ -1220,14 +1248,14 @@ paint();system.addEventListener('change',paint)
     <div class="proof">
       <div class="proof-scene before-scene" aria-hidden="true"><div class="ex-appearance">
     <div class="ex-mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg>Auto<span>⌄</span></div>
-    <div class="ex-choices"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg>Auto</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>Light</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 15A10 10 0 0 1 9 3a10 10 0 1 0 12 12Z"/></svg>Dark</span><svg class="ex-pointer" viewBox="0 0 36 44"><path d="M2 2L5 34 13 25 21 41 29 37 21 22 34 21Z" fill="#192523" stroke="white" stroke-width="3" stroke-linejoin="round"/></svg></div>
+    <div class="ex-choices"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg>Auto</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>Light</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 15A10 10 0 0 1 9 3a10 10 0 1 0 12 12Z"/></svg>Dark</span><svg class="ex-pointer" viewBox="0 0 36 44"><path d="M2 2L5 34 13 25 21 41 29 37 21 22 34 21Z" fill="#192523" stroke="white" stroke-width="3" stroke-linejoin="round"/><g><circle cx="18" cy="22" r="11"/><circle cx="18" cy="22" r="17"/></g></svg></div>
   </div></div>
       <p class="proof-note" id="before-theme"><b>Before</b> I have to open a menu and pick a mode.</p>
       <div class="proof-scene after-scene" aria-hidden="true"><div class="ex-appearance">
-    <div class="ex-mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 15A10 10 0 0 1 9 3a10 10 0 1 0 12 12Z"/></svg>Dark<svg class="ex-pointer" viewBox="0 0 36 44"><path d="M2 2L5 34 13 25 21 41 29 37 21 22 34 21Z" fill="#192523" stroke="white" stroke-width="3" stroke-linejoin="round"/></svg></div>
+    <div class="ex-mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 15A10 10 0 0 1 9 3a10 10 0 1 0 12 12Z"/></svg>Dark<svg class="ex-pointer" viewBox="0 0 36 44"><path d="M2 2L5 34 13 25 21 41 29 37 21 22 34 21Z" fill="#192523" stroke="white" stroke-width="3" stroke-linejoin="round"/><g><circle cx="18" cy="22" r="11"/><circle cx="18" cy="22" r="17"/></g></svg></div>
     <div class="ex-choices"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg>Auto</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>Light</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 15A10 10 0 0 1 9 3a10 10 0 1 0 12 12Z"/></svg>Dark</span></div>
   </div></div>
-      <p class="proof-note" id="after-theme"><b>After</b> One button shows the current choice. Each click takes me to the next one. Remember it in this browser.</p>
+      <p class="proof-note" id="after-theme"><b>After</b> One button shows the current choice. Each press takes me to the next one. Remember it in this browser.</p>
       <div class="proof-bar" aria-hidden="true" hidden>
         <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10l-5 5 5 5m6-10 5 5-5 5"/></svg>
       </div>
@@ -1265,7 +1293,7 @@ paint();system.addEventListener('change',paint)
   <path d="M0 42Q40 50 53 63V66H0Z" fill="#163f40"/><path d="M28 42h14m-19 4h16m-7 4h13" stroke="#ffedc5"/>
 </svg></div>
       <div class="ex-name">Art prints<span>€50 each</span></div>
-      <div class="ex-quantity"><span class="ex-plus">+<svg class="ex-pointer" viewBox="0 0 36 44"><path d="M2 2L5 34 13 25 21 41 29 37 21 22 34 21Z" fill="#192523" stroke="white" stroke-width="3" stroke-linejoin="round"/></svg></span>
+      <div class="ex-quantity"><span class="ex-plus">+<svg class="ex-pointer" viewBox="0 0 36 44"><path d="M2 2L5 34 13 25 21 41 29 37 21 22 34 21Z" fill="#192523" stroke="white" stroke-width="3" stroke-linejoin="round"/><g><circle cx="18" cy="22" r="11"/><circle cx="18" cy="22" r="17"/></g></svg></span>
         <b>9</b><span class="ex-minus">−</span>
       </div>
     </div>
@@ -1281,13 +1309,13 @@ paint();system.addEventListener('change',paint)
   <path d="M0 42Q40 50 53 63V66H0Z" fill="#163f40"/><path d="M28 42h14m-19 4h16m-7 4h13" stroke="#ffedc5"/>
 </svg></div>
       <div class="ex-name">Art prints<span>€50 each</span></div>
-      <div class="ex-quantity"><span class="ex-plus">+<svg class="ex-pointer" viewBox="0 0 36 44"><path d="M2 2L5 34 13 25 21 41 29 37 21 22 34 21Z" fill="#192523" stroke="white" stroke-width="3" stroke-linejoin="round"/></svg></span>
+      <div class="ex-quantity"><span class="ex-plus">+<svg class="ex-pointer" viewBox="0 0 36 44"><path d="M2 2L5 34 13 25 21 41 29 37 21 22 34 21Z" fill="#192523" stroke="white" stroke-width="3" stroke-linejoin="round"/><g><circle cx="18" cy="22" r="11"/><circle cx="18" cy="22" r="17"/></g></svg></span>
         <b>9</b><span class="ex-minus">−</span>
       </div>
     </div>
     <div class="ex-bottom"><span>Total</span><b class="ex-total">€450</b></div>
   </div></div>
-      <p class="proof-note" id="after-edit"><b>After</b> Press + to add one. Click the number to type instead. The controls fade out as you type.</p>
+      <p class="proof-note" id="after-edit"><b>After</b> Press + to add one. Select the number to type. Then + and − fade out.</p>
       <div class="proof-bar" aria-hidden="true" hidden>
         <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10l-5 5 5 5m6-10 5 5-5 5"/></svg>
       </div>
@@ -1295,7 +1323,7 @@ paint();system.addEventListener('change',paint)
     </div>
   </div><p><strong>How much room do I need?</strong></p>
 <ol>
-<li>Edit text in place. For a number, a field with a unit often helps. Let me press + or − without opening the field. If I click the number to type, fade out + and −.</li>
+<li>Edit text in place. For a number, a field with a unit often helps. Let me press + or − without opening the field. When I start typing a number, fade out + and −.</li>
 <li>Missing something? Add a field beside the edit. Explain errors where I can fix them.</li>
 <li>Need more room for an approval? Open a dialog, pull-up panel or sidebar. Keep the work in view.</li>
 <li>I rarely need a whole page.</li>
@@ -1871,7 +1899,7 @@ paint();system.addEventListener('change',paint)
 <article id="affordances">
         <details><summary><h3>Affordances</h3></summary>
         <div class="advice"><p>What can I change? An affordance is the availability of an action.</p>
-<p>I can change the quantity or send the order to print. I point anywhere in the row. A + appears above the 8 and a − below it.</p>
+<p>I can change the quantity or send the order to print. I point at the row or press Tab to reach the 8. On my phone I tap the row or zoom in. A + appears above the 8 and a − below it.</p>
 
         <div class="principle-links">
           <a class="permalink" href="#affordances">Link to this section</a>
@@ -1889,7 +1917,7 @@ paint();system.addEventListener('change',paint)
 <article id="command">
         <details><summary><h3>Command</h3></summary>
         <div class="advice"><p>When do I commit?</p>
-<p>For the quantity, I just stop pressing +. After a short pause, the app sends one <code>ChangeQuantity</code> command for eleven prints. Printing takes a separate click.</p>
+<p>For the quantity, I just stop pressing +. After a short pause, the app sends one <code>ChangeQuantity</code> command for eleven prints. I choose “Request approval” when I’m ready to ask Mira.</p>
 
         <div class="principle-links">
           <a class="permalink" href="#command">Link to this section</a>
@@ -2119,6 +2147,6 @@ q('#language').onclick=e=>{
  e.currentTarget.href=link
 };
 </script>
-<script src="./order.js?v=daf62b876ba1"></script>
+<script src="./order.js?v=f1a57d029928"></script>
 
 </html>
