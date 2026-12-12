@@ -95,7 +95,13 @@ Does the title belong to the app or the recipe?
 
 Squint. What do you see first? What looks like it belongs together?
 
-> Look at the 8 above €400. The quantity and the total share a right edge. <!-- try quantity 1 -->
+<!-- example align -->
+
+> **Where does the 8 go?**
+>
+> **Before** We left room for the + to the right of the 8. When the + disappeared, the 8 looked stranded.
+>
+> **After** Line up the 8 with €400. Put + above the number and − below it. <!-- try quantity 1 -->
 
 ### Read first. Invite experimentation.
 
@@ -104,7 +110,13 @@ Squint. What do you see first? What looks like it belongs together?
 - Hide the controls. Would you still put the content there?
 - Let me see the effect and back out.
 
-> Point at the artwork or the price. How close do you have to get to the 8 before you can change it? <!-- try quantity 1 -->
+<!-- example reach -->
+
+> **Find the +**
+>
+> **Before** Point at the artwork. Nothing happens. You have to get right up to the 8 to find the +.
+>
+> **After** Point anywhere in the row. The + and − appear, even if you start at the other end. <!-- try quantity 1 -->
 
 ### The principle of least movement
 
@@ -114,7 +126,13 @@ I’m about to click “Orders” and it moves. Now I have to find it again.
 - Reveal controls without pushing the content aside. Hide them again. Does everything still line up?
 - When a change needs movement, let me follow it. Keep the rest still.
 
-> Point anywhere in the row. The + and − appear above and below the 8. The 8 stays put. <!-- try quantity 1 -->
+<!-- example quiet -->
+
+> **Watch the order**
+>
+> **Before** Move from the prints to the button. The dark flash at the top keeps drawing your eye away.
+>
+> **After** Let the matching action fade in. Keep the 8 and the buttons in place. <!-- try quantity 1 -->
 
 ### Show me what I can do next
 
@@ -158,7 +176,13 @@ I’m about to click “Orders” and it moves. Now I have to find it again.
 - Enter or an inline Save button often does the job.
 - Does one number change twelve entries? Say “Apply to all 12 entries.” That still fits inline.
 
-> Does + change my draft or place an order? Make that clear before I press it. Here the quantity saves after a short pause. Printing takes an explicit click. <!-- try quantity 2 -->
+<!-- example edit -->
+
+> **I just pressed +**
+>
+> **Before** We turned the number into a field. Did we expect you to type something too?
+>
+> **After** Press + to add one. Click the number to type instead. The controls fade out as you type. <!-- try quantity 2 -->
 
 ### Show when the change takes effect
 
@@ -166,7 +190,13 @@ I’m about to click “Orders” and it moves. Now I have to find it again.
 - If you reject my change, keep my input and show me what I can fix.
 - If you don’t know whether it went through, say so.
 
-> Press + three times quickly. Watch the quantity change three times. How many commands reach the server? <!-- try quantity 2 -->
+<!-- example commit -->
+
+> **Did that save?**
+>
+> **Before** “Demo only” told you nothing about the +. Do you have to press “Send to print” to keep the change?
+>
+> **After** Say what saves automatically. Press + three times. The app saves the quantity once. Printing takes a separate click. <!-- try quantity 2 -->
 
 ### Fake it until you make it (but be true to what you promise)
 
@@ -174,7 +204,13 @@ I’m about to click “Orders” and it moves. Now I have to find it again.
 - While you save, show me you’re working. If the save fails, put the old quantity and price back. Tell me what happened and let me try again.
 - When may you say “In print queue”? Once the queue accepts the job.
 
-> Try a failed save. Press + and watch what happens to the quantity and price. <!-- try failure 2 -->
+<!-- example saving -->
+
+> **Does 9 include the +1?**
+>
+> **Before** We put “+1” beside 9. How many prints will you get? The total still says €450.
+>
+> **After** Show 10 and €500 right away. The dots turn into a check when the server confirms the change. <!-- try failure 2 -->
 
 ### Show how far a change reaches
 
@@ -184,7 +220,13 @@ Am I changing this appointment or the whole series?
 - What must still be true when the command arrives? With event sourcing, [dynamic consistency boundaries](https://dcb.events/) let you check those facts across several entities.
 - Someone corrects the title while I change the location. Can both edits go through? What if we both change the location?
 
-> Eleven prints need approval. Changing the quantity changes the price and the available actions. Only “Request approval” sends a request to Mira. <!-- try quantity 6 -->
+<!-- example scope -->
+
+> **Who got my order?**
+>
+> **Before** “Submitted ✓” could mean the printer has the job. At €550, Mira needs to approve it first.
+>
+> **After** Call the action “Request approval”. Show who has the request and let me withdraw it. <!-- try quantity 6 -->
 
 ## Follow the result
 
@@ -203,7 +245,13 @@ Am I changing this appointment or the whole series?
 - When Mira approves it, “Awaiting approval” becomes “Approved.” Where I could withdraw the request, I can now send it to print.
 - Keep my place, my input and my keyboard focus. Make the result clear even if I turn off motion.
 
-> Choose “Approve as Mira.” Watch the status and the action change together. <!-- try approval 6 -->
+<!-- example history -->
+
+> **Did I print or cancel?**
+>
+> **Before** We put “Cancel print job” on the line that says you sent ten prints to the queue.
+>
+> **After** Keep the print job on its own line. Start a new line for cancellation. Move it up when the server confirms. <!-- try approval 6 -->
 
 ### Make actions reversible
 
@@ -213,7 +261,13 @@ Am I changing this appointment or the whole series?
 - Let me undo my edit without overwriting someone else’s later work.
 - Warn me about effects I can’t undo. I can revoke a link. I can’t take back a copy.
 
-> Undo the quantity change. The order shows eight again. The server keeps both events. <!-- try undo 2 -->
+<!-- example undo -->
+
+> **Back to eight**
+>
+> **Before** “Try another quantity” made you remember the old number and enter it again.
+>
+> **After** Undo puts the eight back. The server records the change and its reversal. <!-- try undo 2 -->
 
 ### Protect each contribution
 

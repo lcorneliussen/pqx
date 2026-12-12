@@ -95,7 +95,13 @@ Wozu gehört die Überschrift? Zur App oder zum Rezept?
 
 Kneif die Augen zusammen. Was fällt zuerst auf? Was gehört zusammen?
 
-> Schau auf die 8 über den 400 €. Menge und Summe schließen rechts bündig ab. <!-- try quantity 1 -->
+<!-- example align -->
+
+> **Wohin mit der 8?**
+>
+> **Vorher** Wir ließen rechts neben der 8 Platz für das +. Ohne das + stand die 8 verloren da.
+>
+> **Nachher** Richte die 8 rechts an den 400 € aus. Setz das + darüber und das − darunter. <!-- try quantity 1 -->
 
 ### Erst lesen, dann ausprobieren
 
@@ -104,7 +110,13 @@ Kneif die Augen zusammen. Was fällt zuerst auf? Was gehört zusammen?
 - Blende die Bedienelemente aus. Würdest du den Inhalt immer noch so anordnen?
 - Lass mich die Wirkung sehen und den Versuch rückgängig machen.
 
-> Zeig auf das Bild oder den Preis. Wie nahe musst du der 8 kommen, bis du die Menge ändern kannst? <!-- try quantity 1 -->
+<!-- example reach -->
+
+> **Wo ist das +?**
+>
+> **Vorher** Zeig auf das Bild. Nichts passiert. Du musst der 8 ganz nahe kommen, bis das + auftaucht.
+>
+> **Nachher** Zeig irgendwo auf die Zeile. Das + und das − erscheinen auch dann, wenn du ganz links anfängst. <!-- try quantity 1 -->
 
 ### So wenig Bewegung wie möglich
 
@@ -114,7 +126,13 @@ Ich will gerade auf „Bestellungen“ klicken, da springt der Link weg. Jetzt m
 - Blende Bedienelemente ein, ohne den Inhalt zu verschieben. Blende sie wieder aus. Steht noch alles in einer Linie?
 - Muss sich etwas bewegen, lass mich der Bewegung folgen. Halte den Rest ruhig.
 
-> Zeig irgendwo auf die Zeile. Über der 8 erscheint ein +, darunter ein −. Die 8 bleibt stehen. <!-- try quantity 1 -->
+<!-- example quiet -->
+
+> **Schau auf die Bestellung**
+>
+> **Vorher** Geh vom Bild zum Knopf. Oben springt dir jedes Mal eine dunkle Fläche ins Auge.
+>
+> **Nachher** Blende die passende Aktion sanft ein. Lass die 8 und die Knöpfe an ihrem Platz. <!-- try quantity 1 -->
 
 ### Zeig mir, was ich als Nächstes tun kann
 
@@ -158,7 +176,13 @@ Ich will gerade auf „Bestellungen“ klicken, da springt der Link weg. Jetzt m
 - Enter oder „Speichern“ reicht oft.
 - Ändere ich mit einer Zahl zwölf Einträge? Schreib „Auf alle 12 Einträge anwenden“. Dafür brauche ich keinen Dialog.
 
-> Ändere ich mit + meinen Entwurf oder bestelle ich schon? Das will ich vor dem ersten Klick wissen. Hier speichert die App die Menge nach einer kurzen Pause. Den Druck starte ich ausdrücklich. <!-- try quantity 2 -->
+<!-- example edit -->
+
+> **Ich habe nur + gedrückt**
+>
+> **Vorher** Wir haben aus der Zahl ein Eingabefeld gemacht. Solltest du jetzt noch etwas tippen?
+>
+> **Nachher** Drück auf + für einen weiteren Druck. Klick auf die Zahl, um zu tippen. Dann verschwinden + und −. <!-- try quantity 2 -->
 
 ### Sag, wann die Änderung gilt
 
@@ -166,7 +190,13 @@ Ich will gerade auf „Bestellungen“ klicken, da springt der Link weg. Jetzt m
 - Wenn du die Änderung ablehnst, behalte meine Eingabe und zeig mir, was ich korrigieren kann.
 - Weißt du noch nicht, ob die Änderung durchging? Zeig das.
 
-> Drück dreimal schnell auf +. Die Menge ändert sich dreimal. Wie viele Aufträge kommen beim Server an? <!-- try quantity 2 -->
+<!-- example commit -->
+
+> **Schon gespeichert?**
+>
+> **Vorher** „Nur eine Demo“ verriet nichts über das +. Muss ich auf „Drucken“ klicken, damit die Menge bleibt?
+>
+> **Nachher** Sag, was die App automatisch speichert. Drück dreimal auf +. Die App speichert die Menge einmal. Drucken geht extra. <!-- try quantity 2 -->
 
 ### Fake it until you make it (aber halte, was du versprichst)
 
@@ -174,7 +204,13 @@ Ich will gerade auf „Bestellungen“ klicken, da springt der Link weg. Jetzt m
 - Zeig mir, solange du speicherst, dass du noch dran bist. Klappt es nicht, stell die alte Menge und den alten Preis wieder her. Sag mir, was passiert ist, und lass mich es noch einmal versuchen.
 - Wann darf da „Druck vorgemerkt“ stehen? Sobald der Druckauftrag in der Warteschlange steht.
 
-> Diesmal schlägt das Speichern fehl. Drück auf + und beobachte, was mit Menge und Preis passiert. <!-- try failure 2 -->
+<!-- example saving -->
+
+> **Steckt das +1 in der 9?**
+>
+> **Vorher** Wir schrieben „+1“ neben die 9. Wie viele Drucke bekommst du? Unten stehen immer noch 450 €.
+>
+> **Nachher** Zeig sofort 10 und 500 €. Sobald der Server die Änderung bestätigt, wird aus den Punkten ein Häkchen. <!-- try failure 2 -->
 
 ### Zeig, wie weit eine Änderung reicht
 
@@ -184,7 +220,13 @@ Ich will gerade auf „Bestellungen“ klicken, da springt der Link weg. Jetzt m
 - Welche Fakten müssen noch stimmen, wenn der Auftrag ankommt? Bei Event Sourcing helfen [dynamische Konsistenzgrenzen](https://dcb.events/), genau diese Fakten zu prüfen, auch über mehrere Objekte hinweg.
 - Jemand korrigiert den Titel, während ich den Ort ändere. Geht beides durch? Was passiert, wenn wir beide den Ort ändern?
 
-> Elf Drucke brauchen eine Freigabe. Mit der Menge ändern sich Preis und Möglichkeiten. Erst „Freigabe anfragen“ schickt die Anfrage an Mira. <!-- try quantity 6 -->
+<!-- example scope -->
+
+> **Wer hat den Auftrag?**
+>
+> **Vorher** „Abgeschickt ✓“ klingt, als würde der Drucker loslegen. Bei 550 € muss erst Mira zustimmen.
+>
+> **Nachher** Nenn die Aktion „Freigabe anfragen“. Zeig, wer die Anfrage hat, und lass mich sie zurückziehen. <!-- try quantity 6 -->
 
 ## Das Ergebnis verstehen
 
@@ -203,7 +245,13 @@ Ich will gerade auf „Bestellungen“ klicken, da springt der Link weg. Jetzt m
 - Wenn Mira die Bestellung freigibt, wechselt der Status zu „Freigegeben“. An derselben Stelle, an der ich die Anfrage zurückziehen konnte, kann ich jetzt drucken.
 - Behalte meine Leseposition, meine Eingaben und den Tastaturfokus. Auch ohne Animation muss ich erkennen, was jetzt gilt.
 
-> Wähle „Als Mira freigeben“. Beobachte, wie sich Status und Handlungsmöglichkeit gemeinsam ändern. <!-- try approval 6 -->
+<!-- example history -->
+
+> **Drucken oder abbrechen?**
+>
+> **Vorher** Wir setzten „Druck abbrechen“ in die Zeile, in der du gerade zehn Drucke in Auftrag gegeben hast.
+>
+> **Nachher** Lass den Druckauftrag stehen. Der Abbruch bekommt eine eigene Zeile. Sie rückt nach der Bestätigung nach oben. <!-- try approval 6 -->
 
 ### Mach Änderungen rückgängig
 
@@ -213,7 +261,13 @@ Ich will gerade auf „Bestellungen“ klicken, da springt der Link weg. Jetzt m
 - Lass mich meine Änderung zurücknehmen, ohne spätere Beiträge anderer zu überschreiben.
 - Zeig mir vorher, was sich nicht zurückholen lässt. Einen Link kann ich sperren, eine Kopie bleibt.
 
-> Mach die Änderung der Menge rückgängig. In der Bestellung stehen wieder acht Drucke. Der Server behält beide Ereignisse. <!-- try undo 2 -->
+<!-- example undo -->
+
+> **Zurück auf acht**
+>
+> **Vorher** Bei „Andere Menge wählen“ musstest du die alte Zahl noch wissen und erneut eingeben.
+>
+> **Nachher** „Rückgängig“ stellt die acht Drucke wieder her. Der Server hält beide Änderungen fest. <!-- try undo 2 -->
 
 ### Schütze jeden Beitrag
 

@@ -1,4 +1,5 @@
 import {useEffect, useState, useRef, useLayoutEffect} from 'react'
+import {useWalk, WalkLinks, Lesson} from './Walk.jsx'
 import {createRoot} from 'react-dom/client'
 import {NumberInput, NumberInputGroup, NumberInputControl, NumberInputIncrement, NumberInputDecrement} from '@ui-sdk/react/number-input'
 
@@ -117,10 +118,13 @@ function Choice({action,control,lit,link,choose}){
    {...link(control)} onClick={()=>choose(control)}>{text}</button>
 }
 
-function Cycle({order,step,choices,lit,link,onSeek,choose,send,found}){
+function Cycle({order,step,choices,lit,link,onSeek,choose,send,found,mistake}){
  const {leaving,last,active}=history(order)
  const complete=order.step===5
- const showActive=!complete||!!lit||found.some(Boolean)
+ const mixed=mistake==='history'&&last?.event==='PrintJobQueued'
+ // Reproduce the old caption without altering the recorded event.
+ const previous=mixed?{...last,action:{...last.action,affordance:'CancelPrint'}}:last
+ const showActive=!mixed&&(!complete||!!lit||found.some(Boolean))
  const picking=showActive&&!active.action
  const names=describe(complete?last:active).full
  const index=order.events.length-(order.step===4?1:0)
@@ -155,7 +159,7 @@ function Cycle({order,step,choices,lit,link,onSeek,choose,send,found}){
    </ol>
    <div id="history">
      {leaving&&<Line kind="leaving" key={index-2} line={leaving}/>}
-     {last&&<Line kind="last" key={index-1} line={last}/>}
+     {last&&<Line kind="last" key={index-1} line={previous}/>}
      {showActive&&<Line kind="active" key={index} line={active}/>}
    </div>
  </div>
@@ -172,7 +176,7 @@ function SaveMark({saved}){
  </span>
 }
 
-function Quantity({order,lit,update,confirm,cancel}){
+function Quantity({order,lit,update,confirm,cancel,mistake,pointer}){
  const {count,proposed,step}=order
  const [typing,setTyping]=useState(false)
  const [stepping,setStepping]=useState(false)
@@ -182,6 +186,7 @@ function Quantity({order,lit,update,confirm,cancel}){
  const target=proposed===undefined?count:proposed
  const value=editing?target:displayedCount(order)
  const saving=!editing&&value!==count
+ const badge=mistake==='saving'&&saving
  const saved=!editing&&step===5&&current(order)?.type==='QuantityChanged'
 
  function change(n,details){
@@ -211,8 +216,8 @@ function Quantity({order,lit,update,confirm,cancel}){
    }
  }
  return <NumberInput id="quantity" data-editing={editing} className={'quantity'+(lit?' reveal':'')+(stepping?' stepping':'')}
-   min={0} max={100} value={value} readOnly={pending} onValueChange={change}>
-   <NumberInputGroup className="quantity-group"
+   min={0} max={100} value={badge?count:value} readOnly={pending} onValueChange={change}>
+   <NumberInputGroup className="quantity-group" {...pointer}
       onPointerDownCapture={e=>setStepping(e.target.tagName==='BUTTON')}
       onKeyDownCapture={keys} onBlurCapture={()=>{
         setStepping(false)
@@ -225,12 +230,16 @@ function Quantity({order,lit,update,confirm,cancel}){
        }} aria-invalid={!valid(target)} aria-busy={saving}
        aria-label={t('Quantity','Menge')} aria-describedby="rule"/>
      <NumberInputDecrement id="minus" disabled={target!==null&&target<=1} aria-label={t('One fewer print','Ein Druck weniger')}>−</NumberInputDecrement>
-     {(saving||saved)&&<SaveMark saved={saved}/>}
+     {badge?<span className="save-mark old-delta">{value>count?'+':''}{value-count}</span>:
+        (saving||saved)&&<SaveMark saved={saved}/>}
    </NumberInputGroup>
  </NumberInput>
 }
 
 function Order(){
+ const lesson=useWalk()
+ const mistake=lesson?.before?lesson.id:null
+ const suspended=useRef(null)
  const [manual,setManual]=useState(()=>draft(valid(saved)?saved:8))
  const [frames,setFrames]=useState(example)
  const [index,setIndex]=useState(initialPosition)
@@ -243,9 +252,10 @@ function Order(){
  const stage=useRef(null)
  const cursor=useRef(null)
  const frame=frames[index]
+ const illustrating=lesson&&frames===lesson.plan.frames&&!!frame
  const order=frame?.order??manual
  const {step,count,events,proposed,choice}=order
- const shown=displayedCount(order)
+ const shown=mistake==='saving'?count:displayedCount(order)
  const status=statusOf(order)
  const last=current(order)
  const isDraft=status==='draft'
@@ -259,7 +269,40 @@ function Order(){
  const lit=hover??(step===1||step===2?choice:null)
  const active=hover&&step===0?1:step
  const pauseForHover=!!hover&&!pending&&step!==5
- const aim=running&&!pauseForHover?frame.aim:''
+ const aim=(running||illustrating&&!motion.matches)&&!pauseForHover?frame?.aim:''
+ const ambiguous=mistake==='scope'
+
+ function illustrateLesson(play=false){
+   const {frames,still}=lesson.plan
+   const animate=play||!motion.matches
+   setFrames(frames)
+   setIndex(animate?0:still)
+   setRunning(animate&&frames.length>1)
+   setExploring(null)
+   setFound([])
+   setFailNext(false)
+   setNotice(false)
+ }
+
+ // Exploring the comparisons must leave the reader’s own order intact.
+ useLayoutEffect(()=>{
+   if(lesson){
+     suspended.current??={manual,frames,index,running,found,failNext,notice}
+     illustrateLesson()
+   }else if(suspended.current){
+     const old=suspended.current
+     suspended.current=null
+     if(location.hash.startsWith('#try-'))return
+     setManual(old.manual)
+     setFrames(old.frames)
+     setIndex(old.index)
+     setRunning(old.running&&!motion.matches)
+     setFound(old.found)
+     setFailNext(old.failNext)
+     setNotice(old.notice)
+     setExploring(null)
+   }
+ },[lesson])
 
  // Remember the actual action. Finding “Send to print” does not reveal
  // “Request approval” when a larger order replaces that choice.
@@ -272,12 +315,29 @@ function Order(){
  },[hover,choice,step,offered,frames])
 
  // A branch and its control share one highlight. Looking never submits anything.
+ function explore(key){
+   if(illustrating&&step<=1&&['align','reach','quiet'].includes(lesson.id))takeOver(read(order))
+   setExploring(key)
+ }
+ function tapRow(e){
+   if(e.nativeEvent.pointerType!=='touch'||e.target.closest('.quantity')||!isDraft||mistake==='reach')return
+   if(step<=1)takeOver(read(order))
+   setExploring('quantity')
+ }
+ useEffect(()=>{
+   if(exploring!=='quantity')return
+   function outside(e){
+     if(e.pointerType==='touch'&&!e.target.closest('#product'))setExploring(null)
+   }
+   document.addEventListener('pointerdown',outside)
+   return ()=>document.removeEventListener('pointerdown',outside)
+ },[exploring])
  function link(key){
    const leave=()=>setExploring(old=>old===key?null:old)
    return {
-     onPointerEnter:e=>{if(e.pointerType==='mouse')setExploring(key)},
+     onPointerEnter:e=>{if(e.pointerType==='mouse')explore(key)},
      onPointerLeave:leave,
-     onFocus:e=>{if(e.target.matches(':focus-visible'))setExploring(key)},
+     onFocus:e=>{if(e.target.matches(':focus-visible'))explore(key)},
      onBlur:e=>{if(!e.currentTarget.matches(':hover'))leave()}
    }
  }
@@ -317,7 +377,7 @@ function Order(){
    if(to===1)setFound(previous=>discover(previous,available,available))
    setRunning(false)
    setNotice(false)
-   if(frame){
+   if(frame&&!illustrating){
      setIndex(seek(frames,index,to))
      return
    }
@@ -353,7 +413,7 @@ function Order(){
      setIndex(seek(sequence,0,phase))
      setRunning(false)
      setNotice(false)
-     document.getElementById('example').scrollIntoView({block:'start'})
+     document.getElementById('walk').scrollIntoView({block:'start'})
      if(document.activeElement.matches('a.try:focus-visible')){
        document.querySelectorAll('.phase-button')[phase].focus({preventScroll:true})
      }
@@ -386,6 +446,11 @@ function Order(){
    if(!running||pauseForHover)return
    const timer=setTimeout(()=>{
      if(rejecting)return reject()
+     if(illustrating){
+       setIndex(index+1)
+       if(index===frames.length-2)setRunning(false)
+       return
+     }
      if(index===frames.length-2){
        const end=frames.at(-1).order
        takeOver(end)
@@ -400,7 +465,7 @@ function Order(){
      document.removeEventListener('visibilitychange',stop)
      motion.removeEventListener('change',stop)
    }
- },[running,index,frames,pauseForHover,rejecting])
+ },[running,index,frames,pauseForHover,rejecting,illustrating])
 
  // Each new edit replaces the timer. Only the final quantity crosses the boundary.
  useEffect(()=>{
@@ -426,6 +491,7 @@ function Order(){
  useLayoutEffect(()=>{
    if(!aim)return
    const target=stage.current.querySelector('#order #'+aim)
+   if(!target)return
    const point=cursor.current
    const position=()=>{
      const rect=target.getBoundingClientRect()
@@ -492,42 +558,47 @@ function Order(){
    status==='approved'?t('Mira approved this order.','Mira hat die Bestellung freigegeben.'):
    t('Printing hasn’t started.','Der Druck hat noch nicht begonnen.')
  const block=pending||changing
- return <figure>
-   <Cycle order={order} found={found} step={active} choices={choices} lit={lit} link={link} onSeek={jump} choose={choose} send={send}/>
+ const autoSave=isDraft&&(lit==='quantity'||changing||lesson?.id==='commit')
+ const hint=mistake==='commit'?t('Demo only','Nur eine Demo'):
+   autoSave?t('Quantity saves automatically.','Die App speichert die Menge automatisch.'):''
+ return <figure data-lesson={lesson?.id} data-mistake={mistake} data-step={step+1}>
+   <Cycle order={order} found={found} step={active} choices={choices} lit={lit} link={link} onSeek={jump} choose={choose} send={send} mistake={mistake}/>
    <div id="stage" ref={stage}>
      <div id="order" data-lit={lit}>
-       <div className="row"><small>{t('Print order','Druckauftrag')} · 018</small><span className="tag status" key={status} role="status">{statuses[status]}</span></div>
-       <div id="product" {...link('quantity')}>
+       <div className="row"><small>{t('Print order','Druckauftrag')} · 018</small><span className="tag status" key={status} role="status">{ambiguous&&status==='waiting'?t('Submitted ✓','Abgeschickt ✓'):statuses[status]}</span></div>
+       <div id="product" onClick={tapRow} {...(mistake==='reach'?{}:link('quantity'))}>
          <Prints/>
          <div><strong>{t('Art prints','Kunstdrucke')}</strong><span>{t('€50 each','50 € pro Stück')}</span></div>
-         {isDraft?<Quantity order={order} lit={lit==='quantity'||lit==='all'} update={update} confirm={confirm} cancel={cancel}/>:<span className="fixed-count">{count}</span>}
+         {isDraft?<Quantity order={order} mistake={mistake} pointer={mistake==='reach'?link('quantity'):undefined} lit={lit==='quantity'||lit==='all'} update={update} confirm={confirm} cancel={cancel}/>:<span className="fixed-count">{count}</span>}
        </div>
        <div id="sum" className="row">
-         <span id="rule" key={status} className={invalid||order.failed?'warn':''} role={order.failed?'alert':undefined}>{rule}</span>
+         <span id="rule" key={status} className={invalid||order.failed?'warn':''} role={order.failed?'alert':undefined}>{ambiguous?t('Above €500.','Über 500 €.'):rule}</span>
          <output id="total" htmlFor="qty">{money(shown)}</output>
        </div>
        <div className="row controls">
          {order.failed?<button id="retry" onClick={()=>takeOver(commit(edit(order,order.failed)))}>{t('Try again','Erneut versuchen')}</button>:
            status==='waiting'?<button className="mira" id="approve" {...link('approve')} aria-disabled={pending} onClick={()=>act('approve')}>{labels.approve}</button>:
+           canRestore(order)&&!invalid&&mistake==='undo'?<button id="undo" onClick={()=>stage.current.querySelector('#qty')?.select()}>{t('Try another quantity','Andere Menge wählen')}</button>:
            canRestore(order)&&!invalid?<button id="undo" {...link('undo')} aria-disabled={pending} onClick={()=>act('undo')}>{t('↶ Undo','↶ Rückgängig')}</button>:
            invalid?<button id="reset" onClick={cancel}>{t('Cancel edit','Abbrechen')}</button>:
-           <span id="hint" role="status">{notice?<span className="notice">{t('Change undone','Rückgängig gemacht')}</span>:''}</span>}
+           <span id="hint" role="status">{notice?<span className="notice">{t('Change undone','Rückgängig gemacht')}</span>:hint}</span>}
          <button id="send" {...link('send')} aria-disabled={block} onClick={()=>act('send')}>
-           <span key={send}>{labels[send]}</span>
+           <span key={send}>{ambiguous&&isDraft?t('Submit','Abschicken'):labels[send]}</span>
          </button>
        </div>
      </div>
      <Journal order={order}/>
-     {returnTo&&<a className="return-link" href={'#'+returnTo.id}>↓ {returnTo.querySelector('h3').textContent}</a>}
+     {returnTo&&!lesson&&<a className="return-link" href={'#'+returnTo.id}>↓ {returnTo.querySelector('h3').textContent}</a>}
      {aim&&<svg ref={cursor} id="cursor" viewBox="0 0 36 44" aria-hidden="true"><path d="M2 2L5 34 13 25 21 41 29 37 21 22 34 21Z" fill="#192523" stroke="white" strokeWidth="3" strokeLinejoin="round"/></svg>}
    </div>
-   <figcaption>
+   {lesson?<Lesson lesson={lesson} replay={()=>illustrateLesson(true)}/>:<figcaption>
      <div><span className="tag" id="phase">{active+1} / 6 · {stages[active]}</span><span id="caption" role="status">{caption}</span></div>
      <button id="play" disabled={!frame&&block} title={playLabel} aria-label={playLabel} onClick={play}>
        <svg viewBox="0 0 24 24" aria-hidden="true"><path d={running?'M5 4H10V20H5ZM14 4H19V20H14Z':'M6 3L21 12L6 21Z'}/></svg>
        <span>{playLabel}</span>
      </button>
-   </figcaption>
+   <WalkLinks/>
+   </figcaption>}
  </figure>
 }
 

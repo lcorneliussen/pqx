@@ -46,13 +46,18 @@ function guide(source, german) {
       const key = ids.has(base) ? base+"-2" : base
       if(ids.has(key))throw Error('Duplicate guide link: '+key)
       ids.add(key)
-      const copy=marked.parse(lines.join('\n')).replace(/<!-- try (\w+) ([1-6]) -->/g,
+      const copy=marked.parse(lines.join('\n'))
+        .replace(/<!-- example (\w+) -->\s*<blockquote>/g,
+          (_,key)=>`<blockquote data-example="${key}">`)
+        .replace(/<!-- try (\w+) ([1-6]) -->/g,
         (_,scene,step)=>`<a class="try" href="#try-${scene}-${step}">${t('Try it','Ausprobieren')} ↑</a>`)
+      const example=copy.match(/<blockquote data-example="(\w+)">/)?.[1]
+      const compare=example?`<a class="revisit" href="#before-${example}">${t('See before and after','Vorher und nachher ansehen')} ↑</a>`:''
       if(group==='notes')return `<article id="${key}"><h3><a href="#${key}">${name}</a></h3>${copy}</article>`
       return `<article id="${key}">
         <details><summary><h3>${name}</h3></summary>
         <div class="advice">${copy}
-        <a class="permalink" href="#${key}">${t('Link to this section','Link zu diesem Abschnitt')}</a></div>
+        ${compare}<a class="permalink" href="#${key}">${t('Link to this section','Link zu diesem Abschnitt')}</a></div>
         </details></article>`
     }).join('\n')
     const alias=formerGroup[id]?` id="${formerGroup[id]}"`:''
