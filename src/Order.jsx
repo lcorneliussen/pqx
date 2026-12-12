@@ -19,6 +19,19 @@ const saved = Number(params.get('qty'))
 const example = timeline()
 const initialPosition = motion.matches || location.hash || params.has('at') || valid(saved) ? null : 0
 
+// Pass the demo to the translated page in this tab only. Consume it once,
+// so opening a fresh page or reloading never replays an earlier order.
+const transferKey='pqx.change-language'
+function takeOrder(){
+ try{
+   const raw=sessionStorage.getItem(transferKey)
+   if(!raw)return
+   sessionStorage.removeItem(transferKey)
+   const {url,expires,state}=JSON.parse(raw)
+   if(url===location.href&&Date.now()<expires&&valid(state?.manual?.count))return state
+ }catch{}
+}
+
 function Prints(){
  return (
 <svg id="prints" viewBox="0 0 80 96" aria-hidden="true">
@@ -179,7 +192,7 @@ function Quantity({order,lit,update,confirm,cancel}){
  const [stepping,setStepping]=useState(false)
  const pending=step===3||step===4
  useLayoutEffect(()=>{if(proposed===undefined)setTyping(false)},[proposed])
- const editing=typing&&!pending
+ const editing=(order.typing===true||typing)&&!pending
  const target=proposed===undefined?count:proposed
  const value=editing?target:displayedCount(order)
  const saving=!editing&&value!==count
@@ -232,15 +245,16 @@ function Quantity({order,lit,update,confirm,cancel}){
 }
 
 function Order(){
- const [manual,setManual]=useState(()=>draft(valid(saved)?saved:8))
- const [frames,setFrames]=useState(example)
- const [index,setIndex]=useState(initialPosition)
- const [running,setRunning]=useState(initialPosition!==null)
+ const [restored]=useState(takeOrder)
+ const [manual,setManual]=useState(()=>restored?.manual??draft(valid(saved)?saved:8))
+ const [frames,setFrames]=useState(restored?.frames??example)
+ const [index,setIndex]=useState(restored?restored.index:initialPosition)
+ const [running,setRunning]=useState(restored?restored.running&&!motion.matches:initialPosition!==null)
  const [exploring,setExploring]=useState(null)
- const [found,setFound]=useState([])
- const [failNext,setFailNext]=useState(false)
- const [notice,setNotice]=useState(false)
- const [returnTo,setReturnTo]=useState(null)
+ const [found,setFound]=useState(restored?.found??[])
+ const [failNext,setFailNext]=useState(restored?.failNext??false)
+ const [notice,setNotice]=useState(restored?.notice??false)
+ const [returnTo,setReturnTo]=useState(()=>document.querySelectorAll('article')[restored?.article]??null)
  const stage=useRef(null)
  const cursor=useRef(null)
  const frame=frames[index]
@@ -261,6 +275,21 @@ function Order(){
  const active=hover&&step===0?1:step
  const pauseForHover=!!hover&&!pending&&step!==5
  const aim=running&&!pauseForHover?frame.aim:''
+
+ useLayoutEffect(()=>{
+   const language=document.getElementById('language')
+   function transfer(e){
+     if(e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0)return
+     const state={manual,frames,index,running,found,failNext,notice}
+     if(state.index===null||state.frames===example)delete state.frames
+     if(returnTo)state.article=[...document.querySelectorAll('article')].indexOf(returnTo)
+     try{
+       sessionStorage.setItem(transferKey,JSON.stringify({url:language.href,expires:Date.now()+30000,state}))
+     }catch{}
+   }
+   language.addEventListener('click',transfer)
+   return ()=>language.removeEventListener('click',transfer)
+ },[manual,frames,index,running,found,failNext,notice,returnTo])
 
  // Remember the actual action. Finding “Send to print” does not reveal
  // “Request approval” when a larger order replaces that choice.
@@ -384,7 +413,8 @@ function Order(){
    }
    document.addEventListener('click',follow)
    window.addEventListener('hashchange',showExample)
-   showExample()
+   if(!restored)showExample()
+   else if(location.hash.startsWith('#try-'))document.getElementById('example')?.scrollIntoView({block:'start'})
    return ()=>{
      document.removeEventListener('click',follow)
      window.removeEventListener('hashchange',showExample)
