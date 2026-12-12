@@ -529,7 +529,7 @@ function Order(){
    results[status]
  ]
  const caption=failNext&&step===1?t('Try +. The next save will fail.','Drück auf +. Der nächste Speicherversuch schlägt fehl.'):
-   !frame&&choice==='quantity'&&changing&&!invalid?options.quantity:captions[active]
+   !frame&&step===2&&choice==='quantity'&&changing&&!invalid?options.quantity:captions[active]
  const playLabel=running?'Pause':frame&&index<frames.length-1?t('Continue','Weiter'):step===0&&!events.length?t('Play demo','Demo starten'):t('Replay demo','Demo wiederholen')
  const rule=order.failed?t('Couldn’t save '+prints(order.failed)+'. Restored '+count+'.',prints(order.failed)+' konnte ich nicht speichern. Es bleibt bei '+count+'.'):
    invalid?t('Enter a whole number from 1 to 99.','Gib eine ganze Zahl von 1 bis 99 ein.'):

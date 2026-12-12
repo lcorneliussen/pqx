@@ -3,17 +3,46 @@ import {openOrder,advanceToResult} from './order.mjs'
 
 const ball=page=>page.locator('#server-ball')
 
+async function expectConnection(page,leg){
+  const route=page.locator('#server-route')
+  await expect(route).toHaveAttribute('data-leg',leg)
+  await expect(route.locator('.client')).toHaveText('App')
+  await expect(route.locator('.server')).toHaveText('Server')
+  const path=route.locator('.current')
+  await expect(path).toHaveCSS('stroke-dasharray',/px, /)
+  expect(await path.evaluate(n=>n.getTotalLength())).toBeGreaterThan(30)
+  const reply=leg==='representation'||leg==='rejected'
+  const goesLeft=await route.locator('.direction path').evaluate(p=>p.getPointAtLength(0).x>p.getPointAtLength(20).x)
+  expect(goesLeft).toBe(reply)
+  const card=await page.locator('#order').boundingBox()
+  const label=await route.locator('#endpoints').boundingBox()
+  expect(label.y+label.height/2).toBeCloseTo(card.y,0)
+  expect(label.x).toBeGreaterThan(card.x)
+  expect(label.x+label.width).toBeLessThan(card.x+card.width)
+}
+
 // The test clock advances the simulated server. Scrub the actual browser
 // animation separately so that we can check the path without timing sleeps.
 async function at(page, leg, fraction){
   await expect(ball(page)).toHaveAttribute('data-leg',leg)
-  return ball(page).evaluate((node,progress)=>{
+  const point=await ball(page).evaluate((node,progress)=>{
     const [animation]=node.getAnimations()
     animation.pause()
     animation.currentTime=animation.effect.getTiming().duration*progress
     const box=node.getBoundingClientRect()
-    return {x:box.x+box.width/2,y:box.y+box.height/2}
+    const x=box.x+box.width/2,y=box.y+box.height/2
+    // Compare the visible dash to the actual curve, including its bends.
+    const path=document.querySelector('.connection .current')
+    const length=path.getTotalLength(),matrix=path.getScreenCTM()
+    let distance=Infinity
+    for(let i=0;i<length+1;i++){
+      const p=path.getPointAtLength(i).matrixTransform(matrix)
+      distance=Math.min(distance,Math.hypot(p.x-x,p.y-y))
+    }
+    return {x,y,distance}
   },fraction)
+  expect(point.distance).toBeLessThan(1)
+  return {x:point.x,y:point.y}
 }
 
 async function expectLanding(page,position,step){
@@ -34,7 +63,10 @@ test.describe('server communication',()=>{
       const start=await order.boundingBox()
       await expect(ball(page)).toHaveCount(0)
       await page.locator('#send').click()
+      await expectConnection(page,'command')
       const origin=await at(page,'command',0)
+      const endpoints=await page.locator('#endpoints').boundingBox()
+      expect(origin.x).toBeLessThan(endpoints.x-8)
       expect(origin.y).toBeCloseTo(start.y+1,0)
       expect(origin.x).toBeGreaterThan(start.x)
       expect(origin.x).toBeLessThan(start.x+start.width)
@@ -45,10 +77,12 @@ test.describe('server communication',()=>{
       await expectLanding(page,command,4)
       await expect(page.locator('#journal')).toContainText('SendToPrint')
       await page.clock.runFor(710)
+      await expectConnection(page,'event')
       await expectLanding(page,await at(page,'event',0),4)
       await expectLanding(page,await at(page,'event',1),5)
       await expect(page.locator('#journal')).toContainText('PrintJobQueued')
       await page.clock.runFor(510)
+      await expectConnection(page,'representation')
       await expectLanding(page,await at(page,'representation',0),5)
       await expectLanding(page,await at(page,'representation',.36),6)
       const falling=await at(page,'representation',.74)
@@ -56,7 +90,7 @@ test.describe('server communication',()=>{
       expect(falling.y).toBeLessThan(start.y)
       const landed=await at(page,'representation',.85)
       expect(landed.y).toBeCloseTo(start.y+1,0)
-      expect(landed.x).toBeGreaterThan(start.x)
+      expect(landed.x).toBeGreaterThan(endpoints.x+endpoints.width+8)
       expect(landed.x).toBeLessThan(start.x+start.width)
       if(width<760){
         expect(rising.x).toBeLessThan(start.x)
@@ -66,7 +100,7 @@ test.describe('server communication',()=>{
       await expect(ball(page)).toHaveCSS('opacity','0')
       expect(await order.boundingBox()).toEqual(start)
       await page.clock.runFor(2110)
-      await expect(ball(page)).toHaveCount(0)
+      await expect(page.locator('#server-route')).toHaveCount(0)
     })
   }
 
@@ -77,6 +111,7 @@ test.describe('server communication',()=>{
     await page.clock.runFor(760)
     const launch=await at(page,'command',0)
     await page.clock.runFor(710)
+    await expectConnection(page,'rejected')
     await expectLanding(page,await at(page,'rejected',0),4)
     expect(await at(page,'rejected',.85)).toEqual(launch)
     await expect(page.locator('#journal')).toContainText('0 events')
@@ -119,8 +154,22 @@ test('reduced motion keeps the written command and event without the ball',async
   await openOrder(page)
   await page.locator('#send').click()
   await expect(ball(page)).toBeHidden()
+  await expectConnection(page,'command')
   await expect(page.locator('#journal')).toContainText('SendToPrint')
   await advanceToResult(page)
   await expect(ball(page)).toBeHidden()
+  await expectConnection(page,'representation')
   await expect(page.locator('#journal')).toContainText('PrintJobQueued')
+})
+
+test('manual quantity changes explain what the server does at each step',async({page})=>{
+  await openOrder(page)
+  await page.locator('#product').hover()
+  await page.locator('#plus').click()
+  await page.clock.runFor(760)
+  await expect(page.locator('#caption')).toContainText('asks the server to change the quantity from 9 to 10')
+  await page.clock.runFor(710)
+  await expect(page.locator('#caption')).toContainText('server records the change from 9 to 10')
+  await page.clock.runFor(510)
+  await expect(page.locator('#caption')).toContainText('10 prints for €500')
 })
