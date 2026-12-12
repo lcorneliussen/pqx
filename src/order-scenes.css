@@ -27,7 +27,18 @@
 }
 .ex-button,.ex-choice{font-weight:550;padding:.62em .9em;line-height:1.25;color:var(--green);background:var(--soft);text-align:center;border-radius:8px}
 .ex-button{flex:none;max-width:57%}
-.ex-button .ex-pointer{top:46%;height:26px}
+.ex-total{position:relative}
+.ex-total .ex-pointer{top:48%;left:98%;height:26px}
+.ex-pointer g{display:none}
+@media(pointer:coarse){
+  .ex-pointer path{display:none}
+  .ex-pointer g{display:block;stroke:var(--green);stroke-width:2;fill:none}
+  .ex-pointer circle:first-child{fill:var(--card);fill-opacity:.23}
+  .ex-pointer circle+circle{opacity:.55}
+  .ex-pointer{translate:-50% -50%;height:38px;filter:drop-shadow(0 0 1px var(--card))}
+  .ex-total .ex-pointer{height:36px;left:calc(100% + 17px)}
+  .ex-plus .ex-pointer g{stroke:currentColor}
+}
 .ex-check,.ex-delta{color:var(--green);font-size:1.12em}
 [data-example=align] .before-scene .ex-quantity{margin-right:clamp(32px,9cqi,50px)}
 [data-example=align] .ex-order{position:relative}
@@ -65,6 +76,10 @@
 .after-scene .ex-choices span+span:before{content:'→';padding-right:4px}
 .after-scene .ex-mode{background:#192725;color:#f3f5ec}
 .after-scene .ex-mode .ex-pointer{left:76%;top:67%}
+@media(pointer:coarse){
+  .before-scene .ex-choices .ex-pointer{left:85%}
+  .after-scene .ex-mode .ex-pointer{left:97%;top:91%}
+}
 @container proof (max-width:365px){
   .ex-name{font-size:18px}
   .ex-quantity{gap:4px}

@@ -46,11 +46,11 @@ cycle:
         en: |-
           What can I change? An affordance is the availability of an action.
 
-          I can change the quantity or send the order to print. I point anywhere in the row. A + appears above the 8 and a − below it.
+          I can change the quantity or send the order to print. I point at the row or press Tab to reach the 8. On my phone I tap the row or zoom in. A + appears above the 8 and a − below it.
         de: |-
           Was kann ich ändern? Eine Affordanz ist die Möglichkeit, hier und jetzt etwas zu tun.
 
-          Ich kann die Menge ändern oder den Druck starten. Ich zeige auf eine beliebige Stelle in der Zeile. Über der 8 erscheint ein +, darunter ein −.
+          Ich kann die Menge ändern oder den Druck starten. Ich zeige auf die Zeile oder gehe mit Tab zur 8. Am Handy tippe ich auf die Zeile oder zoome hinein. Über der 8 erscheint ein +, darunter ein −.
     - anchor:
         en: action
         de: handlung
@@ -76,11 +76,11 @@ cycle:
         en: |-
           When do I commit?
 
-          For the quantity, I just stop pressing +. After a short pause, the app sends one `ChangeQuantity` command for eleven prints. Printing takes a separate click.
+          For the quantity, I just stop pressing +. After a short pause, the app sends one `ChangeQuantity` command for eleven prints. I choose “Request approval” when I’m ready to ask Mira.
         de: |-
           Wann lege ich mich fest?
 
-          Bei der Menge reicht es, wenn ich aufhöre, + zu drücken. Nach einer kurzen Pause schickt die App einen einzigen Auftrag für elf Drucke ab, `ChangeQuantity`. Den Druck starte ich mit einem eigenen Klick.
+          Bei der Menge reicht es, wenn ich aufhöre, + zu drücken. Nach einer kurzen Pause schickt die App einen einzigen Auftrag für elf Drucke ab, `ChangeQuantity`. Erst mit „Freigabe anfragen“ bitte ich Mira um ihre Zustimmung.
     - anchor:
         en: event
         de: ereignis
@@ -305,13 +305,13 @@ groups:
           de: Erst lesen, dann ausprobieren
         text:
           en: |-
-            - Show me what I can change right where I’m reading. Hover, focus, tap or zoom can reveal a handle.
-            - Let me point anywhere in the row to find its controls. I shouldn’t have to guess where they’ll appear.
+            - When I get curious, show me what I can do right where I’m reading. Let me look around without changing anything.
+            - Reveal the controls when I hover anywhere in the row or Tab to the number. On a phone, let me tap the row or zoom in.
             - Hide the controls. Would you still put the content there?
             - Let me see the effect and back out.
           de: |-
-            - Zeige mir beim Lesen, was ich an Ort und Stelle ändern kann. Dafür reichen oft Mauszeiger, Tastaturfokus, Antippen oder Zoomen.
-            - Zeig mir die Bedienelemente, sobald ich auf die Zeile zeige. Ich will nicht raten, wo sie auftauchen.
+            - Wenn ich neugierig werde, zeig mir an Ort und Stelle, was ich tun kann. Lass mich in Ruhe schauen, ohne dass sich dabei etwas ändert.
+            - Blende die Bedienelemente ein, sobald ich auf die Zeile zeige oder mit Tab zur Zahl gehe. Am Handy reicht Antippen oder Hineinzoomen.
             - Blende die Bedienelemente aus. Würdest du den Inhalt immer noch so anordnen?
             - Lass mich die Wirkung sehen und den Versuch rückgängig machen.
         comparison:
@@ -320,11 +320,11 @@ groups:
             en: Find the +
             de: Wo ist das +?
           before:
-            en: Point at the artwork. Nothing happens. You have to get right up to the 8 to find the +.
-            de: Zeig auf das Bild. Nichts passiert. Du musst der 8 ganz nahe kommen, bis das + auftaucht.
+            en: Point at the artwork or tap it. Nothing happens. You have to aim right at the 8 to find the +.
+            de: Zeig auf das Bild oder tipp es an. Nichts passiert. Erst wenn du die 8 triffst, erscheint das +.
           after:
-            en: Point anywhere in the row. The + and − appear, even if you start at the other end.
-            de: Zeig irgendwo auf die Zeile. Das + und das − erscheinen auch dann, wenn du ganz links anfängst.
+            en: Point anywhere in the row or tap it. The + and − appear without moving the 8.
+            de: Zeig irgendwo auf die Zeile oder tipp sie an. Das + und das − erscheinen. Die 8 bleibt an ihrem Platz.
         try:
           scene: quantity
           step: 1
@@ -353,8 +353,8 @@ groups:
             en: Watch the order
             de: Schau auf die Bestellung
           before:
-            en: Move from the prints to the button. The dark flash at the top keeps drawing your eye away.
-            de: Geh vom Bild zum Knopf. Oben springt dir jedes Mal eine dunkle Fläche ins Auge.
+            en: Look at the total. The dark flash at the top keeps drawing your eye away.
+            de: Schau auf die Summe. Oben springt dir jedes Mal eine dunkle Fläche ins Auge.
           after:
             en: Let the matching action fade in. Keep the 8 and the buttons in place.
             de: Blende die passende Aktion sanft ein. Lass die 8 und die Knöpfe an ihrem Platz.
@@ -380,8 +380,8 @@ groups:
           scene: quantity
           step: 1
           hint:
-            en: Point at the artwork, then at “Send to print.” Watch the two actions appear under “Affordances.”
-            de: Zeig auf das Bild, dann auf „Drucken“. Unter „Möglichkeiten“ erscheinen nacheinander beide Aktionen.
+            en: Point at the artwork, then at the total. On a phone, tap each one. With a keyboard, Tab from the quantity to “Send to print”.
+            de: Zeig erst auf das Bild, dann auf die Summe. Am Handy tippst du beides nacheinander an. Mit Tab kommst du von der Menge zu „Drucken“.
         comparison:
           id: actions
           title:
@@ -391,8 +391,8 @@ groups:
             en: The order says “Draft”. I have to guess which changes I can make.
             de: Da steht „Entwurf“. Was ich daran ändern kann, muss ich erraten.
           after:
-            en: Point at the prints to find the quantity controls. Point at the print button to see the other action.
-            de: Zeig auf die Drucke, um die Menge zu ändern. Zeig auf „Drucken“, um die zweite Möglichkeit zu sehen.
+            en: The row reveals the quantity controls. The total shows me I can send the order to print.
+            de: In der Zeile entdecke ich, wie ich die Menge ändern kann. Bei der Summe sehe ich, dass ich den Druck starten kann.
       - anchor:
           en: show-the-current-state
           de: zeig-was-gerade-gilt
@@ -455,8 +455,8 @@ groups:
             en: I have to open a menu and pick a mode.
             de: Ich muss ein Menü öffnen und einen Modus auswählen.
           after:
-            en: One button shows the current choice. Each click takes me to the next one. Remember it in this browser.
-            de: Ein Knopf zeigt die aktuelle Wahl. Jeder Klick schaltet weiter. Merk dir die Wahl in diesem Browser.
+            en: One button shows the current choice. Each press takes me to the next one. Remember it in this browser.
+            de: Ein Knopf zeigt die aktuelle Wahl. Jeder Druck schaltet weiter. Merk dir die Wahl in diesem Browser.
   - anchor:
       en: make-a-change
       de: etwas-aendern
@@ -474,7 +474,7 @@ groups:
           en: |-
             **How much room do I need?**
 
-            1. Edit text in place. For a number, a field with a unit often helps. Let me press + or − without opening the field. If I click the number to type, fade out + and −.
+            1. Edit text in place. For a number, a field with a unit often helps. Let me press + or − without opening the field. When I start typing a number, fade out + and −.
             2. Missing something? Add a field beside the edit. Explain errors where I can fix them.
             3. Need more room for an approval? Open a dialog, pull-up panel or sidebar. Keep the work in view.
             4. I rarely need a whole page.
@@ -487,7 +487,7 @@ groups:
           de: |-
             **Wie viel Platz brauche ich?**
 
-            1. Ändere Text direkt. Bei Zahlen hilft oft ein Feld mit Einheit. Lass mich + oder − drücken, ohne das Feld zu öffnen. Klicke ich zum Tippen auf die Zahl, blende + und − aus.
+            1. Ändere Text direkt. Bei Zahlen hilft oft ein Feld mit Einheit. Lass mich + oder − drücken, ohne das Feld zu öffnen. Wenn ich die Zahl eintippe, blende + und − aus.
             2. Fehlt eine Angabe? Zeig das zusätzliche Feld direkt daneben. Erkläre Fehler dort, wo ich sie korrigieren kann.
             3. Braucht eine Freigabe mehr Platz? Öffne einen Dialog oder eine Seitenleiste. Lass meine Arbeit sichtbar.
             4. Eine eigene Seite brauche ich selten.
@@ -506,8 +506,8 @@ groups:
             en: We turned the number into a field. Did we expect you to type something too?
             de: Wir haben aus der Zahl ein Eingabefeld gemacht. Solltest du jetzt noch etwas tippen?
           after:
-            en: Press + to add one. Click the number to type instead. The controls fade out as you type.
-            de: Drück auf + für einen weiteren Druck. Klick auf die Zahl, um zu tippen. Dann verschwinden + und −.
+            en: Press + to add one. Select the number to type. Then + and − fade out.
+            de: Drück auf + für einen Druck mehr. Erst wenn du die Zahl direkt bearbeitest, verschwinden + und −.
         try:
           scene: quantity
           step: 2

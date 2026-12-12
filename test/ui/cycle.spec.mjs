@@ -83,7 +83,7 @@ test.describe('motion', () => {
 test.describe('automatic playback on a narrow screen', () => {
   test.use({reducedMotion:'no-preference', viewport:{width:375,height:844}, hasTouch:true, isMobile:true})
 
-  test('the animated pointer discovers the quantity, then undo starts a new line', async ({page}) => {
+  test('the animated tap discovers the quantity, then undo starts a new line', async ({page}) => {
     await openOrder(page, 'de.html')
     const phase = page.locator('#phase')
     const quantity = page.locator('#qty')
@@ -97,9 +97,21 @@ test.describe('automatic playback on a narrow screen', () => {
     await expect(page.locator('.choices button')).toHaveCount(0)
     await next(2000,2,8)
     await expect(page.locator('.choices button')).toHaveAccessibleName('Zeigen · Menge ändern')
-    await expect(page.locator('#stage #cursor')).toBeVisible()
+    const tap=page.locator('#stage #cursor[data-gesture="tap"]')
+    async function expectTap(selector){
+      await expect(tap).toBeVisible()
+      await expect(tap.locator('path')).toHaveCount(0)
+      await expect(tap.locator('circle')).toHaveCount(2)
+      const ring=await tap.boundingBox()
+      const target=await page.locator(selector).boundingBox()
+      expect(ring.x+ring.width/2).toBeCloseTo(target.x+target.width/2,0)
+      expect(ring.y+ring.height/2).toBeCloseTo(target.y+target.height/2,0)
+    }
+    await expectTap('#prints')
     await next(1150,2,8)
+    await expect(tap).toHaveCount(0)
     await next(1600,3,9)
+    await expectTap('#plus')
     await expect(page.locator('#saving')).toBeVisible()
     await next(520,3,10)
     await next(520,3,11)
@@ -113,6 +125,7 @@ test.describe('automatic playback on a narrow screen', () => {
     await next(2000,2,11)
     await expect(page.locator('#branch-undo')).toBeVisible()
     await next(2750,3,11)
+    await expectTap('#undo')
     await expect(cell(page,'last',2)).toContainText('Menge ändern')
     await expect(cell(page,'active',2)).toContainText('Rückgängig')
     await next(2100,4,8)

@@ -1,5 +1,5 @@
 // Excerpts of the print order, kept separate from the working order above the catalog.
-const pointer=`<svg class="ex-pointer" viewBox="0 0 36 44"><path d="M2 2L5 34 13 25 21 41 29 37 21 22 34 21Z" fill="#192523" stroke="white" stroke-width="3" stroke-linejoin="round"/></svg>`
+const pointer=`<svg class="ex-pointer" viewBox="0 0 36 44"><path d="M2 2L5 34 13 25 21 41 29 37 21 22 34 21Z" fill="#192523" stroke="white" stroke-width="3" stroke-linejoin="round"/><g><circle cx="18" cy="22" r="11"/><circle cx="18" cy="22" r="17"/></g></svg>`
 const print=`<svg class="ex-print" viewBox="0 0 53 66">
   <rect width="53" height="66" fill="#fed392"/><circle cx="32" cy="21" r="13" fill="#e5542e"/>
   <path d="M0 37Q19 22 53 32V66H0Z" fill="#eb8850"/><path d="M0 42Q28 44 53 32V66H0Z" fill="#659891"/>
@@ -30,7 +30,7 @@ function printOrder(id,fixed,t){
     top=`<div class="ex-choice">${available?t('Change quantity','Menge ändern'):''}</div>
          <div class="ex-choice">${available?send:''}</div>`
     if(!available)top=heading+'<b>'+draft+'</b>'
-    bottom=`<b class="ex-total">${price}</b><span class="ex-button">${send}${id==='quiet'?pointer:''}</span>`
+    bottom=`<b class="ex-total">${price}${id==='quiet'?pointer:''}</b><span class="ex-button">${send}</span>`
   }
   if(id==='commit'){
     top=`<span>${draft}</span><b class="ex-total">${price}</b>`

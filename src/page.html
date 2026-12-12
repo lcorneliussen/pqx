@@ -195,7 +195,11 @@ h1,h2,h3{hyphens:auto}
  #saved circle:nth-child(3){transform:translate(2px,-5.5px)}
  #saved path{transition:stroke-dashoffset .32s ease-in-out .1s}
 }
-@media(pointer:coarse){#qty{text-decoration:underline dotted var(--edge) 1px;text-underline-offset:5px}}
+@media(pointer:coarse){
+ #qty{text-decoration:underline dotted var(--edge) 1px;text-underline-offset:5px}
+ .quantity button::after{content:"";position:absolute;inset:-8px -4px 0}
+ .quantity #minus::after{inset:0 -4px -8px}
+}
 #total{font-size:26px;font-weight:550;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
 #rule{font-size:14px;max-width:70%;color:var(--muted)}
 #rule.warn{color:var(--hot);font-weight:600}
@@ -247,6 +251,15 @@ h1,h2,h3{hyphens:auto}
 }
 #cursor{position:absolute;z-index:2;pointer-events:none;width:29px;left:0;top:0;transition:transform .75s cubic-bezier(.33,0,.2,1);filter:drop-shadow(1px 3px 3px #0003)}
 #cursor path{transform-origin:top left}
+#cursor[data-gesture=tap]{
+  width:52px;translate:-50% -50%;transition:none;overflow:visible;
+  stroke:var(--green);stroke-width:2;fill:none;filter:drop-shadow(0 0 1px var(--card))
+}
+#cursor circle{transform-origin:center}
+#cursor circle:first-child{fill:var(--card);fill-opacity:.46;animation:contact .5s ease-out both}
+#cursor circle+circle{animation:ripple .64s ease-out both}
+@keyframes contact{0%{transform:scale(1.2)}32%{transform:scale(.88)}60%{opacity:1}to{opacity:0}}
+@keyframes ripple{from{transform:scale(.54);opacity:.85}to{transform:scale(1.21);opacity:0}}
 figcaption{grid-area:caption;display:flex;flex-direction:column;align-items:start;gap:20px;padding:clamp(15px,2.4vw,32px) 0}
 #play{flex:none;padding:0;height:44px;display:flex;align-items:center;gap:8px;background:none;border:none;font-size:14px;color:var(--green)}
 #play:hover{text-decoration:underline;text-underline-offset:4px}

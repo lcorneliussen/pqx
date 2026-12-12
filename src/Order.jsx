@@ -1,4 +1,5 @@
 import {useEffect, useState, useRef, useLayoutEffect} from 'react'
+import {useOrderZoom} from './useOrderZoom.js'
 import {ServerFlight} from './ServerFlight.jsx'
 import {createRoot} from 'react-dom/client'
 import {flushSync} from 'react-dom'
@@ -13,6 +14,7 @@ import {
 const de = document.documentElement.lang === 'de'
 const t = (en, german) => de ? german : en
 const currency = new Intl.NumberFormat(de?'de-DE':'en-IE',{style:'currency',currency:'EUR',maximumFractionDigits:0})
+const touchScreen = matchMedia('(pointer:coarse)')
 const motion = matchMedia('(prefers-reduced-motion: reduce)')
 const stages = [...document.querySelectorAll('.guide-cycle article h3')].map(h=>h.textContent)
 const params = new URLSearchParams(location.search)
@@ -236,7 +238,13 @@ function Quantity({order,lit,update,confirm,cancel}){
       }}>
      <NumberInputIncrement id="plus" disabled={target>=99} aria-label={t('One more print','Ein Druck mehr')}>+</NumberInputIncrement>
      <NumberInputControl id="qty" onInput={type} onPointerDown={e=>{
-         if(!pending&&(e.pointerType!=='touch'||document.activeElement===e.currentTarget))setTyping(true)
+         if(pending)return
+         // The first tap discovers the controls without opening the keyboard.
+         if(e.pointerType==='touch'){
+           if(!lit)e.preventDefault()
+         }else setTyping(true)
+       }} onClick={e=>{
+         if(!pending&&document.activeElement===e.currentTarget)setTyping(true)
        }} aria-invalid={!valid(target)} aria-busy={saving}
        aria-label={t('Quantity','Menge')} aria-describedby="rule"/>
      <NumberInputDecrement id="minus" disabled={target!==null&&target<=1} aria-label={t('One fewer print','Ein Druck weniger')}>−</NumberInputDecrement>
@@ -275,7 +283,11 @@ function Order(){
  const lit=hover??(step===1||step===2?choice:null)
  const active=hover&&step===0?1:step
  const pauseForHover=!!hover&&!pending&&step!==5
- const aim=running&&!pauseForHover?frame.aim:''
+ const touch=touchScreen.matches
+ const aim=running&&!pauseForHover&&!motion.matches?frame.aim:''
+ // A tap on the total reveals what sending would do. Only tapping the
+ // button itself sends the order. The quantity controls appear on the row tap.
+ const targetId=touch&&step===1?({prints:'prints',send:'total'}[aim]??''):aim
 
  useLayoutEffect(()=>{
    const language=document.getElementById('language')
@@ -303,15 +315,20 @@ function Order(){
  },[hover,choice,step,offered,frames])
 
  // A branch and its control share one highlight. Looking never submits anything.
- function tapRow(e){
-   if(e.nativeEvent.pointerType!=='touch'||e.target.closest('.quantity')||!isDraft)return
-   if(step<=1)takeOver(read(order))
-   setExploring('quantity')
+ function inspect(key){
+   if(pending||key==='quantity'&&!isDraft||key==='send'&&changing)return
+   if(frame&&step<=1)takeOver(read(order))
+   setExploring(key)
+ }
+ useOrderZoom(stage,inspect)
+ function exploreRow(e){
+   if(e.target.closest('button'))return
+   inspect(e.currentTarget.id==='product'?'quantity':'send')
  }
  useEffect(()=>{
-   if(exploring!=='quantity')return
+   if(!exploring)return
    function outside(e){
-     if(e.pointerType==='touch'&&!e.target.closest('#product'))setExploring(null)
+     if(e.pointerType==='touch'&&!e.target.closest('#product,#sum'))setExploring(null)
    }
    document.addEventListener('pointerdown',outside)
    return ()=>document.removeEventListener('pointerdown',outside)
@@ -320,7 +337,7 @@ function Order(){
    const leave=()=>setExploring(old=>old===key?null:old)
    return {
      onPointerEnter:e=>{if(e.pointerType==='mouse')setExploring(key)},
-     onPointerLeave:leave,
+     onPointerLeave:e=>{if(e.pointerType==='mouse')leave()},
      onFocus:e=>{if(e.target.matches(':focus-visible'))setExploring(key)},
      onBlur:e=>{if(!e.currentTarget.matches(':hover'))leave()}
    }
@@ -469,16 +486,16 @@ function Order(){
  },[notice])
 
  useLayoutEffect(()=>{
-   if(!aim)return
-   const target=stage.current.querySelector('#order #'+aim)
+   if(!targetId)return
+   const target=stage.current.querySelector('#order #'+targetId)
    if(!target)return
    const point=cursor.current
    const position=()=>{
      const rect=target.getBoundingClientRect()
      const box=stage.current.getBoundingClientRect()
      // Keep the pointer clear of the quantity just below the plus sign.
-     const x=rect.x+rect.width*(aim==='plus' ? .69 : .55)
-     const y=rect.y+rect.height*(aim==='plus' ? .42 : .6)
+     const x=rect.x+rect.width*(touch ? .5 : aim==='plus' ? .69 : .55)
+     const y=rect.y+rect.height*(touch ? .5 : aim==='plus' ? .42 : .6)
      point.style.transform='translate('+(x-box.x)+'px,'+(y-box.y)+'px)'
    }
    position()
@@ -486,11 +503,11 @@ function Order(){
    observer.observe(stage.current)
    observer.observe(target)
    let press
-   if(!motion.matches&&step===2)press=point.firstChild.animate(
+   if(!touch&&step===2)press=point.firstChild.animate(
      [{transform:'scale(1)'},{transform:'scale(.7)'},{transform:'scale(1)'}],
      {duration:320,delay:aim==='plus'?0:frame.ms-340})
    return ()=>{observer.disconnect();press?.cancel()}
- },[aim,proposed,step])
+ },[aim,targetId,touch,proposed,step])
 
  const results={
    waiting:t('Mira has your request. You can withdraw it or approve it as Mira.','Mira hat deine Anfrage. Du kannst sie zurückziehen oder als Mira freigeben.'),
@@ -504,9 +521,9 @@ function Order(){
    all:isDraft?(needsApproval(count)?
      t('Change the quantity or ask Mira for approval.','Ändere die Menge oder bitte Mira um Freigabe.'):
      t('Change the quantity or send the order to print.','Ändere die Menge oder starte den Druck.')):results[status],
-   quantity:needsApproval(count)?
+   quantity:needsApproval(shown)?
      t('The quantity saves automatically. Only “Request approval” contacts Mira.','Die App speichert die Menge automatisch. Erst „Freigabe anfragen“ schickt Mira die Anfrage.'):
-     t('Try + or −. The app saves the quantity automatically. Printing takes a separate click.','Probier + und − aus. Die App speichert die Menge automatisch. Den Druck startest du mit „Drucken“.'),
+     t('The app saves the quantity automatically. Only “Send to print” queues the job.','Die App speichert die Menge automatisch. Den Druck startest du mit „Drucken“.'),
    undo:t('Undo changes the quantity back to '+last?.from+'.','„Rückgängig“ setzt die Menge wieder auf '+last?.from+'.'),
    approve:t('Mira can approve the order from her screen.','Mira kann die Bestellung an ihrem Bildschirm freigeben.'),
    SendToPrint:t('Send '+prints(count)+' to the print queue.','Schick '+prints(count)+' in die Warteschlange.'),
@@ -546,12 +563,12 @@ function Order(){
    <div id="stage" ref={stage}>
      <div id="order" data-lit={lit}>
        <div className="row"><small>{t('Print order','Druckauftrag')} · 018</small><span className="tag status" key={status} role="status">{statuses[status]}</span></div>
-       <div id="product" onClick={tapRow} {...link('quantity')}>
+       <div id="product" onClick={exploreRow} {...link('quantity')}>
          <Prints/>
          <div><strong>{t('Art prints','Kunstdrucke')}</strong><span>{t('€50 each','50 € pro Stück')}</span></div>
          {isDraft?<Quantity order={order} lit={lit==='quantity'||lit==='all'} update={update} confirm={confirm} cancel={cancel}/>:<span className="fixed-count">{count}</span>}
        </div>
-       <div id="sum" className="row">
+       <div id="sum" className="row" onClick={exploreRow} {...link('send')}>
          <span id="rule" key={status} className={invalid||order.failed?'warn':''} role={order.failed?'alert':undefined}>{rule}</span>
          <output id="total" htmlFor="qty">{money(shown)}</output>
        </div>
@@ -568,7 +585,13 @@ function Order(){
      </div>
      <Journal order={order}/>
      {returnTo&&<a className="return-link" href={'#'+returnTo.id}>↓ {returnTo.querySelector('h3').textContent}</a>}
-     {aim&&<svg ref={cursor} id="cursor" viewBox="0 0 36 44" aria-hidden="true"><path d="M2 2L5 34 13 25 21 41 29 37 21 22 34 21Z" fill="#192523" stroke="white" strokeWidth="3" strokeLinejoin="round"/></svg>}
+     {targetId&&<svg ref={cursor} id="cursor" aria-hidden="true" data-gesture={touch?'tap':'mouse'}
+       viewBox={touch?'0 0 52 52':'0 0 36 44'}>
+       {touch?<g key={targetId+':'+proposed}>
+          <circle cx="26" cy="26" r="13"/>
+          <circle cx="26" cy="26" r="22"/>
+        </g>:<path d="M2 2L5 34 13 25 21 41 29 37 21 22 34 21Z" fill="#192523" stroke="white" strokeWidth="3" strokeLinejoin="round"/>}
+     </svg>}
    </div>
    <figcaption>
      <div><span className="tag" id="phase">{active+1} / 6 · {stages[active]}</span><span id="caption" role="status">{caption}</span></div>
