@@ -253,7 +253,7 @@ Point at the artwork, then at “Send to print.” Watch the two actions appear 
 >
 > **[Before](https://pqx.design/#before-commit)** “Demo only” told you nothing about the +. Do you have to press “Send to print” to keep the change?
 >
-> **[After](https://pqx.design/#after-commit)** Press + three times. The app saves the quantity once. Only “Request approval” contacts Mira.
+> **[After](https://pqx.design/#after-commit)** Press + twice. The app saves the quantity once. “Send to print” puts the job in the queue.
 
 [Try it](https://pqx.design/#try-quantity-2)
 

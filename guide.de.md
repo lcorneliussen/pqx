@@ -253,7 +253,7 @@ Zeig auf das Bild, dann auf „Drucken“. Unter „Möglichkeiten“ erscheinen
 >
 > **[Vorher](https://pqx.design/de.html#before-commit)** „Nur eine Demo“ verriet nichts über das +. Muss ich auf „Drucken“ klicken, damit die Menge bleibt?
 >
-> **[Nachher](https://pqx.design/de.html#after-commit)** Drück dreimal auf +. Die App speichert die Menge einmal. Erst „Freigabe anfragen“ schickt Mira die Anfrage.
+> **[Nachher](https://pqx.design/de.html#after-commit)** Drück zweimal auf +. Die App speichert die Menge einmal. Erst „Drucken“ schickt den Auftrag in die Warteschlange.
 
 [Ausprobieren](https://pqx.design/de.html#try-quantity-2)
 

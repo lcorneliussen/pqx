@@ -15,6 +15,7 @@ function prepareComparison(block){
    slider.parentElement.style.setProperty('--reveal',value+'%')
    slider.setAttribute('aria-valuetext',value===0?before:value===100?after:value+'% '+after)
    slider.setAttribute('aria-describedby',note.id)
+   button.setAttribute('aria-describedby',note.id)
    for(const node of notes)node.setAttribute('aria-hidden',node!==note)
  }
  function keepLink(){

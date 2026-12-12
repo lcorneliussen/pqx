@@ -9,7 +9,8 @@ const print=`<svg class="ex-print" viewBox="0 0 53 66">
 function quantity(id,fixed){
   if(id==='edit')return 9
   if(id==='saving')return fixed?10:9
-  if(id==='scope'||id==='commit'||(id==='undo'&&!fixed))return 11
+  if(id==='commit')return 10
+  if(id==='scope'||(id==='undo'&&!fixed))return 11
   return 8
 }
 
@@ -17,9 +18,8 @@ function printOrder(id,fixed,t){
   const count=quantity(id,fixed)
   const price=t('€'+count*50,count*50+' €')
   const overArt=['reach','actions'].includes(id)
-  const controls=id==='edit'||(fixed&&['align','reach','actions'].includes(id))
+  const controls=id==='edit'||id==='commit'||(fixed&&['align','reach','actions'].includes(id))
   const send=t('Send to print','Drucken')
-  const approval=t('Request approval','Freigabe anfragen')
   const draft=t('Draft','Entwurf')
   const heading=`<span>${t('Print order','Druckauftrag')} · 018</span>`
   let top=heading+'<b>'+draft+'</b>'
@@ -34,12 +34,11 @@ function printOrder(id,fixed,t){
   }
   if(id==='commit'){
     top=`<span>${draft}</span><b class="ex-total">${price}</b>`
-    bottom=fixed?`<span>${t('Quantity saves automatically.','Die App speichert die Menge automatisch.')}</span>
-      <span class="ex-button">${approval}</span>`:
-      `<span>${t('Demo only','Nur eine Demo')}</span><span class="ex-button">${send}</span>`
+    const label=fixed?t('Quantity saves automatically.','Die App speichert die Menge automatisch.'):t('Demo only','Nur eine Demo')
+    bottom=`<span>${label}</span><span class="ex-button">${send}</span>`
   }
   if(id==='saving'||id==='commit'){
-    if(fixed)hint=`<span class="ex-check">✓</span>`
+    if(fixed)hint='<span class="ex-check"><i></i><i></i><i></i><span>✓</span></span>'
     else if(id==='saving')hint='<span class="ex-delta">+1</span>'
   }
   if(id==='scope'){
@@ -58,10 +57,8 @@ function printOrder(id,fixed,t){
     <div class="ex-product">
       <div class="ex-stack">${print}${overArt?pointer:''}</div>
       <div class="ex-name">${t('Art prints','Kunstdrucke')}<span>${t('€50 each','50 € pro Stück')}</span></div>
-      <div class="ex-quantity">
-        ${controls?`<span class="ex-plus">+${id==='edit'?pointer:''}</span>`:''}
-        ${hint}<b>${count}</b>
-        ${controls?'<span class="ex-minus">−</span>':''}
+      <div class="ex-quantity">${controls?`<span class="ex-plus">+${id==='edit'?pointer:''}</span>`:''}
+        ${hint}<b>${count}</b>${controls?'<span class="ex-minus">−</span>':''}
       </div>
     </div>
     <div class="ex-bottom">${bottom}</div>
@@ -94,11 +91,15 @@ function notes(fixed,t){
 
 function appearance(fixed,t){
   const modes=[t('Auto','Automatisch'),t('Light','Hell'),t('Dark','Dunkel')]
-  const icons=['◐','☀','☾']
-  const choices=modes.map((m,i)=>`<span><b>${icons[i]}</b>${m}</span>`).join('')
+  const icons=[
+    '<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/>',
+    '<circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/>',
+    '<path d="M21 15A10 10 0 0 1 9 3a10 10 0 1 0 12 12Z"/>'
+  ]
+  const mode=i=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">${icons[i]}</svg>${modes[i]}`
+  const choices=modes.map((_,i)=>`<span>${mode(i)}</span>`).join('')
   return `<div class="ex-appearance">
-    ${fixed?`<div class="ex-mode"><b>☾</b>${modes[2]}${pointer}</div>`:
-      `<div class="ex-mode"><b>◐</b>${modes[0]} ﹀</div>`}
+    <div class="ex-mode">${fixed?mode(2)+pointer:mode(0)+'<span>⌄</span>'}</div>
     <div class="ex-choices">${choices}${fixed?'':pointer}</div>
   </div>`
 }

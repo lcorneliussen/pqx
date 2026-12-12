@@ -535,8 +535,8 @@ groups:
             en: “Demo only” told you nothing about the +. Do you have to press “Send to print” to keep the change?
             de: „Nur eine Demo“ verriet nichts über das +. Muss ich auf „Drucken“ klicken, damit die Menge bleibt?
           after:
-            en: Press + three times. The app saves the quantity once. Only “Request approval” contacts Mira.
-            de: Drück dreimal auf +. Die App speichert die Menge einmal. Erst „Freigabe anfragen“ schickt Mira die Anfrage.
+            en: Press + twice. The app saves the quantity once. “Send to print” puts the job in the queue.
+            de: Drück zweimal auf +. Die App speichert die Menge einmal. Erst „Drucken“ schickt den Auftrag in die Warteschlange.
         try:
           scene: quantity
           step: 2

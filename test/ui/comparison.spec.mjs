@@ -172,3 +172,41 @@ test.describe('static comparisons',()=>{
     expect(ys).toEqual([...ys].sort((a,b)=>a-b))
   })
 })
+
+test('the quantity example separates saving a ten-print draft from sending it to the queue',async({page})=>{
+  await openOrder(page,'index.html#before-commit')
+  const block=example(page,'commit')
+  for(const side of ['before','after']){
+    const scene=block.locator('.'+side+'-scene')
+    await expect(scene.locator('.ex-quantity b')).toHaveText('10')
+    await expect(scene.locator('.ex-total')).toHaveText('€500')
+    await expect(scene.locator('.ex-plus')).toHaveText('+')
+    await expect(scene.locator('.ex-button')).toHaveText('Send to print')
+  }
+  await expect(block.locator('.before-scene .ex-bottom')).toContainText('Demo only')
+  await expect(block.locator('.after-scene .ex-bottom')).toContainText('Quantity saves automatically.')
+})
+
+test('the saving example shows work in progress before it confirms the new total',async({page})=>{
+  await page.emulateMedia({reducedMotion:'no-preference'})
+  await page.goto(new URL('../../dist/index.html#before-saving',import.meta.url).href)
+  const block=example(page,'saving')
+  const mark=block.locator('.ex-check')
+  await block.locator('.flip').click()
+  const samples=await mark.evaluate(el=>{
+    const animations=el.getAnimations({subtree:true})
+    const dot=el.querySelector('i'), check=el.querySelector('span')
+    return [700,1480].map(time=>{
+      for(const effect of animations){
+        effect.pause()
+        effect.currentTime=time
+      }
+      return [Number(getComputedStyle(dot).opacity),Number(getComputedStyle(check).opacity)]
+    })
+  })
+  expect(samples[0][0]).toBeGreaterThan(.5)
+  expect(samples[0][1]).toBe(0)
+  expect(samples[1]).toEqual([0,1])
+  await page.emulateMedia({reducedMotion:'reduce'})
+  await expect.poll(()=>mark.evaluate(el=>el.getAnimations({subtree:true}).length)).toBe(0)
+})
