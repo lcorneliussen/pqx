@@ -8,11 +8,13 @@ Run `npm run build` to generate `dist/`. The guide works without JavaScript. Rea
 
 ## Edit the catalog
 
-The two Markdown files supply the headings, tips, examples and reading links. Each section between the cycle and the field notes becomes one group. Each third-level heading becomes a principle with a direct link. Keep existing links working if you rename one.
+Edit [content/guide.yaml](content/guide.yaml). It holds the cycle, groups, principles, examples and reading links. Each entry has one place in the sequence and a pair of translations. Use Markdown for lists, emphasis and links inside the text. Keep existing anchors when you reword a title.
 
-Use `<!-- try quantity 2 -->` at the end of a tip to open the order at a particular step. The scene names come from `scene` in `src/order.mjs`.
+Use `try.scene` and `try.step` to open an order at a particular step. The scene names come from `scene` in `src/order.mjs`. An optional `hint` introduces the interaction.
 
-For a walkthrough, put a marker like `<!-- example align -->` before a blockquote with a title and two paragraphs, one for each version. The page reads those examples in catalog order. Use the same keys in both languages and supply the matching demonstration in `src/examples.mjs`. Show the mistake only in the first version. Keep both versions on the same simulated server.
+A `comparison` includes the shared example ID, a title and the before and after text. The page uses catalog order for the walkthrough. Define the demonstration in `src/examples.mjs`. Keep both versions on the same simulated server.
+
+Run `npm run build` after editing. It generates both web pages and both Markdown downloads. It also updates the copies of the downloads at the repository root so you can read them offline. The preview watches the canonical content and regenerates these files on save.
 
 ## Test the example
 

@@ -10,7 +10,7 @@ For a bad example, show the actual words or controls and cross them out. Follow 
 >
 > Let me scroll. Load the next batch in the background.
 
-Keep `guide.md` and `guide.de.md` in sync. Read each language aloud. Keep the same point in both.
+Edit the paired English and German entries in `content/guide.yaml`. Run `npm run build` to regenerate the web pages, `guide.md` and `guide.de.md`. Commit both generated guides with the source. Read each language aloud. Keep the same point in both.
 
 “The affordance cycle” is the curator’s term. Credit specific ideas where you use them. List related reading separately. Never invent a source or a personal history.
 

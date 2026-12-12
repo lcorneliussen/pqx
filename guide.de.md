@@ -8,6 +8,8 @@ Entwurf. Nutze die Prinzipien als Fragen beim Entwerfen und Prüfen. Welche Ents
 
 Was ist gerade der Stand? Was kann ich daran ändern? Nach jeder Änderung sehe ich, was jetzt gilt und was ich als Nächstes tun kann.
 
+[Druckauftrag ausprobieren](https://pqx.design/de.html)
+
 ### Darstellung
 
 Was liegt vor mir?
@@ -56,7 +58,7 @@ Wer ein leeres Blatt will, bekommt ein leeres Blatt.
 - Lass mich sofort schreiben, etwas einfügen oder ein Foto ablegen.
 - Frag erst nach einem Namen, wenn ich einen brauche.
 
-> Öffne die Bestellung. Du kannst sofort die Menge ändern. <!-- try quantity 1 -->
+Öffne die Bestellung. Du kannst sofort die Menge ändern. [Ausprobieren](https://pqx.design/de.html#try-quantity-1)
 
 ### Die Navigation ist kein Datenbankeditor
 
@@ -68,7 +70,7 @@ Ich bearbeite eine Folie. Wieso muss ich dafür zwischen drei Ansichten wechseln
 - Gib Bildern einen eigenen Platz, wenn ich meine Bildersammlung verwalten will.
 - Lass die API meine Frage beantworten und meinen Auftrag entgegennehmen. Wenn ich eine Folie kopiere, will ich die Textfelder nicht einzeln kopieren.
 
-> Ändere die Menge, prüfe den Preis und bitte Mira um Freigabe. Alles in derselben Bestellung. <!-- try approval 2 -->
+Ändere die Menge, prüfe den Preis und bitte Mira um Freigabe. Alles in derselben Bestellung. [Ausprobieren](https://pqx.design/de.html#try-approval-2)
 
 ### Niemand will blättern
 
@@ -91,17 +93,38 @@ Wozu gehört die Überschrift? Zur App oder zum Rezept?
 - Richte gleichrangige Einträge an derselben Kante aus. Rück eine Anmerkung unter der Zutat ein, zu der sie gehört.
 - Heb den Titel des Rezepts hervor. Eine hohe Leiste, eine durchgehende Linie und ein auffälliger „Drucken“-Button ziehen den Blick auf sich. Ich will erst mal kochen.
 
-<!-- hierarchy -->
+**Vorher**
+
+```text
+Kochbuch          Drucken
+─────────────────────────
+Zitronenkuchen
+
+2 Zitronen
+Nur die Schale
+150 g Zucker
+```
+
+**Nachher**
+
+```text
+Kochbuch          Drucken
+
+Zitronenkuchen
+2 Zitronen
+  Nur die Schale
+150 g Zucker
+```
 
 Kneif die Augen zusammen. Was fällt zuerst auf? Was gehört zusammen?
 
-<!-- example align -->
-
 > **Wohin mit der 8?**
 >
-> **Vorher** Wir ließen rechts neben der 8 Platz für das +. Ohne das + stand die 8 zu weit links.
+> **[Vorher](https://pqx.design/de.html#before-align)** Wir ließen rechts neben der 8 Platz für das +. Ohne das + stand die 8 zu weit links.
 >
-> **Nachher** Richte die 8 rechts an den 400 € aus. Setz das + darüber und das − darunter. <!-- try quantity 1 -->
+> **[Nachher](https://pqx.design/de.html#after-align)** Richte die 8 rechts an den 400 € aus. Setz das + darüber und das − darunter.
+
+[Ausprobieren](https://pqx.design/de.html#try-quantity-1)
 
 ### Erst lesen, dann ausprobieren
 
@@ -110,13 +133,13 @@ Kneif die Augen zusammen. Was fällt zuerst auf? Was gehört zusammen?
 - Blende die Bedienelemente aus. Würdest du den Inhalt immer noch so anordnen?
 - Lass mich die Wirkung sehen und den Versuch rückgängig machen.
 
-<!-- example reach -->
-
 > **Wo ist das +?**
 >
-> **Vorher** Zeig auf das Bild. Nichts passiert. Du musst der 8 ganz nahe kommen, bis das + auftaucht.
+> **[Vorher](https://pqx.design/de.html#before-reach)** Zeig auf das Bild. Nichts passiert. Du musst der 8 ganz nahe kommen, bis das + auftaucht.
 >
-> **Nachher** Zeig irgendwo auf die Zeile. Das + und das − erscheinen auch dann, wenn du ganz links anfängst. <!-- try quantity 1 -->
+> **[Nachher](https://pqx.design/de.html#after-reach)** Zeig irgendwo auf die Zeile. Das + und das − erscheinen auch dann, wenn du ganz links anfängst.
+
+[Ausprobieren](https://pqx.design/de.html#try-quantity-1)
 
 ### So wenig Bewegung wie möglich
 
@@ -126,13 +149,13 @@ Ich will gerade auf „Bestellungen“ klicken, da springt der Link weg. Jetzt m
 - Blende Bedienelemente ein, ohne den Inhalt zu verschieben. Blende sie wieder aus. Steht noch alles in einer Linie?
 - Muss sich etwas bewegen, lass mich der Bewegung folgen. Halte den Rest ruhig.
 
-<!-- example quiet -->
-
 > **Schau auf die Bestellung**
 >
-> **Vorher** Geh vom Bild zum Knopf. Oben springt dir jedes Mal eine dunkle Fläche ins Auge.
+> **[Vorher](https://pqx.design/de.html#before-quiet)** Geh vom Bild zum Knopf. Oben springt dir jedes Mal eine dunkle Fläche ins Auge.
 >
-> **Nachher** Blende die passende Aktion sanft ein. Lass die 8 und die Knöpfe an ihrem Platz. <!-- try quantity 1 -->
+> **[Nachher](https://pqx.design/de.html#after-quiet)** Blende die passende Aktion sanft ein. Lass die 8 und die Knöpfe an ihrem Platz.
+
+[Ausprobieren](https://pqx.design/de.html#try-quantity-1)
 
 ### Zeig mir, was ich als Nächstes tun kann
 
@@ -140,7 +163,7 @@ Ich will gerade auf „Bestellungen“ klicken, da springt der Link weg. Jetzt m
 - Prüfe die Rechte bei der Ausführung erneut.
 - Lass mich Änderungen vorab prüfen und nach einem Verbindungsabbruch feststellen, ob der Auftrag schon durchging.
 
-> Zeig auf das Bild, dann auf „Drucken“. Unter „Möglichkeiten“ erscheinen nacheinander beide Aktionen. <!-- try quantity 1 -->
+Zeig auf das Bild, dann auf „Drucken“. Unter „Möglichkeiten“ erscheinen nacheinander beide Aktionen. [Ausprobieren](https://pqx.design/de.html#try-quantity-1)
 
 ### Zeig, was gerade gilt
 
@@ -150,7 +173,7 @@ Ich will gerade auf „Bestellungen“ klicken, da springt der Link weg. Jetzt m
 - Eine Schaltfläche für eine Aktion sagt, was sie tut. „Notizen ausblenden“.
 - Wenn ich „Automatisch“ wähle, zeig „Automatisch“, auch wenn es gerade dunkel ist. Gib dieselbe Auswahl an den Screenreader weiter.
 
-> „Entwurf“ sagt mir, wo die Bestellung steht. „Drucken“ sagt mir, was der Knopf tut. <!-- try print 2 -->
+„Entwurf“ sagt mir, wo die Bestellung steht. „Drucken“ sagt mir, was der Knopf tut. [Ausprobieren](https://pqx.design/de.html#try-print-2)
 
 ### Mehrere Sprachen und Hell- und Dunkelmodus ab Tag zwei
 
@@ -176,13 +199,13 @@ Ich will gerade auf „Bestellungen“ klicken, da springt der Link weg. Jetzt m
 - Enter oder „Speichern“ reicht oft.
 - Ändere ich mit einer Zahl zwölf Einträge? Schreib „Auf alle 12 Einträge anwenden“. Dafür brauche ich keinen Dialog.
 
-<!-- example edit -->
-
 > **Ich habe nur + gedrückt**
 >
-> **Vorher** Wir haben aus der Zahl ein Eingabefeld gemacht. Solltest du jetzt noch etwas tippen?
+> **[Vorher](https://pqx.design/de.html#before-edit)** Wir haben aus der Zahl ein Eingabefeld gemacht. Solltest du jetzt noch etwas tippen?
 >
-> **Nachher** Drück auf + für einen weiteren Druck. Klick auf die Zahl, um zu tippen. Dann verschwinden + und −. <!-- try quantity 2 -->
+> **[Nachher](https://pqx.design/de.html#after-edit)** Drück auf + für einen weiteren Druck. Klick auf die Zahl, um zu tippen. Dann verschwinden + und −.
+
+[Ausprobieren](https://pqx.design/de.html#try-quantity-2)
 
 ### Sag, wann die Änderung gilt
 
@@ -190,13 +213,13 @@ Ich will gerade auf „Bestellungen“ klicken, da springt der Link weg. Jetzt m
 - Wenn du die Änderung ablehnst, behalte meine Eingabe und zeig mir, was ich korrigieren kann.
 - Weißt du noch nicht, ob die Änderung durchging? Zeig das.
 
-<!-- example commit -->
-
 > **Schon gespeichert?**
 >
-> **Vorher** „Nur eine Demo“ verriet nichts über das +. Muss ich auf „Drucken“ klicken, damit die Menge bleibt?
+> **[Vorher](https://pqx.design/de.html#before-commit)** „Nur eine Demo“ verriet nichts über das +. Muss ich auf „Drucken“ klicken, damit die Menge bleibt?
 >
-> **Nachher** Drück dreimal auf +. Die App speichert die Menge einmal. Erst „Freigabe anfragen“ schickt Mira die Anfrage. <!-- try quantity 2 -->
+> **[Nachher](https://pqx.design/de.html#after-commit)** Drück dreimal auf +. Die App speichert die Menge einmal. Erst „Freigabe anfragen“ schickt Mira die Anfrage.
+
+[Ausprobieren](https://pqx.design/de.html#try-quantity-2)
 
 ### Fake it until you make it (aber halte, was du versprichst)
 
@@ -204,15 +227,13 @@ Ich will gerade auf „Bestellungen“ klicken, da springt der Link weg. Jetzt m
 - Zeig mir, solange du speicherst, dass du noch dran bist. Klappt es nicht, stell die alte Menge und den alten Preis wieder her. Sag mir, was passiert ist, und lass mich es noch einmal versuchen.
 - Wann darf da „Druck vorgemerkt“ stehen? Sobald der Druckauftrag in der Warteschlange steht.
 
-<!-- example saving -->
-
 > **Steckt das +1 in der 9?**
 >
-> **Vorher** Wir schrieben „+1“ neben die 9. Wie viele Drucke bekommst du? Unten stehen immer noch 450 €.
+> **[Vorher](https://pqx.design/de.html#before-saving)** Wir schrieben „+1“ neben die 9. Wie viele Drucke bekommst du? Unten stehen immer noch 450 €.
 >
-> **Nachher** Zeig sofort 10 und 500 €. Sobald der Server die Änderung bestätigt, wird aus den Punkten ein Häkchen.
+> **[Nachher](https://pqx.design/de.html#after-saving)** Zeig sofort 10 und 500 €. Sobald der Server die Änderung bestätigt, wird aus den Punkten ein Häkchen.
 
-Was passiert, wenn das Speichern fehlschlägt? Drück auf + und beobachte Menge und Preis. <!-- try failure 2 -->
+Was passiert, wenn das Speichern fehlschlägt? Drück auf + und beobachte Menge und Preis. [Ausprobieren](https://pqx.design/de.html#try-failure-2)
 
 ### Zeig, wie weit eine Änderung reicht
 
@@ -222,13 +243,13 @@ Was passiert, wenn das Speichern fehlschlägt? Drück auf + und beobachte Menge 
 - Welche Fakten müssen noch stimmen, wenn der Auftrag ankommt? Bei Event Sourcing helfen [dynamische Konsistenzgrenzen](https://dcb.events/), genau diese Fakten zu prüfen, auch über mehrere Objekte hinweg.
 - Jemand korrigiert den Titel, während ich den Ort ändere. Geht beides durch? Was passiert, wenn wir beide den Ort ändern?
 
-<!-- example scope -->
-
 > **Wer hat den Auftrag?**
 >
-> **Vorher** „Abgeschickt ✓“ klingt, als würde der Drucker loslegen. Bei 550 € muss erst Mira zustimmen.
+> **[Vorher](https://pqx.design/de.html#before-scope)** „Abgeschickt ✓“ klingt, als würde der Drucker loslegen. Bei 550 € muss erst Mira zustimmen.
 >
-> **Nachher** Nenn die Aktion „Freigabe anfragen“. Zeig, wer die Anfrage hat, und lass mich sie zurückziehen. <!-- try quantity 6 -->
+> **[Nachher](https://pqx.design/de.html#after-scope)** Nenn die Aktion „Freigabe anfragen“. Zeig, wer die Anfrage hat, und lass mich sie zurückziehen.
+
+[Ausprobieren](https://pqx.design/de.html#try-quantity-6)
 
 ## Das Ergebnis verstehen
 
@@ -239,7 +260,7 @@ Was passiert, wenn das Speichern fehlschlägt? Drück auf + und beobachte Menge 
 - Trifft dieses System die Entscheidung? `AcceptInvitation` → `InvitationAccepted`.
 - Hat ein anderes System schon entschieden? `ObserveAcceptance` → `AcceptanceObserved`. Prüfe die Meldung. Entscheide nicht noch einmal.
 
-> Die App schickt den Auftrag `ChangeQuantity`. Der Server hält die Entscheidung mit `QuantityChanged` fest. <!-- try quantity 4 -->
+Die App schickt den Auftrag `ChangeQuantity`. Der Server hält die Entscheidung mit `QuantityChanged` fest. [Ausprobieren](https://pqx.design/de.html#try-quantity-4)
 
 ### Lass mich der Änderung folgen
 
@@ -247,15 +268,13 @@ Was passiert, wenn das Speichern fehlschlägt? Drück auf + und beobachte Menge 
 - Wenn Mira die Bestellung freigibt, wechselt der Status zu „Freigegeben“. An derselben Stelle, an der ich die Anfrage zurückziehen konnte, kann ich jetzt drucken.
 - Behalte meine Leseposition, meine Eingaben und den Tastaturfokus. Auch ohne Animation muss ich erkennen, was jetzt gilt.
 
-<!-- example history -->
-
 > **Drucken oder abbrechen?**
 >
-> **Vorher** Wir setzten „Druck abbrechen“ in die Zeile, in der du gerade zehn Drucke in Auftrag gegeben hast.
+> **[Vorher](https://pqx.design/de.html#before-history)** Wir setzten „Druck abbrechen“ in die Zeile, in der du gerade zehn Drucke in Auftrag gegeben hast.
 >
-> **Nachher** Lass den Druckauftrag stehen. Der Abbruch bekommt eine eigene Zeile. Sie rückt nach der Bestätigung nach oben.
+> **[Nachher](https://pqx.design/de.html#after-history)** Lass den Druckauftrag stehen. Der Abbruch bekommt eine eigene Zeile. Sie rückt nach der Bestätigung nach oben.
 
-Und wenn jemand anders die Bestellung ändert? Wähle „Als Mira freigeben“. <!-- try approval 6 -->
+Und wenn jemand anders die Bestellung ändert? Wähle „Als Mira freigeben“. [Ausprobieren](https://pqx.design/de.html#try-approval-6)
 
 ### Mach Änderungen rückgängig
 
@@ -265,13 +284,13 @@ Und wenn jemand anders die Bestellung ändert? Wähle „Als Mira freigeben“. 
 - Lass mich meine Änderung zurücknehmen, ohne spätere Beiträge anderer zu überschreiben.
 - Zeig mir vorher, was sich nicht zurückholen lässt. Einen Link kann ich sperren, eine Kopie bleibt.
 
-<!-- example undo -->
-
 > **Zurück auf acht**
 >
-> **Vorher** Bei „Andere Menge wählen“ musstest du die alte Zahl noch wissen und erneut eingeben.
+> **[Vorher](https://pqx.design/de.html#before-undo)** Bei „Andere Menge wählen“ musstest du die alte Zahl noch wissen und erneut eingeben.
 >
-> **Nachher** „Rückgängig“ stellt die acht Drucke wieder her. Der Server hält beide Änderungen fest. <!-- try undo 2 -->
+> **[Nachher](https://pqx.design/de.html#after-undo)** „Rückgängig“ stellt die acht Drucke wieder her. Der Server hält beide Änderungen fest.
+
+[Ausprobieren](https://pqx.design/de.html#try-undo-2)
 
 ### Schütze jeden Beitrag
 

@@ -1,0 +1,748 @@
+name: pqx
+tagline:
+  en: Most advanced, yet likable.
+  de: So fortschrittlich wie möglich und trotzdem sympathisch.
+description:
+  en: |
+    Draft UX principles. Use these as questions during design and review. Name the decision a principle changed and the evidence that would make you reconsider.
+  de: |
+    Entwurf. Nutze die Prinzipien als Fragen beim Entwerfen und Prüfen. Welche Entscheidung hat sich dadurch geändert? Was würde dich umstimmen?
+status:
+  en: draft
+  de: Entwurf
+cycle:
+  anchor:
+    en: the-affordance-cycle
+    de: der-affordance-cycle
+  title:
+    en: The affordance cycle
+    de: Der Affordance Cycle
+  intro:
+    en: What’s here? What can I change? After each change, show me what’s true now and what I can do next.
+    de: Was ist gerade der Stand? Was kann ich daran ändern? Nach jeder Änderung sehe ich, was jetzt gilt und was ich als Nächstes tun kann.
+  items:
+    - anchor:
+        en: representation
+        de: darstellung
+      title:
+        en: Representation
+        de: Darstellung
+      text:
+        en: |-
+          What’s here?
+
+          Eight art prints at €50 each. My draft comes to €400.
+        de: |-
+          Was liegt vor mir?
+
+          Acht Kunstdrucke zu je 50 €. Mein Entwurf kommt auf 400 €.
+    - anchor:
+        en: affordances
+        de: mglichkeiten
+      title:
+        en: Affordances
+        de: Möglichkeiten
+      text:
+        en: |-
+          What can I change? An affordance is the availability of an action.
+
+          I can change the quantity or send the order to print. I point anywhere in the row. A + appears above the 8 and a − below it.
+        de: |-
+          Was kann ich ändern? Eine Affordanz ist die Möglichkeit, hier und jetzt etwas zu tun.
+
+          Ich kann die Menge ändern oder den Druck starten. Ich zeige auf eine beliebige Stelle in der Zeile. Über der 8 erscheint ein +, darunter ein −.
+    - anchor:
+        en: action
+        de: handlung
+      title:
+        en: Action
+        de: Handlung
+      text:
+        en: |-
+          I can start an action and see what it would change. What happens if I add three?
+
+          I press + three times. The 8 becomes 11 and the total rises to €550. Over €500, I need approval. Three dots beside the number tell me the app is saving.
+        de: |-
+          Ich kann eine Handlung beginnen und die Folgen abschätzen. Was passiert, wenn ich drei hinzufüge?
+
+          Ich drücke dreimal auf +. Aus der 8 wird eine 11 und die Summe steigt auf 550 €. Über 500 € brauche ich eine Freigabe. Drei Punkte neben der Zahl zeigen mir, dass die App speichert.
+    - anchor:
+        en: command
+        de: auftrag
+      title:
+        en: Command
+        de: Auftrag
+      text:
+        en: |-
+          When do I commit?
+
+          For the quantity, I just stop pressing +. After a short pause, the app sends one `ChangeQuantity` command for eleven prints. Printing takes a separate click.
+        de: |-
+          Wann lege ich mich fest?
+
+          Bei der Menge reicht es, wenn ich aufhöre, + zu drücken. Nach einer kurzen Pause schickt die App einen einzigen Auftrag für elf Drucke ab, `ChangeQuantity`. Den Druck starte ich mit einem eigenen Klick.
+    - anchor:
+        en: event
+        de: ereignis
+      title:
+        en: Event
+        de: Ereignis
+      text:
+        en: |-
+          What did the server decide?
+
+          The server checks the request and records `QuantityChanged`. That event is the primary record of its decision.
+        de: |-
+          Was hat der Server entschieden?
+
+          Der Server prüft den Auftrag und hält seine Entscheidung fest. Das Ereignis `QuantityChanged` ist der maßgebliche Eintrag.
+    - anchor:
+        en: representation-2
+        de: darstellung-2
+      title:
+        en: Representation
+        de: Darstellung
+      text:
+        en: |-
+          What’s true now?
+
+          The dots turn into a checkmark. The draft now holds eleven prints for €550. I can request approval. Mira hasn’t received a request yet.
+
+          This is step one again. I can ask Mira for approval, change the quantity or undo my edit. Undo goes through the same cycle. The server records a second change, from eleven back to eight. Both events stay in the history.
+        de: |-
+          Was gilt jetzt?
+
+          Aus den Punkten wird ein Häkchen. Im Entwurf stehen jetzt elf Drucke für 550 €. Ich kann die Freigabe anfragen. Mira hat noch keine Anfrage bekommen.
+
+          Damit bin ich wieder bei Schritt eins. Ich kann Mira um Freigabe bitten, die Menge ändern oder meine Änderung zurücknehmen. Auch „Rückgängig“ durchläuft den ganzen Zyklus. Der Server hält die zweite Änderung fest, von elf zurück auf acht. Beide Ereignisse bleiben im Verlauf.
+groups:
+  - anchor:
+      en: get-to-the-work
+      de: direkt-zur-arbeit
+    title:
+      en: Get to the work
+      de: Direkt zur Arbeit
+    items:
+      - anchor:
+          en: dont-start-a-funeral-with-logistics
+          de: direkt-zur-sache
+        title:
+          en: Don’t start a funeral with logistics
+          de: Direkt zur Sache
+        text:
+          en: |-
+            If I came for a blank canvas, give me a blank canvas.
+
+            - ~~Create an account → Set up a team → Skip the tour~~
+            - Let me write, paste or drop a photo straight away.
+            - Ask for a name when I need one.
+          de: |-
+            Wer ein leeres Blatt will, bekommt ein leeres Blatt.
+
+            - ~~Konto anlegen → Team einrichten → Einführung überspringen~~
+            - Lass mich sofort schreiben, etwas einfügen oder ein Foto ablegen.
+            - Frag erst nach einem Namen, wenn ich einen brauche.
+        try:
+          scene: quantity
+          step: 1
+          hint:
+            en: Open the order. You can already change the quantity.
+            de: Öffne die Bestellung. Du kannst sofort die Menge ändern.
+      - anchor:
+          en: your-navigation-shouldnt-read-like-a-list-of-database-tables
+          de: die-navigation-ist-kein-datenbankeditor
+        title:
+          en: Your navigation shouldn’t read like a list of database tables
+          de: Die Navigation ist kein Datenbankeditor
+        text:
+          en: |-
+            I’m editing a slide. Why make me switch between three screens?
+
+            ~~Slides · Text Boxes · Images~~
+
+            - Let me edit the slide where I see it.
+            - Give images their own place when I want to manage my image library.
+            - Let the API answer my question or take my command. When I copy a slide, I shouldn’t have to copy each text box separately.
+          de: |-
+            Ich bearbeite eine Folie. Wieso muss ich dafür zwischen drei Ansichten wechseln?
+
+            ~~Folien · Textfelder · Bilder~~
+
+            - Lass mich die Folie dort bearbeiten, wo ich sie sehe.
+            - Gib Bildern einen eigenen Platz, wenn ich meine Bildersammlung verwalten will.
+            - Lass die API meine Frage beantworten und meinen Auftrag entgegennehmen. Wenn ich eine Folie kopiere, will ich die Textfelder nicht einzeln kopieren.
+        try:
+          scene: approval
+          step: 2
+          hint:
+            en: Change the quantity, check the price and ask for approval on the same order.
+            de: Ändere die Menge, prüfe den Preis und bitte Mira um Freigabe. Alles in derselben Bestellung.
+      - anchor:
+          en: nobody-wants-paging
+          de: niemand-will-blttern
+        title:
+          en: Nobody wants paging
+          de: Niemand will blättern
+        text:
+          en: |-
+            ~~1–25 of 12,480 · Previous · Next~~
+
+            Why do I have to click Next to see item 26?
+
+            - Let me scroll continuously. Fetch the next batch in the background.
+            - For long lists, use **virtual scrolling**. Keep just the visible rows and a few on either side in the DOM.
+            - Search, sort and filter the whole list. Tell me how many items “Select all” includes.
+            - Let me jump to the end by keyboard. When I open an item and come back, keep my place.
+          de: |-
+            ~~1–25 von 12.480 · Zurück · Weiter~~
+
+            Warum muss ich für Eintrag 26 auf „Weiter“ klicken?
+
+            - Lass mich durchscrollen. Lade die nächsten Einträge im Hintergrund.
+            - Nutze für lange Listen **Virtualisierung**. Halte nur die sichtbaren Zeilen und ein paar davor und danach im DOM.
+            - Durchsuche, sortiere und filtere die ganze Liste. Sag mir, wie viele Einträge „Alle auswählen“ erfasst.
+            - Lass mich per Tastatur ans Ende springen. Wenn ich einen Eintrag öffne und zurückkehre, will ich genau dort weiterlesen.
+  - anchor:
+      en: see-whats-possible
+      de: moeglichkeiten-entdecken
+    title:
+      en: See what’s possible
+      de: Möglichkeiten entdecken
+    items:
+      - anchor:
+          en: show-what-belongs-together
+          de: zeig-was-zusammengehrt
+        title:
+          en: Show what belongs together
+          de: Zeig, was zusammengehört
+        text:
+          en: |-
+            Does the title belong to the app or the recipe?
+
+            - Put the title closer to the recipe than to the toolbar. Often you can just close the gap below the title.
+            - Line up the ingredients. Indent a note under the ingredient it belongs to.
+            - Make the recipe title stand out. A tall toolbar, a line across the page and a bold Print button all compete for attention. I came here to cook.
+          de: |-
+            Wozu gehört die Überschrift? Zur App oder zum Rezept?
+
+            - Rück die Überschrift näher an den Inhalt als an die Leiste darüber. Oft reicht es, den Abstand darunter zu verkleinern.
+            - Richte gleichrangige Einträge an derselben Kante aus. Rück eine Anmerkung unter der Zutat ein, zu der sie gehört.
+            - Heb den Titel des Rezepts hervor. Eine hohe Leiste, eine durchgehende Linie und ein auffälliger „Drucken“-Button ziehen den Blick auf sich. Ich will erst mal kochen.
+        recipe:
+          app:
+            en: Cookbook
+            de: Kochbuch
+          print:
+            en: Print
+            de: Drucken
+          title:
+            en: Lemon cake
+            de: Zitronenkuchen
+          lemons:
+            en: 2 lemons
+            de: 2 Zitronen
+          note:
+            en: Zest only
+            de: Nur die Schale
+          sugar:
+            en: 150 g sugar
+            de: 150 g Zucker
+          prompt:
+            en: Squint. What do you see first? What looks like it belongs together?
+            de: Kneif die Augen zusammen. Was fällt zuerst auf? Was gehört zusammen?
+        comparison:
+          id: align
+          title:
+            en: Where does the 8 go?
+            de: Wohin mit der 8?
+          before:
+            en: We left room for the + to the right of the 8. Once the + disappeared, the 8 sat too far left.
+            de: Wir ließen rechts neben der 8 Platz für das +. Ohne das + stand die 8 zu weit links.
+          after:
+            en: Line up the 8 with €400. Put + above the number and − below it.
+            de: Richte die 8 rechts an den 400 € aus. Setz das + darüber und das − darunter.
+        try:
+          scene: quantity
+          step: 1
+      - anchor:
+          en: read-first-invite-experimentation
+          de: erst-lesen-dann-ausprobieren
+        title:
+          en: Read first. Invite experimentation.
+          de: Erst lesen, dann ausprobieren
+        text:
+          en: |-
+            - Show me what I can change right where I’m reading. Hover, focus, tap or zoom can reveal a handle.
+            - Let me point anywhere in the row to find its controls. I shouldn’t have to guess where they’ll appear.
+            - Hide the controls. Would you still put the content there?
+            - Let me see the effect and back out.
+          de: |-
+            - Zeige mir beim Lesen, was ich an Ort und Stelle ändern kann. Dafür reichen oft Mauszeiger, Tastaturfokus, Antippen oder Zoomen.
+            - Zeig mir die Bedienelemente, sobald ich auf die Zeile zeige. Ich will nicht raten, wo sie auftauchen.
+            - Blende die Bedienelemente aus. Würdest du den Inhalt immer noch so anordnen?
+            - Lass mich die Wirkung sehen und den Versuch rückgängig machen.
+        comparison:
+          id: reach
+          title:
+            en: Find the +
+            de: Wo ist das +?
+          before:
+            en: Point at the artwork. Nothing happens. You have to get right up to the 8 to find the +.
+            de: Zeig auf das Bild. Nichts passiert. Du musst der 8 ganz nahe kommen, bis das + auftaucht.
+          after:
+            en: Point anywhere in the row. The + and − appear, even if you start at the other end.
+            de: Zeig irgendwo auf die Zeile. Das + und das − erscheinen auch dann, wenn du ganz links anfängst.
+        try:
+          scene: quantity
+          step: 1
+      - anchor:
+          en: the-principle-of-least-movement
+          de: so-wenig-bewegung-wie-mglich
+        title:
+          en: The principle of least movement
+          de: So wenig Bewegung wie möglich
+        text:
+          en: |-
+            I’m about to click “Orders” and it moves. Now I have to find it again.
+
+            - Keep every link in place when I choose a different link. If the active label gets wider in bold, leave room for it or underline it.
+            - Reveal controls without pushing the content aside. Hide them again. Does everything still line up?
+            - When a change needs movement, let me follow it. Keep the rest still.
+          de: |-
+            Ich will gerade auf „Bestellungen“ klicken, da springt der Link weg. Jetzt muss ich ihn wieder suchen.
+
+            - Lass beim Wechsel alle Menüpunkte an ihrem Platz. Wird der aktive Eintrag in Fettschrift breiter? Plane den Platz ein oder unterstreiche ihn.
+            - Blende Bedienelemente ein, ohne den Inhalt zu verschieben. Blende sie wieder aus. Steht noch alles in einer Linie?
+            - Muss sich etwas bewegen, lass mich der Bewegung folgen. Halte den Rest ruhig.
+        comparison:
+          id: quiet
+          title:
+            en: Watch the order
+            de: Schau auf die Bestellung
+          before:
+            en: Move from the prints to the button. The dark flash at the top keeps drawing your eye away.
+            de: Geh vom Bild zum Knopf. Oben springt dir jedes Mal eine dunkle Fläche ins Auge.
+          after:
+            en: Let the matching action fade in. Keep the 8 and the buttons in place.
+            de: Blende die passende Aktion sanft ein. Lass die 8 und die Knöpfe an ihrem Platz.
+        try:
+          scene: quantity
+          step: 1
+      - anchor:
+          en: show-me-what-i-can-do-next
+          de: zeig-mir-was-ich-als-nchstes-tun-kann
+        title:
+          en: Show me what I can do next
+          de: Zeig mir, was ich als Nächstes tun kann
+        text:
+          en: |-
+            - Return the available actions with the current state. What inputs do I need? What will change? Who can do it?
+            - Check permissions again when the action runs.
+            - Let me preview a change. After a lost connection, let me check whether the command went through before retrying.
+          de: |-
+            - Gib mit dem aktuellen Stand die möglichen Aktionen zurück. Was fehlt noch? Was ändert sich? Wer darf das?
+            - Prüfe die Rechte bei der Ausführung erneut.
+            - Lass mich Änderungen vorab prüfen und nach einem Verbindungsabbruch feststellen, ob der Auftrag schon durchging.
+        try:
+          scene: quantity
+          step: 1
+          hint:
+            en: Point at the artwork, then at “Send to print.” Watch the two actions appear under “Affordances.”
+            de: Zeig auf das Bild, dann auf „Drucken“. Unter „Möglichkeiten“ erscheinen nacheinander beide Aktionen.
+      - anchor:
+          en: show-the-current-state
+          de: zeig-was-gerade-gilt
+        title:
+          en: Show the current state
+          de: Zeig, was gerade gilt
+        text:
+          en: |-
+            ~~Dark~~ — Is it dark now, or will it turn dark when I click?
+
+            - Mark the current choice even when there are only two. A check beside “Show notes” means I can see the notes.
+            - Name a command after what it does. “Hide notes” tells me what happens next.
+            - If I chose Auto, show Auto even when the screen looks dark. Give screen readers the same answer.
+          de: |-
+            ~~Dunkel~~ – Ist es jetzt dunkel oder wird es dunkel, wenn ich drücke?
+
+            - Markiere die aktuelle Wahl, auch bei nur zwei Möglichkeiten. Ein Häkchen bei „Notizen anzeigen“ heißt, dass ich die Notizen sehe.
+            - Eine Schaltfläche für eine Aktion sagt, was sie tut. „Notizen ausblenden“.
+            - Wenn ich „Automatisch“ wähle, zeig „Automatisch“, auch wenn es gerade dunkel ist. Gib dieselbe Auswahl an den Screenreader weiter.
+        try:
+          scene: print
+          step: 2
+          hint:
+            en: “Draft” tells me where the order stands. “Send to print” tells me what the button does.
+            de: „Entwurf“ sagt mir, wo die Bestellung steht. „Drucken“ sagt mir, was der Knopf tut.
+      - anchor:
+          en: multiple-languages-and-light-and-dark-modes-by-day-two
+          de: mehrere-sprachen-und-hell-und-dunkelmodus-ab-tag-zwei
+        title:
+          en: Multiple languages and light and dark modes by day two
+          de: Mehrere Sprachen und Hell- und Dunkelmodus ab Tag zwei
+        text:
+          en: |-
+            - Support multiple languages. Keep my text, selection and reading position when I switch.
+            - Leave room for longer words. Check plurals, writing direction, dates and numbers.
+            - One button. Each press cycles through Auto → Light → Dark → Auto. Show the current choice. Auto follows the system. Remember my choice.
+            - Check every color and contrast in both modes. Can I spot focus, selection and errors without relying on color?
+          de: |-
+            - Unterstütze mehrere Sprachen. Beim Wechsel bleiben Text, Auswahl und Leseposition erhalten.
+            - Plane Platz für längere Wörter ein. Prüfe Mehrzahl, Schreibrichtung, Datums- und Zahlenformate.
+            - Ein Knopf. Jeder Druck schaltet weiter. Automatisch → Hell → Dunkel → Automatisch. Zeig die aktuelle Wahl und merke sie dir. Automatisch folgt dem System.
+            - Prüfe jede Farbe und jeden Kontrast in beiden Modi. Erkenne ich Fokus, Auswahl und Fehler auch ohne Farbe?
+  - anchor:
+      en: make-a-change
+      de: etwas-aendern
+    title:
+      en: Make a change
+      de: Etwas ändern
+    items:
+      - anchor:
+          en: just-edit-it
+          de: einfach-losbearbeiten
+        title:
+          en: Just edit it
+          de: Einfach losbearbeiten
+        text:
+          en: |-
+            **How much room do I need?**
+
+            1. Edit text in place. For a number, a field with a unit often helps. Let me press + or − without opening the field. If I click the number to type, fade out + and −.
+            2. Missing something? Add a field beside the edit. Explain errors where I can fix them.
+            3. Need more room for an approval? Open a dialog, pull-up panel or sidebar. Keep the work in view.
+            4. I rarely need a whole page.
+
+            **How much confirmation do I need?**
+
+            - A small correction can save when I leave the field. Tapping away doesn’t mean I approve.
+            - Enter or an inline Save button often does the job.
+            - Does one number change twelve entries? Say “Apply to all 12 entries.” That still fits inline.
+          de: |-
+            **Wie viel Platz brauche ich?**
+
+            1. Ändere Text direkt. Bei Zahlen hilft oft ein Feld mit Einheit. Lass mich + oder − drücken, ohne das Feld zu öffnen. Klicke ich zum Tippen auf die Zahl, blende + und − aus.
+            2. Fehlt eine Angabe? Zeig das zusätzliche Feld direkt daneben. Erkläre Fehler dort, wo ich sie korrigieren kann.
+            3. Braucht eine Freigabe mehr Platz? Öffne einen Dialog oder eine Seitenleiste. Lass meine Arbeit sichtbar.
+            4. Eine eigene Seite brauche ich selten.
+
+            **Wie ausdrücklich muss ich bestätigen?**
+
+            - Eine kleine Korrektur darf beim Verlassen des Felds speichern. Wegtippen bedeutet keine Zustimmung.
+            - Enter oder „Speichern“ reicht oft.
+            - Ändere ich mit einer Zahl zwölf Einträge? Schreib „Auf alle 12 Einträge anwenden“. Dafür brauche ich keinen Dialog.
+        comparison:
+          id: edit
+          title:
+            en: I just pressed +
+            de: Ich habe nur + gedrückt
+          before:
+            en: We turned the number into a field. Did we expect you to type something too?
+            de: Wir haben aus der Zahl ein Eingabefeld gemacht. Solltest du jetzt noch etwas tippen?
+          after:
+            en: Press + to add one. Click the number to type instead. The controls fade out as you type.
+            de: Drück auf + für einen weiteren Druck. Klick auf die Zahl, um zu tippen. Dann verschwinden + und −.
+        try:
+          scene: quantity
+          step: 2
+      - anchor:
+          en: show-when-the-change-takes-effect
+          de: sag-wann-die-nderung-gilt
+        title:
+          en: Show when the change takes effect
+          de: Sag, wann die Änderung gilt
+        text:
+          en: |-
+            - Let me preview the result. Ask only for what’s missing.
+            - If you reject my change, keep my input and show me what I can fix.
+            - If you don’t know whether it went through, say so.
+          de: |-
+            - Lass mich die Folgen vorab sehen. Frag nur nach dem, was noch fehlt.
+            - Wenn du die Änderung ablehnst, behalte meine Eingabe und zeig mir, was ich korrigieren kann.
+            - Weißt du noch nicht, ob die Änderung durchging? Zeig das.
+        comparison:
+          id: commit
+          title:
+            en: Did that save?
+            de: Schon gespeichert?
+          before:
+            en: “Demo only” told you nothing about the +. Do you have to press “Send to print” to keep the change?
+            de: „Nur eine Demo“ verriet nichts über das +. Muss ich auf „Drucken“ klicken, damit die Menge bleibt?
+          after:
+            en: Press + three times. The app saves the quantity once. Only “Request approval” contacts Mira.
+            de: Drück dreimal auf +. Die App speichert die Menge einmal. Erst „Freigabe anfragen“ schickt Mira die Anfrage.
+        try:
+          scene: quantity
+          step: 2
+      - anchor:
+          en: fake-it-until-you-make-it-but-be-true-to-what-you-promise
+          de: fake-it-until-you-make-it-aber-halte-was-du-versprichst
+        title:
+          en: Fake it until you make it (but be true to what you promise)
+          de: Fake it until you make it (aber halte, was du versprichst)
+        text:
+          en: |-
+            - I press +. Show me the new quantity and price right away.
+            - While you save, show me you’re working. If the save fails, put the old quantity and price back. Tell me what happened and let me try again.
+            - When may you say “In print queue”? Once the queue accepts the job.
+          de: |-
+            - Ich drücke auf +. Zeig mir sofort die neue Menge und den neuen Preis.
+            - Zeig mir, solange du speicherst, dass du noch dran bist. Klappt es nicht, stell die alte Menge und den alten Preis wieder her. Sag mir, was passiert ist, und lass mich es noch einmal versuchen.
+            - Wann darf da „Druck vorgemerkt“ stehen? Sobald der Druckauftrag in der Warteschlange steht.
+        comparison:
+          id: saving
+          title:
+            en: Does 9 include the +1?
+            de: Steckt das +1 in der 9?
+          before:
+            en: We put “+1” beside 9. How many prints will you get? The total still says €450.
+            de: Wir schrieben „+1“ neben die 9. Wie viele Drucke bekommst du? Unten stehen immer noch 450 €.
+          after:
+            en: Show 10 and €500 right away. The dots turn into a check when the server confirms the change.
+            de: Zeig sofort 10 und 500 €. Sobald der Server die Änderung bestätigt, wird aus den Punkten ein Häkchen.
+        try:
+          scene: failure
+          step: 2
+          hint:
+            en: What if the save fails? Press + and watch the quantity and price.
+            de: Was passiert, wenn das Speichern fehlschlägt? Drück auf + und beobachte Menge und Preis.
+      - anchor:
+          en: show-how-far-a-change-reaches
+          de: zeig-wie-weit-eine-nderung-reicht
+        title:
+          en: Show how far a change reaches
+          de: Zeig, wie weit eine Änderung reicht
+        text:
+          en: |-
+            Am I changing this appointment or the whole series?
+
+            - Show which changes succeed or fail together and which can go ahead independently.
+            - What must still be true when the command arrives? With event sourcing, [dynamic consistency boundaries](https://dcb.events/) let you check those facts across several entities.
+            - Someone corrects the title while I change the location. Can both edits go through? What if we both change the location?
+          de: |-
+            Ändere ich diesen Termin oder die ganze Serie?
+
+            - Zeig vorab, welche Änderungen zusammen gelingen oder scheitern und welche unabhängig voneinander sind.
+            - Welche Fakten müssen noch stimmen, wenn der Auftrag ankommt? Bei Event Sourcing helfen [dynamische Konsistenzgrenzen](https://dcb.events/), genau diese Fakten zu prüfen, auch über mehrere Objekte hinweg.
+            - Jemand korrigiert den Titel, während ich den Ort ändere. Geht beides durch? Was passiert, wenn wir beide den Ort ändern?
+        comparison:
+          id: scope
+          title:
+            en: Who got my order?
+            de: Wer hat den Auftrag?
+          before:
+            en: “Submitted ✓” could mean the printer has the job. At €550, Mira needs to approve it first.
+            de: „Abgeschickt ✓“ klingt, als würde der Drucker loslegen. Bei 550 € muss erst Mira zustimmen.
+          after:
+            en: Call the action “Request approval”. Show who has the request and let me withdraw it.
+            de: Nenn die Aktion „Freigabe anfragen“. Zeig, wer die Anfrage hat, und lass mich sie zurückziehen.
+        try:
+          scene: quantity
+          step: 6
+  - anchor:
+      en: follow-the-result
+      de: das-ergebnis-verstehen
+    title:
+      en: Follow the result
+      de: Das Ergebnis verstehen
+    items:
+      - anchor:
+          en: say-who-decides
+          de: sag-direkt-wer-entscheidet
+        title:
+          en: Say who decides
+          de: Sag direkt, wer entscheidet
+        text:
+          en: |-
+            ~~`RecordAcceptance`~~ → `Accept` → `Accepted`
+
+            - Does this system decide? `AcceptInvitation` → `InvitationAccepted`.
+            - Did another system already decide? `ObserveAcceptance` → `AcceptanceObserved`. Check the report. Leave the decision alone.
+          de: |-
+            ~~`RecordAcceptance`~~ → `Accept` → `Accepted`
+
+            - Trifft dieses System die Entscheidung? `AcceptInvitation` → `InvitationAccepted`.
+            - Hat ein anderes System schon entschieden? `ObserveAcceptance` → `AcceptanceObserved`. Prüfe die Meldung. Entscheide nicht noch einmal.
+        try:
+          scene: quantity
+          step: 4
+          hint:
+            en: The app asks the server to `ChangeQuantity`. The server records `QuantityChanged`.
+            de: Die App schickt den Auftrag `ChangeQuantity`. Der Server hält die Entscheidung mit `QuantityChanged` fest.
+      - anchor:
+          en: let-me-follow-the-change
+          de: lass-mich-der-nderung-folgen
+        title:
+          en: Let me follow the change
+          de: Lass mich der Änderung folgen
+        text:
+          en: |-
+            - Keep the order in place. Show what changed and who changed it right on the order.
+            - When Mira approves it, “Awaiting approval” becomes “Approved.” Where I could withdraw the request, I can now send it to print.
+            - Keep my place, my input and my keyboard focus. Make the result clear even if I turn off motion.
+          de: |-
+            - Lass die Bestellung an ihrem Platz. Zeig mir direkt daran, was sich geändert hat und wer es war.
+            - Wenn Mira die Bestellung freigibt, wechselt der Status zu „Freigegeben“. An derselben Stelle, an der ich die Anfrage zurückziehen konnte, kann ich jetzt drucken.
+            - Behalte meine Leseposition, meine Eingaben und den Tastaturfokus. Auch ohne Animation muss ich erkennen, was jetzt gilt.
+        comparison:
+          id: history
+          title:
+            en: Did I print or cancel?
+            de: Drucken oder abbrechen?
+          before:
+            en: We put “Cancel print job” on the line that says you sent ten prints to the queue.
+            de: Wir setzten „Druck abbrechen“ in die Zeile, in der du gerade zehn Drucke in Auftrag gegeben hast.
+          after:
+            en: Keep the print job on its own line. Start a new line for cancellation. Move it up when the server confirms.
+            de: Lass den Druckauftrag stehen. Der Abbruch bekommt eine eigene Zeile. Sie rückt nach der Bestätigung nach oben.
+        try:
+          scene: approval
+          step: 6
+          hint:
+            en: What if someone else changes the order? Choose “Approve as Mira.”
+            de: Und wenn jemand anders die Bestellung ändert? Wähle „Als Mira freigeben“.
+      - anchor:
+          en: make-actions-reversible
+          de: mach-nderungen-rckgngig
+        title:
+          en: Make actions reversible
+          de: Mach Änderungen rückgängig
+        text:
+          en: |-
+            ~~×~~ — Cancel, archive or delete?
+
+            - Cancel drops my draft. Archive keeps the item around. Delete removes it.
+            - Let me undo my edit without overwriting someone else’s later work.
+            - Warn me about effects I can’t undo. I can revoke a link. I can’t take back a copy.
+          de: |-
+            ~~×~~ – Abbrechen, archivieren oder löschen?
+
+            - „Abbrechen“ verwirft den Entwurf. „Archivieren“ hält den Eintrag auffindbar. „Löschen“ entfernt ihn.
+            - Lass mich meine Änderung zurücknehmen, ohne spätere Beiträge anderer zu überschreiben.
+            - Zeig mir vorher, was sich nicht zurückholen lässt. Einen Link kann ich sperren, eine Kopie bleibt.
+        comparison:
+          id: undo
+          title:
+            en: Back to eight
+            de: Zurück auf acht
+          before:
+            en: “Try another quantity” made you remember the old number and enter it again.
+            de: Bei „Andere Menge wählen“ musstest du die alte Zahl noch wissen und erneut eingeben.
+          after:
+            en: Undo puts the eight back. The server records the change and its reversal.
+            de: „Rückgängig“ stellt die acht Drucke wieder her. Der Server hält beide Änderungen fest.
+        try:
+          scene: undo
+          step: 2
+      - anchor:
+          en: protect-each-contribution
+          de: schtze-jeden-beitrag
+        title:
+          en: Protect each contribution
+          de: Schütze jeden Beitrag
+        text:
+          en: |-
+            - Keep my draft and focus when someone else makes a change.
+            - Merge independent edits. If two edits conflict, keep both versions.
+            - Try it with two people. Let one go offline for a while.
+          de: |-
+            - Behalte Entwurf und Fokus, wenn jemand anders etwas ändert.
+            - Führe unabhängige Änderungen zusammen. Bei einem Konflikt behalte beide Fassungen.
+            - Probiere das mit zwei Personen aus. Eine davon geht kurz offline.
+  - anchor:
+      en: work-together
+      de: zusammenarbeiten
+    title:
+      en: Work together
+      de: Zusammenarbeiten
+    items:
+      - anchor:
+          en: start-sharing-with-a-link
+          de: teilen-fngt-mit-einem-link-an
+        title:
+          en: Start sharing with a link
+          de: Teilen fängt mit einem Link an
+        text:
+          en: |-
+            - Let me check, change and revoke permissions for each link.
+            - Reveal more settings as I need them. Let me add an organization later and keep the work and the links.
+          de: |-
+            - Lass mich für jeden Link Rechte prüfen, ändern und entziehen.
+            - Zeig weitere Einstellungen, sobald ich sie brauche. Auch wenn später eine Organisation dazukommt, bleiben Arbeit und Links erhalten.
+      - anchor:
+          en: let-me-see-what-the-recipient-sees
+          de: zeig-mir-was-beim-empfnger-ankommt
+        title:
+          en: Let me see what the recipient sees
+          de: Zeig mir, was beim Empfänger ankommt
+        text:
+          en: |-
+            - Let me check a link with the recipient’s permissions.
+            - Apply those same permissions to previews, live updates, related content and exports.
+          de: |-
+            - Lass mich den Link mit den Rechten des Empfängers prüfen.
+            - Prüfe dieselben Rechte bei Vorschauen, Live-Änderungen, verknüpften Inhalten und Exporten.
+      - anchor:
+          en: plan-for-the-second-one
+          de: denk-das-zweite-exemplar-mit
+        title:
+          en: Plan for the second one
+          de: Denk das zweite Exemplar mit
+        text:
+          en: |-
+            - If you have accounts, support several people per organization and several organizations per person from day one. The role belongs to the membership.
+            - Can I add a second item without replacing the first or reorganizing everything?
+
+            See [Andrew Culver, *Teams should be an MVP feature!*](https://blog.bullettrain.co/teams-should-be-an-mvp-feature/).
+          de: |-
+            - Wenn es Konten gibt, plane von Anfang an mehrere Menschen pro Organisation und mehrere Organisationen pro Person ein. Die Rolle gehört zur Mitgliedschaft.
+            - Kann ich einen zweiten Eintrag hinzufügen, ohne den ersten zu ersetzen oder alles umzubauen?
+
+            Dazu passt [Andrew Culver über Teams ab dem ersten Tag](https://blog.bullettrain.co/teams-should-be-an-mvp-feature/).
+      - anchor:
+          en: keep-links-working-through-renames
+          de: links-berleben-umbenennungen
+        title:
+          en: Keep links working through renames
+          de: Links überleben Umbenennungen
+        text:
+          en: |-
+            - Does the ID identify the work? Look it up by ID and update the name in the address.
+            - Does the name identify it? Reserve old names and redirect them. An old link should never lead to someone else’s work.
+          de: |-
+            - Zählt die ID? Finde den Inhalt über die ID und aktualisiere den Namen in der Adresse.
+            - Zählt der Name? Reserviere frühere Namen und leite sie weiter. Ein alter Link darf nie bei jemand anderem landen.
+notes:
+  anchor:
+    en: field-notes
+    de: feldnotizen
+  title:
+    en: Field notes
+    de: Feldnotizen
+  items:
+    - anchor:
+        en: where-these-ideas-come-from
+        de: woher-diese-ideen-kommen
+      title:
+        en: Where these ideas come from
+        de: Woher diese Ideen kommen
+      text:
+        en: I’m a generalist engineer. These notes come from twenty years of solving problems in different fields, watching people use what I built and trying again.
+        de: Ich bin Ingenieur und Generalist. Seit zwanzig Jahren löse ich Probleme in unterschiedlichen Bereichen, schaue zu, wie Menschen meine Software nutzen und probiere es noch einmal.
+    - anchor:
+        en: related-reading
+        de: zum-weiterlesen
+      title:
+        en: Related reading
+        de: Zum Weiterlesen
+      text:
+        en: |-
+          I don’t remember where I first came across the word *affordance*. The affordance cycle is my term for the pattern I’ve described here.
+
+          - [Don Norman, *Signifiers, not affordances*](https://jnd.org/signifiers-not-affordances/) distinguishes what we can do from the cues that help us discover it.
+          - [Juan Fernando Pacheco, *Affordances in UX Design*](https://juanfernandopacheco.com/affordances-in-ux-design/) gives examples of how cues, feedback and constraints work together.
+        de: |-
+          Ich weiß nicht mehr, wo mir der Begriff Affordanz zuerst begegnet ist. „Affordance Cycle“ ist mein Ausdruck für den Kreislauf, den ich hier beschreibe.
+
+          - [Don Norman über Signale](https://jnd.org/signifiers-not-affordances/) unterscheidet die Möglichkeit zu handeln von dem Hinweis, der sie sichtbar macht.
+          - [Juan Fernando Pacheco über Affordanzen im UX-Design](https://juanfernandopacheco.com/affordances-in-ux-design/) erläutert anhand von Beispielen, wie Hinweise, Rückmeldungen und Einschränkungen zusammenspielen.
