@@ -58,6 +58,12 @@ Wer ein leeres Blatt will, bekommt ein leeres Blatt.
 - Lass mich sofort schreiben, etwas einfügen oder ein Foto ablegen.
 - Frag erst nach einem Namen, wenn ich einen brauche.
 
+> **Ich will zeichnen**
+>
+> **[Vorher](https://pqx.design/de.html#before-canvas)** Ich muss erst drei Fragen wegklicken, bevor ich einen Strich ziehen kann.
+>
+> **[Nachher](https://pqx.design/de.html#after-canvas)** Gib mir die Zeichenfläche. Frag nach einem Team, wenn ich jemanden einlade.
+
 Öffne die Bestellung. Du kannst sofort die Menge ändern. [Ausprobieren](https://pqx.design/de.html#try-quantity-1)
 
 ### Die Navigation ist kein Datenbankeditor
@@ -69,6 +75,12 @@ Ich bearbeite eine Folie. Wieso muss ich dafür zwischen drei Ansichten wechseln
 - Lass mich die Folie dort bearbeiten, wo ich sie sehe.
 - Gib Bildern einen eigenen Platz, wenn ich meine Bildersammlung verwalten will.
 - Lass die API meine Frage beantworten und meinen Auftrag entgegennehmen. Wenn ich eine Folie kopiere, will ich die Textfelder nicht einzeln kopieren.
+
+> **Den Folientitel ändern**
+>
+> **[Vorher](https://pqx.design/de.html#before-slides)** Ich muss die Folie verlassen und ihr Textfeld suchen.
+>
+> **[Nachher](https://pqx.design/de.html#after-slides)** Lass mich direkt in den Titel klicken und schreiben. Dabei sehe ich, ob der Text passt.
 
 Ändere die Menge, prüfe den Preis und bitte Mira um Freigabe. Alles in derselben Bestellung. [Ausprobieren](https://pqx.design/de.html#try-approval-2)
 
@@ -82,6 +94,12 @@ Warum muss ich für Eintrag 26 auf „Weiter“ klicken?
 - Nutze für lange Listen **Virtualisierung**. Halte nur die sichtbaren Zeilen und ein paar davor und danach im DOM.
 - Durchsuche, sortiere und filtere die ganze Liste. Sag mir, wie viele Einträge „Alle auswählen“ erfasst.
 - Lass mich per Tastatur ans Ende springen. Wenn ich einen Eintrag öffne und zurückkehre, will ich genau dort weiterlesen.
+
+> **Wo ist Druck 26?**
+>
+> **[Vorher](https://pqx.design/de.html#before-paging)** Die Liste endet bei 25. Für den Vergleich mit 26 muss ich umblättern.
+>
+> **[Nachher](https://pqx.design/de.html#after-paging)** Lass mich scrollen, bis ich beide Drucke gleichzeitig sehe.
 
 ## Möglichkeiten entdecken
 
@@ -163,6 +181,12 @@ Ich will gerade auf „Bestellungen“ klicken, da springt der Link weg. Jetzt m
 - Prüfe die Rechte bei der Ausführung erneut.
 - Lass mich Änderungen vorab prüfen und nach einem Verbindungsabbruch feststellen, ob der Auftrag schon durchging.
 
+> **Was kann ich mit dem Entwurf tun?**
+>
+> **[Vorher](https://pqx.design/de.html#before-actions)** Da steht „Entwurf“. Was ich daran ändern kann, muss ich erraten.
+>
+> **[Nachher](https://pqx.design/de.html#after-actions)** Zeig auf die Drucke, um die Menge zu ändern. Zeig auf „Drucken“, um die zweite Möglichkeit zu sehen.
+
 Zeig auf das Bild, dann auf „Drucken“. Unter „Möglichkeiten“ erscheinen nacheinander beide Aktionen. [Ausprobieren](https://pqx.design/de.html#try-quantity-1)
 
 ### Zeig, was gerade gilt
@@ -173,6 +197,12 @@ Zeig auf das Bild, dann auf „Drucken“. Unter „Möglichkeiten“ erscheinen
 - Eine Schaltfläche für eine Aktion sagt, was sie tut. „Notizen ausblenden“.
 - Wenn ich „Automatisch“ wähle, zeig „Automatisch“, auch wenn es gerade dunkel ist. Gib dieselbe Auswahl an den Screenreader weiter.
 
+> **Sind die Notizen an?**
+>
+> **[Vorher](https://pqx.design/de.html#before-toggle)** Heißt „Notizen anzeigen“, dass ich sie gerade sehe? Oder erst, wenn ich klicke?
+>
+> **[Nachher](https://pqx.design/de.html#after-toggle)** Das Häkchen zeigt mir, dass die Notizen an sind. Ich entferne es, um sie auszublenden.
+
 „Entwurf“ sagt mir, wo die Bestellung steht. „Drucken“ sagt mir, was der Knopf tut. [Ausprobieren](https://pqx.design/de.html#try-print-2)
 
 ### Mehrere Sprachen und Hell- und Dunkelmodus ab Tag zwei
@@ -181,6 +211,12 @@ Zeig auf das Bild, dann auf „Drucken“. Unter „Möglichkeiten“ erscheinen
 - Plane Platz für längere Wörter ein. Prüfe Mehrzahl, Schreibrichtung, Datums- und Zahlenformate.
 - Ein Knopf. Jeder Druck schaltet weiter. Automatisch → Hell → Dunkel → Automatisch. Zeig die aktuelle Wahl und merke sie dir. Automatisch folgt dem System.
 - Prüfe jede Farbe und jeden Kontrast in beiden Modi. Erkenne ich Fokus, Auswahl und Fehler auch ohne Farbe?
+
+> **Zum Dunkelmodus wechseln**
+>
+> **[Vorher](https://pqx.design/de.html#before-theme)** Ich muss ein Menü öffnen und einen Modus auswählen.
+>
+> **[Nachher](https://pqx.design/de.html#after-theme)** Ein Knopf zeigt die aktuelle Wahl. Jeder Klick schaltet weiter. Merk dir die Wahl in diesem Browser.
 
 ## Etwas ändern
 
@@ -217,7 +253,7 @@ Zeig auf das Bild, dann auf „Drucken“. Unter „Möglichkeiten“ erscheinen
 >
 > **[Vorher](https://pqx.design/de.html#before-commit)** „Nur eine Demo“ verriet nichts über das +. Muss ich auf „Drucken“ klicken, damit die Menge bleibt?
 >
-> **[Nachher](https://pqx.design/de.html#after-commit)** Drück dreimal auf +. Die App speichert die Menge einmal. Erst „Freigabe anfragen“ schickt Mira die Anfrage.
+> **[Nachher](https://pqx.design/de.html#after-commit)** Drück zweimal auf +. Die App speichert die Menge einmal. Erst „Drucken“ schickt den Auftrag in die Warteschlange.
 
 [Ausprobieren](https://pqx.design/de.html#try-quantity-2)
 
@@ -260,6 +296,12 @@ Was passiert, wenn das Speichern fehlschlägt? Drück auf + und beobachte Menge 
 - Trifft dieses System die Entscheidung? `AcceptInvitation` → `InvitationAccepted`.
 - Hat ein anderes System schon entschieden? `ObserveAcceptance` → `AcceptanceObserved`. Prüfe die Meldung. Entscheide nicht noch einmal.
 
+> **Wer nimmt die Einladung an?**
+>
+> **[Vorher](https://pqx.design/de.html#before-decision)** „RecordAcceptance“ klingt, als hätte jemand schon entschieden.
+>
+> **[Nachher](https://pqx.design/de.html#after-decision)** Ich gebe den Auftrag „Accept“. Wenn das System zustimmt, hält es „Accepted“ fest.
+
 Die App schickt den Auftrag `ChangeQuantity`. Der Server hält die Entscheidung mit `QuantityChanged` fest. [Ausprobieren](https://pqx.design/de.html#try-quantity-4)
 
 ### Lass mich der Änderung folgen
@@ -298,6 +340,12 @@ Und wenn jemand anders die Bestellung ändert? Wähle „Als Mira freigeben“. 
 - Führe unabhängige Änderungen zusammen. Bei einem Konflikt behalte beide Fassungen.
 - Probiere das mit zwei Personen aus. Eine davon geht kurz offline.
 
+> **Wir ändern beide die Uhrzeit**
+>
+> **[Vorher](https://pqx.design/de.html#before-conflict)** Miras Änderung überschreibt meine. Meine Abholzeit verschwindet.
+>
+> **[Nachher](https://pqx.design/de.html#after-conflict)** Lass beide Zeiten stehen, bis wir uns für eine entscheiden.
+
 ## Zusammenarbeiten
 
 ### Teilen fängt mit einem Link an
@@ -305,10 +353,22 @@ Und wenn jemand anders die Bestellung ändert? Wähle „Als Mira freigeben“. 
 - Lass mich für jeden Link Rechte prüfen, ändern und entziehen.
 - Zeig weitere Einstellungen, sobald ich sie brauche. Auch wenn später eine Organisation dazukommt, bleiben Arbeit und Links erhalten.
 
+> **Mira die Bestellung zeigen**
+>
+> **[Vorher](https://pqx.design/de.html#before-share)** Ich brauche erst ein Konto, um Mira die Bestellung zu zeigen.
+>
+> **[Nachher](https://pqx.design/de.html#after-share)** Gib mir einen Link zum Kopieren. Lass mich die Rechte ändern und den Link später sperren.
+
 ### Zeig mir, was beim Empfänger ankommt
 
 - Lass mich den Link mit den Rechten des Empfängers prüfen.
 - Prüfe dieselben Rechte bei Vorschauen, Live-Änderungen, verknüpften Inhalten und Exporten.
+
+> **Kann Mira hier etwas ändern?**
+>
+> **[Vorher](https://pqx.design/de.html#before-recipient)** Meine Vorschau zeigt „Bearbeiten“. Mira kann mit demselben Link nur lesen.
+>
+> **[Nachher](https://pqx.design/de.html#after-recipient)** Zeig die Vorschau mit Miras Rechten. So sehe ich, was sie tun kann.
 
 ### Denk das zweite Exemplar mit
 
@@ -317,10 +377,22 @@ Und wenn jemand anders die Bestellung ändert? Wähle „Als Mira freigeben“. 
 
 Dazu passt [Andrew Culver über Teams ab dem ersten Tag](https://blog.bullettrain.co/teams-should-be-an-mvp-feature/).
 
+> **Mira tritt einer zweiten Organisation bei**
+>
+> **[Vorher](https://pqx.design/de.html#before-second)** Um ins Museum zu wechseln, muss Mira das Atelier verlassen.
+>
+> **[Nachher](https://pqx.design/de.html#after-second)** Mira ist Inhaberin im Atelier und kann im Museum Bestellungen lesen. Jede Mitgliedschaft hat ihre eigene Rolle.
+
 ### Links überleben Umbenennungen
 
 - Zählt die ID? Finde den Inhalt über die ID und aktualisiere den Namen in der Adresse.
 - Zählt der Name? Reserviere frühere Namen und leite sie weiter. Ein alter Link darf nie bei jemand anderem landen.
+
+> **Ich habe den Druck als Lesezeichen gespeichert**
+>
+> **[Vorher](https://pqx.design/de.html#before-links)** Ich habe den Druck umbenannt. Jetzt führt das Lesezeichen ins Leere.
+>
+> **[Nachher](https://pqx.design/de.html#after-links)** Finde den Druck über die ID 18. Setz den neuen Namen in die Adresse.
 
 ## Feldnotizen
 

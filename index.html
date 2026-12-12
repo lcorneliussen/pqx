@@ -355,6 +355,289 @@ figcaption{grid-area:caption;display:flex;flex-direction:column;align-items:star
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}#server-ball{display:none}}
 @media print{#hero,header{display:none}section{display:block}section h2{position:static}article{break-inside:avoid}}
+.proof-block{margin:8px 0 22px}
+.proof-heading{display:flex;align-items:center;justify-content:space-between;gap:6px 12px;flex-wrap:wrap;margin-bottom:12px}
+.proof-heading h4{margin:0;font:normal clamp(20px,2.1vw,25px)/1.15 Georgia,serif;letter-spacing:-.025em;text-wrap:balance;flex:1 1 124px}
+.flip{display:grid;align-content:center;border-color:var(--line);border-radius:1.6em;background:transparent;min-height:40px;padding:7px 13px;color:var(--green);font:550 14px/1.1 system-ui}
+.flip:is(:hover,:focus-visible){color:var(--green);background:var(--soft);border-color:var(--edge)}
+.flip span{grid-area:1/1}
+.proof-block:not(.fixed) .flip span:last-child,.proof-block.fixed .flip span:first-child{visibility:hidden}
+.proof{
+  --reveal:0%;--handle:34px;
+  display:grid;grid-template-columns:minmax(0,1fr);container:proof / inline-size;
+  isolation:isolate;position:relative
+}
+.proof-scene{
+  display:grid;background:var(--card);border-radius:14px;min-height:232px;overflow:hidden;
+  border:1px solid var(--line);pointer-events:none;user-select:none
+}
+.proof-note{margin:12px 0 0;font:normal 16px/1.5 system-ui;color:var(--muted)}
+.proof-note b{color:var(--ink);font-weight:600;margin-right:5px}
+.proof-note+.proof-scene{margin-top:18px}
+@media screen{
+  .interactive .proof-scene{grid-area:1/1;margin:0}
+  .interactive .after-scene{clip-path:inset(0 calc(100% - var(--reveal)) 0 0)}
+  .interactive .proof-note{grid-area:2/1}
+  .proof-note[aria-hidden=true]{visibility:hidden}
+  .proof-block.fixed .proof-note b{color:var(--green)}
+  .proof-bar{
+    grid-area:1/1;position:relative;left:var(--reveal);width:2px;transform:translateX(-1px);
+    background:var(--green);pointer-events:none;display:grid;place-items:center;
+    border-radius:2px;box-shadow:0 0 0 1px color-mix(in srgb,var(--card) 50%,transparent)
+  }
+  .proof-bar svg{
+    position:absolute;width:var(--handle);height:var(--handle);border-radius:50%;border:2px solid var(--paper);
+    color:var(--card);background:var(--green);box-shadow:0 1px 5px #13282428
+  }
+  .wipe{
+    grid-area:1/1/2/2;appearance:none;display:block;margin:0;padding:0;opacity:0;
+    width:calc(100% + var(--handle));height:100%;
+    cursor:ew-resize;touch-action:pan-y;position:absolute;inset:0 auto 0 calc(var(--handle) / -2)
+  }
+  .wipe::-webkit-slider-thumb{appearance:none;width:var(--handle)}
+  .wipe::-moz-range-thumb{width:var(--handle);border:none}
+  .proof:has(.wipe:focus-visible) .proof-bar svg{outline:3px solid var(--hot);outline-offset:3px}
+  .proof:has(.wipe:is(:hover,:active)) .proof-bar svg{box-shadow:0 0 0 4px color-mix(in srgb,var(--green) 15%,transparent)}
+}
+@media(prefers-reduced-motion:no-preference){
+ .swiping .proof-bar{transition:left .44s cubic-bezier(.35,.07,.17,1)}
+ .swiping .after-scene{transition:clip-path .44s cubic-bezier(.35,.07,.17,1)}
+}
+@media print{
+ .flip,.wipe,.proof-bar,.next-principle{display:none}
+}
+.principle-links{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:18px}
+.principle-links a{margin:0;padding-block:6px;font-size:14px}
+.next-principle{color:var(--green);font-weight:550;text-decoration:none}
+.next-principle:hover{text-decoration:underline}
+@media(max-width:480px){
+ .proof-heading h4{font-size:19px}
+ .flip{font-size:13px;padding:7px 10px}
+ .proof-note{font-size:15px}
+ .proof{--handle:min(28px,9vw)}
+ .principle-links a{font-size:13px}
+}
+
+.ex-order,.ex-history,.ex-decision,.ex-notes,.ex-appearance{
+  width:min(100%,520px);margin:auto;padding:16px clamp(21px,5cqi,30px);color:var(--ink);
+  font:500 clamp(13px,3.8cqi,16px)/1.35 system-ui,sans-serif;font-variant-numeric:tabular-nums
+}
+.ex-order{display:grid;grid-template-rows:minmax(34px,auto) 108px minmax(56px,auto)}
+.ex-top,.ex-bottom,.ex-product,.ex-note{display:flex;align-items:center;justify-content:space-between;gap:clamp(8px,3cqi,18px)}
+.ex-top,.ex-bottom{font-size:.92em;color:var(--muted)}
+.ex-top b{color:var(--green)}
+.ex-bottom{border-top:1px solid var(--line);padding-top:12px}
+.ex-total,.ex-quantity b{font:600 clamp(21px,5cqi,26px)/1.2 system-ui,sans-serif;color:var(--ink);letter-spacing:-.03em}
+.ex-stack,.ex-button,.ex-quantity,.ex-mode,.ex-choices{position:relative}
+.ex-stack{margin-left:5px}
+.ex-stack:before,.ex-print{padding:4px;background:#fffdf3;box-shadow:0 0 0 1px #958e76,0 2px 4px #19252324}
+.ex-stack:before{content:'';position:absolute;inset:0;transform:rotate(6deg)}
+.ex-print{display:block;width:clamp(43px,13cqi,61px);transform:rotate(-5deg)}
+.ex-name{margin-right:auto;letter-spacing:-.03em;font:normal clamp(19px,5.6cqi,26px)/1.22 Georgia,serif}
+.ex-name span{display:block;margin-top:3px;letter-spacing:normal;color:var(--muted);font:400 clamp(12px,3.6cqi,15px)/1.3 system-ui}
+.ex-quantity{height:100%;display:flex;align-items:center;gap:8px;justify-content:end}
+.ex-plus,.ex-minus{
+  position:absolute;display:grid;place-items:center;right:-7px;top:7px;
+  background:var(--soft);color:var(--green);font:20px/1 system-ui;
+  border-radius:50%;width:29px;height:29px
+}
+.ex-minus{top:auto;bottom:7px}
+.ex-pointer{
+  position:absolute;left:55%;top:52%;height:29px;filter:drop-shadow(0 2px 2px #142b2540)
+}
+.ex-button,.ex-choice{font-weight:550;padding:.62em .9em;line-height:1.25;color:var(--green);background:var(--soft);text-align:center;border-radius:8px}
+.ex-button{flex:none;max-width:57%}
+.ex-button .ex-pointer{top:46%;height:26px}
+.ex-check,.ex-delta{color:var(--green);font-size:1.12em}
+[data-example=align] .before-scene .ex-quantity{margin-right:clamp(32px,9cqi,50px)}
+[data-example=align] .ex-order{position:relative}
+[data-example=align] .ex-order:after{content:'';position:absolute;inset:55px clamp(8px,5cqi - 13px,17px) 25px auto;border-right:1px dashed var(--edge)}
+[data-example=edit] .ex-plus{color:var(--card);background:var(--green)}
+[data-example=edit] .before-scene .ex-quantity b,.ex-input{box-shadow:0 0 0 2px var(--green);border-radius:4px;padding-right:2px;min-width:42px;text-align:right}
+[data-example=edit] .before-scene .ex-quantity b:after,.ex-input:after{content:'';border-right:1px solid var(--green)}
+.ex-choice{width:50%;background:none;color:var(--muted);padding:.6em .2em}
+[data-example=quiet] .before-scene .ex-choice:last-child{background:var(--green);color:var(--card)}
+[data-example=quiet] .after-scene .ex-choice:last-child,[data-example=actions] .ex-choice:first-child{background:var(--soft);color:var(--green)}
+[data-example=scope] .before-scene .ex-button{background:var(--muted);color:var(--card)}
+[data-example=undo] .after-scene .ex-bottom{justify-content:start;gap:18px;font:500 1em/1.3 ui-monospace,monospace}
+[data-example=undo] .after-scene .ex-bottom span+span{color:var(--green)}
+.ex-title{font:normal clamp(22px,6cqi,28px)/1.1 Georgia,serif;letter-spacing:-.035em;margin-bottom:16px}
+.ex-decision>div:not(:first-child),.ex-history>div{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:56px;border-top:1px solid var(--line)}
+.ex-decision span,.ex-history>div:first-child{color:var(--muted)}
+.ex-decision b,.ex-history div+div span+span{font:500 1em/1.25 ui-monospace,monospace}
+.ex-history>div:first-child{min-height:44px;border:0}
+.after-scene :is(.ex-decision b,.ex-history div:last-child span){color:var(--green)}
+.ex-notes{text-align:center}
+.ex-toggle{display:inline-flex;align-items:center;gap:10px;height:44px;color:var(--green)}
+.before-scene .ex-toggle{border:1px solid var(--green);padding-inline:16px;border-radius:8px}
+.ex-toggle span{border-radius:4px;line-height:1.3;width:1.3em;background:var(--green);color:var(--card)}
+.ex-note{justify-content:center;margin-top:16px;color:var(--muted);text-align:left;border-top:1px solid var(--line);padding-top:20px}
+.ex-note svg{width:42px}
+.ex-appearance{display:grid;justify-items:center}
+.ex-mode,.ex-choices span{display:flex;align-items:center;gap:8px;min-height:34px}
+.ex-mode{border:1px solid var(--edge);background:var(--card);padding:4px 14px;border-radius:24px;color:var(--green)}
+.ex-appearance svg:not(.ex-pointer){width:18px;height:18px}
+.before-scene .ex-choices{width:154px;border:1px solid var(--edge);background:var(--card);box-shadow:0 3px 8px #13282418}
+.before-scene .ex-choices span{padding-inline:15px}
+.before-scene .ex-choices span:last-of-type{background:var(--soft)}
+.before-scene .ex-choices .ex-pointer{top:85%}
+.after-scene .ex-choices{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:20px;color:var(--muted);font-size:.9em}
+.after-scene .ex-choices span+span:before{content:'→';padding-right:4px}
+.after-scene .ex-mode{background:#192725;color:#f3f5ec}
+.after-scene .ex-mode .ex-pointer{left:76%;top:67%}
+@container proof (max-width:365px){
+  .ex-name{font-size:18px}
+  .ex-quantity{gap:4px}
+  .ex-decision,.ex-history{padding-inline:12px;font-size:12px}
+  .ex-choice{font-size:12px}
+  .ex-stack .ex-print{width:37px}
+  .ex-choices svg:not(.ex-pointer){display:none}
+  .after-scene .ex-choices{gap:5px}
+  .after-scene .ex-choices span+span:before{padding:0}
+}
+
+.ex-check{position:relative;width:24px;text-align:right}
+.ex-check i{opacity:0;position:absolute;top:50%;left:0;width:4px;height:4px;margin-top:-2px;border-radius:50%;background:currentColor}
+.ex-check i+i{left:8px}
+.ex-check i+i+i{left:16px}
+@media(prefers-reduced-motion:no-preference){
+  [data-example=saving].swiping.fixed .ex-check i{animation:wait-dot .72s .4s ease-in-out}
+  [data-example=saving].swiping.fixed .ex-check i+i{animation-delay:.48s}
+  [data-example=saving].swiping.fixed .ex-check i+i+i{animation-delay:.56s}
+  [data-example=saving].swiping.fixed .ex-check span{display:inline-block;animation:mark-saved 1.48s ease-out}
+  @keyframes wait-dot{10%,85%{opacity:.6}45%{transform:translateY(-3px);opacity:1}}
+  @keyframes mark-saved{0%,83%{opacity:0;transform:scale(.8)}100%{opacity:1;transform:scale(1)}}
+}
+
+.gs-scene{
+  position:relative;min-height:232px;overflow:hidden;background:var(--card);color:var(--ink);
+  font:clamp(13px,3.8cqi,15px)/1.35 system-ui,sans-serif;pointer-events:none;user-select:none
+}
+.gs-scene .gs-icon{width:1.15em;height:1.15em;flex:none}
+.gs-board,.gs-slide,.gs-tables,.gs-list{position:absolute;inset:0}
+
+/* Draw as soon as the board opens. */
+.gs-board{
+  display:grid;place-items:center;
+  background:radial-gradient(circle,var(--line) 1px,transparent 1.2px) center/18px 18px
+}
+.gs-pens,.gs-setup{
+  background:var(--card);border:1px solid var(--line);border-radius:11px;
+  box-shadow:0 6px 16px color-mix(in srgb,var(--ink) 8%,transparent)
+}
+.gs-pens{
+  position:absolute;left:clamp(10px,4cqi,24px);display:grid;gap:3px;padding:4px;
+  color:var(--muted)
+}
+.gs-pens .gs-icon{width:32px;height:32px;padding:6px;border-radius:7px}
+.gs-pens .gs-icon:nth-child(2){background:var(--soft);color:var(--green)}
+.gs-setup{
+  position:relative;width:min(288px,100% - 86px);margin-left:clamp(0px,436px - 100cqi,56px);
+  padding:11px clamp(12px,4cqi,22px)
+}
+.gs-setup div{display:flex;align-items:center;gap:12px;min-height:49px;color:var(--muted)}
+.gs-setup div:first-child{color:var(--green);font-weight:600}
+.gs-setup span{
+  display:grid;place-items:center;width:25px;height:25px;border-radius:50%;
+  font-size:12px;background:var(--soft);flex:none
+}
+.gs-setup div:first-child span{background:var(--green);color:var(--paper)}
+.gs-setup .gs-icon{margin-left:auto}
+.gs-sketch{width:min(66%,355px);margin-left:16%;overflow:visible}
+
+/* The title can be edited on the slide itself. */
+.gs-tables{display:grid;grid-template-rows:55px repeat(3,1fr)}
+.gs-tabs,.gs-cell{display:flex;align-items:center;padding:0 clamp(12px,5cqi,32px)}
+.gs-tabs{gap:clamp(12px,5cqi,32px);border-bottom:1px solid var(--line);color:var(--muted)}
+.gs-tabs span{display:grid;align-items:center;height:100%}
+.gs-tabs span:nth-child(2){color:var(--green);font-weight:600;box-shadow:0 2px var(--green)}
+.gs-cell+.gs-cell{border-top:1px solid var(--line)}
+.gs-cell span{width:24%;min-width:60px;color:var(--muted)}
+.gs-cell .gs-icon{margin-left:auto;color:var(--muted)}
+.gs-slide{display:flex;justify-content:center;align-items:start}
+.gs-slide>svg{position:absolute;width:100%;height:100%}
+.gs-title{
+  position:relative;margin-top:36px;border:1px solid var(--green);padding:.24em .55em;
+  font:clamp(21px,7cqi,36px)/1.1 Georgia,serif;letter-spacing:-.03em
+}
+.gs-title:after{content:"";border-right:2px solid var(--green);margin-left:2px}
+.gs-title span{position:absolute;inset:-4px auto -4px -4px;display:grid;align-content:space-between}
+.gs-title span:last-child{left:auto;right:-4px}
+.gs-title span:before,.gs-title span:after{
+  content:"";width:6px;height:6px;background:var(--card);border:1px solid var(--green)
+}
+
+/* The list stays still. Print 26 takes the place of the paging controls. */
+.gs-list{--gutter:clamp(12px,5cqi,32px);font-variant-numeric:tabular-nums}
+.gs-item{
+  height:44px;margin-inline:var(--gutter);display:flex;gap:clamp(8px,3cqi,16px);
+  align-items:center;white-space:nowrap
+}
+.gs-item+.gs-item{border-top:1px solid var(--line)}
+.gs-item svg{width:46px;flex:none;border-radius:2px}
+.gs-item span{color:var(--muted)}
+.gs-item span:last-child{margin-left:auto}
+.gs-pages{
+  display:flex;align-items:center;justify-content:end;gap:clamp(8px,3cqi,20px);padding-inline:var(--gutter);
+  height:calc(100% - 176px);border-top:1px solid var(--line);font-size:clamp(12px,3cqi,14px)
+}
+.gs-pages span{display:flex;align-items:center;gap:3px;color:var(--green);white-space:nowrap}
+.gs-pages span:first-child{margin-right:auto;color:var(--muted)}
+.gs-pages span:nth-child(2){color:var(--edge)}
+.gs-pages .gs-icon{width:1em}
+.gs-scroll{position:absolute;right:4px;top:6px;bottom:6px;width:4px;border-radius:3px;background:var(--soft)}
+.gs-scroll:before{content:"";display:block;width:100%;height:34px;background:var(--edge);border-radius:3px}
+@container proof (max-width:320px){
+  .gs-pages{gap:7px}
+  .gs-item svg{width:38px}
+  .gs-tabs{justify-content:space-between;gap:4px}
+}
+@container proof (max-width:305px){
+  .gs-setup{width:94%;margin-left:0}
+}
+
+.co-scene{
+  width:min(100%,480px);
+  min-height:228px;
+  margin-inline:auto;
+  padding:18px clamp(12px,5cqi,26px);
+  display:grid;
+  align-content:center;
+  color:var(--ink);
+  text-align:left;
+  font:500 clamp(13px,3.8cqi,16px)/1.3 system-ui,sans-serif;
+}
+.co-icon{width:1.35em;height:1.35em;color:var(--green);flex:none}
+.co-title{font:normal clamp(21px,5.8cqi,28px)/1.15 Georgia,serif;letter-spacing:-.03em;margin-bottom:16px}
+.co-row,.co-field,.co-actions,.co-bookmark,.co-location,.co-page,.co-person,.co-setting{display:flex;align-items:center;gap:8px}
+.co-row{min-height:56px;border-top:1px solid var(--line);justify-content:space-between;color:var(--muted);text-align:right}
+.co-person{color:var(--ink);font-weight:600}
+.co-badge{display:grid;place-items:center;border-radius:50%;width:2em;height:2em;color:var(--green);background:var(--soft);font-size:.86em}
+.co-edit{display:grid;grid-template-columns:1fr auto 1.4fr;justify-items:end}
+.co-edit .co-person{justify-self:start}
+.co-time{font-size:1.2em;color:var(--ink);font-variant-numeric:tabular-nums}
+.co-lost{color:var(--muted);text-decoration:line-through var(--hot) 2px}
+.co-error{color:var(--hot)}
+.co-saved,.co-setting{color:var(--green)}
+.co-keep,.co-action{display:inline-block;font-weight:600;border-radius:2em;font-size:.95em}
+.co-keep{color:var(--green);border:1px solid var(--edge);padding:.38em .9em}
+.co-action{color:var(--card);background:var(--green);padding:.6em 1em;margin-left:auto}
+.co-field{min-height:52px;padding:5px 6px 5px 13px;border:1px solid var(--edge);border-radius:8px;color:var(--muted);font-weight:400}
+.co-address{font-family:ui-monospace,monospace;color:var(--ink)}
+.co-actions{margin-top:12px;min-height:42px;justify-content:space-between}
+.co-setting .co-icon{width:1.05em}
+.co-views{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,4cqi,20px)}
+.co-view{text-align:center;font-size:.95em;color:var(--muted)}
+.co-proof{display:grid;justify-items:center;align-content:center;align-items:center;gap:8px;grid-template-rows:66px auto 34px;border:1px solid var(--line);border-radius:9px;background:var(--paper);margin-top:10px;padding-block:12px}
+.co-proof .co-print{height:100%}
+.co-print{box-sizing:border-box;height:70px;padding:4px;background:#fffdf3;box-shadow:0 1px 3px #162b233d}
+.co-bookmark{color:var(--muted);margin-bottom:13px}
+.co-bookmark .co-address{margin-left:auto}
+.co-window{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.co-location{padding:9px 13px;background:var(--soft)}
+.co-page{justify-content:center;gap:16px;height:103px;padding-inline:12px;font:normal clamp(20px,5cqi,26px)/1.15 Georgia,serif}
+.co-page .co-error{font:500 1.15em/1 system-ui,sans-serif}
+
 </style>
 <script>
 const q=s=>document.querySelector(s), system=matchMedia('(prefers-color-scheme: dark)');
@@ -394,36 +677,207 @@ paint();system.addEventListener('change',paint)
       <h2 id="finding-the-work"><a href="#get-to-the-work">Get to the work</a></h2>
       <article id="dont-start-a-funeral-with-logistics">
         <details><summary><h3>Don’t start a funeral with logistics</h3></summary>
-        <div class="advice"><p>If I came for a blank canvas, give me a blank canvas.</p>
+        <div class="advice"><div class="proof-block" data-example="canvas" role="group" aria-labelledby="compare-canvas">
+    <div class="proof-heading">
+      <h4 id="compare-canvas">I came here to draw</h4>
+      <button type="button" class="flip" hidden>
+        <span>Show the fix →</span><span>← Show before</span>
+      </button>
+    </div>
+    <div class="proof">
+      <div class="proof-scene before-scene" aria-hidden="true"><div class="gs-scene" aria-hidden="true"><div class="gs-board">
+    <div class="gs-pens"><svg class="gs-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+  stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3l14 10-7 1-4 6Z"/></svg><svg class="gs-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+  stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-5L17 3l4 4L9 19Zm10-14 4 4"/></svg><svg class="gs-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+  stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h16v3m-8-3v16m-4 0h8"/></svg><svg class="gs-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+  stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v16H3zM3 16l5-5 5 5 3-3 5 5M16 8h.1"/></svg></div>
+    <div class="gs-setup"><div><span>1</span>Create an account<svg class="gs-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+  stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></div><div><span>2</span>Set up a team</div><div><span>3</span>Skip the tour</div></div>
+  </div></div></div>
+      <p class="proof-note" id="before-canvas"><b>Before</b> I have to get past three questions before I can draw a line.</p>
+      <div class="proof-scene after-scene" aria-hidden="true"><div class="gs-scene" aria-hidden="true"><div class="gs-board">
+    <div class="gs-pens"><svg class="gs-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+  stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3l14 10-7 1-4 6Z"/></svg><svg class="gs-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+  stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-5L17 3l4 4L9 19Zm10-14 4 4"/></svg><svg class="gs-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+  stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h16v3m-8-3v16m-4 0h8"/></svg><svg class="gs-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+  stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v16H3zM3 16l5-5 5 5 3-3 5 5M16 8h.1"/></svg></div>
+    <svg class="gs-sketch" viewBox="0 0 330 138" fill="none">
+      <path d="M7 105C42 88 102 26 110 39S51 117 67 118C91 122 165 17 184 29S129 123 161 108Q206 87 263 78"
+        stroke="var(--green)" stroke-width="4" stroke-linecap="round"/>
+      <g transform="translate(263 78) rotate(-49)" stroke="var(--ink)" stroke-width="1.8" stroke-linejoin="round">
+        <path d="M0 0l15-6h60a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H15Z" fill="var(--card)"/>
+        <path d="M15-6h48V6H15z" fill="var(--green)"/>
+        <path d="M0 0l6-2v4Z" fill="var(--ink)"/>
+      </g>
+    </svg>
+  </div></div></div>
+      <p class="proof-note" id="after-canvas"><b>After</b> Give me the canvas. Ask about a team when I invite someone.</p>
+      <div class="proof-bar" aria-hidden="true" hidden>
+        <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10l-5 5 5 5m6-10 5 5-5 5"/></svg>
+      </div>
+      <input type="range" class="wipe" min="0" max="100" value="0" aria-label="Compare before and after" hidden>
+    </div>
+  </div><p>If I came for a blank canvas, give me a blank canvas.</p>
 <ul>
 <li><del>Create an account → Set up a team → Skip the tour</del></li>
 <li>Let me write, paste or drop a photo straight away.</li>
 <li>Ask for a name when I need one.</li>
 </ul>
-<blockquote>
 <p>Open the order. You can already change the quantity. <a class="try" href="#try-quantity-1">Try it ↑</a></p>
-</blockquote>
 
-        <a class="permalink" href="#dont-start-a-funeral-with-logistics">Link to this section</a></div>
+        <div class="principle-links">
+          <a class="permalink" href="#dont-start-a-funeral-with-logistics">Link to this section</a><a class="next-principle" href="#before-slides">Next principle ↓</a>
+        </div></div>
         </details></article>
 <article id="your-navigation-shouldnt-read-like-a-list-of-database-tables">
         <details><summary><h3>Your navigation shouldn’t read like a list of database tables</h3></summary>
-        <div class="advice"><p>I’m editing a slide. Why make me switch between three screens?</p>
+        <div class="advice"><div class="proof-block" data-example="slides" role="group" aria-labelledby="compare-slides">
+    <div class="proof-heading">
+      <h4 id="compare-slides">Change the slide title</h4>
+      <button type="button" class="flip" hidden>
+        <span>Show the fix →</span><span>← Show before</span>
+      </button>
+    </div>
+    <div class="proof">
+      <div class="proof-scene before-scene" aria-hidden="true"><div class="gs-scene" aria-hidden="true"><div class="gs-tables">
+      <div class="gs-tabs"><span>Slides</span><span>Text Boxes</span><span>Images</span></div>
+      <div class="gs-cell"><span>Slide 1</span>A day at the lake<svg class="gs-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+  stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-5L17 3l4 4L9 19Zm10-14 4 4"/></svg></div><div class="gs-cell"><span>Slide 2</span>Directions<svg class="gs-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+  stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-5L17 3l4 4L9 19Zm10-14 4 4"/></svg></div><div class="gs-cell"><span>Slide 3</span>Packing list<svg class="gs-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+  stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-5L17 3l4 4L9 19Zm10-14 4 4"/></svg></div>
+    </div></div></div>
+      <p class="proof-note" id="before-slides"><b>Before</b> To edit the title I have to leave the slide and find its text box.</p>
+      <div class="proof-scene after-scene" aria-hidden="true"><div class="gs-scene" aria-hidden="true"><div class="gs-slide">
+    <svg viewBox="0 0 600 222" preserveAspectRatio="xMidYMax slice">
+      <rect width="600" height="222" fill="var(--soft)"/>
+      <circle cx="360" cy="133" r="28" fill="var(--hot)"/>
+      <path d="M0 81L104 148L173 112L281 159L340 144L370 151L492 98L532 118L600 69V170H0Z" fill="color-mix(in srgb,var(--green) 32%,var(--soft))"/>
+      <path d="M0 116L94 156L154 136L265 169H0ZM600 99L488 147L445 135L359 169H600Z" fill="var(--green)"/>
+      <path d="M0 171H600V222H0Z" fill="var(--green)" opacity=".2"/>
+      <path d="M239 180h143m-95 9h52m-30 9h60m-136 9h83" stroke="var(--card)" stroke-width="3"/>
+      <path d="M0 152l186 26-67 8 153 38H0ZM600 152l-154 25 86 13-145 34h213Z" fill="var(--ink)"/>
+    </svg>
+    <div class="gs-title"><span></span>A day at the lake<span></span></div>
+  </div></div></div>
+      <p class="proof-note" id="after-slides"><b>After</b> Let me click the title and type. I can see how the words fit.</p>
+      <div class="proof-bar" aria-hidden="true" hidden>
+        <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10l-5 5 5 5m6-10 5 5-5 5"/></svg>
+      </div>
+      <input type="range" class="wipe" min="0" max="100" value="0" aria-label="Compare before and after" hidden>
+    </div>
+  </div><p>I’m editing a slide. Why make me switch between three screens?</p>
 <p><del>Slides · Text Boxes · Images</del></p>
 <ul>
 <li>Let me edit the slide where I see it.</li>
 <li>Give images their own place when I want to manage my image library.</li>
 <li>Let the API answer my question or take my command. When I copy a slide, I shouldn’t have to copy each text box separately.</li>
 </ul>
-<blockquote>
 <p>Change the quantity, check the price and ask for approval on the same order. <a class="try" href="#try-approval-2">Try it ↑</a></p>
-</blockquote>
 
-        <a class="permalink" href="#your-navigation-shouldnt-read-like-a-list-of-database-tables">Link to this section</a></div>
+        <div class="principle-links">
+          <a class="permalink" href="#your-navigation-shouldnt-read-like-a-list-of-database-tables">Link to this section</a><a class="next-principle" href="#before-paging">Next principle ↓</a>
+        </div></div>
         </details></article>
 <article id="nobody-wants-paging">
         <details><summary><h3>Nobody wants paging</h3></summary>
-        <div class="advice"><p><del>1–25 of 12,480 · Previous · Next</del></p>
+        <div class="advice"><div class="proof-block" data-example="paging" role="group" aria-labelledby="compare-paging">
+    <div class="proof-heading">
+      <h4 id="compare-paging">Where’s print 26?</h4>
+      <button type="button" class="flip" hidden>
+        <span>Show the fix →</span><span>← Show before</span>
+      </button>
+    </div>
+    <div class="proof">
+      <div class="proof-scene before-scene" aria-hidden="true"><div class="gs-scene" aria-hidden="true"><div class="gs-list"><div class="gs-item"><span>22</span>
+      <svg viewBox="0 0 64 40" fill="var(--soft)">
+        <rect width="64" height="40"/>
+        <circle cx="32" cy="14" r="9" fill="var(--hot)"/>
+        <path d="M0 26L26 15 64 29V40H0Z" fill="var(--green)"/>
+      </svg>
+      Red sun<span>A3</span>
+    </div><div class="gs-item"><span>23</span>
+      <svg viewBox="0 0 64 40" fill="var(--soft)">
+        <rect width="64" height="40"/>
+        <circle cx="40" cy="14" r="9" fill="var(--hot)"/>
+        <path d="M0 4L23 10 34 31H64V40H0Z" fill="var(--green)"/>
+      </svg>
+      Headland<span>A4</span>
+    </div><div class="gs-item"><span>24</span>
+      <svg viewBox="0 0 64 40" fill="var(--soft)">
+        <rect width="64" height="40"/>
+        <circle cx="32" cy="14" r="9" fill="var(--hot)"/>
+        <path d="M0 40L23 6 36 22 47 12 64 34V40Z" fill="var(--green)"/>
+      </svg>
+      High peaks<span>A3</span>
+    </div><div class="gs-item"><span>25</span>
+      <svg viewBox="0 0 64 40" fill="var(--soft)">
+        <rect width="64" height="40"/>
+        <circle cx="40" cy="14" r="9" fill="var(--hot)"/>
+        <path d="M0 11L26 25 64 10V24L36 27 64 39V40H0Z" fill="var(--green)"/>
+      </svg>
+      A day at the lake<span>A2</span>
+    </div>
+    <div class="gs-pages">
+      <span>1–25 of 12,480</span>
+      <span><svg class="gs-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+  stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Previous</span>
+      <span>Next<svg class="gs-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+  stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+    </div>
+  </div></div></div>
+      <p class="proof-note" id="before-paging"><b>Before</b> The list stops at 25. I need another page to compare 25 and 26.</p>
+      <div class="proof-scene after-scene" aria-hidden="true"><div class="gs-scene" aria-hidden="true"><div class="gs-list"><div class="gs-item"><span>22</span>
+      <svg viewBox="0 0 64 40" fill="var(--soft)">
+        <rect width="64" height="40"/>
+        <circle cx="32" cy="14" r="9" fill="var(--hot)"/>
+        <path d="M0 26L26 15 64 29V40H0Z" fill="var(--green)"/>
+      </svg>
+      Red sun<span>A3</span>
+    </div><div class="gs-item"><span>23</span>
+      <svg viewBox="0 0 64 40" fill="var(--soft)">
+        <rect width="64" height="40"/>
+        <circle cx="40" cy="14" r="9" fill="var(--hot)"/>
+        <path d="M0 4L23 10 34 31H64V40H0Z" fill="var(--green)"/>
+      </svg>
+      Headland<span>A4</span>
+    </div><div class="gs-item"><span>24</span>
+      <svg viewBox="0 0 64 40" fill="var(--soft)">
+        <rect width="64" height="40"/>
+        <circle cx="32" cy="14" r="9" fill="var(--hot)"/>
+        <path d="M0 40L23 6 36 22 47 12 64 34V40Z" fill="var(--green)"/>
+      </svg>
+      High peaks<span>A3</span>
+    </div><div class="gs-item"><span>25</span>
+      <svg viewBox="0 0 64 40" fill="var(--soft)">
+        <rect width="64" height="40"/>
+        <circle cx="40" cy="14" r="9" fill="var(--hot)"/>
+        <path d="M0 11L26 25 64 10V24L36 27 64 39V40H0Z" fill="var(--green)"/>
+      </svg>
+      A day at the lake<span>A2</span>
+    </div><div class="gs-item"><span>26</span>
+      <svg viewBox="0 0 64 40" fill="var(--soft)">
+        <rect width="64" height="40"/>
+        <circle cx="32" cy="20" r="9" fill="var(--hot)"/>
+        <path d="M0 30Q17 23 32 30T64 30V40H0Z" fill="var(--green)"/>
+      </svg>
+      Still waters<span>A4</span>
+    </div><div class="gs-item"><span>27</span>
+      <svg viewBox="0 0 64 40" fill="var(--soft)">
+        <rect width="64" height="40"/>
+        <circle cx="40" cy="14" r="9" fill="var(--hot)"/>
+        <path d="M0 19L42 25 64 13V40H0Z" fill="var(--green)"/>
+      </svg>
+      Morning mist<span>A3</span>
+    </div>
+    <div class="gs-scroll"></div>
+  </div></div></div>
+      <p class="proof-note" id="after-paging"><b>After</b> Let me scroll until I can see both at once.</p>
+      <div class="proof-bar" aria-hidden="true" hidden>
+        <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10l-5 5 5 5m6-10 5 5-5 5"/></svg>
+      </div>
+      <input type="range" class="wipe" min="0" max="100" value="0" aria-label="Compare before and after" hidden>
+    </div>
+  </div><p><del>1–25 of 12,480 · Previous · Next</del></p>
 <p>Why do I have to click Next to see item 26?</p>
 <ul>
 <li>Let me scroll continuously. Fetch the next batch in the background.</li>
@@ -432,13 +886,60 @@ paint();system.addEventListener('change',paint)
 <li>Let me jump to the end by keyboard. When I open an item and come back, keep my place.</li>
 </ul>
 
-        <a class="permalink" href="#nobody-wants-paging">Link to this section</a></div>
+        <div class="principle-links">
+          <a class="permalink" href="#nobody-wants-paging">Link to this section</a><a class="next-principle" href="#before-align">Next principle ↓</a>
+        </div></div>
         </details></article></section>
 <section class="group" id="see-whats-possible">
       <h2><a href="#see-whats-possible">See what’s possible</a></h2>
       <article id="show-what-belongs-together">
         <details><summary><h3>Show what belongs together</h3></summary>
-        <div class="advice"><p>Does the title belong to the app or the recipe?</p>
+        <div class="advice"><div class="proof-block" data-example="align" role="group" aria-labelledby="compare-align">
+    <div class="proof-heading">
+      <h4 id="compare-align">Where does the 8 go?</h4>
+      <button type="button" class="flip" hidden>
+        <span>Show the fix →</span><span>← Show before</span>
+      </button>
+    </div>
+    <div class="proof">
+      <div class="proof-scene before-scene" aria-hidden="true"><div class="ex-order">
+    <div class="ex-top"><span>Print order · 018</span><b>Draft</b></div>
+    <div class="ex-product">
+      <div class="ex-stack"><svg class="ex-print" viewBox="0 0 53 66">
+  <rect width="53" height="66" fill="#fed392"/><circle cx="32" cy="21" r="13" fill="#e5542e"/>
+  <path d="M0 37Q19 22 53 32V66H0Z" fill="#eb8850"/><path d="M0 42Q28 44 53 32V66H0Z" fill="#659891"/>
+  <path d="M0 42Q40 50 53 63V66H0Z" fill="#163f40"/><path d="M28 42h14m-19 4h16m-7 4h13" stroke="#ffedc5"/>
+</svg></div>
+      <div class="ex-name">Art prints<span>€50 each</span></div>
+      <div class="ex-quantity">
+        <b>8</b>
+      </div>
+    </div>
+    <div class="ex-bottom"><span>Total</span><b class="ex-total">€400</b></div>
+  </div></div>
+      <p class="proof-note" id="before-align"><b>Before</b> We left room for the + to the right of the 8. Once the + disappeared, the 8 sat too far left.</p>
+      <div class="proof-scene after-scene" aria-hidden="true"><div class="ex-order">
+    <div class="ex-top"><span>Print order · 018</span><b>Draft</b></div>
+    <div class="ex-product">
+      <div class="ex-stack"><svg class="ex-print" viewBox="0 0 53 66">
+  <rect width="53" height="66" fill="#fed392"/><circle cx="32" cy="21" r="13" fill="#e5542e"/>
+  <path d="M0 37Q19 22 53 32V66H0Z" fill="#eb8850"/><path d="M0 42Q28 44 53 32V66H0Z" fill="#659891"/>
+  <path d="M0 42Q40 50 53 63V66H0Z" fill="#163f40"/><path d="M28 42h14m-19 4h16m-7 4h13" stroke="#ffedc5"/>
+</svg></div>
+      <div class="ex-name">Art prints<span>€50 each</span></div>
+      <div class="ex-quantity"><span class="ex-plus">+</span>
+        <b>8</b><span class="ex-minus">−</span>
+      </div>
+    </div>
+    <div class="ex-bottom"><span>Total</span><b class="ex-total">€400</b></div>
+  </div></div>
+      <p class="proof-note" id="after-align"><b>After</b> Line up the 8 with €400. Put + above the number and − below it.</p>
+      <div class="proof-bar" aria-hidden="true" hidden>
+        <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10l-5 5 5 5m6-10 5 5-5 5"/></svg>
+      </div>
+      <input type="range" class="wipe" min="0" max="100" value="0" aria-label="Compare before and after" hidden>
+    </div>
+  </div><p>Does the title belong to the app or the recipe?</p>
 <ul>
 <li>Put the title closer to the recipe than to the toolbar. Often you can just close the gap below the title.</li>
 <li>Line up the ingredients. Indent a note under the ingredient it belongs to.</li>
@@ -458,89 +959,322 @@ paint();system.addEventListener('change',paint)
     150 g sugar
   </div></div>
   </div><p>Squint. What do you see first? What looks like it belongs together?</p>
-<blockquote data-example="align">
-<p><strong>Where does the 8 go?</strong></p>
-<p id="before-align"><strong>Before</strong> We left room for the + to the right of the 8. Once the + disappeared, the 8 sat too far left.</p>
-<p id="after-align"><strong>After</strong> Line up the 8 with €400. Put + above the number and − below it. <a class="try" href="#try-quantity-1">Try it ↑</a></p>
-</blockquote>
+<p><a class="try" href="#try-quantity-1">Try it ↑</a></p>
 
-        <a class="permalink" href="#show-what-belongs-together">Link to this section</a></div>
+        <div class="principle-links">
+          <a class="permalink" href="#show-what-belongs-together">Link to this section</a><a class="next-principle" href="#before-reach">Next principle ↓</a>
+        </div></div>
         </details></article>
 <article id="read-first-invite-experimentation">
         <details><summary><h3>Read first. Invite experimentation.</h3></summary>
-        <div class="advice"><ul>
+        <div class="advice"><div class="proof-block" data-example="reach" role="group" aria-labelledby="compare-reach">
+    <div class="proof-heading">
+      <h4 id="compare-reach">Find the +</h4>
+      <button type="button" class="flip" hidden>
+        <span>Show the fix →</span><span>← Show before</span>
+      </button>
+    </div>
+    <div class="proof">
+      <div class="proof-scene before-scene" aria-hidden="true"><div class="ex-order">
+    <div class="ex-top"><span>Print order · 018</span><b>Draft</b></div>
+    <div class="ex-product">
+      <div class="ex-stack"><svg class="ex-print" viewBox="0 0 53 66">
+  <rect width="53" height="66" fill="#fed392"/><circle cx="32" cy="21" r="13" fill="#e5542e"/>
+  <path d="M0 37Q19 22 53 32V66H0Z" fill="#eb8850"/><path d="M0 42Q28 44 53 32V66H0Z" fill="#659891"/>
+  <path d="M0 42Q40 50 53 63V66H0Z" fill="#163f40"/><path d="M28 42h14m-19 4h16m-7 4h13" stroke="#ffedc5"/>
+</svg><svg class="ex-pointer" viewBox="0 0 36 44"><path d="M2 2L5 34 13 25 21 41 29 37 21 22 34 21Z" fill="#192523" stroke="white" stroke-width="3" stroke-linejoin="round"/></svg></div>
+      <div class="ex-name">Art prints<span>€50 each</span></div>
+      <div class="ex-quantity">
+        <b>8</b>
+      </div>
+    </div>
+    <div class="ex-bottom"><span>Total</span><b class="ex-total">€400</b></div>
+  </div></div>
+      <p class="proof-note" id="before-reach"><b>Before</b> Point at the artwork. Nothing happens. You have to get right up to the 8 to find the +.</p>
+      <div class="proof-scene after-scene" aria-hidden="true"><div class="ex-order">
+    <div class="ex-top"><span>Print order · 018</span><b>Draft</b></div>
+    <div class="ex-product">
+      <div class="ex-stack"><svg class="ex-print" viewBox="0 0 53 66">
+  <rect width="53" height="66" fill="#fed392"/><circle cx="32" cy="21" r="13" fill="#e5542e"/>
+  <path d="M0 37Q19 22 53 32V66H0Z" fill="#eb8850"/><path d="M0 42Q28 44 53 32V66H0Z" fill="#659891"/>
+  <path d="M0 42Q40 50 53 63V66H0Z" fill="#163f40"/><path d="M28 42h14m-19 4h16m-7 4h13" stroke="#ffedc5"/>
+</svg><svg class="ex-pointer" viewBox="0 0 36 44"><path d="M2 2L5 34 13 25 21 41 29 37 21 22 34 21Z" fill="#192523" stroke="white" stroke-width="3" stroke-linejoin="round"/></svg></div>
+      <div class="ex-name">Art prints<span>€50 each</span></div>
+      <div class="ex-quantity"><span class="ex-plus">+</span>
+        <b>8</b><span class="ex-minus">−</span>
+      </div>
+    </div>
+    <div class="ex-bottom"><span>Total</span><b class="ex-total">€400</b></div>
+  </div></div>
+      <p class="proof-note" id="after-reach"><b>After</b> Point anywhere in the row. The + and − appear, even if you start at the other end.</p>
+      <div class="proof-bar" aria-hidden="true" hidden>
+        <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10l-5 5 5 5m6-10 5 5-5 5"/></svg>
+      </div>
+      <input type="range" class="wipe" min="0" max="100" value="0" aria-label="Compare before and after" hidden>
+    </div>
+  </div><ul>
 <li>Show me what I can change right where I’m reading. Hover, focus, tap or zoom can reveal a handle.</li>
 <li>Let me point anywhere in the row to find its controls. I shouldn’t have to guess where they’ll appear.</li>
 <li>Hide the controls. Would you still put the content there?</li>
 <li>Let me see the effect and back out.</li>
 </ul>
-<blockquote data-example="reach">
-<p><strong>Find the +</strong></p>
-<p id="before-reach"><strong>Before</strong> Point at the artwork. Nothing happens. You have to get right up to the 8 to find the +.</p>
-<p id="after-reach"><strong>After</strong> Point anywhere in the row. The + and − appear, even if you start at the other end. <a class="try" href="#try-quantity-1">Try it ↑</a></p>
-</blockquote>
+<p><a class="try" href="#try-quantity-1">Try it ↑</a></p>
 
-        <a class="permalink" href="#read-first-invite-experimentation">Link to this section</a></div>
+        <div class="principle-links">
+          <a class="permalink" href="#read-first-invite-experimentation">Link to this section</a><a class="next-principle" href="#before-quiet">Next principle ↓</a>
+        </div></div>
         </details></article>
 <article id="the-principle-of-least-movement">
         <details><summary><h3>The principle of least movement</h3></summary>
-        <div class="advice"><p>I’m about to click “Orders” and it moves. Now I have to find it again.</p>
+        <div class="advice"><div class="proof-block" data-example="quiet" role="group" aria-labelledby="compare-quiet">
+    <div class="proof-heading">
+      <h4 id="compare-quiet">Watch the order</h4>
+      <button type="button" class="flip" hidden>
+        <span>Show the fix →</span><span>← Show before</span>
+      </button>
+    </div>
+    <div class="proof">
+      <div class="proof-scene before-scene" aria-hidden="true"><div class="ex-order">
+    <div class="ex-top"><div class="ex-choice">Change quantity</div>
+         <div class="ex-choice">Send to print</div></div>
+    <div class="ex-product">
+      <div class="ex-stack"><svg class="ex-print" viewBox="0 0 53 66">
+  <rect width="53" height="66" fill="#fed392"/><circle cx="32" cy="21" r="13" fill="#e5542e"/>
+  <path d="M0 37Q19 22 53 32V66H0Z" fill="#eb8850"/><path d="M0 42Q28 44 53 32V66H0Z" fill="#659891"/>
+  <path d="M0 42Q40 50 53 63V66H0Z" fill="#163f40"/><path d="M28 42h14m-19 4h16m-7 4h13" stroke="#ffedc5"/>
+</svg></div>
+      <div class="ex-name">Art prints<span>€50 each</span></div>
+      <div class="ex-quantity">
+        <b>8</b>
+      </div>
+    </div>
+    <div class="ex-bottom"><b class="ex-total">€400</b><span class="ex-button">Send to print<svg class="ex-pointer" viewBox="0 0 36 44"><path d="M2 2L5 34 13 25 21 41 29 37 21 22 34 21Z" fill="#192523" stroke="white" stroke-width="3" stroke-linejoin="round"/></svg></span></div>
+  </div></div>
+      <p class="proof-note" id="before-quiet"><b>Before</b> Move from the prints to the button. The dark flash at the top keeps drawing your eye away.</p>
+      <div class="proof-scene after-scene" aria-hidden="true"><div class="ex-order">
+    <div class="ex-top"><div class="ex-choice">Change quantity</div>
+         <div class="ex-choice">Send to print</div></div>
+    <div class="ex-product">
+      <div class="ex-stack"><svg class="ex-print" viewBox="0 0 53 66">
+  <rect width="53" height="66" fill="#fed392"/><circle cx="32" cy="21" r="13" fill="#e5542e"/>
+  <path d="M0 37Q19 22 53 32V66H0Z" fill="#eb8850"/><path d="M0 42Q28 44 53 32V66H0Z" fill="#659891"/>
+  <path d="M0 42Q40 50 53 63V66H0Z" fill="#163f40"/><path d="M28 42h14m-19 4h16m-7 4h13" stroke="#ffedc5"/>
+</svg></div>
+      <div class="ex-name">Art prints<span>€50 each</span></div>
+      <div class="ex-quantity">
+        <b>8</b>
+      </div>
+    </div>
+    <div class="ex-bottom"><b class="ex-total">€400</b><span class="ex-button">Send to print<svg class="ex-pointer" viewBox="0 0 36 44"><path d="M2 2L5 34 13 25 21 41 29 37 21 22 34 21Z" fill="#192523" stroke="white" stroke-width="3" stroke-linejoin="round"/></svg></span></div>
+  </div></div>
+      <p class="proof-note" id="after-quiet"><b>After</b> Let the matching action fade in. Keep the 8 and the buttons in place.</p>
+      <div class="proof-bar" aria-hidden="true" hidden>
+        <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10l-5 5 5 5m6-10 5 5-5 5"/></svg>
+      </div>
+      <input type="range" class="wipe" min="0" max="100" value="0" aria-label="Compare before and after" hidden>
+    </div>
+  </div><p>I’m about to click “Orders” and it moves. Now I have to find it again.</p>
 <ul>
 <li>Keep every link in place when I choose a different link. If the active label gets wider in bold, leave room for it or underline it.</li>
 <li>Reveal controls without pushing the content aside. Hide them again. Does everything still line up?</li>
 <li>When a change needs movement, let me follow it. Keep the rest still.</li>
 </ul>
-<blockquote data-example="quiet">
-<p><strong>Watch the order</strong></p>
-<p id="before-quiet"><strong>Before</strong> Move from the prints to the button. The dark flash at the top keeps drawing your eye away.</p>
-<p id="after-quiet"><strong>After</strong> Let the matching action fade in. Keep the 8 and the buttons in place. <a class="try" href="#try-quantity-1">Try it ↑</a></p>
-</blockquote>
+<p><a class="try" href="#try-quantity-1">Try it ↑</a></p>
 
-        <a class="permalink" href="#the-principle-of-least-movement">Link to this section</a></div>
+        <div class="principle-links">
+          <a class="permalink" href="#the-principle-of-least-movement">Link to this section</a><a class="next-principle" href="#before-actions">Next principle ↓</a>
+        </div></div>
         </details></article>
 <article id="show-me-what-i-can-do-next">
         <details><summary><h3>Show me what I can do next</h3></summary>
-        <div class="advice"><ul>
+        <div class="advice"><div class="proof-block" data-example="actions" role="group" aria-labelledby="compare-actions">
+    <div class="proof-heading">
+      <h4 id="compare-actions">What can I do with this order?</h4>
+      <button type="button" class="flip" hidden>
+        <span>Show the fix →</span><span>← Show before</span>
+      </button>
+    </div>
+    <div class="proof">
+      <div class="proof-scene before-scene" aria-hidden="true"><div class="ex-order">
+    <div class="ex-top"><span>Print order · 018</span><b>Draft</b></div>
+    <div class="ex-product">
+      <div class="ex-stack"><svg class="ex-print" viewBox="0 0 53 66">
+  <rect width="53" height="66" fill="#fed392"/><circle cx="32" cy="21" r="13" fill="#e5542e"/>
+  <path d="M0 37Q19 22 53 32V66H0Z" fill="#eb8850"/><path d="M0 42Q28 44 53 32V66H0Z" fill="#659891"/>
+  <path d="M0 42Q40 50 53 63V66H0Z" fill="#163f40"/><path d="M28 42h14m-19 4h16m-7 4h13" stroke="#ffedc5"/>
+</svg><svg class="ex-pointer" viewBox="0 0 36 44"><path d="M2 2L5 34 13 25 21 41 29 37 21 22 34 21Z" fill="#192523" stroke="white" stroke-width="3" stroke-linejoin="round"/></svg></div>
+      <div class="ex-name">Art prints<span>€50 each</span></div>
+      <div class="ex-quantity">
+        <b>8</b>
+      </div>
+    </div>
+    <div class="ex-bottom"><b class="ex-total">€400</b><span class="ex-button">Send to print</span></div>
+  </div></div>
+      <p class="proof-note" id="before-actions"><b>Before</b> The order says “Draft”. I have to guess which changes I can make.</p>
+      <div class="proof-scene after-scene" aria-hidden="true"><div class="ex-order">
+    <div class="ex-top"><div class="ex-choice">Change quantity</div>
+         <div class="ex-choice">Send to print</div></div>
+    <div class="ex-product">
+      <div class="ex-stack"><svg class="ex-print" viewBox="0 0 53 66">
+  <rect width="53" height="66" fill="#fed392"/><circle cx="32" cy="21" r="13" fill="#e5542e"/>
+  <path d="M0 37Q19 22 53 32V66H0Z" fill="#eb8850"/><path d="M0 42Q28 44 53 32V66H0Z" fill="#659891"/>
+  <path d="M0 42Q40 50 53 63V66H0Z" fill="#163f40"/><path d="M28 42h14m-19 4h16m-7 4h13" stroke="#ffedc5"/>
+</svg><svg class="ex-pointer" viewBox="0 0 36 44"><path d="M2 2L5 34 13 25 21 41 29 37 21 22 34 21Z" fill="#192523" stroke="white" stroke-width="3" stroke-linejoin="round"/></svg></div>
+      <div class="ex-name">Art prints<span>€50 each</span></div>
+      <div class="ex-quantity"><span class="ex-plus">+</span>
+        <b>8</b><span class="ex-minus">−</span>
+      </div>
+    </div>
+    <div class="ex-bottom"><b class="ex-total">€400</b><span class="ex-button">Send to print</span></div>
+  </div></div>
+      <p class="proof-note" id="after-actions"><b>After</b> Point at the prints to find the quantity controls. Point at the print button to see the other action.</p>
+      <div class="proof-bar" aria-hidden="true" hidden>
+        <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10l-5 5 5 5m6-10 5 5-5 5"/></svg>
+      </div>
+      <input type="range" class="wipe" min="0" max="100" value="0" aria-label="Compare before and after" hidden>
+    </div>
+  </div><ul>
 <li>Return the available actions with the current state. What inputs do I need? What will change? Who can do it?</li>
 <li>Check permissions again when the action runs.</li>
 <li>Let me preview a change. After a lost connection, let me check whether the command went through before retrying.</li>
 </ul>
-<blockquote>
 <p>Point at the artwork, then at “Send to print.” Watch the two actions appear under “Affordances.” <a class="try" href="#try-quantity-1">Try it ↑</a></p>
-</blockquote>
 
-        <a class="permalink" href="#show-me-what-i-can-do-next">Link to this section</a></div>
+        <div class="principle-links">
+          <a class="permalink" href="#show-me-what-i-can-do-next">Link to this section</a><a class="next-principle" href="#before-toggle">Next principle ↓</a>
+        </div></div>
         </details></article>
 <article id="show-the-current-state">
         <details><summary><h3>Show the current state</h3></summary>
-        <div class="advice"><p><del>Dark</del> — Is it dark now, or will it turn dark when I click?</p>
+        <div class="advice"><div class="proof-block" data-example="toggle" role="group" aria-labelledby="compare-toggle">
+    <div class="proof-heading">
+      <h4 id="compare-toggle">Are notes on?</h4>
+      <button type="button" class="flip" hidden>
+        <span>Show the fix →</span><span>← Show before</span>
+      </button>
+    </div>
+    <div class="proof">
+      <div class="proof-scene before-scene" aria-hidden="true"><div class="ex-notes">
+    <div class="ex-toggle">Show notes</div>
+    <div class="ex-note"><svg class="ex-print" viewBox="0 0 53 66">
+  <rect width="53" height="66" fill="#fed392"/><circle cx="32" cy="21" r="13" fill="#e5542e"/>
+  <path d="M0 37Q19 22 53 32V66H0Z" fill="#eb8850"/><path d="M0 42Q28 44 53 32V66H0Z" fill="#659891"/>
+  <path d="M0 42Q40 50 53 63V66H0Z" fill="#163f40"/><path d="M28 42h14m-19 4h16m-7 4h13" stroke="#ffedc5"/>
+</svg><span>Print on matte paper.</span></div>
+  </div></div>
+      <p class="proof-note" id="before-toggle"><b>Before</b> Does “Show notes” tell me what I’ll see when I click or what I see now?</p>
+      <div class="proof-scene after-scene" aria-hidden="true"><div class="ex-notes">
+    <div class="ex-toggle"><span>✓</span>Show notes</div>
+    <div class="ex-note"><svg class="ex-print" viewBox="0 0 53 66">
+  <rect width="53" height="66" fill="#fed392"/><circle cx="32" cy="21" r="13" fill="#e5542e"/>
+  <path d="M0 37Q19 22 53 32V66H0Z" fill="#eb8850"/><path d="M0 42Q28 44 53 32V66H0Z" fill="#659891"/>
+  <path d="M0 42Q40 50 53 63V66H0Z" fill="#163f40"/><path d="M28 42h14m-19 4h16m-7 4h13" stroke="#ffedc5"/>
+</svg><span>Print on matte paper.</span></div>
+  </div></div>
+      <p class="proof-note" id="after-toggle"><b>After</b> The check tells me I can see the notes. Clear it to hide them.</p>
+      <div class="proof-bar" aria-hidden="true" hidden>
+        <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10l-5 5 5 5m6-10 5 5-5 5"/></svg>
+      </div>
+      <input type="range" class="wipe" min="0" max="100" value="0" aria-label="Compare before and after" hidden>
+    </div>
+  </div><p><del>Dark</del> — Is it dark now, or will it turn dark when I click?</p>
 <ul>
 <li>Mark the current choice even when there are only two. A check beside “Show notes” means I can see the notes.</li>
 <li>Name a command after what it does. “Hide notes” tells me what happens next.</li>
 <li>If I chose Auto, show Auto even when the screen looks dark. Give screen readers the same answer.</li>
 </ul>
-<blockquote>
 <p>“Draft” tells me where the order stands. “Send to print” tells me what the button does. <a class="try" href="#try-print-2">Try it ↑</a></p>
-</blockquote>
 
-        <a class="permalink" href="#show-the-current-state">Link to this section</a></div>
+        <div class="principle-links">
+          <a class="permalink" href="#show-the-current-state">Link to this section</a><a class="next-principle" href="#before-theme">Next principle ↓</a>
+        </div></div>
         </details></article>
 <article id="multiple-languages-and-light-and-dark-modes-by-day-two">
         <details><summary><h3>Multiple languages and light and dark modes by day two</h3></summary>
-        <div class="advice"><ul>
+        <div class="advice"><div class="proof-block" data-example="theme" role="group" aria-labelledby="compare-theme">
+    <div class="proof-heading">
+      <h4 id="compare-theme">Switch to dark mode</h4>
+      <button type="button" class="flip" hidden>
+        <span>Show the fix →</span><span>← Show before</span>
+      </button>
+    </div>
+    <div class="proof">
+      <div class="proof-scene before-scene" aria-hidden="true"><div class="ex-appearance">
+    <div class="ex-mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg>Auto<span>⌄</span></div>
+    <div class="ex-choices"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg>Auto</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>Light</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 15A10 10 0 0 1 9 3a10 10 0 1 0 12 12Z"/></svg>Dark</span><svg class="ex-pointer" viewBox="0 0 36 44"><path d="M2 2L5 34 13 25 21 41 29 37 21 22 34 21Z" fill="#192523" stroke="white" stroke-width="3" stroke-linejoin="round"/></svg></div>
+  </div></div>
+      <p class="proof-note" id="before-theme"><b>Before</b> I have to open a menu and pick a mode.</p>
+      <div class="proof-scene after-scene" aria-hidden="true"><div class="ex-appearance">
+    <div class="ex-mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 15A10 10 0 0 1 9 3a10 10 0 1 0 12 12Z"/></svg>Dark<svg class="ex-pointer" viewBox="0 0 36 44"><path d="M2 2L5 34 13 25 21 41 29 37 21 22 34 21Z" fill="#192523" stroke="white" stroke-width="3" stroke-linejoin="round"/></svg></div>
+    <div class="ex-choices"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg>Auto</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>Light</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 15A10 10 0 0 1 9 3a10 10 0 1 0 12 12Z"/></svg>Dark</span></div>
+  </div></div>
+      <p class="proof-note" id="after-theme"><b>After</b> One button shows the current choice. Each click takes me to the next one. Remember it in this browser.</p>
+      <div class="proof-bar" aria-hidden="true" hidden>
+        <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10l-5 5 5 5m6-10 5 5-5 5"/></svg>
+      </div>
+      <input type="range" class="wipe" min="0" max="100" value="0" aria-label="Compare before and after" hidden>
+    </div>
+  </div><ul>
 <li>Support multiple languages. Keep my text, selection and reading position when I switch.</li>
 <li>Leave room for longer words. Check plurals, writing direction, dates and numbers.</li>
 <li>One button. Each press cycles through Auto → Light → Dark → Auto. Show the current choice. Auto follows the system. Remember my choice.</li>
 <li>Check every color and contrast in both modes. Can I spot focus, selection and errors without relying on color?</li>
 </ul>
 
-        <a class="permalink" href="#multiple-languages-and-light-and-dark-modes-by-day-two">Link to this section</a></div>
+        <div class="principle-links">
+          <a class="permalink" href="#multiple-languages-and-light-and-dark-modes-by-day-two">Link to this section</a><a class="next-principle" href="#before-edit">Next principle ↓</a>
+        </div></div>
         </details></article></section>
 <section class="group" id="make-a-change">
       <h2 id="shaping-an-action"><a href="#make-a-change">Make a change</a></h2>
       <article id="just-edit-it">
         <details><summary><h3>Just edit it</h3></summary>
-        <div class="advice"><p><strong>How much room do I need?</strong></p>
+        <div class="advice"><div class="proof-block" data-example="edit" role="group" aria-labelledby="compare-edit">
+    <div class="proof-heading">
+      <h4 id="compare-edit">I just pressed +</h4>
+      <button type="button" class="flip" hidden>
+        <span>Show the fix →</span><span>← Show before</span>
+      </button>
+    </div>
+    <div class="proof">
+      <div class="proof-scene before-scene" aria-hidden="true"><div class="ex-order">
+    <div class="ex-top"><span>Print order · 018</span><b>Draft</b></div>
+    <div class="ex-product">
+      <div class="ex-stack"><svg class="ex-print" viewBox="0 0 53 66">
+  <rect width="53" height="66" fill="#fed392"/><circle cx="32" cy="21" r="13" fill="#e5542e"/>
+  <path d="M0 37Q19 22 53 32V66H0Z" fill="#eb8850"/><path d="M0 42Q28 44 53 32V66H0Z" fill="#659891"/>
+  <path d="M0 42Q40 50 53 63V66H0Z" fill="#163f40"/><path d="M28 42h14m-19 4h16m-7 4h13" stroke="#ffedc5"/>
+</svg></div>
+      <div class="ex-name">Art prints<span>€50 each</span></div>
+      <div class="ex-quantity"><span class="ex-plus">+<svg class="ex-pointer" viewBox="0 0 36 44"><path d="M2 2L5 34 13 25 21 41 29 37 21 22 34 21Z" fill="#192523" stroke="white" stroke-width="3" stroke-linejoin="round"/></svg></span>
+        <b>9</b><span class="ex-minus">−</span>
+      </div>
+    </div>
+    <div class="ex-bottom"><span>Total</span><b class="ex-total">€450</b></div>
+  </div></div>
+      <p class="proof-note" id="before-edit"><b>Before</b> We turned the number into a field. Did we expect you to type something too?</p>
+      <div class="proof-scene after-scene" aria-hidden="true"><div class="ex-order">
+    <div class="ex-top"><span>Print order · 018</span><b>Draft</b></div>
+    <div class="ex-product">
+      <div class="ex-stack"><svg class="ex-print" viewBox="0 0 53 66">
+  <rect width="53" height="66" fill="#fed392"/><circle cx="32" cy="21" r="13" fill="#e5542e"/>
+  <path d="M0 37Q19 22 53 32V66H0Z" fill="#eb8850"/><path d="M0 42Q28 44 53 32V66H0Z" fill="#659891"/>
+  <path d="M0 42Q40 50 53 63V66H0Z" fill="#163f40"/><path d="M28 42h14m-19 4h16m-7 4h13" stroke="#ffedc5"/>
+</svg></div>
+      <div class="ex-name">Art prints<span>€50 each</span></div>
+      <div class="ex-quantity"><span class="ex-plus">+<svg class="ex-pointer" viewBox="0 0 36 44"><path d="M2 2L5 34 13 25 21 41 29 37 21 22 34 21Z" fill="#192523" stroke="white" stroke-width="3" stroke-linejoin="round"/></svg></span>
+        <b>9</b><span class="ex-minus">−</span>
+      </div>
+    </div>
+    <div class="ex-bottom"><span>Total</span><b class="ex-total">€450</b></div>
+  </div></div>
+      <p class="proof-note" id="after-edit"><b>After</b> Press + to add one. Click the number to type instead. The controls fade out as you type.</p>
+      <div class="proof-bar" aria-hidden="true" hidden>
+        <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10l-5 5 5 5m6-10 5 5-5 5"/></svg>
+      </div>
+      <input type="range" class="wipe" min="0" max="100" value="0" aria-label="Compare before and after" hidden>
+    </div>
+  </div><p><strong>How much room do I need?</strong></p>
 <ol>
 <li>Edit text in place. For a number, a field with a unit often helps. Let me press + or − without opening the field. If I click the number to type, fade out + and −.</li>
 <li>Missing something? Add a field beside the edit. Explain errors where I can fix them.</li>
@@ -553,156 +1287,554 @@ paint();system.addEventListener('change',paint)
 <li>Enter or an inline Save button often does the job.</li>
 <li>Does one number change twelve entries? Say “Apply to all 12 entries.” That still fits inline.</li>
 </ul>
-<blockquote data-example="edit">
-<p><strong>I just pressed +</strong></p>
-<p id="before-edit"><strong>Before</strong> We turned the number into a field. Did we expect you to type something too?</p>
-<p id="after-edit"><strong>After</strong> Press + to add one. Click the number to type instead. The controls fade out as you type. <a class="try" href="#try-quantity-2">Try it ↑</a></p>
-</blockquote>
+<p><a class="try" href="#try-quantity-2">Try it ↑</a></p>
 
-        <a class="permalink" href="#just-edit-it">Link to this section</a></div>
+        <div class="principle-links">
+          <a class="permalink" href="#just-edit-it">Link to this section</a><a class="next-principle" href="#before-commit">Next principle ↓</a>
+        </div></div>
         </details></article>
 <article id="show-when-the-change-takes-effect">
         <details><summary><h3>Show when the change takes effect</h3></summary>
-        <div class="advice"><ul>
+        <div class="advice"><div class="proof-block" data-example="commit" role="group" aria-labelledby="compare-commit">
+    <div class="proof-heading">
+      <h4 id="compare-commit">Did that save?</h4>
+      <button type="button" class="flip" hidden>
+        <span>Show the fix →</span><span>← Show before</span>
+      </button>
+    </div>
+    <div class="proof">
+      <div class="proof-scene before-scene" aria-hidden="true"><div class="ex-order">
+    <div class="ex-top"><span>Draft</span><b class="ex-total">€500</b></div>
+    <div class="ex-product">
+      <div class="ex-stack"><svg class="ex-print" viewBox="0 0 53 66">
+  <rect width="53" height="66" fill="#fed392"/><circle cx="32" cy="21" r="13" fill="#e5542e"/>
+  <path d="M0 37Q19 22 53 32V66H0Z" fill="#eb8850"/><path d="M0 42Q28 44 53 32V66H0Z" fill="#659891"/>
+  <path d="M0 42Q40 50 53 63V66H0Z" fill="#163f40"/><path d="M28 42h14m-19 4h16m-7 4h13" stroke="#ffedc5"/>
+</svg></div>
+      <div class="ex-name">Art prints<span>€50 each</span></div>
+      <div class="ex-quantity"><span class="ex-plus">+</span>
+        <b>10</b><span class="ex-minus">−</span>
+      </div>
+    </div>
+    <div class="ex-bottom"><span>Demo only</span><span class="ex-button">Send to print</span></div>
+  </div></div>
+      <p class="proof-note" id="before-commit"><b>Before</b> “Demo only” told you nothing about the +. Do you have to press “Send to print” to keep the change?</p>
+      <div class="proof-scene after-scene" aria-hidden="true"><div class="ex-order">
+    <div class="ex-top"><span>Draft</span><b class="ex-total">€500</b></div>
+    <div class="ex-product">
+      <div class="ex-stack"><svg class="ex-print" viewBox="0 0 53 66">
+  <rect width="53" height="66" fill="#fed392"/><circle cx="32" cy="21" r="13" fill="#e5542e"/>
+  <path d="M0 37Q19 22 53 32V66H0Z" fill="#eb8850"/><path d="M0 42Q28 44 53 32V66H0Z" fill="#659891"/>
+  <path d="M0 42Q40 50 53 63V66H0Z" fill="#163f40"/><path d="M28 42h14m-19 4h16m-7 4h13" stroke="#ffedc5"/>
+</svg></div>
+      <div class="ex-name">Art prints<span>€50 each</span></div>
+      <div class="ex-quantity"><span class="ex-plus">+</span>
+        <span class="ex-check"><i></i><i></i><i></i><span>✓</span></span><b>10</b><span class="ex-minus">−</span>
+      </div>
+    </div>
+    <div class="ex-bottom"><span>Quantity saves automatically.</span><span class="ex-button">Send to print</span></div>
+  </div></div>
+      <p class="proof-note" id="after-commit"><b>After</b> Press + twice. The app saves the quantity once. “Send to print” puts the job in the queue.</p>
+      <div class="proof-bar" aria-hidden="true" hidden>
+        <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10l-5 5 5 5m6-10 5 5-5 5"/></svg>
+      </div>
+      <input type="range" class="wipe" min="0" max="100" value="0" aria-label="Compare before and after" hidden>
+    </div>
+  </div><ul>
 <li>Let me preview the result. Ask only for what’s missing.</li>
 <li>If you reject my change, keep my input and show me what I can fix.</li>
 <li>If you don’t know whether it went through, say so.</li>
 </ul>
-<blockquote data-example="commit">
-<p><strong>Did that save?</strong></p>
-<p id="before-commit"><strong>Before</strong> “Demo only” told you nothing about the +. Do you have to press “Send to print” to keep the change?</p>
-<p id="after-commit"><strong>After</strong> Press + three times. The app saves the quantity once. Only “Request approval” contacts Mira. <a class="try" href="#try-quantity-2">Try it ↑</a></p>
-</blockquote>
+<p><a class="try" href="#try-quantity-2">Try it ↑</a></p>
 
-        <a class="permalink" href="#show-when-the-change-takes-effect">Link to this section</a></div>
+        <div class="principle-links">
+          <a class="permalink" href="#show-when-the-change-takes-effect">Link to this section</a><a class="next-principle" href="#before-saving">Next principle ↓</a>
+        </div></div>
         </details></article>
 <article id="fake-it-until-you-make-it-but-be-true-to-what-you-promise">
         <details><summary><h3>Fake it until you make it (but be true to what you promise)</h3></summary>
-        <div class="advice"><ul>
+        <div class="advice"><div class="proof-block" data-example="saving" role="group" aria-labelledby="compare-saving">
+    <div class="proof-heading">
+      <h4 id="compare-saving">Does 9 include the +1?</h4>
+      <button type="button" class="flip" hidden>
+        <span>Show the fix →</span><span>← Show before</span>
+      </button>
+    </div>
+    <div class="proof">
+      <div class="proof-scene before-scene" aria-hidden="true"><div class="ex-order">
+    <div class="ex-top"><span>Print order · 018</span><b>Draft</b></div>
+    <div class="ex-product">
+      <div class="ex-stack"><svg class="ex-print" viewBox="0 0 53 66">
+  <rect width="53" height="66" fill="#fed392"/><circle cx="32" cy="21" r="13" fill="#e5542e"/>
+  <path d="M0 37Q19 22 53 32V66H0Z" fill="#eb8850"/><path d="M0 42Q28 44 53 32V66H0Z" fill="#659891"/>
+  <path d="M0 42Q40 50 53 63V66H0Z" fill="#163f40"/><path d="M28 42h14m-19 4h16m-7 4h13" stroke="#ffedc5"/>
+</svg></div>
+      <div class="ex-name">Art prints<span>€50 each</span></div>
+      <div class="ex-quantity">
+        <span class="ex-delta">+1</span><b>9</b>
+      </div>
+    </div>
+    <div class="ex-bottom"><span>Total</span><b class="ex-total">€450</b></div>
+  </div></div>
+      <p class="proof-note" id="before-saving"><b>Before</b> We put “+1” beside 9. How many prints will you get? The total still says €450.</p>
+      <div class="proof-scene after-scene" aria-hidden="true"><div class="ex-order">
+    <div class="ex-top"><span>Print order · 018</span><b>Draft</b></div>
+    <div class="ex-product">
+      <div class="ex-stack"><svg class="ex-print" viewBox="0 0 53 66">
+  <rect width="53" height="66" fill="#fed392"/><circle cx="32" cy="21" r="13" fill="#e5542e"/>
+  <path d="M0 37Q19 22 53 32V66H0Z" fill="#eb8850"/><path d="M0 42Q28 44 53 32V66H0Z" fill="#659891"/>
+  <path d="M0 42Q40 50 53 63V66H0Z" fill="#163f40"/><path d="M28 42h14m-19 4h16m-7 4h13" stroke="#ffedc5"/>
+</svg></div>
+      <div class="ex-name">Art prints<span>€50 each</span></div>
+      <div class="ex-quantity">
+        <span class="ex-check"><i></i><i></i><i></i><span>✓</span></span><b>10</b>
+      </div>
+    </div>
+    <div class="ex-bottom"><span>Total</span><b class="ex-total">€500</b></div>
+  </div></div>
+      <p class="proof-note" id="after-saving"><b>After</b> Show 10 and €500 right away. The dots turn into a check when the server confirms the change.</p>
+      <div class="proof-bar" aria-hidden="true" hidden>
+        <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10l-5 5 5 5m6-10 5 5-5 5"/></svg>
+      </div>
+      <input type="range" class="wipe" min="0" max="100" value="0" aria-label="Compare before and after" hidden>
+    </div>
+  </div><ul>
 <li>I press +. Show me the new quantity and price right away.</li>
 <li>While you save, show me you’re working. If the save fails, put the old quantity and price back. Tell me what happened and let me try again.</li>
 <li>When may you say “In print queue”? Once the queue accepts the job.</li>
 </ul>
-<blockquote data-example="saving">
-<p><strong>Does 9 include the +1?</strong></p>
-<p id="before-saving"><strong>Before</strong> We put “+1” beside 9. How many prints will you get? The total still says €450.</p>
-<p id="after-saving"><strong>After</strong> Show 10 and €500 right away. The dots turn into a check when the server confirms the change.</p>
-</blockquote>
 <p>What if the save fails? Press + and watch the quantity and price. <a class="try" href="#try-failure-2">Try it ↑</a></p>
 
-        <a class="permalink" href="#fake-it-until-you-make-it-but-be-true-to-what-you-promise">Link to this section</a></div>
+        <div class="principle-links">
+          <a class="permalink" href="#fake-it-until-you-make-it-but-be-true-to-what-you-promise">Link to this section</a><a class="next-principle" href="#before-scope">Next principle ↓</a>
+        </div></div>
         </details></article>
 <article id="show-how-far-a-change-reaches">
         <details><summary><h3>Show how far a change reaches</h3></summary>
-        <div class="advice"><p>Am I changing this appointment or the whole series?</p>
+        <div class="advice"><div class="proof-block" data-example="scope" role="group" aria-labelledby="compare-scope">
+    <div class="proof-heading">
+      <h4 id="compare-scope">Who got my order?</h4>
+      <button type="button" class="flip" hidden>
+        <span>Show the fix →</span><span>← Show before</span>
+      </button>
+    </div>
+    <div class="proof">
+      <div class="proof-scene before-scene" aria-hidden="true"><div class="ex-order">
+    <div class="ex-top"><span></span><b class="ex-total">€550</b></div>
+    <div class="ex-product">
+      <div class="ex-stack"><svg class="ex-print" viewBox="0 0 53 66">
+  <rect width="53" height="66" fill="#fed392"/><circle cx="32" cy="21" r="13" fill="#e5542e"/>
+  <path d="M0 37Q19 22 53 32V66H0Z" fill="#eb8850"/><path d="M0 42Q28 44 53 32V66H0Z" fill="#659891"/>
+  <path d="M0 42Q40 50 53 63V66H0Z" fill="#163f40"/><path d="M28 42h14m-19 4h16m-7 4h13" stroke="#ffedc5"/>
+</svg></div>
+      <div class="ex-name">Art prints<span>€50 each</span></div>
+      <div class="ex-quantity">
+        <b>11</b>
+      </div>
+    </div>
+    <div class="ex-bottom"><span></span><span class="ex-button">Submitted ✓</span></div>
+  </div></div>
+      <p class="proof-note" id="before-scope"><b>Before</b> “Submitted ✓” could mean the printer has the job. At €550, Mira needs to approve it first.</p>
+      <div class="proof-scene after-scene" aria-hidden="true"><div class="ex-order">
+    <div class="ex-top"><span>Awaiting approval</span><b class="ex-total">€550</b></div>
+    <div class="ex-product">
+      <div class="ex-stack"><svg class="ex-print" viewBox="0 0 53 66">
+  <rect width="53" height="66" fill="#fed392"/><circle cx="32" cy="21" r="13" fill="#e5542e"/>
+  <path d="M0 37Q19 22 53 32V66H0Z" fill="#eb8850"/><path d="M0 42Q28 44 53 32V66H0Z" fill="#659891"/>
+  <path d="M0 42Q40 50 53 63V66H0Z" fill="#163f40"/><path d="M28 42h14m-19 4h16m-7 4h13" stroke="#ffedc5"/>
+</svg></div>
+      <div class="ex-name">Art prints<span>€50 each</span></div>
+      <div class="ex-quantity">
+        <b>11</b>
+      </div>
+    </div>
+    <div class="ex-bottom"><span>Mira has your request.</span>
+      <span class="ex-button">Withdraw request</span></div>
+  </div></div>
+      <p class="proof-note" id="after-scope"><b>After</b> Call the action “Request approval”. Show who has the request and let me withdraw it.</p>
+      <div class="proof-bar" aria-hidden="true" hidden>
+        <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10l-5 5 5 5m6-10 5 5-5 5"/></svg>
+      </div>
+      <input type="range" class="wipe" min="0" max="100" value="0" aria-label="Compare before and after" hidden>
+    </div>
+  </div><p>Am I changing this appointment or the whole series?</p>
 <ul>
 <li>Show which changes succeed or fail together and which can go ahead independently.</li>
 <li>What must still be true when the command arrives? With event sourcing, <a href="https://dcb.events/">dynamic consistency boundaries</a> let you check those facts across several entities.</li>
 <li>Someone corrects the title while I change the location. Can both edits go through? What if we both change the location?</li>
 </ul>
-<blockquote data-example="scope">
-<p><strong>Who got my order?</strong></p>
-<p id="before-scope"><strong>Before</strong> “Submitted ✓” could mean the printer has the job. At €550, Mira needs to approve it first.</p>
-<p id="after-scope"><strong>After</strong> Call the action “Request approval”. Show who has the request and let me withdraw it. <a class="try" href="#try-quantity-6">Try it ↑</a></p>
-</blockquote>
+<p><a class="try" href="#try-quantity-6">Try it ↑</a></p>
 
-        <a class="permalink" href="#show-how-far-a-change-reaches">Link to this section</a></div>
+        <div class="principle-links">
+          <a class="permalink" href="#show-how-far-a-change-reaches">Link to this section</a><a class="next-principle" href="#before-decision">Next principle ↓</a>
+        </div></div>
         </details></article></section>
 <section class="group" id="follow-the-result">
       <h2 id="understanding-consequences"><a href="#follow-the-result">Follow the result</a></h2>
       <article id="say-who-decides">
         <details><summary><h3>Say who decides</h3></summary>
-        <div class="advice"><p><del><code>RecordAcceptance</code></del> → <code>Accept</code> → <code>Accepted</code></p>
+        <div class="advice"><div class="proof-block" data-example="decision" role="group" aria-labelledby="compare-decision">
+    <div class="proof-heading">
+      <h4 id="compare-decision">Who accepts the invitation?</h4>
+      <button type="button" class="flip" hidden>
+        <span>Show the fix →</span><span>← Show before</span>
+      </button>
+    </div>
+    <div class="proof">
+      <div class="proof-scene before-scene" aria-hidden="true"><div class="ex-decision">
+    <div class="ex-title">Join the studio</div>
+    <div><span>Command</span><b>RecordAcceptance</b></div>
+    <div><span>Event</span><b>AcceptanceRecorded</b></div>
+  </div></div>
+      <p class="proof-note" id="before-decision"><b>Before</b> “RecordAcceptance” sounds like someone has already decided.</p>
+      <div class="proof-scene after-scene" aria-hidden="true"><div class="ex-decision">
+    <div class="ex-title">Join the studio</div>
+    <div><span>Command</span><b>Accept</b></div>
+    <div><span>Event</span><b>Accepted</b></div>
+  </div></div>
+      <p class="proof-note" id="after-decision"><b>After</b> I ask the system to accept. When it agrees, it records “Accepted”.</p>
+      <div class="proof-bar" aria-hidden="true" hidden>
+        <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10l-5 5 5 5m6-10 5 5-5 5"/></svg>
+      </div>
+      <input type="range" class="wipe" min="0" max="100" value="0" aria-label="Compare before and after" hidden>
+    </div>
+  </div><p><del><code>RecordAcceptance</code></del> → <code>Accept</code> → <code>Accepted</code></p>
 <ul>
 <li>Does this system decide? <code>AcceptInvitation</code> → <code>InvitationAccepted</code>.</li>
 <li>Did another system already decide? <code>ObserveAcceptance</code> → <code>AcceptanceObserved</code>. Check the report. Leave the decision alone.</li>
 </ul>
-<blockquote>
 <p>The app asks the server to <code>ChangeQuantity</code>. The server records <code>QuantityChanged</code>. <a class="try" href="#try-quantity-4">Try it ↑</a></p>
-</blockquote>
 
-        <a class="permalink" href="#say-who-decides">Link to this section</a></div>
+        <div class="principle-links">
+          <a class="permalink" href="#say-who-decides">Link to this section</a><a class="next-principle" href="#before-history">Next principle ↓</a>
+        </div></div>
         </details></article>
 <article id="let-me-follow-the-change">
         <details><summary><h3>Let me follow the change</h3></summary>
-        <div class="advice"><ul>
+        <div class="advice"><div class="proof-block" data-example="history" role="group" aria-labelledby="compare-history">
+    <div class="proof-heading">
+      <h4 id="compare-history">Did I print or cancel?</h4>
+      <button type="button" class="flip" hidden>
+        <span>Show the fix →</span><span>← Show before</span>
+      </button>
+    </div>
+    <div class="proof">
+      <div class="proof-scene before-scene" aria-hidden="true"><div class="ex-history">
+    <div><span>Action</span><span>Event</span></div>
+    <div><span>Cancel print job</span><span>PrintJobQueued</span></div>
+    <div></div>
+  </div></div>
+      <p class="proof-note" id="before-history"><b>Before</b> We put “Cancel print job” on the line that says you sent ten prints to the queue.</p>
+      <div class="proof-scene after-scene" aria-hidden="true"><div class="ex-history">
+    <div><span>Action</span><span>Event</span></div>
+    <div><span>Send to print</span><span>PrintJobQueued</span></div>
+    <div><span>Cancel print job</span><span>PrintJobCancelled</span></div>
+  </div></div>
+      <p class="proof-note" id="after-history"><b>After</b> Keep the print job on its own line. Start a new line for cancellation. Move it up when the server confirms.</p>
+      <div class="proof-bar" aria-hidden="true" hidden>
+        <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10l-5 5 5 5m6-10 5 5-5 5"/></svg>
+      </div>
+      <input type="range" class="wipe" min="0" max="100" value="0" aria-label="Compare before and after" hidden>
+    </div>
+  </div><ul>
 <li>Keep the order in place. Show what changed and who changed it right on the order.</li>
 <li>When Mira approves it, “Awaiting approval” becomes “Approved.” Where I could withdraw the request, I can now send it to print.</li>
 <li>Keep my place, my input and my keyboard focus. Make the result clear even if I turn off motion.</li>
 </ul>
-<blockquote data-example="history">
-<p><strong>Did I print or cancel?</strong></p>
-<p id="before-history"><strong>Before</strong> We put “Cancel print job” on the line that says you sent ten prints to the queue.</p>
-<p id="after-history"><strong>After</strong> Keep the print job on its own line. Start a new line for cancellation. Move it up when the server confirms.</p>
-</blockquote>
 <p>What if someone else changes the order? Choose “Approve as Mira.” <a class="try" href="#try-approval-6">Try it ↑</a></p>
 
-        <a class="permalink" href="#let-me-follow-the-change">Link to this section</a></div>
+        <div class="principle-links">
+          <a class="permalink" href="#let-me-follow-the-change">Link to this section</a><a class="next-principle" href="#before-undo">Next principle ↓</a>
+        </div></div>
         </details></article>
 <article id="make-actions-reversible">
         <details><summary><h3>Make actions reversible</h3></summary>
-        <div class="advice"><p><del>×</del> — Cancel, archive or delete?</p>
+        <div class="advice"><div class="proof-block" data-example="undo" role="group" aria-labelledby="compare-undo">
+    <div class="proof-heading">
+      <h4 id="compare-undo">Back to eight</h4>
+      <button type="button" class="flip" hidden>
+        <span>Show the fix →</span><span>← Show before</span>
+      </button>
+    </div>
+    <div class="proof">
+      <div class="proof-scene before-scene" aria-hidden="true"><div class="ex-order">
+    <div class="ex-top"><span>Draft</span><b class="ex-total">€550</b></div>
+    <div class="ex-product">
+      <div class="ex-stack"><svg class="ex-print" viewBox="0 0 53 66">
+  <rect width="53" height="66" fill="#fed392"/><circle cx="32" cy="21" r="13" fill="#e5542e"/>
+  <path d="M0 37Q19 22 53 32V66H0Z" fill="#eb8850"/><path d="M0 42Q28 44 53 32V66H0Z" fill="#659891"/>
+  <path d="M0 42Q40 50 53 63V66H0Z" fill="#163f40"/><path d="M28 42h14m-19 4h16m-7 4h13" stroke="#ffedc5"/>
+</svg></div>
+      <div class="ex-name">Art prints<span>€50 each</span></div>
+      <div class="ex-quantity">
+        <b>11</b>
+      </div>
+    </div>
+    <div class="ex-bottom"><span>Enter quantity</span><span class="ex-input">11</span></div>
+  </div></div>
+      <p class="proof-note" id="before-undo"><b>Before</b> I added three prints by mistake. Now I have to remember the old quantity and type it in again.</p>
+      <div class="proof-scene after-scene" aria-hidden="true"><div class="ex-order">
+    <div class="ex-top"><span>↶ Change undone</span><b class="ex-total">€400</b></div>
+    <div class="ex-product">
+      <div class="ex-stack"><svg class="ex-print" viewBox="0 0 53 66">
+  <rect width="53" height="66" fill="#fed392"/><circle cx="32" cy="21" r="13" fill="#e5542e"/>
+  <path d="M0 37Q19 22 53 32V66H0Z" fill="#eb8850"/><path d="M0 42Q28 44 53 32V66H0Z" fill="#659891"/>
+  <path d="M0 42Q40 50 53 63V66H0Z" fill="#163f40"/><path d="M28 42h14m-19 4h16m-7 4h13" stroke="#ffedc5"/>
+</svg></div>
+      <div class="ex-name">Art prints<span>€50 each</span></div>
+      <div class="ex-quantity">
+        <b>8</b>
+      </div>
+    </div>
+    <div class="ex-bottom"><span>8 → 11</span><span>11 → 8</span></div>
+  </div></div>
+      <p class="proof-note" id="after-undo"><b>After</b> Undo puts the eight back. The server records the change and its reversal.</p>
+      <div class="proof-bar" aria-hidden="true" hidden>
+        <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10l-5 5 5 5m6-10 5 5-5 5"/></svg>
+      </div>
+      <input type="range" class="wipe" min="0" max="100" value="0" aria-label="Compare before and after" hidden>
+    </div>
+  </div><p><del>×</del> — Cancel, archive or delete?</p>
 <ul>
 <li>Cancel drops my draft. Archive keeps the item around. Delete removes it.</li>
 <li>Let me undo my edit without overwriting someone else’s later work.</li>
 <li>Warn me about effects I can’t undo. I can revoke a link. I can’t take back a copy.</li>
 </ul>
-<blockquote data-example="undo">
-<p><strong>Back to eight</strong></p>
-<p id="before-undo"><strong>Before</strong> I added three prints by mistake. Now I have to remember the old quantity and type it in again.</p>
-<p id="after-undo"><strong>After</strong> Undo puts the eight back. The server records the change and its reversal. <a class="try" href="#try-undo-2">Try it ↑</a></p>
-</blockquote>
+<p><a class="try" href="#try-undo-2">Try it ↑</a></p>
 
-        <a class="permalink" href="#make-actions-reversible">Link to this section</a></div>
+        <div class="principle-links">
+          <a class="permalink" href="#make-actions-reversible">Link to this section</a><a class="next-principle" href="#before-conflict">Next principle ↓</a>
+        </div></div>
         </details></article>
 <article id="protect-each-contribution">
         <details><summary><h3>Protect each contribution</h3></summary>
-        <div class="advice"><ul>
+        <div class="advice"><div class="proof-block" data-example="conflict" role="group" aria-labelledby="compare-conflict">
+    <div class="proof-heading">
+      <h4 id="compare-conflict">We both changed the time</h4>
+      <button type="button" class="flip" hidden>
+        <span>Show the fix →</span><span>← Show before</span>
+      </button>
+    </div>
+    <div class="proof">
+      <div class="proof-scene before-scene" aria-hidden="true"><div class="co-scene" aria-hidden="true"><div class="co-title">Pickup time</div>
+    <div class="co-row co-edit">
+    <span class="co-person"><span class="co-badge">Y</span>You</span>
+    <span class="co-time co-lost">10:00</span>
+    <span class="co-error">Overwritten</span>
+  </div><div class="co-row co-edit">
+    <span class="co-person"><span class="co-badge">M</span>Mira</span>
+    <span class="co-time">11:00</span>
+    <span class="co-saved">✓ Saved</span>
+  </div></div></div>
+      <p class="proof-note" id="before-conflict"><b>Before</b> Mira’s edit replaces mine. My pickup time disappears.</p>
+      <div class="proof-scene after-scene" aria-hidden="true"><div class="co-scene" aria-hidden="true"><div class="co-title">Pickup time</div>
+    <div class="co-row co-edit">
+    <span class="co-person"><span class="co-badge">Y</span>You</span>
+    <span class="co-time">10:00</span>
+    <span class="co-keep">Keep</span>
+  </div><div class="co-row co-edit">
+    <span class="co-person"><span class="co-badge">M</span>Mira</span>
+    <span class="co-time">11:00</span>
+    <span class="co-keep">Keep</span>
+  </div></div></div>
+      <p class="proof-note" id="after-conflict"><b>After</b> Keep both times and let us choose which one to use.</p>
+      <div class="proof-bar" aria-hidden="true" hidden>
+        <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10l-5 5 5 5m6-10 5 5-5 5"/></svg>
+      </div>
+      <input type="range" class="wipe" min="0" max="100" value="0" aria-label="Compare before and after" hidden>
+    </div>
+  </div><ul>
 <li>Keep my draft and focus when someone else makes a change.</li>
 <li>Merge independent edits. If two edits conflict, keep both versions.</li>
 <li>Try it with two people. Let one go offline for a while.</li>
 </ul>
 
-        <a class="permalink" href="#protect-each-contribution">Link to this section</a></div>
+        <div class="principle-links">
+          <a class="permalink" href="#protect-each-contribution">Link to this section</a><a class="next-principle" href="#before-share">Next principle ↓</a>
+        </div></div>
         </details></article></section>
 <section class="group" id="work-together">
       <h2 id="growing-together"><a href="#work-together">Work together</a></h2>
       <article id="start-sharing-with-a-link">
         <details><summary><h3>Start sharing with a link</h3></summary>
-        <div class="advice"><ul>
+        <div class="advice"><div class="proof-block" data-example="share" role="group" aria-labelledby="compare-share">
+    <div class="proof-heading">
+      <h4 id="compare-share">Let Mira see the order</h4>
+      <button type="button" class="flip" hidden>
+        <span>Show the fix →</span><span>← Show before</span>
+      </button>
+    </div>
+    <div class="proof">
+      <div class="proof-scene before-scene" aria-hidden="true"><div class="co-scene" aria-hidden="true"><div class="co-title">Share print order</div>
+    <div class="co-field">Email address</div><div class="co-actions"><span class="co-action">Create account</span></div></div></div>
+      <p class="proof-note" id="before-share"><b>Before</b> I have to create an account before I can show Mira the order.</p>
+      <div class="proof-scene after-scene" aria-hidden="true"><div class="co-scene" aria-hidden="true"><div class="co-title">Share print order</div>
+    <div class="co-field"><span class="co-address">/s/8Nk4</span><span class="co-action">Copy link</span></div><div class="co-actions"><span class="co-setting">View only<svg class="co-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+  stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+       <span class="co-error">Revoke</span></div></div></div>
+      <p class="proof-note" id="after-share"><b>After</b> Give me a link I can copy. Let me change what it allows and revoke it later.</p>
+      <div class="proof-bar" aria-hidden="true" hidden>
+        <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10l-5 5 5 5m6-10 5 5-5 5"/></svg>
+      </div>
+      <input type="range" class="wipe" min="0" max="100" value="0" aria-label="Compare before and after" hidden>
+    </div>
+  </div><ul>
 <li>Let me check, change and revoke permissions for each link.</li>
 <li>Reveal more settings as I need them. Let me add an organization later and keep the work and the links.</li>
 </ul>
 
-        <a class="permalink" href="#start-sharing-with-a-link">Link to this section</a></div>
+        <div class="principle-links">
+          <a class="permalink" href="#start-sharing-with-a-link">Link to this section</a><a class="next-principle" href="#before-recipient">Next principle ↓</a>
+        </div></div>
         </details></article>
 <article id="let-me-see-what-the-recipient-sees">
         <details><summary><h3>Let me see what the recipient sees</h3></summary>
-        <div class="advice"><ul>
+        <div class="advice"><div class="proof-block" data-example="recipient" role="group" aria-labelledby="compare-recipient">
+    <div class="proof-heading">
+      <h4 id="compare-recipient">Can Mira edit this?</h4>
+      <button type="button" class="flip" hidden>
+        <span>Show the fix →</span><span>← Show before</span>
+      </button>
+    </div>
+    <div class="proof">
+      <div class="proof-scene before-scene" aria-hidden="true"><div class="co-scene" aria-hidden="true"><div class="co-views"><div class="co-view">
+    <div>Your preview</div>
+    <div class="co-proof"><svg class="co-print" viewBox="0 0 53 66">
+  <rect width="53" height="66" fill="#fed392"/><circle cx="32" cy="21" r="13" fill="#e5542e"/>
+  <path d="M0 37Q19 22 53 32V66H0Z" fill="#eb8850"/><path d="M0 42Q28 44 53 32V66H0Z" fill="#659891"/>
+  <path d="M0 42Q40 50 53 63V66H0Z" fill="#163f40"/><path d="M28 42h14m-19 4h16m-7 4h13" stroke="#ffedc5"/>
+</svg>8 prints
+      <span class="co-keep">Edit</span>
+    </div>
+  </div>
+    <div class="co-view">
+    <div>Mira’s view</div>
+    <div class="co-proof"><svg class="co-print" viewBox="0 0 53 66">
+  <rect width="53" height="66" fill="#fed392"/><circle cx="32" cy="21" r="13" fill="#e5542e"/>
+  <path d="M0 37Q19 22 53 32V66H0Z" fill="#eb8850"/><path d="M0 42Q28 44 53 32V66H0Z" fill="#659891"/>
+  <path d="M0 42Q40 50 53 63V66H0Z" fill="#163f40"/><path d="M28 42h14m-19 4h16m-7 4h13" stroke="#ffedc5"/>
+</svg>8 prints
+      <span>View only</span>
+    </div>
+  </div></div></div></div>
+      <p class="proof-note" id="before-recipient"><b>Before</b> My preview offers Edit. Mira opens the same link and can only read.</p>
+      <div class="proof-scene after-scene" aria-hidden="true"><div class="co-scene" aria-hidden="true"><div class="co-views"><div class="co-view">
+    <div>Your preview</div>
+    <div class="co-proof"><svg class="co-print" viewBox="0 0 53 66">
+  <rect width="53" height="66" fill="#fed392"/><circle cx="32" cy="21" r="13" fill="#e5542e"/>
+  <path d="M0 37Q19 22 53 32V66H0Z" fill="#eb8850"/><path d="M0 42Q28 44 53 32V66H0Z" fill="#659891"/>
+  <path d="M0 42Q40 50 53 63V66H0Z" fill="#163f40"/><path d="M28 42h14m-19 4h16m-7 4h13" stroke="#ffedc5"/>
+</svg>8 prints
+      <span>View only</span>
+    </div>
+  </div>
+    <div class="co-view">
+    <div>Mira’s view</div>
+    <div class="co-proof"><svg class="co-print" viewBox="0 0 53 66">
+  <rect width="53" height="66" fill="#fed392"/><circle cx="32" cy="21" r="13" fill="#e5542e"/>
+  <path d="M0 37Q19 22 53 32V66H0Z" fill="#eb8850"/><path d="M0 42Q28 44 53 32V66H0Z" fill="#659891"/>
+  <path d="M0 42Q40 50 53 63V66H0Z" fill="#163f40"/><path d="M28 42h14m-19 4h16m-7 4h13" stroke="#ffedc5"/>
+</svg>8 prints
+      <span>View only</span>
+    </div>
+  </div></div></div></div>
+      <p class="proof-note" id="after-recipient"><b>After</b> Show the preview with Mira’s permissions. Now I can see exactly what she can do.</p>
+      <div class="proof-bar" aria-hidden="true" hidden>
+        <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10l-5 5 5 5m6-10 5 5-5 5"/></svg>
+      </div>
+      <input type="range" class="wipe" min="0" max="100" value="0" aria-label="Compare before and after" hidden>
+    </div>
+  </div><ul>
 <li>Let me check a link with the recipient’s permissions.</li>
 <li>Apply those same permissions to previews, live updates, related content and exports.</li>
 </ul>
 
-        <a class="permalink" href="#let-me-see-what-the-recipient-sees">Link to this section</a></div>
+        <div class="principle-links">
+          <a class="permalink" href="#let-me-see-what-the-recipient-sees">Link to this section</a><a class="next-principle" href="#before-second">Next principle ↓</a>
+        </div></div>
         </details></article>
 <article id="plan-for-the-second-one">
         <details><summary><h3>Plan for the second one</h3></summary>
-        <div class="advice"><ul>
+        <div class="advice"><div class="proof-block" data-example="second" role="group" aria-labelledby="compare-second">
+    <div class="proof-heading">
+      <h4 id="compare-second">Mira joins a second organization</h4>
+      <button type="button" class="flip" hidden>
+        <span>Show the fix →</span><span>← Show before</span>
+      </button>
+    </div>
+    <div class="proof">
+      <div class="proof-scene before-scene" aria-hidden="true"><div class="co-scene" aria-hidden="true"><div class="co-title">Mira’s organizations</div>
+    <div class="co-row"><span class="co-person"><svg class="co-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+  stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V10l9-7 9 7v11H3Zm6 0v-8h6v8"/></svg>Atelier</span>Owner</div>
+    <div class="co-row"><span class="co-person"><svg class="co-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+  stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9h20L12 3 2 9Zm3 3v6m7-6v6m7-6v6M2 21h20"/></svg>Museum</span>
+      <span class="co-error">Leave Atelier first</span>
+    </div></div></div>
+      <p class="proof-note" id="before-second"><b>Before</b> To join the museum, Mira has to leave the studio.</p>
+      <div class="proof-scene after-scene" aria-hidden="true"><div class="co-scene" aria-hidden="true"><div class="co-title">Mira’s organizations</div>
+    <div class="co-row"><span class="co-person"><svg class="co-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+  stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V10l9-7 9 7v11H3Zm6 0v-8h6v8"/></svg>Atelier</span>Owner</div>
+    <div class="co-row"><span class="co-person"><svg class="co-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+  stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9h20L12 3 2 9Zm3 3v6m7-6v6m7-6v6M2 21h20"/></svg>Museum</span>
+      Viewer
+    </div></div></div>
+      <p class="proof-note" id="after-second"><b>After</b> Mira owns the studio and can read the museum’s orders. Each membership has its own role.</p>
+      <div class="proof-bar" aria-hidden="true" hidden>
+        <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10l-5 5 5 5m6-10 5 5-5 5"/></svg>
+      </div>
+      <input type="range" class="wipe" min="0" max="100" value="0" aria-label="Compare before and after" hidden>
+    </div>
+  </div><ul>
 <li>If you have accounts, support several people per organization and several organizations per person from day one. The role belongs to the membership.</li>
 <li>Can I add a second item without replacing the first or reorganizing everything?</li>
 </ul>
 <p>See <a href="https://blog.bullettrain.co/teams-should-be-an-mvp-feature/">Andrew Culver, <em>Teams should be an MVP feature!</em></a>.</p>
 
-        <a class="permalink" href="#plan-for-the-second-one">Link to this section</a></div>
+        <div class="principle-links">
+          <a class="permalink" href="#plan-for-the-second-one">Link to this section</a><a class="next-principle" href="#before-links">Next principle ↓</a>
+        </div></div>
         </details></article>
 <article id="keep-links-working-through-renames">
         <details><summary><h3>Keep links working through renames</h3></summary>
-        <div class="advice"><ul>
+        <div class="advice"><div class="proof-block" data-example="links" role="group" aria-labelledby="compare-links">
+    <div class="proof-heading">
+      <h4 id="compare-links">I bookmarked this print</h4>
+      <button type="button" class="flip" hidden>
+        <span>Show the fix →</span><span>← Show before</span>
+      </button>
+    </div>
+    <div class="proof">
+      <div class="proof-scene before-scene" aria-hidden="true"><div class="co-scene" aria-hidden="true"><div class="co-bookmark"><svg class="co-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+  stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18l-7-5-7 5V3Z"/></svg>Bookmark<span class="co-address">/p/18/coast</span></div>
+    <div class="co-window"><div class="co-location"><svg class="co-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+  stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span class="co-address">/p/18/coast</span></div>
+      <div class="co-page"><span class="co-error">404</span>Page not found</div>
+    </div></div></div>
+      <p class="proof-note" id="before-links"><b>Before</b> I renamed the print. Now the bookmark leads to a missing page.</p>
+      <div class="proof-scene after-scene" aria-hidden="true"><div class="co-scene" aria-hidden="true"><div class="co-bookmark"><svg class="co-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+  stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18l-7-5-7 5V3Z"/></svg>Bookmark<span class="co-address">/p/18/coast</span></div>
+    <div class="co-window"><div class="co-location"><svg class="co-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+  stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span class="co-address">/p/18/sunset</span></div>
+      <div class="co-page"><svg class="co-print" viewBox="0 0 53 66">
+  <rect width="53" height="66" fill="#fed392"/><circle cx="32" cy="21" r="13" fill="#e5542e"/>
+  <path d="M0 37Q19 22 53 32V66H0Z" fill="#eb8850"/><path d="M0 42Q28 44 53 32V66H0Z" fill="#659891"/>
+  <path d="M0 42Q40 50 53 63V66H0Z" fill="#163f40"/><path d="M28 42h14m-19 4h16m-7 4h13" stroke="#ffedc5"/>
+</svg>Sunset</div>
+    </div></div></div>
+      <p class="proof-note" id="after-links"><b>After</b> Find the print by its ID, 18. Put the new name in the address.</p>
+      <div class="proof-bar" aria-hidden="true" hidden>
+        <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10l-5 5 5 5m6-10 5 5-5 5"/></svg>
+      </div>
+      <input type="range" class="wipe" min="0" max="100" value="0" aria-label="Compare before and after" hidden>
+    </div>
+  </div><ul>
 <li>Does the ID identify the work? Look it up by ID and update the name in the address.</li>
 <li>Does the name identify it? Reserve old names and redirect them. An old link should never lead to someone else’s work.</li>
 </ul>
 
-        <a class="permalink" href="#keep-links-working-through-renames">Link to this section</a></div>
+        <div class="principle-links">
+          <a class="permalink" href="#keep-links-working-through-renames">Link to this section</a>
+        </div></div>
         </details></article></section>
 </div>
 <section class="guide-cycle" id="the-affordance-cycle">
@@ -713,35 +1845,45 @@ paint();system.addEventListener('change',paint)
         <div class="advice"><p>What’s here?</p>
 <p>Eight art prints at €50 each. My draft comes to €400.</p>
 
-        <a class="permalink" href="#representation">Link to this section</a></div>
+        <div class="principle-links">
+          <a class="permalink" href="#representation">Link to this section</a>
+        </div></div>
         </details></article>
 <article id="affordances">
         <details><summary><h3>Affordances</h3></summary>
         <div class="advice"><p>What can I change? An affordance is the availability of an action.</p>
 <p>I can change the quantity or send the order to print. I point anywhere in the row. A + appears above the 8 and a − below it.</p>
 
-        <a class="permalink" href="#affordances">Link to this section</a></div>
+        <div class="principle-links">
+          <a class="permalink" href="#affordances">Link to this section</a>
+        </div></div>
         </details></article>
 <article id="action">
         <details><summary><h3>Action</h3></summary>
         <div class="advice"><p>I can start an action and see what it would change. What happens if I add three?</p>
 <p>I press + three times. The 8 becomes 11 and the total rises to €550. Over €500, I need approval. Three dots beside the number tell me the app is saving.</p>
 
-        <a class="permalink" href="#action">Link to this section</a></div>
+        <div class="principle-links">
+          <a class="permalink" href="#action">Link to this section</a>
+        </div></div>
         </details></article>
 <article id="command">
         <details><summary><h3>Command</h3></summary>
         <div class="advice"><p>When do I commit?</p>
 <p>For the quantity, I just stop pressing +. After a short pause, the app sends one <code>ChangeQuantity</code> command for eleven prints. Printing takes a separate click.</p>
 
-        <a class="permalink" href="#command">Link to this section</a></div>
+        <div class="principle-links">
+          <a class="permalink" href="#command">Link to this section</a>
+        </div></div>
         </details></article>
 <article id="event">
         <details><summary><h3>Event</h3></summary>
         <div class="advice"><p>What did the server decide?</p>
 <p>The server checks the request and records <code>QuantityChanged</code>. That event is the primary record of its decision.</p>
 
-        <a class="permalink" href="#event">Link to this section</a></div>
+        <div class="principle-links">
+          <a class="permalink" href="#event">Link to this section</a>
+        </div></div>
         </details></article>
 <article id="representation-2">
         <details><summary><h3>Representation</h3></summary>
@@ -749,7 +1891,9 @@ paint();system.addEventListener('change',paint)
 <p>The dots turn into a checkmark. The draft now holds eleven prints for €550. I can request approval. Mira hasn’t received a request yet.</p>
 <p>This is step one again. I can ask Mira for approval, change the quantity or undo my edit. Undo goes through the same cycle. The server records a second change, from eleven back to eight. Both events stay in the history.</p>
 
-        <a class="permalink" href="#representation-2">Link to this section</a></div>
+        <div class="principle-links">
+          <a class="permalink" href="#representation-2">Link to this section</a>
+        </div></div>
         </details></article></section>
 <section class="notes" id="field-notes">
       <h2><a href="#field-notes">Field notes</a></h2>
@@ -787,6 +1931,73 @@ window.addEventListener('pageshow',e=>{if(e.persisted)syncMode()});
 const cycle=q('.guide-cycle');
 q('h1').textContent=cycle.querySelector('h2').textContent;
 q('#lead>p').innerHTML=cycle.querySelector('p').innerHTML;
+// The range lives entirely in the article. Only an explicit “Try it” link opens the order.
+function prepareComparison(block){
+ const slider=block.querySelector('.wipe')
+ const button=block.querySelector('.flip')
+ const notes=block.querySelectorAll('.proof-note')
+ const before=notes[0].querySelector('b').textContent
+ const after=notes[1].querySelector('b').textContent
+
+ function show(value,animate=false){
+   const fixed=value>=50
+   const note=notes[Number(fixed)]
+   slider.value=value
+   block.classList.toggle('swiping',animate)
+   block.classList.toggle('fixed',fixed)
+   slider.parentElement.style.setProperty('--reveal',value+'%')
+   slider.setAttribute('aria-valuetext',value===0?before:value===100?after:value+'% '+after)
+   slider.setAttribute('aria-describedby',note.id)
+   button.setAttribute('aria-describedby',note.id)
+   for(const node of notes)node.setAttribute('aria-hidden',node!==note)
+ }
+ function keepLink(){
+   const hash='#'+notes[Number(slider.valueAsNumber>=50)].id
+   if(location.hash!==hash)history.replaceState(history.state,'',hash)
+ }
+
+ // A native range can jump to the finger on touchstart, even on a vertical scroll.
+ // Wait for a horizontal drag or a tap before revealing the other side.
+ let touch
+ slider.onpointerdown=e=>{
+   if(e.pointerType==='touch')touch={x:e.clientX,y:e.clientY,value:slider.valueAsNumber}
+ }
+ slider.onpointermove=e=>{
+   if(!touch||touch.dragging)return
+   const dx=Math.abs(e.clientX-touch.x)
+   if(dx>5&&dx>Math.abs(e.clientY-touch.y))touch.dragging=true
+ }
+ slider.onpointercancel=()=>{
+   if(!touch)return
+   show(touch.value)
+   touch.cancelled=true
+ }
+ slider.ontouchend=slider.ontouchcancel=()=>{
+   if(!touch)return
+   show(touch.cancelled?touch.value:slider.valueAsNumber)
+   if(!touch.cancelled)keepLink()
+   touch=null
+ }
+ slider.oninput=()=>{
+   if(!touch||touch.dragging)show(slider.valueAsNumber)
+ }
+ slider.onchange=e=>{
+   if(!touch&&e.target.matches(':focus'))keepLink()
+ }
+ button.onclick=()=>{
+   show(slider.valueAsNumber>=50?0:100,true)
+   keepLink()
+ }
+ show(0)
+ block.classList.add('interactive')
+ button.hidden=slider.hidden=block.querySelector('.proof-bar').hidden=false
+ return show
+}
+const comparisons=new Map()
+for(const block of document.querySelectorAll('[data-example]')){
+ comparisons.set(block.dataset.example,prepareComparison(block))
+}
+
 const all=q('#expand-all'), entries=[...document.querySelectorAll('#principles details')];
 function showExpansion(){
  const open=entries.every(e=>e.open);
@@ -799,6 +2010,9 @@ all.onclick=()=>{
  for(const item of entries)item.open=expand;
  showExpansion()
 };
+if((!location.hash||location.hash==='#principles')&&!new URLSearchParams(location.search).has('at')){
+ entries[0].open=true
+}
 entries.forEach(item=>item.addEventListener('toggle',showExpansion));
 showExpansion();
 const anchors=[...document.querySelectorAll('#principles,section,article')];
@@ -810,7 +2024,11 @@ function followAnchor(){
  if(!entry||!anchors.includes(entry))return;
  const article=entry.querySelector(':scope > details');
  if(article)article.open=true;
- el.scrollIntoView();
+ const pair=name.match(/^(before|after)-([a-z]+)$/);
+ if(pair&&comparisons.has(pair[2])){
+   comparisons.get(pair[2])(pair[1]==='after'?100:0);
+   entry.scrollIntoView();
+ }else el.scrollIntoView();
 }
 window.addEventListener('load',followAnchor);
 window.addEventListener('hashchange',followAnchor);

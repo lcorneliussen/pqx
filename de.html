@@ -355,6 +355,289 @@ figcaption{grid-area:caption;display:flex;flex-direction:column;align-items:star
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}#server-ball{display:none}}
 @media print{#hero,header{display:none}section{display:block}section h2{position:static}article{break-inside:avoid}}
+.proof-block{margin:8px 0 22px}
+.proof-heading{display:flex;align-items:center;justify-content:space-between;gap:6px 12px;flex-wrap:wrap;margin-bottom:12px}
+.proof-heading h4{margin:0;font:normal clamp(20px,2.1vw,25px)/1.15 Georgia,serif;letter-spacing:-.025em;text-wrap:balance;flex:1 1 124px}
+.flip{display:grid;align-content:center;border-color:var(--line);border-radius:1.6em;background:transparent;min-height:40px;padding:7px 13px;color:var(--green);font:550 14px/1.1 system-ui}
+.flip:is(:hover,:focus-visible){color:var(--green);background:var(--soft);border-color:var(--edge)}
+.flip span{grid-area:1/1}
+.proof-block:not(.fixed) .flip span:last-child,.proof-block.fixed .flip span:first-child{visibility:hidden}
+.proof{
+  --reveal:0%;--handle:34px;
+  display:grid;grid-template-columns:minmax(0,1fr);container:proof / inline-size;
+  isolation:isolate;position:relative
+}
+.proof-scene{
+  display:grid;background:var(--card);border-radius:14px;min-height:232px;overflow:hidden;
+  border:1px solid var(--line);pointer-events:none;user-select:none
+}
+.proof-note{margin:12px 0 0;font:normal 16px/1.5 system-ui;color:var(--muted)}
+.proof-note b{color:var(--ink);font-weight:600;margin-right:5px}
+.proof-note+.proof-scene{margin-top:18px}
+@media screen{
+  .interactive .proof-scene{grid-area:1/1;margin:0}
+  .interactive .after-scene{clip-path:inset(0 calc(100% - var(--reveal)) 0 0)}
+  .interactive .proof-note{grid-area:2/1}
+  .proof-note[aria-hidden=true]{visibility:hidden}
+  .proof-block.fixed .proof-note b{color:var(--green)}
+  .proof-bar{
+    grid-area:1/1;position:relative;left:var(--reveal);width:2px;transform:translateX(-1px);
+    background:var(--green);pointer-events:none;display:grid;place-items:center;
+    border-radius:2px;box-shadow:0 0 0 1px color-mix(in srgb,var(--card) 50%,transparent)
+  }
+  .proof-bar svg{
+    position:absolute;width:var(--handle);height:var(--handle);border-radius:50%;border:2px solid var(--paper);
+    color:var(--card);background:var(--green);box-shadow:0 1px 5px #13282428
+  }
+  .wipe{
+    grid-area:1/1/2/2;appearance:none;display:block;margin:0;padding:0;opacity:0;
+    width:calc(100% + var(--handle));height:100%;
+    cursor:ew-resize;touch-action:pan-y;position:absolute;inset:0 auto 0 calc(var(--handle) / -2)
+  }
+  .wipe::-webkit-slider-thumb{appearance:none;width:var(--handle)}
+  .wipe::-moz-range-thumb{width:var(--handle);border:none}
+  .proof:has(.wipe:focus-visible) .proof-bar svg{outline:3px solid var(--hot);outline-offset:3px}
+  .proof:has(.wipe:is(:hover,:active)) .proof-bar svg{box-shadow:0 0 0 4px color-mix(in srgb,var(--green) 15%,transparent)}
+}
+@media(prefers-reduced-motion:no-preference){
+ .swiping .proof-bar{transition:left .44s cubic-bezier(.35,.07,.17,1)}
+ .swiping .after-scene{transition:clip-path .44s cubic-bezier(.35,.07,.17,1)}
+}
+@media print{
+ .flip,.wipe,.proof-bar,.next-principle{display:none}
+}
+.principle-links{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:18px}
+.principle-links a{margin:0;padding-block:6px;font-size:14px}
+.next-principle{color:var(--green);font-weight:550;text-decoration:none}
+.next-principle:hover{text-decoration:underline}
+@media(max-width:480px){
+ .proof-heading h4{font-size:19px}
+ .flip{font-size:13px;padding:7px 10px}
+ .proof-note{font-size:15px}
+ .proof{--handle:min(28px,9vw)}
+ .principle-links a{font-size:13px}
+}
+
+.ex-order,.ex-history,.ex-decision,.ex-notes,.ex-appearance{
+  width:min(100%,520px);margin:auto;padding:16px clamp(21px,5cqi,30px);color:var(--ink);
+  font:500 clamp(13px,3.8cqi,16px)/1.35 system-ui,sans-serif;font-variant-numeric:tabular-nums
+}
+.ex-order{display:grid;grid-template-rows:minmax(34px,auto) 108px minmax(56px,auto)}
+.ex-top,.ex-bottom,.ex-product,.ex-note{display:flex;align-items:center;justify-content:space-between;gap:clamp(8px,3cqi,18px)}
+.ex-top,.ex-bottom{font-size:.92em;color:var(--muted)}
+.ex-top b{color:var(--green)}
+.ex-bottom{border-top:1px solid var(--line);padding-top:12px}
+.ex-total,.ex-quantity b{font:600 clamp(21px,5cqi,26px)/1.2 system-ui,sans-serif;color:var(--ink);letter-spacing:-.03em}
+.ex-stack,.ex-button,.ex-quantity,.ex-mode,.ex-choices{position:relative}
+.ex-stack{margin-left:5px}
+.ex-stack:before,.ex-print{padding:4px;background:#fffdf3;box-shadow:0 0 0 1px #958e76,0 2px 4px #19252324}
+.ex-stack:before{content:'';position:absolute;inset:0;transform:rotate(6deg)}
+.ex-print{display:block;width:clamp(43px,13cqi,61px);transform:rotate(-5deg)}
+.ex-name{margin-right:auto;letter-spacing:-.03em;font:normal clamp(19px,5.6cqi,26px)/1.22 Georgia,serif}
+.ex-name span{display:block;margin-top:3px;letter-spacing:normal;color:var(--muted);font:400 clamp(12px,3.6cqi,15px)/1.3 system-ui}
+.ex-quantity{height:100%;display:flex;align-items:center;gap:8px;justify-content:end}
+.ex-plus,.ex-minus{
+  position:absolute;display:grid;place-items:center;right:-7px;top:7px;
+  background:var(--soft);color:var(--green);font:20px/1 system-ui;
+  border-radius:50%;width:29px;height:29px
+}
+.ex-minus{top:auto;bottom:7px}
+.ex-pointer{
+  position:absolute;left:55%;top:52%;height:29px;filter:drop-shadow(0 2px 2px #142b2540)
+}
+.ex-button,.ex-choice{font-weight:550;padding:.62em .9em;line-height:1.25;color:var(--green);background:var(--soft);text-align:center;border-radius:8px}
+.ex-button{flex:none;max-width:57%}
+.ex-button .ex-pointer{top:46%;height:26px}
+.ex-check,.ex-delta{color:var(--green);font-size:1.12em}
+[data-example=align] .before-scene .ex-quantity{margin-right:clamp(32px,9cqi,50px)}
+[data-example=align] .ex-order{position:relative}
+[data-example=align] .ex-order:after{content:'';position:absolute;inset:55px clamp(8px,5cqi - 13px,17px) 25px auto;border-right:1px dashed var(--edge)}
+[data-example=edit] .ex-plus{color:var(--card);background:var(--green)}
+[data-example=edit] .before-scene .ex-quantity b,.ex-input{box-shadow:0 0 0 2px var(--green);border-radius:4px;padding-right:2px;min-width:42px;text-align:right}
+[data-example=edit] .before-scene .ex-quantity b:after,.ex-input:after{content:'';border-right:1px solid var(--green)}
+.ex-choice{width:50%;background:none;color:var(--muted);padding:.6em .2em}
+[data-example=quiet] .before-scene .ex-choice:last-child{background:var(--green);color:var(--card)}
+[data-example=quiet] .after-scene .ex-choice:last-child,[data-example=actions] .ex-choice:first-child{background:var(--soft);color:var(--green)}
+[data-example=scope] .before-scene .ex-button{background:var(--muted);color:var(--card)}
+[data-example=undo] .after-scene .ex-bottom{justify-content:start;gap:18px;font:500 1em/1.3 ui-monospace,monospace}
+[data-example=undo] .after-scene .ex-bottom span+span{color:var(--green)}
+.ex-title{font:normal clamp(22px,6cqi,28px)/1.1 Georgia,serif;letter-spacing:-.035em;margin-bottom:16px}
+.ex-decision>div:not(:first-child),.ex-history>div{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:56px;border-top:1px solid var(--line)}
+.ex-decision span,.ex-history>div:first-child{color:var(--muted)}
+.ex-decision b,.ex-history div+div span+span{font:500 1em/1.25 ui-monospace,monospace}
+.ex-history>div:first-child{min-height:44px;border:0}
+.after-scene :is(.ex-decision b,.ex-history div:last-child span){color:var(--green)}
+.ex-notes{text-align:center}
+.ex-toggle{display:inline-flex;align-items:center;gap:10px;height:44px;color:var(--green)}
+.before-scene .ex-toggle{border:1px solid var(--green);padding-inline:16px;border-radius:8px}
+.ex-toggle span{border-radius:4px;line-height:1.3;width:1.3em;background:var(--green);color:var(--card)}
+.ex-note{justify-content:center;margin-top:16px;color:var(--muted);text-align:left;border-top:1px solid var(--line);padding-top:20px}
+.ex-note svg{width:42px}
+.ex-appearance{display:grid;justify-items:center}
+.ex-mode,.ex-choices span{display:flex;align-items:center;gap:8px;min-height:34px}
+.ex-mode{border:1px solid var(--edge);background:var(--card);padding:4px 14px;border-radius:24px;color:var(--green)}
+.ex-appearance svg:not(.ex-pointer){width:18px;height:18px}
+.before-scene .ex-choices{width:154px;border:1px solid var(--edge);background:var(--card);box-shadow:0 3px 8px #13282418}
+.before-scene .ex-choices span{padding-inline:15px}
+.before-scene .ex-choices span:last-of-type{background:var(--soft)}
+.before-scene .ex-choices .ex-pointer{top:85%}
+.after-scene .ex-choices{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:20px;color:var(--muted);font-size:.9em}
+.after-scene .ex-choices span+span:before{content:'→';padding-right:4px}
+.after-scene .ex-mode{background:#192725;color:#f3f5ec}
+.after-scene .ex-mode .ex-pointer{left:76%;top:67%}
+@container proof (max-width:365px){
+  .ex-name{font-size:18px}
+  .ex-quantity{gap:4px}
+  .ex-decision,.ex-history{padding-inline:12px;font-size:12px}
+  .ex-choice{font-size:12px}
+  .ex-stack .ex-print{width:37px}
+  .ex-choices svg:not(.ex-pointer){display:none}
+  .after-scene .ex-choices{gap:5px}
+  .after-scene .ex-choices span+span:before{padding:0}
+}
+
+.ex-check{position:relative;width:24px;text-align:right}
+.ex-check i{opacity:0;position:absolute;top:50%;left:0;width:4px;height:4px;margin-top:-2px;border-radius:50%;background:currentColor}
+.ex-check i+i{left:8px}
+.ex-check i+i+i{left:16px}
+@media(prefers-reduced-motion:no-preference){
+  [data-example=saving].swiping.fixed .ex-check i{animation:wait-dot .72s .4s ease-in-out}
+  [data-example=saving].swiping.fixed .ex-check i+i{animation-delay:.48s}
+  [data-example=saving].swiping.fixed .ex-check i+i+i{animation-delay:.56s}
+  [data-example=saving].swiping.fixed .ex-check span{display:inline-block;animation:mark-saved 1.48s ease-out}
+  @keyframes wait-dot{10%,85%{opacity:.6}45%{transform:translateY(-3px);opacity:1}}
+  @keyframes mark-saved{0%,83%{opacity:0;transform:scale(.8)}100%{opacity:1;transform:scale(1)}}
+}
+
+.gs-scene{
+  position:relative;min-height:232px;overflow:hidden;background:var(--card);color:var(--ink);
+  font:clamp(13px,3.8cqi,15px)/1.35 system-ui,sans-serif;pointer-events:none;user-select:none
+}
+.gs-scene .gs-icon{width:1.15em;height:1.15em;flex:none}
+.gs-board,.gs-slide,.gs-tables,.gs-list{position:absolute;inset:0}
+
+/* Draw as soon as the board opens. */
+.gs-board{
+  display:grid;place-items:center;
+  background:radial-gradient(circle,var(--line) 1px,transparent 1.2px) center/18px 18px
+}
+.gs-pens,.gs-setup{
+  background:var(--card);border:1px solid var(--line);border-radius:11px;
+  box-shadow:0 6px 16px color-mix(in srgb,var(--ink) 8%,transparent)
+}
+.gs-pens{
+  position:absolute;left:clamp(10px,4cqi,24px);display:grid;gap:3px;padding:4px;
+  color:var(--muted)
+}
+.gs-pens .gs-icon{width:32px;height:32px;padding:6px;border-radius:7px}
+.gs-pens .gs-icon:nth-child(2){background:var(--soft);color:var(--green)}
+.gs-setup{
+  position:relative;width:min(288px,100% - 86px);margin-left:clamp(0px,436px - 100cqi,56px);
+  padding:11px clamp(12px,4cqi,22px)
+}
+.gs-setup div{display:flex;align-items:center;gap:12px;min-height:49px;color:var(--muted)}
+.gs-setup div:first-child{color:var(--green);font-weight:600}
+.gs-setup span{
+  display:grid;place-items:center;width:25px;height:25px;border-radius:50%;
+  font-size:12px;background:var(--soft);flex:none
+}
+.gs-setup div:first-child span{background:var(--green);color:var(--paper)}
+.gs-setup .gs-icon{margin-left:auto}
+.gs-sketch{width:min(66%,355px);margin-left:16%;overflow:visible}
+
+/* The title can be edited on the slide itself. */
+.gs-tables{display:grid;grid-template-rows:55px repeat(3,1fr)}
+.gs-tabs,.gs-cell{display:flex;align-items:center;padding:0 clamp(12px,5cqi,32px)}
+.gs-tabs{gap:clamp(12px,5cqi,32px);border-bottom:1px solid var(--line);color:var(--muted)}
+.gs-tabs span{display:grid;align-items:center;height:100%}
+.gs-tabs span:nth-child(2){color:var(--green);font-weight:600;box-shadow:0 2px var(--green)}
+.gs-cell+.gs-cell{border-top:1px solid var(--line)}
+.gs-cell span{width:24%;min-width:60px;color:var(--muted)}
+.gs-cell .gs-icon{margin-left:auto;color:var(--muted)}
+.gs-slide{display:flex;justify-content:center;align-items:start}
+.gs-slide>svg{position:absolute;width:100%;height:100%}
+.gs-title{
+  position:relative;margin-top:36px;border:1px solid var(--green);padding:.24em .55em;
+  font:clamp(21px,7cqi,36px)/1.1 Georgia,serif;letter-spacing:-.03em
+}
+.gs-title:after{content:"";border-right:2px solid var(--green);margin-left:2px}
+.gs-title span{position:absolute;inset:-4px auto -4px -4px;display:grid;align-content:space-between}
+.gs-title span:last-child{left:auto;right:-4px}
+.gs-title span:before,.gs-title span:after{
+  content:"";width:6px;height:6px;background:var(--card);border:1px solid var(--green)
+}
+
+/* The list stays still. Print 26 takes the place of the paging controls. */
+.gs-list{--gutter:clamp(12px,5cqi,32px);font-variant-numeric:tabular-nums}
+.gs-item{
+  height:44px;margin-inline:var(--gutter);display:flex;gap:clamp(8px,3cqi,16px);
+  align-items:center;white-space:nowrap
+}
+.gs-item+.gs-item{border-top:1px solid var(--line)}
+.gs-item svg{width:46px;flex:none;border-radius:2px}
+.gs-item span{color:var(--muted)}
+.gs-item span:last-child{margin-left:auto}
+.gs-pages{
+  display:flex;align-items:center;justify-content:end;gap:clamp(8px,3cqi,20px);padding-inline:var(--gutter);
+  height:calc(100% - 176px);border-top:1px solid var(--line);font-size:clamp(12px,3cqi,14px)
+}
+.gs-pages span{display:flex;align-items:center;gap:3px;color:var(--green);white-space:nowrap}
+.gs-pages span:first-child{margin-right:auto;color:var(--muted)}
+.gs-pages span:nth-child(2){color:var(--edge)}
+.gs-pages .gs-icon{width:1em}
+.gs-scroll{position:absolute;right:4px;top:6px;bottom:6px;width:4px;border-radius:3px;background:var(--soft)}
+.gs-scroll:before{content:"";display:block;width:100%;height:34px;background:var(--edge);border-radius:3px}
+@container proof (max-width:320px){
+  .gs-pages{gap:7px}
+  .gs-item svg{width:38px}
+  .gs-tabs{justify-content:space-between;gap:4px}
+}
+@container proof (max-width:305px){
+  .gs-setup{width:94%;margin-left:0}
+}
+
+.co-scene{
+  width:min(100%,480px);
+  min-height:228px;
+  margin-inline:auto;
+  padding:18px clamp(12px,5cqi,26px);
+  display:grid;
+  align-content:center;
+  color:var(--ink);
+  text-align:left;
+  font:500 clamp(13px,3.8cqi,16px)/1.3 system-ui,sans-serif;
+}
+.co-icon{width:1.35em;height:1.35em;color:var(--green);flex:none}
+.co-title{font:normal clamp(21px,5.8cqi,28px)/1.15 Georgia,serif;letter-spacing:-.03em;margin-bottom:16px}
+.co-row,.co-field,.co-actions,.co-bookmark,.co-location,.co-page,.co-person,.co-setting{display:flex;align-items:center;gap:8px}
+.co-row{min-height:56px;border-top:1px solid var(--line);justify-content:space-between;color:var(--muted);text-align:right}
+.co-person{color:var(--ink);font-weight:600}
+.co-badge{display:grid;place-items:center;border-radius:50%;width:2em;height:2em;color:var(--green);background:var(--soft);font-size:.86em}
+.co-edit{display:grid;grid-template-columns:1fr auto 1.4fr;justify-items:end}
+.co-edit .co-person{justify-self:start}
+.co-time{font-size:1.2em;color:var(--ink);font-variant-numeric:tabular-nums}
+.co-lost{color:var(--muted);text-decoration:line-through var(--hot) 2px}
+.co-error{color:var(--hot)}
+.co-saved,.co-setting{color:var(--green)}
+.co-keep,.co-action{display:inline-block;font-weight:600;border-radius:2em;font-size:.95em}
+.co-keep{color:var(--green);border:1px solid var(--edge);padding:.38em .9em}
+.co-action{color:var(--card);background:var(--green);padding:.6em 1em;margin-left:auto}
+.co-field{min-height:52px;padding:5px 6px 5px 13px;border:1px solid var(--edge);border-radius:8px;color:var(--muted);font-weight:400}
+.co-address{font-family:ui-monospace,monospace;color:var(--ink)}
+.co-actions{margin-top:12px;min-height:42px;justify-content:space-between}
+.co-setting .co-icon{width:1.05em}
+.co-views{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,4cqi,20px)}
+.co-view{text-align:center;font-size:.95em;color:var(--muted)}
+.co-proof{display:grid;justify-items:center;align-content:center;align-items:center;gap:8px;grid-template-rows:66px auto 34px;border:1px solid var(--line);border-radius:9px;background:var(--paper);margin-top:10px;padding-block:12px}
+.co-proof .co-print{height:100%}
+.co-print{box-sizing:border-box;height:70px;padding:4px;background:#fffdf3;box-shadow:0 1px 3px #162b233d}
+.co-bookmark{color:var(--muted);margin-bottom:13px}
+.co-bookmark .co-address{margin-left:auto}
+.co-window{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.co-location{padding:9px 13px;background:var(--soft)}
+.co-page{justify-content:center;gap:16px;height:103px;padding-inline:12px;font:normal clamp(20px,5cqi,26px)/1.15 Georgia,serif}
+.co-page .co-error{font:500 1.15em/1 system-ui,sans-serif}
+
 </style>
 <script>
 const q=s=>document.querySelector(s), system=matchMedia('(prefers-color-scheme: dark)');
@@ -394,36 +677,207 @@ paint();system.addEventListener('change',paint)
       <h2 id="zur-arbeit-finden"><a href="#direkt-zur-arbeit">Direkt zur Arbeit</a></h2>
       <article id="direkt-zur-sache">
         <details><summary><h3>Direkt zur Sache</h3></summary>
-        <div class="advice"><p>Wer ein leeres Blatt will, bekommt ein leeres Blatt.</p>
+        <div class="advice"><div class="proof-block" data-example="canvas" role="group" aria-labelledby="compare-canvas">
+    <div class="proof-heading">
+      <h4 id="compare-canvas">Ich will zeichnen</h4>
+      <button type="button" class="flip" hidden>
+        <span>Lösung zeigen →</span><span>← Vorher zeigen</span>
+      </button>
+    </div>
+    <div class="proof">
+      <div class="proof-scene before-scene" aria-hidden="true"><div class="gs-scene" aria-hidden="true"><div class="gs-board">
+    <div class="gs-pens"><svg class="gs-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+  stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3l14 10-7 1-4 6Z"/></svg><svg class="gs-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+  stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-5L17 3l4 4L9 19Zm10-14 4 4"/></svg><svg class="gs-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+  stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h16v3m-8-3v16m-4 0h8"/></svg><svg class="gs-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+  stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v16H3zM3 16l5-5 5 5 3-3 5 5M16 8h.1"/></svg></div>
+    <div class="gs-setup"><div><span>1</span>Konto anlegen<svg class="gs-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+  stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></div><div><span>2</span>Team einrichten</div><div><span>3</span>Einführung überspringen</div></div>
+  </div></div></div>
+      <p class="proof-note" id="before-canvas"><b>Vorher</b> Ich muss erst drei Fragen wegklicken, bevor ich einen Strich ziehen kann.</p>
+      <div class="proof-scene after-scene" aria-hidden="true"><div class="gs-scene" aria-hidden="true"><div class="gs-board">
+    <div class="gs-pens"><svg class="gs-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+  stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3l14 10-7 1-4 6Z"/></svg><svg class="gs-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+  stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-5L17 3l4 4L9 19Zm10-14 4 4"/></svg><svg class="gs-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+  stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h16v3m-8-3v16m-4 0h8"/></svg><svg class="gs-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+  stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v16H3zM3 16l5-5 5 5 3-3 5 5M16 8h.1"/></svg></div>
+    <svg class="gs-sketch" viewBox="0 0 330 138" fill="none">
+      <path d="M7 105C42 88 102 26 110 39S51 117 67 118C91 122 165 17 184 29S129 123 161 108Q206 87 263 78"
+        stroke="var(--green)" stroke-width="4" stroke-linecap="round"/>
+      <g transform="translate(263 78) rotate(-49)" stroke="var(--ink)" stroke-width="1.8" stroke-linejoin="round">
+        <path d="M0 0l15-6h60a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H15Z" fill="var(--card)"/>
+        <path d="M15-6h48V6H15z" fill="var(--green)"/>
+        <path d="M0 0l6-2v4Z" fill="var(--ink)"/>
+      </g>
+    </svg>
+  </div></div></div>
+      <p class="proof-note" id="after-canvas"><b>Nachher</b> Gib mir die Zeichenfläche. Frag nach einem Team, wenn ich jemanden einlade.</p>
+      <div class="proof-bar" aria-hidden="true" hidden>
+        <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10l-5 5 5 5m6-10 5 5-5 5"/></svg>
+      </div>
+      <input type="range" class="wipe" min="0" max="100" value="0" aria-label="Vorher und nachher vergleichen" hidden>
+    </div>
+  </div><p>Wer ein leeres Blatt will, bekommt ein leeres Blatt.</p>
 <ul>
 <li><del>Konto anlegen → Team einrichten → Einführung überspringen</del></li>
 <li>Lass mich sofort schreiben, etwas einfügen oder ein Foto ablegen.</li>
 <li>Frag erst nach einem Namen, wenn ich einen brauche.</li>
 </ul>
-<blockquote>
 <p>Öffne die Bestellung. Du kannst sofort die Menge ändern. <a class="try" href="#try-quantity-1">Ausprobieren ↑</a></p>
-</blockquote>
 
-        <a class="permalink" href="#direkt-zur-sache">Link zu diesem Abschnitt</a></div>
+        <div class="principle-links">
+          <a class="permalink" href="#direkt-zur-sache">Link zu diesem Abschnitt</a><a class="next-principle" href="#before-slides">Nächstes Prinzip ↓</a>
+        </div></div>
         </details></article>
 <article id="die-navigation-ist-kein-datenbankeditor">
         <details><summary><h3>Die Navigation ist kein Datenbankeditor</h3></summary>
-        <div class="advice"><p>Ich bearbeite eine Folie. Wieso muss ich dafür zwischen drei Ansichten wechseln?</p>
+        <div class="advice"><div class="proof-block" data-example="slides" role="group" aria-labelledby="compare-slides">
+    <div class="proof-heading">
+      <h4 id="compare-slides">Den Folientitel ändern</h4>
+      <button type="button" class="flip" hidden>
+        <span>Lösung zeigen →</span><span>← Vorher zeigen</span>
+      </button>
+    </div>
+    <div class="proof">
+      <div class="proof-scene before-scene" aria-hidden="true"><div class="gs-scene" aria-hidden="true"><div class="gs-tables">
+      <div class="gs-tabs"><span>Folien</span><span>Textfelder</span><span>Bilder</span></div>
+      <div class="gs-cell"><span>Folie 1</span>Ein Tag am See<svg class="gs-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+  stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-5L17 3l4 4L9 19Zm10-14 4 4"/></svg></div><div class="gs-cell"><span>Folie 2</span>Anfahrt<svg class="gs-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+  stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-5L17 3l4 4L9 19Zm10-14 4 4"/></svg></div><div class="gs-cell"><span>Folie 3</span>Packliste<svg class="gs-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+  stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-5L17 3l4 4L9 19Zm10-14 4 4"/></svg></div>
+    </div></div></div>
+      <p class="proof-note" id="before-slides"><b>Vorher</b> Ich muss die Folie verlassen und ihr Textfeld suchen.</p>
+      <div class="proof-scene after-scene" aria-hidden="true"><div class="gs-scene" aria-hidden="true"><div class="gs-slide">
+    <svg viewBox="0 0 600 222" preserveAspectRatio="xMidYMax slice">
+      <rect width="600" height="222" fill="var(--soft)"/>
+      <circle cx="360" cy="133" r="28" fill="var(--hot)"/>
+      <path d="M0 81L104 148L173 112L281 159L340 144L370 151L492 98L532 118L600 69V170H0Z" fill="color-mix(in srgb,var(--green) 32%,var(--soft))"/>
+      <path d="M0 116L94 156L154 136L265 169H0ZM600 99L488 147L445 135L359 169H600Z" fill="var(--green)"/>
+      <path d="M0 171H600V222H0Z" fill="var(--green)" opacity=".2"/>
+      <path d="M239 180h143m-95 9h52m-30 9h60m-136 9h83" stroke="var(--card)" stroke-width="3"/>
+      <path d="M0 152l186 26-67 8 153 38H0ZM600 152l-154 25 86 13-145 34h213Z" fill="var(--ink)"/>
+    </svg>
+    <div class="gs-title"><span></span>Ein Tag am See<span></span></div>
+  </div></div></div>
+      <p class="proof-note" id="after-slides"><b>Nachher</b> Lass mich direkt in den Titel klicken und schreiben. Dabei sehe ich, ob der Text passt.</p>
+      <div class="proof-bar" aria-hidden="true" hidden>
+        <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10l-5 5 5 5m6-10 5 5-5 5"/></svg>
+      </div>
+      <input type="range" class="wipe" min="0" max="100" value="0" aria-label="Vorher und nachher vergleichen" hidden>
+    </div>
+  </div><p>Ich bearbeite eine Folie. Wieso muss ich dafür zwischen drei Ansichten wechseln?</p>
 <p><del>Folien · Textfelder · Bilder</del></p>
 <ul>
 <li>Lass mich die Folie dort bearbeiten, wo ich sie sehe.</li>
 <li>Gib Bildern einen eigenen Platz, wenn ich meine Bildersammlung verwalten will.</li>
 <li>Lass die API meine Frage beantworten und meinen Auftrag entgegennehmen. Wenn ich eine Folie kopiere, will ich die Textfelder nicht einzeln kopieren.</li>
 </ul>
-<blockquote>
 <p>Ändere die Menge, prüfe den Preis und bitte Mira um Freigabe. Alles in derselben Bestellung. <a class="try" href="#try-approval-2">Ausprobieren ↑</a></p>
-</blockquote>
 
-        <a class="permalink" href="#die-navigation-ist-kein-datenbankeditor">Link zu diesem Abschnitt</a></div>
+        <div class="principle-links">
+          <a class="permalink" href="#die-navigation-ist-kein-datenbankeditor">Link zu diesem Abschnitt</a><a class="next-principle" href="#before-paging">Nächstes Prinzip ↓</a>
+        </div></div>
         </details></article>
 <article id="niemand-will-blttern">
         <details><summary><h3>Niemand will blättern</h3></summary>
-        <div class="advice"><p><del>1–25 von 12.480 · Zurück · Weiter</del></p>
+        <div class="advice"><div class="proof-block" data-example="paging" role="group" aria-labelledby="compare-paging">
+    <div class="proof-heading">
+      <h4 id="compare-paging">Wo ist Druck 26?</h4>
+      <button type="button" class="flip" hidden>
+        <span>Lösung zeigen →</span><span>← Vorher zeigen</span>
+      </button>
+    </div>
+    <div class="proof">
+      <div class="proof-scene before-scene" aria-hidden="true"><div class="gs-scene" aria-hidden="true"><div class="gs-list"><div class="gs-item"><span>22</span>
+      <svg viewBox="0 0 64 40" fill="var(--soft)">
+        <rect width="64" height="40"/>
+        <circle cx="32" cy="14" r="9" fill="var(--hot)"/>
+        <path d="M0 26L26 15 64 29V40H0Z" fill="var(--green)"/>
+      </svg>
+      Rote Sonne<span>A3</span>
+    </div><div class="gs-item"><span>23</span>
+      <svg viewBox="0 0 64 40" fill="var(--soft)">
+        <rect width="64" height="40"/>
+        <circle cx="40" cy="14" r="9" fill="var(--hot)"/>
+        <path d="M0 4L23 10 34 31H64V40H0Z" fill="var(--green)"/>
+      </svg>
+      Kap<span>A4</span>
+    </div><div class="gs-item"><span>24</span>
+      <svg viewBox="0 0 64 40" fill="var(--soft)">
+        <rect width="64" height="40"/>
+        <circle cx="32" cy="14" r="9" fill="var(--hot)"/>
+        <path d="M0 40L23 6 36 22 47 12 64 34V40Z" fill="var(--green)"/>
+      </svg>
+      Hohe Gipfel<span>A3</span>
+    </div><div class="gs-item"><span>25</span>
+      <svg viewBox="0 0 64 40" fill="var(--soft)">
+        <rect width="64" height="40"/>
+        <circle cx="40" cy="14" r="9" fill="var(--hot)"/>
+        <path d="M0 11L26 25 64 10V24L36 27 64 39V40H0Z" fill="var(--green)"/>
+      </svg>
+      Ein Tag am See<span>A2</span>
+    </div>
+    <div class="gs-pages">
+      <span>1–25 von 12.480</span>
+      <span><svg class="gs-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+  stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Zurück</span>
+      <span>Weiter<svg class="gs-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+  stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+    </div>
+  </div></div></div>
+      <p class="proof-note" id="before-paging"><b>Vorher</b> Die Liste endet bei 25. Für den Vergleich mit 26 muss ich umblättern.</p>
+      <div class="proof-scene after-scene" aria-hidden="true"><div class="gs-scene" aria-hidden="true"><div class="gs-list"><div class="gs-item"><span>22</span>
+      <svg viewBox="0 0 64 40" fill="var(--soft)">
+        <rect width="64" height="40"/>
+        <circle cx="32" cy="14" r="9" fill="var(--hot)"/>
+        <path d="M0 26L26 15 64 29V40H0Z" fill="var(--green)"/>
+      </svg>
+      Rote Sonne<span>A3</span>
+    </div><div class="gs-item"><span>23</span>
+      <svg viewBox="0 0 64 40" fill="var(--soft)">
+        <rect width="64" height="40"/>
+        <circle cx="40" cy="14" r="9" fill="var(--hot)"/>
+        <path d="M0 4L23 10 34 31H64V40H0Z" fill="var(--green)"/>
+      </svg>
+      Kap<span>A4</span>
+    </div><div class="gs-item"><span>24</span>
+      <svg viewBox="0 0 64 40" fill="var(--soft)">
+        <rect width="64" height="40"/>
+        <circle cx="32" cy="14" r="9" fill="var(--hot)"/>
+        <path d="M0 40L23 6 36 22 47 12 64 34V40Z" fill="var(--green)"/>
+      </svg>
+      Hohe Gipfel<span>A3</span>
+    </div><div class="gs-item"><span>25</span>
+      <svg viewBox="0 0 64 40" fill="var(--soft)">
+        <rect width="64" height="40"/>
+        <circle cx="40" cy="14" r="9" fill="var(--hot)"/>
+        <path d="M0 11L26 25 64 10V24L36 27 64 39V40H0Z" fill="var(--green)"/>
+      </svg>
+      Ein Tag am See<span>A2</span>
+    </div><div class="gs-item"><span>26</span>
+      <svg viewBox="0 0 64 40" fill="var(--soft)">
+        <rect width="64" height="40"/>
+        <circle cx="32" cy="20" r="9" fill="var(--hot)"/>
+        <path d="M0 30Q17 23 32 30T64 30V40H0Z" fill="var(--green)"/>
+      </svg>
+      Stilles Wasser<span>A4</span>
+    </div><div class="gs-item"><span>27</span>
+      <svg viewBox="0 0 64 40" fill="var(--soft)">
+        <rect width="64" height="40"/>
+        <circle cx="40" cy="14" r="9" fill="var(--hot)"/>
+        <path d="M0 19L42 25 64 13V40H0Z" fill="var(--green)"/>
+      </svg>
+      Morgennebel<span>A3</span>
+    </div>
+    <div class="gs-scroll"></div>
+  </div></div></div>
+      <p class="proof-note" id="after-paging"><b>Nachher</b> Lass mich scrollen, bis ich beide Drucke gleichzeitig sehe.</p>
+      <div class="proof-bar" aria-hidden="true" hidden>
+        <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10l-5 5 5 5m6-10 5 5-5 5"/></svg>
+      </div>
+      <input type="range" class="wipe" min="0" max="100" value="0" aria-label="Vorher und nachher vergleichen" hidden>
+    </div>
+  </div><p><del>1–25 von 12.480 · Zurück · Weiter</del></p>
 <p>Warum muss ich für Eintrag 26 auf „Weiter“ klicken?</p>
 <ul>
 <li>Lass mich durchscrollen. Lade die nächsten Einträge im Hintergrund.</li>
@@ -432,13 +886,60 @@ paint();system.addEventListener('change',paint)
 <li>Lass mich per Tastatur ans Ende springen. Wenn ich einen Eintrag öffne und zurückkehre, will ich genau dort weiterlesen.</li>
 </ul>
 
-        <a class="permalink" href="#niemand-will-blttern">Link zu diesem Abschnitt</a></div>
+        <div class="principle-links">
+          <a class="permalink" href="#niemand-will-blttern">Link zu diesem Abschnitt</a><a class="next-principle" href="#before-align">Nächstes Prinzip ↓</a>
+        </div></div>
         </details></article></section>
 <section class="group" id="moeglichkeiten-entdecken">
       <h2><a href="#moeglichkeiten-entdecken">Möglichkeiten entdecken</a></h2>
       <article id="zeig-was-zusammengehrt">
         <details><summary><h3>Zeig, was zusammengehört</h3></summary>
-        <div class="advice"><p>Wozu gehört die Überschrift? Zur App oder zum Rezept?</p>
+        <div class="advice"><div class="proof-block" data-example="align" role="group" aria-labelledby="compare-align">
+    <div class="proof-heading">
+      <h4 id="compare-align">Wohin mit der 8?</h4>
+      <button type="button" class="flip" hidden>
+        <span>Lösung zeigen →</span><span>← Vorher zeigen</span>
+      </button>
+    </div>
+    <div class="proof">
+      <div class="proof-scene before-scene" aria-hidden="true"><div class="ex-order">
+    <div class="ex-top"><span>Druckauftrag · 018</span><b>Entwurf</b></div>
+    <div class="ex-product">
+      <div class="ex-stack"><svg class="ex-print" viewBox="0 0 53 66">
+  <rect width="53" height="66" fill="#fed392"/><circle cx="32" cy="21" r="13" fill="#e5542e"/>
+  <path d="M0 37Q19 22 53 32V66H0Z" fill="#eb8850"/><path d="M0 42Q28 44 53 32V66H0Z" fill="#659891"/>
+  <path d="M0 42Q40 50 53 63V66H0Z" fill="#163f40"/><path d="M28 42h14m-19 4h16m-7 4h13" stroke="#ffedc5"/>
+</svg></div>
+      <div class="ex-name">Kunstdrucke<span>50 € pro Stück</span></div>
+      <div class="ex-quantity">
+        <b>8</b>
+      </div>
+    </div>
+    <div class="ex-bottom"><span>Summe</span><b class="ex-total">400 €</b></div>
+  </div></div>
+      <p class="proof-note" id="before-align"><b>Vorher</b> Wir ließen rechts neben der 8 Platz für das +. Ohne das + stand die 8 zu weit links.</p>
+      <div class="proof-scene after-scene" aria-hidden="true"><div class="ex-order">
+    <div class="ex-top"><span>Druckauftrag · 018</span><b>Entwurf</b></div>
+    <div class="ex-product">
+      <div class="ex-stack"><svg class="ex-print" viewBox="0 0 53 66">
+  <rect width="53" height="66" fill="#fed392"/><circle cx="32" cy="21" r="13" fill="#e5542e"/>
+  <path d="M0 37Q19 22 53 32V66H0Z" fill="#eb8850"/><path d="M0 42Q28 44 53 32V66H0Z" fill="#659891"/>
+  <path d="M0 42Q40 50 53 63V66H0Z" fill="#163f40"/><path d="M28 42h14m-19 4h16m-7 4h13" stroke="#ffedc5"/>
+</svg></div>
+      <div class="ex-name">Kunstdrucke<span>50 € pro Stück</span></div>
+      <div class="ex-quantity"><span class="ex-plus">+</span>
+        <b>8</b><span class="ex-minus">−</span>
+      </div>
+    </div>
+    <div class="ex-bottom"><span>Summe</span><b class="ex-total">400 €</b></div>
+  </div></div>
+      <p class="proof-note" id="after-align"><b>Nachher</b> Richte die 8 rechts an den 400 € aus. Setz das + darüber und das − darunter.</p>
+      <div class="proof-bar" aria-hidden="true" hidden>
+        <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10l-5 5 5 5m6-10 5 5-5 5"/></svg>
+      </div>
+      <input type="range" class="wipe" min="0" max="100" value="0" aria-label="Vorher und nachher vergleichen" hidden>
+    </div>
+  </div><p>Wozu gehört die Überschrift? Zur App oder zum Rezept?</p>
 <ul>
 <li>Rück die Überschrift näher an den Inhalt als an die Leiste darüber. Oft reicht es, den Abstand darunter zu verkleinern.</li>
 <li>Richte gleichrangige Einträge an derselben Kante aus. Rück eine Anmerkung unter der Zutat ein, zu der sie gehört.</li>
@@ -458,89 +959,322 @@ paint();system.addEventListener('change',paint)
     150 g Zucker
   </div></div>
   </div><p>Kneif die Augen zusammen. Was fällt zuerst auf? Was gehört zusammen?</p>
-<blockquote data-example="align">
-<p><strong>Wohin mit der 8?</strong></p>
-<p id="before-align"><strong>Vorher</strong> Wir ließen rechts neben der 8 Platz für das +. Ohne das + stand die 8 zu weit links.</p>
-<p id="after-align"><strong>Nachher</strong> Richte die 8 rechts an den 400 € aus. Setz das + darüber und das − darunter. <a class="try" href="#try-quantity-1">Ausprobieren ↑</a></p>
-</blockquote>
+<p><a class="try" href="#try-quantity-1">Ausprobieren ↑</a></p>
 
-        <a class="permalink" href="#zeig-was-zusammengehrt">Link zu diesem Abschnitt</a></div>
+        <div class="principle-links">
+          <a class="permalink" href="#zeig-was-zusammengehrt">Link zu diesem Abschnitt</a><a class="next-principle" href="#before-reach">Nächstes Prinzip ↓</a>
+        </div></div>
         </details></article>
 <article id="erst-lesen-dann-ausprobieren">
         <details><summary><h3>Erst lesen, dann ausprobieren</h3></summary>
-        <div class="advice"><ul>
+        <div class="advice"><div class="proof-block" data-example="reach" role="group" aria-labelledby="compare-reach">
+    <div class="proof-heading">
+      <h4 id="compare-reach">Wo ist das +?</h4>
+      <button type="button" class="flip" hidden>
+        <span>Lösung zeigen →</span><span>← Vorher zeigen</span>
+      </button>
+    </div>
+    <div class="proof">
+      <div class="proof-scene before-scene" aria-hidden="true"><div class="ex-order">
+    <div class="ex-top"><span>Druckauftrag · 018</span><b>Entwurf</b></div>
+    <div class="ex-product">
+      <div class="ex-stack"><svg class="ex-print" viewBox="0 0 53 66">
+  <rect width="53" height="66" fill="#fed392"/><circle cx="32" cy="21" r="13" fill="#e5542e"/>
+  <path d="M0 37Q19 22 53 32V66H0Z" fill="#eb8850"/><path d="M0 42Q28 44 53 32V66H0Z" fill="#659891"/>
+  <path d="M0 42Q40 50 53 63V66H0Z" fill="#163f40"/><path d="M28 42h14m-19 4h16m-7 4h13" stroke="#ffedc5"/>
+</svg><svg class="ex-pointer" viewBox="0 0 36 44"><path d="M2 2L5 34 13 25 21 41 29 37 21 22 34 21Z" fill="#192523" stroke="white" stroke-width="3" stroke-linejoin="round"/></svg></div>
+      <div class="ex-name">Kunstdrucke<span>50 € pro Stück</span></div>
+      <div class="ex-quantity">
+        <b>8</b>
+      </div>
+    </div>
+    <div class="ex-bottom"><span>Summe</span><b class="ex-total">400 €</b></div>
+  </div></div>
+      <p class="proof-note" id="before-reach"><b>Vorher</b> Zeig auf das Bild. Nichts passiert. Du musst der 8 ganz nahe kommen, bis das + auftaucht.</p>
+      <div class="proof-scene after-scene" aria-hidden="true"><div class="ex-order">
+    <div class="ex-top"><span>Druckauftrag · 018</span><b>Entwurf</b></div>
+    <div class="ex-product">
+      <div class="ex-stack"><svg class="ex-print" viewBox="0 0 53 66">
+  <rect width="53" height="66" fill="#fed392"/><circle cx="32" cy="21" r="13" fill="#e5542e"/>
+  <path d="M0 37Q19 22 53 32V66H0Z" fill="#eb8850"/><path d="M0 42Q28 44 53 32V66H0Z" fill="#659891"/>
+  <path d="M0 42Q40 50 53 63V66H0Z" fill="#163f40"/><path d="M28 42h14m-19 4h16m-7 4h13" stroke="#ffedc5"/>
+</svg><svg class="ex-pointer" viewBox="0 0 36 44"><path d="M2 2L5 34 13 25 21 41 29 37 21 22 34 21Z" fill="#192523" stroke="white" stroke-width="3" stroke-linejoin="round"/></svg></div>
+      <div class="ex-name">Kunstdrucke<span>50 € pro Stück</span></div>
+      <div class="ex-quantity"><span class="ex-plus">+</span>
+        <b>8</b><span class="ex-minus">−</span>
+      </div>
+    </div>
+    <div class="ex-bottom"><span>Summe</span><b class="ex-total">400 €</b></div>
+  </div></div>
+      <p class="proof-note" id="after-reach"><b>Nachher</b> Zeig irgendwo auf die Zeile. Das + und das − erscheinen auch dann, wenn du ganz links anfängst.</p>
+      <div class="proof-bar" aria-hidden="true" hidden>
+        <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10l-5 5 5 5m6-10 5 5-5 5"/></svg>
+      </div>
+      <input type="range" class="wipe" min="0" max="100" value="0" aria-label="Vorher und nachher vergleichen" hidden>
+    </div>
+  </div><ul>
 <li>Zeige mir beim Lesen, was ich an Ort und Stelle ändern kann. Dafür reichen oft Mauszeiger, Tastaturfokus, Antippen oder Zoomen.</li>
 <li>Zeig mir die Bedienelemente, sobald ich auf die Zeile zeige. Ich will nicht raten, wo sie auftauchen.</li>
 <li>Blende die Bedienelemente aus. Würdest du den Inhalt immer noch so anordnen?</li>
 <li>Lass mich die Wirkung sehen und den Versuch rückgängig machen.</li>
 </ul>
-<blockquote data-example="reach">
-<p><strong>Wo ist das +?</strong></p>
-<p id="before-reach"><strong>Vorher</strong> Zeig auf das Bild. Nichts passiert. Du musst der 8 ganz nahe kommen, bis das + auftaucht.</p>
-<p id="after-reach"><strong>Nachher</strong> Zeig irgendwo auf die Zeile. Das + und das − erscheinen auch dann, wenn du ganz links anfängst. <a class="try" href="#try-quantity-1">Ausprobieren ↑</a></p>
-</blockquote>
+<p><a class="try" href="#try-quantity-1">Ausprobieren ↑</a></p>
 
-        <a class="permalink" href="#erst-lesen-dann-ausprobieren">Link zu diesem Abschnitt</a></div>
+        <div class="principle-links">
+          <a class="permalink" href="#erst-lesen-dann-ausprobieren">Link zu diesem Abschnitt</a><a class="next-principle" href="#before-quiet">Nächstes Prinzip ↓</a>
+        </div></div>
         </details></article>
 <article id="so-wenig-bewegung-wie-mglich">
         <details><summary><h3>So wenig Bewegung wie möglich</h3></summary>
-        <div class="advice"><p>Ich will gerade auf „Bestellungen“ klicken, da springt der Link weg. Jetzt muss ich ihn wieder suchen.</p>
+        <div class="advice"><div class="proof-block" data-example="quiet" role="group" aria-labelledby="compare-quiet">
+    <div class="proof-heading">
+      <h4 id="compare-quiet">Schau auf die Bestellung</h4>
+      <button type="button" class="flip" hidden>
+        <span>Lösung zeigen →</span><span>← Vorher zeigen</span>
+      </button>
+    </div>
+    <div class="proof">
+      <div class="proof-scene before-scene" aria-hidden="true"><div class="ex-order">
+    <div class="ex-top"><div class="ex-choice">Menge ändern</div>
+         <div class="ex-choice">Drucken</div></div>
+    <div class="ex-product">
+      <div class="ex-stack"><svg class="ex-print" viewBox="0 0 53 66">
+  <rect width="53" height="66" fill="#fed392"/><circle cx="32" cy="21" r="13" fill="#e5542e"/>
+  <path d="M0 37Q19 22 53 32V66H0Z" fill="#eb8850"/><path d="M0 42Q28 44 53 32V66H0Z" fill="#659891"/>
+  <path d="M0 42Q40 50 53 63V66H0Z" fill="#163f40"/><path d="M28 42h14m-19 4h16m-7 4h13" stroke="#ffedc5"/>
+</svg></div>
+      <div class="ex-name">Kunstdrucke<span>50 € pro Stück</span></div>
+      <div class="ex-quantity">
+        <b>8</b>
+      </div>
+    </div>
+    <div class="ex-bottom"><b class="ex-total">400 €</b><span class="ex-button">Drucken<svg class="ex-pointer" viewBox="0 0 36 44"><path d="M2 2L5 34 13 25 21 41 29 37 21 22 34 21Z" fill="#192523" stroke="white" stroke-width="3" stroke-linejoin="round"/></svg></span></div>
+  </div></div>
+      <p class="proof-note" id="before-quiet"><b>Vorher</b> Geh vom Bild zum Knopf. Oben springt dir jedes Mal eine dunkle Fläche ins Auge.</p>
+      <div class="proof-scene after-scene" aria-hidden="true"><div class="ex-order">
+    <div class="ex-top"><div class="ex-choice">Menge ändern</div>
+         <div class="ex-choice">Drucken</div></div>
+    <div class="ex-product">
+      <div class="ex-stack"><svg class="ex-print" viewBox="0 0 53 66">
+  <rect width="53" height="66" fill="#fed392"/><circle cx="32" cy="21" r="13" fill="#e5542e"/>
+  <path d="M0 37Q19 22 53 32V66H0Z" fill="#eb8850"/><path d="M0 42Q28 44 53 32V66H0Z" fill="#659891"/>
+  <path d="M0 42Q40 50 53 63V66H0Z" fill="#163f40"/><path d="M28 42h14m-19 4h16m-7 4h13" stroke="#ffedc5"/>
+</svg></div>
+      <div class="ex-name">Kunstdrucke<span>50 € pro Stück</span></div>
+      <div class="ex-quantity">
+        <b>8</b>
+      </div>
+    </div>
+    <div class="ex-bottom"><b class="ex-total">400 €</b><span class="ex-button">Drucken<svg class="ex-pointer" viewBox="0 0 36 44"><path d="M2 2L5 34 13 25 21 41 29 37 21 22 34 21Z" fill="#192523" stroke="white" stroke-width="3" stroke-linejoin="round"/></svg></span></div>
+  </div></div>
+      <p class="proof-note" id="after-quiet"><b>Nachher</b> Blende die passende Aktion sanft ein. Lass die 8 und die Knöpfe an ihrem Platz.</p>
+      <div class="proof-bar" aria-hidden="true" hidden>
+        <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10l-5 5 5 5m6-10 5 5-5 5"/></svg>
+      </div>
+      <input type="range" class="wipe" min="0" max="100" value="0" aria-label="Vorher und nachher vergleichen" hidden>
+    </div>
+  </div><p>Ich will gerade auf „Bestellungen“ klicken, da springt der Link weg. Jetzt muss ich ihn wieder suchen.</p>
 <ul>
 <li>Lass beim Wechsel alle Menüpunkte an ihrem Platz. Wird der aktive Eintrag in Fettschrift breiter? Plane den Platz ein oder unterstreiche ihn.</li>
 <li>Blende Bedienelemente ein, ohne den Inhalt zu verschieben. Blende sie wieder aus. Steht noch alles in einer Linie?</li>
 <li>Muss sich etwas bewegen, lass mich der Bewegung folgen. Halte den Rest ruhig.</li>
 </ul>
-<blockquote data-example="quiet">
-<p><strong>Schau auf die Bestellung</strong></p>
-<p id="before-quiet"><strong>Vorher</strong> Geh vom Bild zum Knopf. Oben springt dir jedes Mal eine dunkle Fläche ins Auge.</p>
-<p id="after-quiet"><strong>Nachher</strong> Blende die passende Aktion sanft ein. Lass die 8 und die Knöpfe an ihrem Platz. <a class="try" href="#try-quantity-1">Ausprobieren ↑</a></p>
-</blockquote>
+<p><a class="try" href="#try-quantity-1">Ausprobieren ↑</a></p>
 
-        <a class="permalink" href="#so-wenig-bewegung-wie-mglich">Link zu diesem Abschnitt</a></div>
+        <div class="principle-links">
+          <a class="permalink" href="#so-wenig-bewegung-wie-mglich">Link zu diesem Abschnitt</a><a class="next-principle" href="#before-actions">Nächstes Prinzip ↓</a>
+        </div></div>
         </details></article>
 <article id="zeig-mir-was-ich-als-nchstes-tun-kann">
         <details><summary><h3>Zeig mir, was ich als Nächstes tun kann</h3></summary>
-        <div class="advice"><ul>
+        <div class="advice"><div class="proof-block" data-example="actions" role="group" aria-labelledby="compare-actions">
+    <div class="proof-heading">
+      <h4 id="compare-actions">Was kann ich mit dem Entwurf tun?</h4>
+      <button type="button" class="flip" hidden>
+        <span>Lösung zeigen →</span><span>← Vorher zeigen</span>
+      </button>
+    </div>
+    <div class="proof">
+      <div class="proof-scene before-scene" aria-hidden="true"><div class="ex-order">
+    <div class="ex-top"><span>Druckauftrag · 018</span><b>Entwurf</b></div>
+    <div class="ex-product">
+      <div class="ex-stack"><svg class="ex-print" viewBox="0 0 53 66">
+  <rect width="53" height="66" fill="#fed392"/><circle cx="32" cy="21" r="13" fill="#e5542e"/>
+  <path d="M0 37Q19 22 53 32V66H0Z" fill="#eb8850"/><path d="M0 42Q28 44 53 32V66H0Z" fill="#659891"/>
+  <path d="M0 42Q40 50 53 63V66H0Z" fill="#163f40"/><path d="M28 42h14m-19 4h16m-7 4h13" stroke="#ffedc5"/>
+</svg><svg class="ex-pointer" viewBox="0 0 36 44"><path d="M2 2L5 34 13 25 21 41 29 37 21 22 34 21Z" fill="#192523" stroke="white" stroke-width="3" stroke-linejoin="round"/></svg></div>
+      <div class="ex-name">Kunstdrucke<span>50 € pro Stück</span></div>
+      <div class="ex-quantity">
+        <b>8</b>
+      </div>
+    </div>
+    <div class="ex-bottom"><b class="ex-total">400 €</b><span class="ex-button">Drucken</span></div>
+  </div></div>
+      <p class="proof-note" id="before-actions"><b>Vorher</b> Da steht „Entwurf“. Was ich daran ändern kann, muss ich erraten.</p>
+      <div class="proof-scene after-scene" aria-hidden="true"><div class="ex-order">
+    <div class="ex-top"><div class="ex-choice">Menge ändern</div>
+         <div class="ex-choice">Drucken</div></div>
+    <div class="ex-product">
+      <div class="ex-stack"><svg class="ex-print" viewBox="0 0 53 66">
+  <rect width="53" height="66" fill="#fed392"/><circle cx="32" cy="21" r="13" fill="#e5542e"/>
+  <path d="M0 37Q19 22 53 32V66H0Z" fill="#eb8850"/><path d="M0 42Q28 44 53 32V66H0Z" fill="#659891"/>
+  <path d="M0 42Q40 50 53 63V66H0Z" fill="#163f40"/><path d="M28 42h14m-19 4h16m-7 4h13" stroke="#ffedc5"/>
+</svg><svg class="ex-pointer" viewBox="0 0 36 44"><path d="M2 2L5 34 13 25 21 41 29 37 21 22 34 21Z" fill="#192523" stroke="white" stroke-width="3" stroke-linejoin="round"/></svg></div>
+      <div class="ex-name">Kunstdrucke<span>50 € pro Stück</span></div>
+      <div class="ex-quantity"><span class="ex-plus">+</span>
+        <b>8</b><span class="ex-minus">−</span>
+      </div>
+    </div>
+    <div class="ex-bottom"><b class="ex-total">400 €</b><span class="ex-button">Drucken</span></div>
+  </div></div>
+      <p class="proof-note" id="after-actions"><b>Nachher</b> Zeig auf die Drucke, um die Menge zu ändern. Zeig auf „Drucken“, um die zweite Möglichkeit zu sehen.</p>
+      <div class="proof-bar" aria-hidden="true" hidden>
+        <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10l-5 5 5 5m6-10 5 5-5 5"/></svg>
+      </div>
+      <input type="range" class="wipe" min="0" max="100" value="0" aria-label="Vorher und nachher vergleichen" hidden>
+    </div>
+  </div><ul>
 <li>Gib mit dem aktuellen Stand die möglichen Aktionen zurück. Was fehlt noch? Was ändert sich? Wer darf das?</li>
 <li>Prüfe die Rechte bei der Ausführung erneut.</li>
 <li>Lass mich Änderungen vorab prüfen und nach einem Verbindungsabbruch feststellen, ob der Auftrag schon durchging.</li>
 </ul>
-<blockquote>
 <p>Zeig auf das Bild, dann auf „Drucken“. Unter „Möglichkeiten“ erscheinen nacheinander beide Aktionen. <a class="try" href="#try-quantity-1">Ausprobieren ↑</a></p>
-</blockquote>
 
-        <a class="permalink" href="#zeig-mir-was-ich-als-nchstes-tun-kann">Link zu diesem Abschnitt</a></div>
+        <div class="principle-links">
+          <a class="permalink" href="#zeig-mir-was-ich-als-nchstes-tun-kann">Link zu diesem Abschnitt</a><a class="next-principle" href="#before-toggle">Nächstes Prinzip ↓</a>
+        </div></div>
         </details></article>
 <article id="zeig-was-gerade-gilt">
         <details><summary><h3>Zeig, was gerade gilt</h3></summary>
-        <div class="advice"><p><del>Dunkel</del> – Ist es jetzt dunkel oder wird es dunkel, wenn ich drücke?</p>
+        <div class="advice"><div class="proof-block" data-example="toggle" role="group" aria-labelledby="compare-toggle">
+    <div class="proof-heading">
+      <h4 id="compare-toggle">Sind die Notizen an?</h4>
+      <button type="button" class="flip" hidden>
+        <span>Lösung zeigen →</span><span>← Vorher zeigen</span>
+      </button>
+    </div>
+    <div class="proof">
+      <div class="proof-scene before-scene" aria-hidden="true"><div class="ex-notes">
+    <div class="ex-toggle">Notizen anzeigen</div>
+    <div class="ex-note"><svg class="ex-print" viewBox="0 0 53 66">
+  <rect width="53" height="66" fill="#fed392"/><circle cx="32" cy="21" r="13" fill="#e5542e"/>
+  <path d="M0 37Q19 22 53 32V66H0Z" fill="#eb8850"/><path d="M0 42Q28 44 53 32V66H0Z" fill="#659891"/>
+  <path d="M0 42Q40 50 53 63V66H0Z" fill="#163f40"/><path d="M28 42h14m-19 4h16m-7 4h13" stroke="#ffedc5"/>
+</svg><span>Auf mattem Papier drucken.</span></div>
+  </div></div>
+      <p class="proof-note" id="before-toggle"><b>Vorher</b> Heißt „Notizen anzeigen“, dass ich sie gerade sehe? Oder erst, wenn ich klicke?</p>
+      <div class="proof-scene after-scene" aria-hidden="true"><div class="ex-notes">
+    <div class="ex-toggle"><span>✓</span>Notizen anzeigen</div>
+    <div class="ex-note"><svg class="ex-print" viewBox="0 0 53 66">
+  <rect width="53" height="66" fill="#fed392"/><circle cx="32" cy="21" r="13" fill="#e5542e"/>
+  <path d="M0 37Q19 22 53 32V66H0Z" fill="#eb8850"/><path d="M0 42Q28 44 53 32V66H0Z" fill="#659891"/>
+  <path d="M0 42Q40 50 53 63V66H0Z" fill="#163f40"/><path d="M28 42h14m-19 4h16m-7 4h13" stroke="#ffedc5"/>
+</svg><span>Auf mattem Papier drucken.</span></div>
+  </div></div>
+      <p class="proof-note" id="after-toggle"><b>Nachher</b> Das Häkchen zeigt mir, dass die Notizen an sind. Ich entferne es, um sie auszublenden.</p>
+      <div class="proof-bar" aria-hidden="true" hidden>
+        <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10l-5 5 5 5m6-10 5 5-5 5"/></svg>
+      </div>
+      <input type="range" class="wipe" min="0" max="100" value="0" aria-label="Vorher und nachher vergleichen" hidden>
+    </div>
+  </div><p><del>Dunkel</del> – Ist es jetzt dunkel oder wird es dunkel, wenn ich drücke?</p>
 <ul>
 <li>Markiere die aktuelle Wahl, auch bei nur zwei Möglichkeiten. Ein Häkchen bei „Notizen anzeigen“ heißt, dass ich die Notizen sehe.</li>
 <li>Eine Schaltfläche für eine Aktion sagt, was sie tut. „Notizen ausblenden“.</li>
 <li>Wenn ich „Automatisch“ wähle, zeig „Automatisch“, auch wenn es gerade dunkel ist. Gib dieselbe Auswahl an den Screenreader weiter.</li>
 </ul>
-<blockquote>
 <p>„Entwurf“ sagt mir, wo die Bestellung steht. „Drucken“ sagt mir, was der Knopf tut. <a class="try" href="#try-print-2">Ausprobieren ↑</a></p>
-</blockquote>
 
-        <a class="permalink" href="#zeig-was-gerade-gilt">Link zu diesem Abschnitt</a></div>
+        <div class="principle-links">
+          <a class="permalink" href="#zeig-was-gerade-gilt">Link zu diesem Abschnitt</a><a class="next-principle" href="#before-theme">Nächstes Prinzip ↓</a>
+        </div></div>
         </details></article>
 <article id="mehrere-sprachen-und-hell-und-dunkelmodus-ab-tag-zwei">
         <details><summary><h3>Mehrere Sprachen und Hell- und Dunkelmodus ab Tag zwei</h3></summary>
-        <div class="advice"><ul>
+        <div class="advice"><div class="proof-block" data-example="theme" role="group" aria-labelledby="compare-theme">
+    <div class="proof-heading">
+      <h4 id="compare-theme">Zum Dunkelmodus wechseln</h4>
+      <button type="button" class="flip" hidden>
+        <span>Lösung zeigen →</span><span>← Vorher zeigen</span>
+      </button>
+    </div>
+    <div class="proof">
+      <div class="proof-scene before-scene" aria-hidden="true"><div class="ex-appearance">
+    <div class="ex-mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg>Automatisch<span>⌄</span></div>
+    <div class="ex-choices"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg>Automatisch</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>Hell</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 15A10 10 0 0 1 9 3a10 10 0 1 0 12 12Z"/></svg>Dunkel</span><svg class="ex-pointer" viewBox="0 0 36 44"><path d="M2 2L5 34 13 25 21 41 29 37 21 22 34 21Z" fill="#192523" stroke="white" stroke-width="3" stroke-linejoin="round"/></svg></div>
+  </div></div>
+      <p class="proof-note" id="before-theme"><b>Vorher</b> Ich muss ein Menü öffnen und einen Modus auswählen.</p>
+      <div class="proof-scene after-scene" aria-hidden="true"><div class="ex-appearance">
+    <div class="ex-mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 15A10 10 0 0 1 9 3a10 10 0 1 0 12 12Z"/></svg>Dunkel<svg class="ex-pointer" viewBox="0 0 36 44"><path d="M2 2L5 34 13 25 21 41 29 37 21 22 34 21Z" fill="#192523" stroke="white" stroke-width="3" stroke-linejoin="round"/></svg></div>
+    <div class="ex-choices"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg>Automatisch</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>Hell</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 15A10 10 0 0 1 9 3a10 10 0 1 0 12 12Z"/></svg>Dunkel</span></div>
+  </div></div>
+      <p class="proof-note" id="after-theme"><b>Nachher</b> Ein Knopf zeigt die aktuelle Wahl. Jeder Klick schaltet weiter. Merk dir die Wahl in diesem Browser.</p>
+      <div class="proof-bar" aria-hidden="true" hidden>
+        <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10l-5 5 5 5m6-10 5 5-5 5"/></svg>
+      </div>
+      <input type="range" class="wipe" min="0" max="100" value="0" aria-label="Vorher und nachher vergleichen" hidden>
+    </div>
+  </div><ul>
 <li>Unterstütze mehrere Sprachen. Beim Wechsel bleiben Text, Auswahl und Leseposition erhalten.</li>
 <li>Plane Platz für längere Wörter ein. Prüfe Mehrzahl, Schreibrichtung, Datums- und Zahlenformate.</li>
 <li>Ein Knopf. Jeder Druck schaltet weiter. Automatisch → Hell → Dunkel → Automatisch. Zeig die aktuelle Wahl und merke sie dir. Automatisch folgt dem System.</li>
 <li>Prüfe jede Farbe und jeden Kontrast in beiden Modi. Erkenne ich Fokus, Auswahl und Fehler auch ohne Farbe?</li>
 </ul>
 
-        <a class="permalink" href="#mehrere-sprachen-und-hell-und-dunkelmodus-ab-tag-zwei">Link zu diesem Abschnitt</a></div>
+        <div class="principle-links">
+          <a class="permalink" href="#mehrere-sprachen-und-hell-und-dunkelmodus-ab-tag-zwei">Link zu diesem Abschnitt</a><a class="next-principle" href="#before-edit">Nächstes Prinzip ↓</a>
+        </div></div>
         </details></article></section>
 <section class="group" id="etwas-aendern">
       <h2 id="eine-handlung-gestalten"><a href="#etwas-aendern">Etwas ändern</a></h2>
       <article id="einfach-losbearbeiten">
         <details><summary><h3>Einfach losbearbeiten</h3></summary>
-        <div class="advice"><p><strong>Wie viel Platz brauche ich?</strong></p>
+        <div class="advice"><div class="proof-block" data-example="edit" role="group" aria-labelledby="compare-edit">
+    <div class="proof-heading">
+      <h4 id="compare-edit">Ich habe nur + gedrückt</h4>
+      <button type="button" class="flip" hidden>
+        <span>Lösung zeigen →</span><span>← Vorher zeigen</span>
+      </button>
+    </div>
+    <div class="proof">
+      <div class="proof-scene before-scene" aria-hidden="true"><div class="ex-order">
+    <div class="ex-top"><span>Druckauftrag · 018</span><b>Entwurf</b></div>
+    <div class="ex-product">
+      <div class="ex-stack"><svg class="ex-print" viewBox="0 0 53 66">
+  <rect width="53" height="66" fill="#fed392"/><circle cx="32" cy="21" r="13" fill="#e5542e"/>
+  <path d="M0 37Q19 22 53 32V66H0Z" fill="#eb8850"/><path d="M0 42Q28 44 53 32V66H0Z" fill="#659891"/>
+  <path d="M0 42Q40 50 53 63V66H0Z" fill="#163f40"/><path d="M28 42h14m-19 4h16m-7 4h13" stroke="#ffedc5"/>
+</svg></div>
+      <div class="ex-name">Kunstdrucke<span>50 € pro Stück</span></div>
+      <div class="ex-quantity"><span class="ex-plus">+<svg class="ex-pointer" viewBox="0 0 36 44"><path d="M2 2L5 34 13 25 21 41 29 37 21 22 34 21Z" fill="#192523" stroke="white" stroke-width="3" stroke-linejoin="round"/></svg></span>
+        <b>9</b><span class="ex-minus">−</span>
+      </div>
+    </div>
+    <div class="ex-bottom"><span>Summe</span><b class="ex-total">450 €</b></div>
+  </div></div>
+      <p class="proof-note" id="before-edit"><b>Vorher</b> Wir haben aus der Zahl ein Eingabefeld gemacht. Solltest du jetzt noch etwas tippen?</p>
+      <div class="proof-scene after-scene" aria-hidden="true"><div class="ex-order">
+    <div class="ex-top"><span>Druckauftrag · 018</span><b>Entwurf</b></div>
+    <div class="ex-product">
+      <div class="ex-stack"><svg class="ex-print" viewBox="0 0 53 66">
+  <rect width="53" height="66" fill="#fed392"/><circle cx="32" cy="21" r="13" fill="#e5542e"/>
+  <path d="M0 37Q19 22 53 32V66H0Z" fill="#eb8850"/><path d="M0 42Q28 44 53 32V66H0Z" fill="#659891"/>
+  <path d="M0 42Q40 50 53 63V66H0Z" fill="#163f40"/><path d="M28 42h14m-19 4h16m-7 4h13" stroke="#ffedc5"/>
+</svg></div>
+      <div class="ex-name">Kunstdrucke<span>50 € pro Stück</span></div>
+      <div class="ex-quantity"><span class="ex-plus">+<svg class="ex-pointer" viewBox="0 0 36 44"><path d="M2 2L5 34 13 25 21 41 29 37 21 22 34 21Z" fill="#192523" stroke="white" stroke-width="3" stroke-linejoin="round"/></svg></span>
+        <b>9</b><span class="ex-minus">−</span>
+      </div>
+    </div>
+    <div class="ex-bottom"><span>Summe</span><b class="ex-total">450 €</b></div>
+  </div></div>
+      <p class="proof-note" id="after-edit"><b>Nachher</b> Drück auf + für einen weiteren Druck. Klick auf die Zahl, um zu tippen. Dann verschwinden + und −.</p>
+      <div class="proof-bar" aria-hidden="true" hidden>
+        <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10l-5 5 5 5m6-10 5 5-5 5"/></svg>
+      </div>
+      <input type="range" class="wipe" min="0" max="100" value="0" aria-label="Vorher und nachher vergleichen" hidden>
+    </div>
+  </div><p><strong>Wie viel Platz brauche ich?</strong></p>
 <ol>
 <li>Ändere Text direkt. Bei Zahlen hilft oft ein Feld mit Einheit. Lass mich + oder − drücken, ohne das Feld zu öffnen. Klicke ich zum Tippen auf die Zahl, blende + und − aus.</li>
 <li>Fehlt eine Angabe? Zeig das zusätzliche Feld direkt daneben. Erkläre Fehler dort, wo ich sie korrigieren kann.</li>
@@ -553,156 +1287,554 @@ paint();system.addEventListener('change',paint)
 <li>Enter oder „Speichern“ reicht oft.</li>
 <li>Ändere ich mit einer Zahl zwölf Einträge? Schreib „Auf alle 12 Einträge anwenden“. Dafür brauche ich keinen Dialog.</li>
 </ul>
-<blockquote data-example="edit">
-<p><strong>Ich habe nur + gedrückt</strong></p>
-<p id="before-edit"><strong>Vorher</strong> Wir haben aus der Zahl ein Eingabefeld gemacht. Solltest du jetzt noch etwas tippen?</p>
-<p id="after-edit"><strong>Nachher</strong> Drück auf + für einen weiteren Druck. Klick auf die Zahl, um zu tippen. Dann verschwinden + und −. <a class="try" href="#try-quantity-2">Ausprobieren ↑</a></p>
-</blockquote>
+<p><a class="try" href="#try-quantity-2">Ausprobieren ↑</a></p>
 
-        <a class="permalink" href="#einfach-losbearbeiten">Link zu diesem Abschnitt</a></div>
+        <div class="principle-links">
+          <a class="permalink" href="#einfach-losbearbeiten">Link zu diesem Abschnitt</a><a class="next-principle" href="#before-commit">Nächstes Prinzip ↓</a>
+        </div></div>
         </details></article>
 <article id="sag-wann-die-nderung-gilt">
         <details><summary><h3>Sag, wann die Änderung gilt</h3></summary>
-        <div class="advice"><ul>
+        <div class="advice"><div class="proof-block" data-example="commit" role="group" aria-labelledby="compare-commit">
+    <div class="proof-heading">
+      <h4 id="compare-commit">Schon gespeichert?</h4>
+      <button type="button" class="flip" hidden>
+        <span>Lösung zeigen →</span><span>← Vorher zeigen</span>
+      </button>
+    </div>
+    <div class="proof">
+      <div class="proof-scene before-scene" aria-hidden="true"><div class="ex-order">
+    <div class="ex-top"><span>Entwurf</span><b class="ex-total">500 €</b></div>
+    <div class="ex-product">
+      <div class="ex-stack"><svg class="ex-print" viewBox="0 0 53 66">
+  <rect width="53" height="66" fill="#fed392"/><circle cx="32" cy="21" r="13" fill="#e5542e"/>
+  <path d="M0 37Q19 22 53 32V66H0Z" fill="#eb8850"/><path d="M0 42Q28 44 53 32V66H0Z" fill="#659891"/>
+  <path d="M0 42Q40 50 53 63V66H0Z" fill="#163f40"/><path d="M28 42h14m-19 4h16m-7 4h13" stroke="#ffedc5"/>
+</svg></div>
+      <div class="ex-name">Kunstdrucke<span>50 € pro Stück</span></div>
+      <div class="ex-quantity"><span class="ex-plus">+</span>
+        <b>10</b><span class="ex-minus">−</span>
+      </div>
+    </div>
+    <div class="ex-bottom"><span>Nur eine Demo</span><span class="ex-button">Drucken</span></div>
+  </div></div>
+      <p class="proof-note" id="before-commit"><b>Vorher</b> „Nur eine Demo“ verriet nichts über das +. Muss ich auf „Drucken“ klicken, damit die Menge bleibt?</p>
+      <div class="proof-scene after-scene" aria-hidden="true"><div class="ex-order">
+    <div class="ex-top"><span>Entwurf</span><b class="ex-total">500 €</b></div>
+    <div class="ex-product">
+      <div class="ex-stack"><svg class="ex-print" viewBox="0 0 53 66">
+  <rect width="53" height="66" fill="#fed392"/><circle cx="32" cy="21" r="13" fill="#e5542e"/>
+  <path d="M0 37Q19 22 53 32V66H0Z" fill="#eb8850"/><path d="M0 42Q28 44 53 32V66H0Z" fill="#659891"/>
+  <path d="M0 42Q40 50 53 63V66H0Z" fill="#163f40"/><path d="M28 42h14m-19 4h16m-7 4h13" stroke="#ffedc5"/>
+</svg></div>
+      <div class="ex-name">Kunstdrucke<span>50 € pro Stück</span></div>
+      <div class="ex-quantity"><span class="ex-plus">+</span>
+        <span class="ex-check"><i></i><i></i><i></i><span>✓</span></span><b>10</b><span class="ex-minus">−</span>
+      </div>
+    </div>
+    <div class="ex-bottom"><span>Die App speichert die Menge automatisch.</span><span class="ex-button">Drucken</span></div>
+  </div></div>
+      <p class="proof-note" id="after-commit"><b>Nachher</b> Drück zweimal auf +. Die App speichert die Menge einmal. Erst „Drucken“ schickt den Auftrag in die Warteschlange.</p>
+      <div class="proof-bar" aria-hidden="true" hidden>
+        <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10l-5 5 5 5m6-10 5 5-5 5"/></svg>
+      </div>
+      <input type="range" class="wipe" min="0" max="100" value="0" aria-label="Vorher und nachher vergleichen" hidden>
+    </div>
+  </div><ul>
 <li>Lass mich die Folgen vorab sehen. Frag nur nach dem, was noch fehlt.</li>
 <li>Wenn du die Änderung ablehnst, behalte meine Eingabe und zeig mir, was ich korrigieren kann.</li>
 <li>Weißt du noch nicht, ob die Änderung durchging? Zeig das.</li>
 </ul>
-<blockquote data-example="commit">
-<p><strong>Schon gespeichert?</strong></p>
-<p id="before-commit"><strong>Vorher</strong> „Nur eine Demo“ verriet nichts über das +. Muss ich auf „Drucken“ klicken, damit die Menge bleibt?</p>
-<p id="after-commit"><strong>Nachher</strong> Drück dreimal auf +. Die App speichert die Menge einmal. Erst „Freigabe anfragen“ schickt Mira die Anfrage. <a class="try" href="#try-quantity-2">Ausprobieren ↑</a></p>
-</blockquote>
+<p><a class="try" href="#try-quantity-2">Ausprobieren ↑</a></p>
 
-        <a class="permalink" href="#sag-wann-die-nderung-gilt">Link zu diesem Abschnitt</a></div>
+        <div class="principle-links">
+          <a class="permalink" href="#sag-wann-die-nderung-gilt">Link zu diesem Abschnitt</a><a class="next-principle" href="#before-saving">Nächstes Prinzip ↓</a>
+        </div></div>
         </details></article>
 <article id="fake-it-until-you-make-it-aber-halte-was-du-versprichst">
         <details><summary><h3>Fake it until you make it (aber halte, was du versprichst)</h3></summary>
-        <div class="advice"><ul>
+        <div class="advice"><div class="proof-block" data-example="saving" role="group" aria-labelledby="compare-saving">
+    <div class="proof-heading">
+      <h4 id="compare-saving">Steckt das +1 in der 9?</h4>
+      <button type="button" class="flip" hidden>
+        <span>Lösung zeigen →</span><span>← Vorher zeigen</span>
+      </button>
+    </div>
+    <div class="proof">
+      <div class="proof-scene before-scene" aria-hidden="true"><div class="ex-order">
+    <div class="ex-top"><span>Druckauftrag · 018</span><b>Entwurf</b></div>
+    <div class="ex-product">
+      <div class="ex-stack"><svg class="ex-print" viewBox="0 0 53 66">
+  <rect width="53" height="66" fill="#fed392"/><circle cx="32" cy="21" r="13" fill="#e5542e"/>
+  <path d="M0 37Q19 22 53 32V66H0Z" fill="#eb8850"/><path d="M0 42Q28 44 53 32V66H0Z" fill="#659891"/>
+  <path d="M0 42Q40 50 53 63V66H0Z" fill="#163f40"/><path d="M28 42h14m-19 4h16m-7 4h13" stroke="#ffedc5"/>
+</svg></div>
+      <div class="ex-name">Kunstdrucke<span>50 € pro Stück</span></div>
+      <div class="ex-quantity">
+        <span class="ex-delta">+1</span><b>9</b>
+      </div>
+    </div>
+    <div class="ex-bottom"><span>Summe</span><b class="ex-total">450 €</b></div>
+  </div></div>
+      <p class="proof-note" id="before-saving"><b>Vorher</b> Wir schrieben „+1“ neben die 9. Wie viele Drucke bekommst du? Unten stehen immer noch 450 €.</p>
+      <div class="proof-scene after-scene" aria-hidden="true"><div class="ex-order">
+    <div class="ex-top"><span>Druckauftrag · 018</span><b>Entwurf</b></div>
+    <div class="ex-product">
+      <div class="ex-stack"><svg class="ex-print" viewBox="0 0 53 66">
+  <rect width="53" height="66" fill="#fed392"/><circle cx="32" cy="21" r="13" fill="#e5542e"/>
+  <path d="M0 37Q19 22 53 32V66H0Z" fill="#eb8850"/><path d="M0 42Q28 44 53 32V66H0Z" fill="#659891"/>
+  <path d="M0 42Q40 50 53 63V66H0Z" fill="#163f40"/><path d="M28 42h14m-19 4h16m-7 4h13" stroke="#ffedc5"/>
+</svg></div>
+      <div class="ex-name">Kunstdrucke<span>50 € pro Stück</span></div>
+      <div class="ex-quantity">
+        <span class="ex-check"><i></i><i></i><i></i><span>✓</span></span><b>10</b>
+      </div>
+    </div>
+    <div class="ex-bottom"><span>Summe</span><b class="ex-total">500 €</b></div>
+  </div></div>
+      <p class="proof-note" id="after-saving"><b>Nachher</b> Zeig sofort 10 und 500 €. Sobald der Server die Änderung bestätigt, wird aus den Punkten ein Häkchen.</p>
+      <div class="proof-bar" aria-hidden="true" hidden>
+        <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10l-5 5 5 5m6-10 5 5-5 5"/></svg>
+      </div>
+      <input type="range" class="wipe" min="0" max="100" value="0" aria-label="Vorher und nachher vergleichen" hidden>
+    </div>
+  </div><ul>
 <li>Ich drücke auf +. Zeig mir sofort die neue Menge und den neuen Preis.</li>
 <li>Zeig mir, solange du speicherst, dass du noch dran bist. Klappt es nicht, stell die alte Menge und den alten Preis wieder her. Sag mir, was passiert ist, und lass mich es noch einmal versuchen.</li>
 <li>Wann darf da „Druck vorgemerkt“ stehen? Sobald der Druckauftrag in der Warteschlange steht.</li>
 </ul>
-<blockquote data-example="saving">
-<p><strong>Steckt das +1 in der 9?</strong></p>
-<p id="before-saving"><strong>Vorher</strong> Wir schrieben „+1“ neben die 9. Wie viele Drucke bekommst du? Unten stehen immer noch 450 €.</p>
-<p id="after-saving"><strong>Nachher</strong> Zeig sofort 10 und 500 €. Sobald der Server die Änderung bestätigt, wird aus den Punkten ein Häkchen.</p>
-</blockquote>
 <p>Was passiert, wenn das Speichern fehlschlägt? Drück auf + und beobachte Menge und Preis. <a class="try" href="#try-failure-2">Ausprobieren ↑</a></p>
 
-        <a class="permalink" href="#fake-it-until-you-make-it-aber-halte-was-du-versprichst">Link zu diesem Abschnitt</a></div>
+        <div class="principle-links">
+          <a class="permalink" href="#fake-it-until-you-make-it-aber-halte-was-du-versprichst">Link zu diesem Abschnitt</a><a class="next-principle" href="#before-scope">Nächstes Prinzip ↓</a>
+        </div></div>
         </details></article>
 <article id="zeig-wie-weit-eine-nderung-reicht">
         <details><summary><h3>Zeig, wie weit eine Änderung reicht</h3></summary>
-        <div class="advice"><p>Ändere ich diesen Termin oder die ganze Serie?</p>
+        <div class="advice"><div class="proof-block" data-example="scope" role="group" aria-labelledby="compare-scope">
+    <div class="proof-heading">
+      <h4 id="compare-scope">Wer hat den Auftrag?</h4>
+      <button type="button" class="flip" hidden>
+        <span>Lösung zeigen →</span><span>← Vorher zeigen</span>
+      </button>
+    </div>
+    <div class="proof">
+      <div class="proof-scene before-scene" aria-hidden="true"><div class="ex-order">
+    <div class="ex-top"><span></span><b class="ex-total">550 €</b></div>
+    <div class="ex-product">
+      <div class="ex-stack"><svg class="ex-print" viewBox="0 0 53 66">
+  <rect width="53" height="66" fill="#fed392"/><circle cx="32" cy="21" r="13" fill="#e5542e"/>
+  <path d="M0 37Q19 22 53 32V66H0Z" fill="#eb8850"/><path d="M0 42Q28 44 53 32V66H0Z" fill="#659891"/>
+  <path d="M0 42Q40 50 53 63V66H0Z" fill="#163f40"/><path d="M28 42h14m-19 4h16m-7 4h13" stroke="#ffedc5"/>
+</svg></div>
+      <div class="ex-name">Kunstdrucke<span>50 € pro Stück</span></div>
+      <div class="ex-quantity">
+        <b>11</b>
+      </div>
+    </div>
+    <div class="ex-bottom"><span></span><span class="ex-button">Abgeschickt ✓</span></div>
+  </div></div>
+      <p class="proof-note" id="before-scope"><b>Vorher</b> „Abgeschickt ✓“ klingt, als würde der Drucker loslegen. Bei 550 € muss erst Mira zustimmen.</p>
+      <div class="proof-scene after-scene" aria-hidden="true"><div class="ex-order">
+    <div class="ex-top"><span>Wartet auf Freigabe</span><b class="ex-total">550 €</b></div>
+    <div class="ex-product">
+      <div class="ex-stack"><svg class="ex-print" viewBox="0 0 53 66">
+  <rect width="53" height="66" fill="#fed392"/><circle cx="32" cy="21" r="13" fill="#e5542e"/>
+  <path d="M0 37Q19 22 53 32V66H0Z" fill="#eb8850"/><path d="M0 42Q28 44 53 32V66H0Z" fill="#659891"/>
+  <path d="M0 42Q40 50 53 63V66H0Z" fill="#163f40"/><path d="M28 42h14m-19 4h16m-7 4h13" stroke="#ffedc5"/>
+</svg></div>
+      <div class="ex-name">Kunstdrucke<span>50 € pro Stück</span></div>
+      <div class="ex-quantity">
+        <b>11</b>
+      </div>
+    </div>
+    <div class="ex-bottom"><span>Mira hat deine Anfrage.</span>
+      <span class="ex-button">Zurückziehen</span></div>
+  </div></div>
+      <p class="proof-note" id="after-scope"><b>Nachher</b> Nenn die Aktion „Freigabe anfragen“. Zeig, wer die Anfrage hat, und lass mich sie zurückziehen.</p>
+      <div class="proof-bar" aria-hidden="true" hidden>
+        <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10l-5 5 5 5m6-10 5 5-5 5"/></svg>
+      </div>
+      <input type="range" class="wipe" min="0" max="100" value="0" aria-label="Vorher und nachher vergleichen" hidden>
+    </div>
+  </div><p>Ändere ich diesen Termin oder die ganze Serie?</p>
 <ul>
 <li>Zeig vorab, welche Änderungen zusammen gelingen oder scheitern und welche unabhängig voneinander sind.</li>
 <li>Welche Fakten müssen noch stimmen, wenn der Auftrag ankommt? Bei Event Sourcing helfen <a href="https://dcb.events/">dynamische Konsistenzgrenzen</a>, genau diese Fakten zu prüfen, auch über mehrere Objekte hinweg.</li>
 <li>Jemand korrigiert den Titel, während ich den Ort ändere. Geht beides durch? Was passiert, wenn wir beide den Ort ändern?</li>
 </ul>
-<blockquote data-example="scope">
-<p><strong>Wer hat den Auftrag?</strong></p>
-<p id="before-scope"><strong>Vorher</strong> „Abgeschickt ✓“ klingt, als würde der Drucker loslegen. Bei 550 € muss erst Mira zustimmen.</p>
-<p id="after-scope"><strong>Nachher</strong> Nenn die Aktion „Freigabe anfragen“. Zeig, wer die Anfrage hat, und lass mich sie zurückziehen. <a class="try" href="#try-quantity-6">Ausprobieren ↑</a></p>
-</blockquote>
+<p><a class="try" href="#try-quantity-6">Ausprobieren ↑</a></p>
 
-        <a class="permalink" href="#zeig-wie-weit-eine-nderung-reicht">Link zu diesem Abschnitt</a></div>
+        <div class="principle-links">
+          <a class="permalink" href="#zeig-wie-weit-eine-nderung-reicht">Link zu diesem Abschnitt</a><a class="next-principle" href="#before-decision">Nächstes Prinzip ↓</a>
+        </div></div>
         </details></article></section>
 <section class="group" id="das-ergebnis-verstehen">
       <h2 id="folgen-verstehen"><a href="#das-ergebnis-verstehen">Das Ergebnis verstehen</a></h2>
       <article id="sag-direkt-wer-entscheidet">
         <details><summary><h3>Sag direkt, wer entscheidet</h3></summary>
-        <div class="advice"><p><del><code>RecordAcceptance</code></del> → <code>Accept</code> → <code>Accepted</code></p>
+        <div class="advice"><div class="proof-block" data-example="decision" role="group" aria-labelledby="compare-decision">
+    <div class="proof-heading">
+      <h4 id="compare-decision">Wer nimmt die Einladung an?</h4>
+      <button type="button" class="flip" hidden>
+        <span>Lösung zeigen →</span><span>← Vorher zeigen</span>
+      </button>
+    </div>
+    <div class="proof">
+      <div class="proof-scene before-scene" aria-hidden="true"><div class="ex-decision">
+    <div class="ex-title">Dem Atelier beitreten</div>
+    <div><span>Auftrag</span><b>RecordAcceptance</b></div>
+    <div><span>Ereignis</span><b>AcceptanceRecorded</b></div>
+  </div></div>
+      <p class="proof-note" id="before-decision"><b>Vorher</b> „RecordAcceptance“ klingt, als hätte jemand schon entschieden.</p>
+      <div class="proof-scene after-scene" aria-hidden="true"><div class="ex-decision">
+    <div class="ex-title">Dem Atelier beitreten</div>
+    <div><span>Auftrag</span><b>Accept</b></div>
+    <div><span>Ereignis</span><b>Accepted</b></div>
+  </div></div>
+      <p class="proof-note" id="after-decision"><b>Nachher</b> Ich gebe den Auftrag „Accept“. Wenn das System zustimmt, hält es „Accepted“ fest.</p>
+      <div class="proof-bar" aria-hidden="true" hidden>
+        <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10l-5 5 5 5m6-10 5 5-5 5"/></svg>
+      </div>
+      <input type="range" class="wipe" min="0" max="100" value="0" aria-label="Vorher und nachher vergleichen" hidden>
+    </div>
+  </div><p><del><code>RecordAcceptance</code></del> → <code>Accept</code> → <code>Accepted</code></p>
 <ul>
 <li>Trifft dieses System die Entscheidung? <code>AcceptInvitation</code> → <code>InvitationAccepted</code>.</li>
 <li>Hat ein anderes System schon entschieden? <code>ObserveAcceptance</code> → <code>AcceptanceObserved</code>. Prüfe die Meldung. Entscheide nicht noch einmal.</li>
 </ul>
-<blockquote>
 <p>Die App schickt den Auftrag <code>ChangeQuantity</code>. Der Server hält die Entscheidung mit <code>QuantityChanged</code> fest. <a class="try" href="#try-quantity-4">Ausprobieren ↑</a></p>
-</blockquote>
 
-        <a class="permalink" href="#sag-direkt-wer-entscheidet">Link zu diesem Abschnitt</a></div>
+        <div class="principle-links">
+          <a class="permalink" href="#sag-direkt-wer-entscheidet">Link zu diesem Abschnitt</a><a class="next-principle" href="#before-history">Nächstes Prinzip ↓</a>
+        </div></div>
         </details></article>
 <article id="lass-mich-der-nderung-folgen">
         <details><summary><h3>Lass mich der Änderung folgen</h3></summary>
-        <div class="advice"><ul>
+        <div class="advice"><div class="proof-block" data-example="history" role="group" aria-labelledby="compare-history">
+    <div class="proof-heading">
+      <h4 id="compare-history">Drucken oder abbrechen?</h4>
+      <button type="button" class="flip" hidden>
+        <span>Lösung zeigen →</span><span>← Vorher zeigen</span>
+      </button>
+    </div>
+    <div class="proof">
+      <div class="proof-scene before-scene" aria-hidden="true"><div class="ex-history">
+    <div><span>Aktion</span><span>Ereignis</span></div>
+    <div><span>Druck abbrechen</span><span>PrintJobQueued</span></div>
+    <div></div>
+  </div></div>
+      <p class="proof-note" id="before-history"><b>Vorher</b> Wir setzten „Druck abbrechen“ in die Zeile, in der du gerade zehn Drucke in Auftrag gegeben hast.</p>
+      <div class="proof-scene after-scene" aria-hidden="true"><div class="ex-history">
+    <div><span>Aktion</span><span>Ereignis</span></div>
+    <div><span>Drucken</span><span>PrintJobQueued</span></div>
+    <div><span>Druck abbrechen</span><span>PrintJobCancelled</span></div>
+  </div></div>
+      <p class="proof-note" id="after-history"><b>Nachher</b> Lass den Druckauftrag stehen. Der Abbruch bekommt eine eigene Zeile. Sie rückt nach der Bestätigung nach oben.</p>
+      <div class="proof-bar" aria-hidden="true" hidden>
+        <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10l-5 5 5 5m6-10 5 5-5 5"/></svg>
+      </div>
+      <input type="range" class="wipe" min="0" max="100" value="0" aria-label="Vorher und nachher vergleichen" hidden>
+    </div>
+  </div><ul>
 <li>Lass die Bestellung an ihrem Platz. Zeig mir direkt daran, was sich geändert hat und wer es war.</li>
 <li>Wenn Mira die Bestellung freigibt, wechselt der Status zu „Freigegeben“. An derselben Stelle, an der ich die Anfrage zurückziehen konnte, kann ich jetzt drucken.</li>
 <li>Behalte meine Leseposition, meine Eingaben und den Tastaturfokus. Auch ohne Animation muss ich erkennen, was jetzt gilt.</li>
 </ul>
-<blockquote data-example="history">
-<p><strong>Drucken oder abbrechen?</strong></p>
-<p id="before-history"><strong>Vorher</strong> Wir setzten „Druck abbrechen“ in die Zeile, in der du gerade zehn Drucke in Auftrag gegeben hast.</p>
-<p id="after-history"><strong>Nachher</strong> Lass den Druckauftrag stehen. Der Abbruch bekommt eine eigene Zeile. Sie rückt nach der Bestätigung nach oben.</p>
-</blockquote>
 <p>Und wenn jemand anders die Bestellung ändert? Wähle „Als Mira freigeben“. <a class="try" href="#try-approval-6">Ausprobieren ↑</a></p>
 
-        <a class="permalink" href="#lass-mich-der-nderung-folgen">Link zu diesem Abschnitt</a></div>
+        <div class="principle-links">
+          <a class="permalink" href="#lass-mich-der-nderung-folgen">Link zu diesem Abschnitt</a><a class="next-principle" href="#before-undo">Nächstes Prinzip ↓</a>
+        </div></div>
         </details></article>
 <article id="mach-nderungen-rckgngig">
         <details><summary><h3>Mach Änderungen rückgängig</h3></summary>
-        <div class="advice"><p><del>×</del> – Abbrechen, archivieren oder löschen?</p>
+        <div class="advice"><div class="proof-block" data-example="undo" role="group" aria-labelledby="compare-undo">
+    <div class="proof-heading">
+      <h4 id="compare-undo">Zurück auf acht</h4>
+      <button type="button" class="flip" hidden>
+        <span>Lösung zeigen →</span><span>← Vorher zeigen</span>
+      </button>
+    </div>
+    <div class="proof">
+      <div class="proof-scene before-scene" aria-hidden="true"><div class="ex-order">
+    <div class="ex-top"><span>Entwurf</span><b class="ex-total">550 €</b></div>
+    <div class="ex-product">
+      <div class="ex-stack"><svg class="ex-print" viewBox="0 0 53 66">
+  <rect width="53" height="66" fill="#fed392"/><circle cx="32" cy="21" r="13" fill="#e5542e"/>
+  <path d="M0 37Q19 22 53 32V66H0Z" fill="#eb8850"/><path d="M0 42Q28 44 53 32V66H0Z" fill="#659891"/>
+  <path d="M0 42Q40 50 53 63V66H0Z" fill="#163f40"/><path d="M28 42h14m-19 4h16m-7 4h13" stroke="#ffedc5"/>
+</svg></div>
+      <div class="ex-name">Kunstdrucke<span>50 € pro Stück</span></div>
+      <div class="ex-quantity">
+        <b>11</b>
+      </div>
+    </div>
+    <div class="ex-bottom"><span>Menge eingeben</span><span class="ex-input">11</span></div>
+  </div></div>
+      <p class="proof-note" id="before-undo"><b>Vorher</b> Ich habe versehentlich drei Drucke hinzugefügt. Jetzt muss ich die alte Menge noch wissen und erneut eingeben.</p>
+      <div class="proof-scene after-scene" aria-hidden="true"><div class="ex-order">
+    <div class="ex-top"><span>↶ Rückgängig gemacht</span><b class="ex-total">400 €</b></div>
+    <div class="ex-product">
+      <div class="ex-stack"><svg class="ex-print" viewBox="0 0 53 66">
+  <rect width="53" height="66" fill="#fed392"/><circle cx="32" cy="21" r="13" fill="#e5542e"/>
+  <path d="M0 37Q19 22 53 32V66H0Z" fill="#eb8850"/><path d="M0 42Q28 44 53 32V66H0Z" fill="#659891"/>
+  <path d="M0 42Q40 50 53 63V66H0Z" fill="#163f40"/><path d="M28 42h14m-19 4h16m-7 4h13" stroke="#ffedc5"/>
+</svg></div>
+      <div class="ex-name">Kunstdrucke<span>50 € pro Stück</span></div>
+      <div class="ex-quantity">
+        <b>8</b>
+      </div>
+    </div>
+    <div class="ex-bottom"><span>8 → 11</span><span>11 → 8</span></div>
+  </div></div>
+      <p class="proof-note" id="after-undo"><b>Nachher</b> „Rückgängig“ stellt die acht Drucke wieder her. Der Server hält beide Änderungen fest.</p>
+      <div class="proof-bar" aria-hidden="true" hidden>
+        <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10l-5 5 5 5m6-10 5 5-5 5"/></svg>
+      </div>
+      <input type="range" class="wipe" min="0" max="100" value="0" aria-label="Vorher und nachher vergleichen" hidden>
+    </div>
+  </div><p><del>×</del> – Abbrechen, archivieren oder löschen?</p>
 <ul>
 <li>„Abbrechen“ verwirft den Entwurf. „Archivieren“ hält den Eintrag auffindbar. „Löschen“ entfernt ihn.</li>
 <li>Lass mich meine Änderung zurücknehmen, ohne spätere Beiträge anderer zu überschreiben.</li>
 <li>Zeig mir vorher, was sich nicht zurückholen lässt. Einen Link kann ich sperren, eine Kopie bleibt.</li>
 </ul>
-<blockquote data-example="undo">
-<p><strong>Zurück auf acht</strong></p>
-<p id="before-undo"><strong>Vorher</strong> Ich habe versehentlich drei Drucke hinzugefügt. Jetzt muss ich die alte Menge noch wissen und erneut eingeben.</p>
-<p id="after-undo"><strong>Nachher</strong> „Rückgängig“ stellt die acht Drucke wieder her. Der Server hält beide Änderungen fest. <a class="try" href="#try-undo-2">Ausprobieren ↑</a></p>
-</blockquote>
+<p><a class="try" href="#try-undo-2">Ausprobieren ↑</a></p>
 
-        <a class="permalink" href="#mach-nderungen-rckgngig">Link zu diesem Abschnitt</a></div>
+        <div class="principle-links">
+          <a class="permalink" href="#mach-nderungen-rckgngig">Link zu diesem Abschnitt</a><a class="next-principle" href="#before-conflict">Nächstes Prinzip ↓</a>
+        </div></div>
         </details></article>
 <article id="schtze-jeden-beitrag">
         <details><summary><h3>Schütze jeden Beitrag</h3></summary>
-        <div class="advice"><ul>
+        <div class="advice"><div class="proof-block" data-example="conflict" role="group" aria-labelledby="compare-conflict">
+    <div class="proof-heading">
+      <h4 id="compare-conflict">Wir ändern beide die Uhrzeit</h4>
+      <button type="button" class="flip" hidden>
+        <span>Lösung zeigen →</span><span>← Vorher zeigen</span>
+      </button>
+    </div>
+    <div class="proof">
+      <div class="proof-scene before-scene" aria-hidden="true"><div class="co-scene" aria-hidden="true"><div class="co-title">Abholzeit</div>
+    <div class="co-row co-edit">
+    <span class="co-person"><span class="co-badge">D</span>Du</span>
+    <span class="co-time co-lost">10:00</span>
+    <span class="co-error">Überschrieben</span>
+  </div><div class="co-row co-edit">
+    <span class="co-person"><span class="co-badge">M</span>Mira</span>
+    <span class="co-time">11:00</span>
+    <span class="co-saved">✓ Gespeichert</span>
+  </div></div></div>
+      <p class="proof-note" id="before-conflict"><b>Vorher</b> Miras Änderung überschreibt meine. Meine Abholzeit verschwindet.</p>
+      <div class="proof-scene after-scene" aria-hidden="true"><div class="co-scene" aria-hidden="true"><div class="co-title">Abholzeit</div>
+    <div class="co-row co-edit">
+    <span class="co-person"><span class="co-badge">D</span>Du</span>
+    <span class="co-time">10:00</span>
+    <span class="co-keep">Behalten</span>
+  </div><div class="co-row co-edit">
+    <span class="co-person"><span class="co-badge">M</span>Mira</span>
+    <span class="co-time">11:00</span>
+    <span class="co-keep">Behalten</span>
+  </div></div></div>
+      <p class="proof-note" id="after-conflict"><b>Nachher</b> Lass beide Zeiten stehen, bis wir uns für eine entscheiden.</p>
+      <div class="proof-bar" aria-hidden="true" hidden>
+        <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10l-5 5 5 5m6-10 5 5-5 5"/></svg>
+      </div>
+      <input type="range" class="wipe" min="0" max="100" value="0" aria-label="Vorher und nachher vergleichen" hidden>
+    </div>
+  </div><ul>
 <li>Behalte Entwurf und Fokus, wenn jemand anders etwas ändert.</li>
 <li>Führe unabhängige Änderungen zusammen. Bei einem Konflikt behalte beide Fassungen.</li>
 <li>Probiere das mit zwei Personen aus. Eine davon geht kurz offline.</li>
 </ul>
 
-        <a class="permalink" href="#schtze-jeden-beitrag">Link zu diesem Abschnitt</a></div>
+        <div class="principle-links">
+          <a class="permalink" href="#schtze-jeden-beitrag">Link zu diesem Abschnitt</a><a class="next-principle" href="#before-share">Nächstes Prinzip ↓</a>
+        </div></div>
         </details></article></section>
 <section class="group" id="zusammenarbeiten">
       <h2 id="gemeinsam-wachsen"><a href="#zusammenarbeiten">Zusammenarbeiten</a></h2>
       <article id="teilen-fngt-mit-einem-link-an">
         <details><summary><h3>Teilen fängt mit einem Link an</h3></summary>
-        <div class="advice"><ul>
+        <div class="advice"><div class="proof-block" data-example="share" role="group" aria-labelledby="compare-share">
+    <div class="proof-heading">
+      <h4 id="compare-share">Mira die Bestellung zeigen</h4>
+      <button type="button" class="flip" hidden>
+        <span>Lösung zeigen →</span><span>← Vorher zeigen</span>
+      </button>
+    </div>
+    <div class="proof">
+      <div class="proof-scene before-scene" aria-hidden="true"><div class="co-scene" aria-hidden="true"><div class="co-title">Druckauftrag teilen</div>
+    <div class="co-field">E-Mail-Adresse</div><div class="co-actions"><span class="co-action">Konto erstellen</span></div></div></div>
+      <p class="proof-note" id="before-share"><b>Vorher</b> Ich brauche erst ein Konto, um Mira die Bestellung zu zeigen.</p>
+      <div class="proof-scene after-scene" aria-hidden="true"><div class="co-scene" aria-hidden="true"><div class="co-title">Druckauftrag teilen</div>
+    <div class="co-field"><span class="co-address">/s/8Nk4</span><span class="co-action">Link kopieren</span></div><div class="co-actions"><span class="co-setting">Nur lesen<svg class="co-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+  stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+       <span class="co-error">Sperren</span></div></div></div>
+      <p class="proof-note" id="after-share"><b>Nachher</b> Gib mir einen Link zum Kopieren. Lass mich die Rechte ändern und den Link später sperren.</p>
+      <div class="proof-bar" aria-hidden="true" hidden>
+        <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10l-5 5 5 5m6-10 5 5-5 5"/></svg>
+      </div>
+      <input type="range" class="wipe" min="0" max="100" value="0" aria-label="Vorher und nachher vergleichen" hidden>
+    </div>
+  </div><ul>
 <li>Lass mich für jeden Link Rechte prüfen, ändern und entziehen.</li>
 <li>Zeig weitere Einstellungen, sobald ich sie brauche. Auch wenn später eine Organisation dazukommt, bleiben Arbeit und Links erhalten.</li>
 </ul>
 
-        <a class="permalink" href="#teilen-fngt-mit-einem-link-an">Link zu diesem Abschnitt</a></div>
+        <div class="principle-links">
+          <a class="permalink" href="#teilen-fngt-mit-einem-link-an">Link zu diesem Abschnitt</a><a class="next-principle" href="#before-recipient">Nächstes Prinzip ↓</a>
+        </div></div>
         </details></article>
 <article id="zeig-mir-was-beim-empfnger-ankommt">
         <details><summary><h3>Zeig mir, was beim Empfänger ankommt</h3></summary>
-        <div class="advice"><ul>
+        <div class="advice"><div class="proof-block" data-example="recipient" role="group" aria-labelledby="compare-recipient">
+    <div class="proof-heading">
+      <h4 id="compare-recipient">Kann Mira hier etwas ändern?</h4>
+      <button type="button" class="flip" hidden>
+        <span>Lösung zeigen →</span><span>← Vorher zeigen</span>
+      </button>
+    </div>
+    <div class="proof">
+      <div class="proof-scene before-scene" aria-hidden="true"><div class="co-scene" aria-hidden="true"><div class="co-views"><div class="co-view">
+    <div>Deine Vorschau</div>
+    <div class="co-proof"><svg class="co-print" viewBox="0 0 53 66">
+  <rect width="53" height="66" fill="#fed392"/><circle cx="32" cy="21" r="13" fill="#e5542e"/>
+  <path d="M0 37Q19 22 53 32V66H0Z" fill="#eb8850"/><path d="M0 42Q28 44 53 32V66H0Z" fill="#659891"/>
+  <path d="M0 42Q40 50 53 63V66H0Z" fill="#163f40"/><path d="M28 42h14m-19 4h16m-7 4h13" stroke="#ffedc5"/>
+</svg>8 Drucke
+      <span class="co-keep">Bearbeiten</span>
+    </div>
+  </div>
+    <div class="co-view">
+    <div>Miras Ansicht</div>
+    <div class="co-proof"><svg class="co-print" viewBox="0 0 53 66">
+  <rect width="53" height="66" fill="#fed392"/><circle cx="32" cy="21" r="13" fill="#e5542e"/>
+  <path d="M0 37Q19 22 53 32V66H0Z" fill="#eb8850"/><path d="M0 42Q28 44 53 32V66H0Z" fill="#659891"/>
+  <path d="M0 42Q40 50 53 63V66H0Z" fill="#163f40"/><path d="M28 42h14m-19 4h16m-7 4h13" stroke="#ffedc5"/>
+</svg>8 Drucke
+      <span>Nur lesen</span>
+    </div>
+  </div></div></div></div>
+      <p class="proof-note" id="before-recipient"><b>Vorher</b> Meine Vorschau zeigt „Bearbeiten“. Mira kann mit demselben Link nur lesen.</p>
+      <div class="proof-scene after-scene" aria-hidden="true"><div class="co-scene" aria-hidden="true"><div class="co-views"><div class="co-view">
+    <div>Deine Vorschau</div>
+    <div class="co-proof"><svg class="co-print" viewBox="0 0 53 66">
+  <rect width="53" height="66" fill="#fed392"/><circle cx="32" cy="21" r="13" fill="#e5542e"/>
+  <path d="M0 37Q19 22 53 32V66H0Z" fill="#eb8850"/><path d="M0 42Q28 44 53 32V66H0Z" fill="#659891"/>
+  <path d="M0 42Q40 50 53 63V66H0Z" fill="#163f40"/><path d="M28 42h14m-19 4h16m-7 4h13" stroke="#ffedc5"/>
+</svg>8 Drucke
+      <span>Nur lesen</span>
+    </div>
+  </div>
+    <div class="co-view">
+    <div>Miras Ansicht</div>
+    <div class="co-proof"><svg class="co-print" viewBox="0 0 53 66">
+  <rect width="53" height="66" fill="#fed392"/><circle cx="32" cy="21" r="13" fill="#e5542e"/>
+  <path d="M0 37Q19 22 53 32V66H0Z" fill="#eb8850"/><path d="M0 42Q28 44 53 32V66H0Z" fill="#659891"/>
+  <path d="M0 42Q40 50 53 63V66H0Z" fill="#163f40"/><path d="M28 42h14m-19 4h16m-7 4h13" stroke="#ffedc5"/>
+</svg>8 Drucke
+      <span>Nur lesen</span>
+    </div>
+  </div></div></div></div>
+      <p class="proof-note" id="after-recipient"><b>Nachher</b> Zeig die Vorschau mit Miras Rechten. So sehe ich, was sie tun kann.</p>
+      <div class="proof-bar" aria-hidden="true" hidden>
+        <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10l-5 5 5 5m6-10 5 5-5 5"/></svg>
+      </div>
+      <input type="range" class="wipe" min="0" max="100" value="0" aria-label="Vorher und nachher vergleichen" hidden>
+    </div>
+  </div><ul>
 <li>Lass mich den Link mit den Rechten des Empfängers prüfen.</li>
 <li>Prüfe dieselben Rechte bei Vorschauen, Live-Änderungen, verknüpften Inhalten und Exporten.</li>
 </ul>
 
-        <a class="permalink" href="#zeig-mir-was-beim-empfnger-ankommt">Link zu diesem Abschnitt</a></div>
+        <div class="principle-links">
+          <a class="permalink" href="#zeig-mir-was-beim-empfnger-ankommt">Link zu diesem Abschnitt</a><a class="next-principle" href="#before-second">Nächstes Prinzip ↓</a>
+        </div></div>
         </details></article>
 <article id="denk-das-zweite-exemplar-mit">
         <details><summary><h3>Denk das zweite Exemplar mit</h3></summary>
-        <div class="advice"><ul>
+        <div class="advice"><div class="proof-block" data-example="second" role="group" aria-labelledby="compare-second">
+    <div class="proof-heading">
+      <h4 id="compare-second">Mira tritt einer zweiten Organisation bei</h4>
+      <button type="button" class="flip" hidden>
+        <span>Lösung zeigen →</span><span>← Vorher zeigen</span>
+      </button>
+    </div>
+    <div class="proof">
+      <div class="proof-scene before-scene" aria-hidden="true"><div class="co-scene" aria-hidden="true"><div class="co-title">Miras Organisationen</div>
+    <div class="co-row"><span class="co-person"><svg class="co-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+  stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V10l9-7 9 7v11H3Zm6 0v-8h6v8"/></svg>Atelier</span>Inhaberin</div>
+    <div class="co-row"><span class="co-person"><svg class="co-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+  stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9h20L12 3 2 9Zm3 3v6m7-6v6m7-6v6M2 21h20"/></svg>Museum</span>
+      <span class="co-error">Erst Atelier verlassen</span>
+    </div></div></div>
+      <p class="proof-note" id="before-second"><b>Vorher</b> Um ins Museum zu wechseln, muss Mira das Atelier verlassen.</p>
+      <div class="proof-scene after-scene" aria-hidden="true"><div class="co-scene" aria-hidden="true"><div class="co-title">Miras Organisationen</div>
+    <div class="co-row"><span class="co-person"><svg class="co-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+  stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V10l9-7 9 7v11H3Zm6 0v-8h6v8"/></svg>Atelier</span>Inhaberin</div>
+    <div class="co-row"><span class="co-person"><svg class="co-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+  stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9h20L12 3 2 9Zm3 3v6m7-6v6m7-6v6M2 21h20"/></svg>Museum</span>
+      Betrachterin
+    </div></div></div>
+      <p class="proof-note" id="after-second"><b>Nachher</b> Mira ist Inhaberin im Atelier und kann im Museum Bestellungen lesen. Jede Mitgliedschaft hat ihre eigene Rolle.</p>
+      <div class="proof-bar" aria-hidden="true" hidden>
+        <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10l-5 5 5 5m6-10 5 5-5 5"/></svg>
+      </div>
+      <input type="range" class="wipe" min="0" max="100" value="0" aria-label="Vorher und nachher vergleichen" hidden>
+    </div>
+  </div><ul>
 <li>Wenn es Konten gibt, plane von Anfang an mehrere Menschen pro Organisation und mehrere Organisationen pro Person ein. Die Rolle gehört zur Mitgliedschaft.</li>
 <li>Kann ich einen zweiten Eintrag hinzufügen, ohne den ersten zu ersetzen oder alles umzubauen?</li>
 </ul>
 <p>Dazu passt <a href="https://blog.bullettrain.co/teams-should-be-an-mvp-feature/">Andrew Culver über Teams ab dem ersten Tag</a>.</p>
 
-        <a class="permalink" href="#denk-das-zweite-exemplar-mit">Link zu diesem Abschnitt</a></div>
+        <div class="principle-links">
+          <a class="permalink" href="#denk-das-zweite-exemplar-mit">Link zu diesem Abschnitt</a><a class="next-principle" href="#before-links">Nächstes Prinzip ↓</a>
+        </div></div>
         </details></article>
 <article id="links-berleben-umbenennungen">
         <details><summary><h3>Links überleben Umbenennungen</h3></summary>
-        <div class="advice"><ul>
+        <div class="advice"><div class="proof-block" data-example="links" role="group" aria-labelledby="compare-links">
+    <div class="proof-heading">
+      <h4 id="compare-links">Ich habe den Druck als Lesezeichen gespeichert</h4>
+      <button type="button" class="flip" hidden>
+        <span>Lösung zeigen →</span><span>← Vorher zeigen</span>
+      </button>
+    </div>
+    <div class="proof">
+      <div class="proof-scene before-scene" aria-hidden="true"><div class="co-scene" aria-hidden="true"><div class="co-bookmark"><svg class="co-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+  stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18l-7-5-7 5V3Z"/></svg>Lesezeichen<span class="co-address">/p/18/kueste</span></div>
+    <div class="co-window"><div class="co-location"><svg class="co-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+  stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span class="co-address">/p/18/kueste</span></div>
+      <div class="co-page"><span class="co-error">404</span>Seite nicht gefunden</div>
+    </div></div></div>
+      <p class="proof-note" id="before-links"><b>Vorher</b> Ich habe den Druck umbenannt. Jetzt führt das Lesezeichen ins Leere.</p>
+      <div class="proof-scene after-scene" aria-hidden="true"><div class="co-scene" aria-hidden="true"><div class="co-bookmark"><svg class="co-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+  stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18l-7-5-7 5V3Z"/></svg>Lesezeichen<span class="co-address">/p/18/kueste</span></div>
+    <div class="co-window"><div class="co-location"><svg class="co-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+  stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span class="co-address">/p/18/abendrot</span></div>
+      <div class="co-page"><svg class="co-print" viewBox="0 0 53 66">
+  <rect width="53" height="66" fill="#fed392"/><circle cx="32" cy="21" r="13" fill="#e5542e"/>
+  <path d="M0 37Q19 22 53 32V66H0Z" fill="#eb8850"/><path d="M0 42Q28 44 53 32V66H0Z" fill="#659891"/>
+  <path d="M0 42Q40 50 53 63V66H0Z" fill="#163f40"/><path d="M28 42h14m-19 4h16m-7 4h13" stroke="#ffedc5"/>
+</svg>Abendrot</div>
+    </div></div></div>
+      <p class="proof-note" id="after-links"><b>Nachher</b> Finde den Druck über die ID 18. Setz den neuen Namen in die Adresse.</p>
+      <div class="proof-bar" aria-hidden="true" hidden>
+        <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10l-5 5 5 5m6-10 5 5-5 5"/></svg>
+      </div>
+      <input type="range" class="wipe" min="0" max="100" value="0" aria-label="Vorher und nachher vergleichen" hidden>
+    </div>
+  </div><ul>
 <li>Zählt die ID? Finde den Inhalt über die ID und aktualisiere den Namen in der Adresse.</li>
 <li>Zählt der Name? Reserviere frühere Namen und leite sie weiter. Ein alter Link darf nie bei jemand anderem landen.</li>
 </ul>
 
-        <a class="permalink" href="#links-berleben-umbenennungen">Link zu diesem Abschnitt</a></div>
+        <div class="principle-links">
+          <a class="permalink" href="#links-berleben-umbenennungen">Link zu diesem Abschnitt</a>
+        </div></div>
         </details></article></section>
 </div>
 <section class="guide-cycle" id="der-affordance-cycle">
@@ -713,35 +1845,45 @@ paint();system.addEventListener('change',paint)
         <div class="advice"><p>Was liegt vor mir?</p>
 <p>Acht Kunstdrucke zu je 50 €. Mein Entwurf kommt auf 400 €.</p>
 
-        <a class="permalink" href="#darstellung">Link zu diesem Abschnitt</a></div>
+        <div class="principle-links">
+          <a class="permalink" href="#darstellung">Link zu diesem Abschnitt</a>
+        </div></div>
         </details></article>
 <article id="mglichkeiten">
         <details><summary><h3>Möglichkeiten</h3></summary>
         <div class="advice"><p>Was kann ich ändern? Eine Affordanz ist die Möglichkeit, hier und jetzt etwas zu tun.</p>
 <p>Ich kann die Menge ändern oder den Druck starten. Ich zeige auf eine beliebige Stelle in der Zeile. Über der 8 erscheint ein +, darunter ein −.</p>
 
-        <a class="permalink" href="#mglichkeiten">Link zu diesem Abschnitt</a></div>
+        <div class="principle-links">
+          <a class="permalink" href="#mglichkeiten">Link zu diesem Abschnitt</a>
+        </div></div>
         </details></article>
 <article id="handlung">
         <details><summary><h3>Handlung</h3></summary>
         <div class="advice"><p>Ich kann eine Handlung beginnen und die Folgen abschätzen. Was passiert, wenn ich drei hinzufüge?</p>
 <p>Ich drücke dreimal auf +. Aus der 8 wird eine 11 und die Summe steigt auf 550 €. Über 500 € brauche ich eine Freigabe. Drei Punkte neben der Zahl zeigen mir, dass die App speichert.</p>
 
-        <a class="permalink" href="#handlung">Link zu diesem Abschnitt</a></div>
+        <div class="principle-links">
+          <a class="permalink" href="#handlung">Link zu diesem Abschnitt</a>
+        </div></div>
         </details></article>
 <article id="auftrag">
         <details><summary><h3>Auftrag</h3></summary>
         <div class="advice"><p>Wann lege ich mich fest?</p>
 <p>Bei der Menge reicht es, wenn ich aufhöre, + zu drücken. Nach einer kurzen Pause schickt die App einen einzigen Auftrag für elf Drucke ab, <code>ChangeQuantity</code>. Den Druck starte ich mit einem eigenen Klick.</p>
 
-        <a class="permalink" href="#auftrag">Link zu diesem Abschnitt</a></div>
+        <div class="principle-links">
+          <a class="permalink" href="#auftrag">Link zu diesem Abschnitt</a>
+        </div></div>
         </details></article>
 <article id="ereignis">
         <details><summary><h3>Ereignis</h3></summary>
         <div class="advice"><p>Was hat der Server entschieden?</p>
 <p>Der Server prüft den Auftrag und hält seine Entscheidung fest. Das Ereignis <code>QuantityChanged</code> ist der maßgebliche Eintrag.</p>
 
-        <a class="permalink" href="#ereignis">Link zu diesem Abschnitt</a></div>
+        <div class="principle-links">
+          <a class="permalink" href="#ereignis">Link zu diesem Abschnitt</a>
+        </div></div>
         </details></article>
 <article id="darstellung-2">
         <details><summary><h3>Darstellung</h3></summary>
@@ -749,7 +1891,9 @@ paint();system.addEventListener('change',paint)
 <p>Aus den Punkten wird ein Häkchen. Im Entwurf stehen jetzt elf Drucke für 550 €. Ich kann die Freigabe anfragen. Mira hat noch keine Anfrage bekommen.</p>
 <p>Damit bin ich wieder bei Schritt eins. Ich kann Mira um Freigabe bitten, die Menge ändern oder meine Änderung zurücknehmen. Auch „Rückgängig“ durchläuft den ganzen Zyklus. Der Server hält die zweite Änderung fest, von elf zurück auf acht. Beide Ereignisse bleiben im Verlauf.</p>
 
-        <a class="permalink" href="#darstellung-2">Link zu diesem Abschnitt</a></div>
+        <div class="principle-links">
+          <a class="permalink" href="#darstellung-2">Link zu diesem Abschnitt</a>
+        </div></div>
         </details></article></section>
 <section class="notes" id="feldnotizen">
       <h2><a href="#feldnotizen">Feldnotizen</a></h2>
@@ -787,6 +1931,73 @@ window.addEventListener('pageshow',e=>{if(e.persisted)syncMode()});
 const cycle=q('.guide-cycle');
 q('h1').textContent=cycle.querySelector('h2').textContent;
 q('#lead>p').innerHTML=cycle.querySelector('p').innerHTML;
+// The range lives entirely in the article. Only an explicit “Try it” link opens the order.
+function prepareComparison(block){
+ const slider=block.querySelector('.wipe')
+ const button=block.querySelector('.flip')
+ const notes=block.querySelectorAll('.proof-note')
+ const before=notes[0].querySelector('b').textContent
+ const after=notes[1].querySelector('b').textContent
+
+ function show(value,animate=false){
+   const fixed=value>=50
+   const note=notes[Number(fixed)]
+   slider.value=value
+   block.classList.toggle('swiping',animate)
+   block.classList.toggle('fixed',fixed)
+   slider.parentElement.style.setProperty('--reveal',value+'%')
+   slider.setAttribute('aria-valuetext',value===0?before:value===100?after:value+'% '+after)
+   slider.setAttribute('aria-describedby',note.id)
+   button.setAttribute('aria-describedby',note.id)
+   for(const node of notes)node.setAttribute('aria-hidden',node!==note)
+ }
+ function keepLink(){
+   const hash='#'+notes[Number(slider.valueAsNumber>=50)].id
+   if(location.hash!==hash)history.replaceState(history.state,'',hash)
+ }
+
+ // A native range can jump to the finger on touchstart, even on a vertical scroll.
+ // Wait for a horizontal drag or a tap before revealing the other side.
+ let touch
+ slider.onpointerdown=e=>{
+   if(e.pointerType==='touch')touch={x:e.clientX,y:e.clientY,value:slider.valueAsNumber}
+ }
+ slider.onpointermove=e=>{
+   if(!touch||touch.dragging)return
+   const dx=Math.abs(e.clientX-touch.x)
+   if(dx>5&&dx>Math.abs(e.clientY-touch.y))touch.dragging=true
+ }
+ slider.onpointercancel=()=>{
+   if(!touch)return
+   show(touch.value)
+   touch.cancelled=true
+ }
+ slider.ontouchend=slider.ontouchcancel=()=>{
+   if(!touch)return
+   show(touch.cancelled?touch.value:slider.valueAsNumber)
+   if(!touch.cancelled)keepLink()
+   touch=null
+ }
+ slider.oninput=()=>{
+   if(!touch||touch.dragging)show(slider.valueAsNumber)
+ }
+ slider.onchange=e=>{
+   if(!touch&&e.target.matches(':focus'))keepLink()
+ }
+ button.onclick=()=>{
+   show(slider.valueAsNumber>=50?0:100,true)
+   keepLink()
+ }
+ show(0)
+ block.classList.add('interactive')
+ button.hidden=slider.hidden=block.querySelector('.proof-bar').hidden=false
+ return show
+}
+const comparisons=new Map()
+for(const block of document.querySelectorAll('[data-example]')){
+ comparisons.set(block.dataset.example,prepareComparison(block))
+}
+
 const all=q('#expand-all'), entries=[...document.querySelectorAll('#principles details')];
 function showExpansion(){
  const open=entries.every(e=>e.open);
@@ -799,6 +2010,9 @@ all.onclick=()=>{
  for(const item of entries)item.open=expand;
  showExpansion()
 };
+if((!location.hash||location.hash==='#principles')&&!new URLSearchParams(location.search).has('at')){
+ entries[0].open=true
+}
 entries.forEach(item=>item.addEventListener('toggle',showExpansion));
 showExpansion();
 const anchors=[...document.querySelectorAll('#principles,section,article')];
@@ -810,7 +2024,11 @@ function followAnchor(){
  if(!entry||!anchors.includes(entry))return;
  const article=entry.querySelector(':scope > details');
  if(article)article.open=true;
- el.scrollIntoView();
+ const pair=name.match(/^(before|after)-([a-z]+)$/);
+ if(pair&&comparisons.has(pair[2])){
+   comparisons.get(pair[2])(pair[1]==='after'?100:0);
+   entry.scrollIntoView();
+ }else el.scrollIntoView();
 }
 window.addEventListener('load',followAnchor);
 window.addEventListener('hashchange',followAnchor);

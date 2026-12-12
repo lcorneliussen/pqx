@@ -58,6 +58,12 @@ If I came for a blank canvas, give me a blank canvas.
 - Let me write, paste or drop a photo straight away.
 - Ask for a name when I need one.
 
+> **I came here to draw**
+>
+> **[Before](https://pqx.design/#before-canvas)** I have to get past three questions before I can draw a line.
+>
+> **[After](https://pqx.design/#after-canvas)** Give me the canvas. Ask about a team when I invite someone.
+
 Open the order. You can already change the quantity. [Try it](https://pqx.design/#try-quantity-1)
 
 ### Your navigation shouldn’t read like a list of database tables
@@ -69,6 +75,12 @@ I’m editing a slide. Why make me switch between three screens?
 - Let me edit the slide where I see it.
 - Give images their own place when I want to manage my image library.
 - Let the API answer my question or take my command. When I copy a slide, I shouldn’t have to copy each text box separately.
+
+> **Change the slide title**
+>
+> **[Before](https://pqx.design/#before-slides)** To edit the title I have to leave the slide and find its text box.
+>
+> **[After](https://pqx.design/#after-slides)** Let me click the title and type. I can see how the words fit.
 
 Change the quantity, check the price and ask for approval on the same order. [Try it](https://pqx.design/#try-approval-2)
 
@@ -82,6 +94,12 @@ Why do I have to click Next to see item 26?
 - For long lists, use **virtual scrolling**. Keep just the visible rows and a few on either side in the DOM.
 - Search, sort and filter the whole list. Tell me how many items “Select all” includes.
 - Let me jump to the end by keyboard. When I open an item and come back, keep my place.
+
+> **Where’s print 26?**
+>
+> **[Before](https://pqx.design/#before-paging)** The list stops at 25. I need another page to compare 25 and 26.
+>
+> **[After](https://pqx.design/#after-paging)** Let me scroll until I can see both at once.
 
 ## See what’s possible
 
@@ -163,6 +181,12 @@ I’m about to click “Orders” and it moves. Now I have to find it again.
 - Check permissions again when the action runs.
 - Let me preview a change. After a lost connection, let me check whether the command went through before retrying.
 
+> **What can I do with this order?**
+>
+> **[Before](https://pqx.design/#before-actions)** The order says “Draft”. I have to guess which changes I can make.
+>
+> **[After](https://pqx.design/#after-actions)** Point at the prints to find the quantity controls. Point at the print button to see the other action.
+
 Point at the artwork, then at “Send to print.” Watch the two actions appear under “Affordances.” [Try it](https://pqx.design/#try-quantity-1)
 
 ### Show the current state
@@ -173,6 +197,12 @@ Point at the artwork, then at “Send to print.” Watch the two actions appear 
 - Name a command after what it does. “Hide notes” tells me what happens next.
 - If I chose Auto, show Auto even when the screen looks dark. Give screen readers the same answer.
 
+> **Are notes on?**
+>
+> **[Before](https://pqx.design/#before-toggle)** Does “Show notes” tell me what I’ll see when I click or what I see now?
+>
+> **[After](https://pqx.design/#after-toggle)** The check tells me I can see the notes. Clear it to hide them.
+
 “Draft” tells me where the order stands. “Send to print” tells me what the button does. [Try it](https://pqx.design/#try-print-2)
 
 ### Multiple languages and light and dark modes by day two
@@ -181,6 +211,12 @@ Point at the artwork, then at “Send to print.” Watch the two actions appear 
 - Leave room for longer words. Check plurals, writing direction, dates and numbers.
 - One button. Each press cycles through Auto → Light → Dark → Auto. Show the current choice. Auto follows the system. Remember my choice.
 - Check every color and contrast in both modes. Can I spot focus, selection and errors without relying on color?
+
+> **Switch to dark mode**
+>
+> **[Before](https://pqx.design/#before-theme)** I have to open a menu and pick a mode.
+>
+> **[After](https://pqx.design/#after-theme)** One button shows the current choice. Each click takes me to the next one. Remember it in this browser.
 
 ## Make a change
 
@@ -217,7 +253,7 @@ Point at the artwork, then at “Send to print.” Watch the two actions appear 
 >
 > **[Before](https://pqx.design/#before-commit)** “Demo only” told you nothing about the +. Do you have to press “Send to print” to keep the change?
 >
-> **[After](https://pqx.design/#after-commit)** Press + three times. The app saves the quantity once. Only “Request approval” contacts Mira.
+> **[After](https://pqx.design/#after-commit)** Press + twice. The app saves the quantity once. “Send to print” puts the job in the queue.
 
 [Try it](https://pqx.design/#try-quantity-2)
 
@@ -260,6 +296,12 @@ Am I changing this appointment or the whole series?
 - Does this system decide? `AcceptInvitation` → `InvitationAccepted`.
 - Did another system already decide? `ObserveAcceptance` → `AcceptanceObserved`. Check the report. Leave the decision alone.
 
+> **Who accepts the invitation?**
+>
+> **[Before](https://pqx.design/#before-decision)** “RecordAcceptance” sounds like someone has already decided.
+>
+> **[After](https://pqx.design/#after-decision)** I ask the system to accept. When it agrees, it records “Accepted”.
+
 The app asks the server to `ChangeQuantity`. The server records `QuantityChanged`. [Try it](https://pqx.design/#try-quantity-4)
 
 ### Let me follow the change
@@ -298,6 +340,12 @@ What if someone else changes the order? Choose “Approve as Mira.” [Try it](h
 - Merge independent edits. If two edits conflict, keep both versions.
 - Try it with two people. Let one go offline for a while.
 
+> **We both changed the time**
+>
+> **[Before](https://pqx.design/#before-conflict)** Mira’s edit replaces mine. My pickup time disappears.
+>
+> **[After](https://pqx.design/#after-conflict)** Keep both times and let us choose which one to use.
+
 ## Work together
 
 ### Start sharing with a link
@@ -305,10 +353,22 @@ What if someone else changes the order? Choose “Approve as Mira.” [Try it](h
 - Let me check, change and revoke permissions for each link.
 - Reveal more settings as I need them. Let me add an organization later and keep the work and the links.
 
+> **Let Mira see the order**
+>
+> **[Before](https://pqx.design/#before-share)** I have to create an account before I can show Mira the order.
+>
+> **[After](https://pqx.design/#after-share)** Give me a link I can copy. Let me change what it allows and revoke it later.
+
 ### Let me see what the recipient sees
 
 - Let me check a link with the recipient’s permissions.
 - Apply those same permissions to previews, live updates, related content and exports.
+
+> **Can Mira edit this?**
+>
+> **[Before](https://pqx.design/#before-recipient)** My preview offers Edit. Mira opens the same link and can only read.
+>
+> **[After](https://pqx.design/#after-recipient)** Show the preview with Mira’s permissions. Now I can see exactly what she can do.
 
 ### Plan for the second one
 
@@ -317,10 +377,22 @@ What if someone else changes the order? Choose “Approve as Mira.” [Try it](h
 
 See [Andrew Culver, *Teams should be an MVP feature!*](https://blog.bullettrain.co/teams-should-be-an-mvp-feature/).
 
+> **Mira joins a second organization**
+>
+> **[Before](https://pqx.design/#before-second)** To join the museum, Mira has to leave the studio.
+>
+> **[After](https://pqx.design/#after-second)** Mira owns the studio and can read the museum’s orders. Each membership has its own role.
+
 ### Keep links working through renames
 
 - Does the ID identify the work? Look it up by ID and update the name in the address.
 - Does the name identify it? Reserve old names and redirect them. An old link should never lead to someone else’s work.
+
+> **I bookmarked this print**
+>
+> **[Before](https://pqx.design/#before-links)** I renamed the print. Now the bookmark leads to a missing page.
+>
+> **[After](https://pqx.design/#after-links)** Find the print by its ID, 18. Put the new name in the address.
 
 ## Field notes
 
