@@ -18,7 +18,7 @@ Eight art prints at €50 each. My draft comes to €400.
 
 What can I change?
 
-I can change the quantity or send the order to print. I point at the 8. A + appears above it and a − below it.
+I can change the quantity or send the order to print. I point anywhere in the row. A + appears above the 8 and a − below it.
 
 ### Action
 
@@ -103,11 +103,12 @@ Why do I have to click Next to see item 26?
 ### Read first. Invite experimentation.
 
 - Show me what I can change right where I’m reading. Hover, focus, tap or zoom can reveal a handle.
+- Let me point anywhere in the row to find its controls. I shouldn’t have to guess where they’ll appear.
 - Nothing jumps when the handle appears or disappears.
 - Hide the controls. Would you still put the content there?
 - Let me see the effect and back out.
 
-> Point at the 8. Move away. Does the number stay put when + and − disappear? <!-- try quantity 1 -->
+> Point at the artwork or the price. Move off the row. Does the 8 stay put as + and − appear and disappear? <!-- try quantity 1 -->
 
 ### Let me follow the change
 

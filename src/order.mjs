@@ -105,11 +105,11 @@ export function timeline(start = draft(), choice = 'quantity', target) {
   function add(order, ms, aim = '') { frames.push({order, ms, aim}) }
   function lap(initial, branch) {
     const source = read(initial)
-    add(source, 2000, 'prints')
+    add(source, 2000)
     const options = offer(source, branch)
     // The pointer acts on the order. The reader controls the diagram.
     const control = branch === 'quantity' ? 'plus' : branch
-    if (branch === 'quantity') add(options, 1150, 'qty')
+    if (branch === 'quantity') add(options, 1150, 'prints')
     add(options, branch === 'quantity' ? 1600 : 2750, control)
     let action
     if (branch === 'quantity') {

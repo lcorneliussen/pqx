@@ -86,10 +86,13 @@ test('both branches loop through all six moments and the reversal', () => {
 })
 
 test('the animated pointer only visits the order, never the reader’s controls', () => {
-  const targets = new Set(['prints', 'qty', 'plus', 'send', 'undo', 'approve'])
+  const targets = new Set(['prints', 'plus', 'send', 'undo', 'approve'])
   for (const name of ['quantity', 'print', 'approval', 'undo']) {
     const path = scene(name).map(frame => frame.aim).filter(Boolean)
     for (const target of path) assert.ok(targets.has(target), target)
-    if (name === 'quantity') assert.deepEqual(path.slice(0, 3), ['prints', 'qty', 'plus'])
+    if (name === 'quantity') {
+      assert.deepEqual(path.slice(0, 2), ['prints', 'plus'])
+      assert.equal(scene(name).find(frame => frame.aim === 'prints').order.step, 1)
+    }
   }
 })

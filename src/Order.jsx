@@ -99,7 +99,7 @@ function Cycle({step,choices,lit,link,onSeek,choose,send}){
  </div>
 }
 
-function Quantity({order,lit,link,update,confirm,cancel}){
+function Quantity({order,lit,update,confirm,cancel}){
  const {count,proposed,step}=order
  const [typing,setTyping]=useState(false)
  const [stepping,setStepping]=useState(false)
@@ -136,7 +136,7 @@ function Quantity({order,lit,link,update,confirm,cancel}){
  }
  return <NumberInput id="quantity" data-digits={String(value??count).length} data-editing={editing} className={'quantity'+(lit?' reveal':'')+(stepping?' stepping':'')}
    min={0} max={100} value={value} readOnly={pending} onValueChange={change}>
-   <NumberInputGroup className="quantity-group" {...link('quantity')}
+   <NumberInputGroup className="quantity-group"
       onPointerDownCapture={e=>setStepping(e.pointerType==='mouse'&&e.target.tagName==='BUTTON')}
       onKeyDownCapture={keys} onBlurCapture={()=>setStepping(false)}>
      <NumberInputIncrement id="plus" disabled={target>=99} aria-label={t('One more print','Ein Druck mehr')}>+</NumberInputIncrement>
@@ -183,7 +183,7 @@ function Order(){
      onPointerEnter:e=>{if(e.pointerType==='mouse')setExploring(key)},
      onPointerLeave:leave,
      onFocus:e=>{if(e.target.matches(':focus-visible'))setExploring(key)},
-     onBlur:leave
+     onBlur:e=>{if(!e.currentTarget.matches(':hover'))leave()}
    }
  }
  function takeOver(next){
@@ -323,7 +323,7 @@ function Order(){
    const position=()=>{
      const rect=target.getBoundingClientRect()
      const box=stage.current.getBoundingClientRect()
-     const x=aim==='qty'?rect.right-5:rect.x+rect.width*.55
+     const x=rect.x+rect.width*.55
      point.style.transform='translate('+(x-box.x)+'px,'+(rect.y-box.y+rect.height*.6)+'px)'
    }
    position()
@@ -393,10 +393,10 @@ function Order(){
    <div id="stage" ref={stage}>
      <div id="order" data-lit={lit} data-updated={step===5&&last?.type==='QuantityChanged'}>
        <div className="row"><small>{t('Print order','Druckauftrag')} · 018</small><span className="tag status" key={status} role="status">{badge}</span></div>
-       <div id="product">
+       <div id="product" {...link('quantity')}>
          <Prints/>
          <div><strong>{t('Art prints','Kunstdrucke')}</strong><span>{t('€50 each','50 € pro Stück')}</span></div>
-         {isDraft?<Quantity order={order} lit={lit==='quantity'||lit==='all'} link={link} update={update} confirm={confirm} cancel={cancel}/>:<span className="fixed-count">{count}</span>}
+         {isDraft?<Quantity order={order} lit={lit==='quantity'||lit==='all'} update={update} confirm={confirm} cancel={cancel}/>:<span className="fixed-count">{count}</span>}
        </div>
        <div id="sum" className="row">
          <span id="rule" key={status} className={invalid||isDraft&&needsApproval(proposed??count)?'warn':''}>{rule}</span>
