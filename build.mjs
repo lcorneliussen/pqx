@@ -70,6 +70,8 @@ function build(){
   }
   copyFileSync('src/favicon.svg',dir+'/favicon.svg')
   copyFileSync('node_modules/@ui-sdk/react/LICENSE',dir+'/ui-sdk-license.txt')
+  copyFileSync('node_modules/react/LICENSE',dir+'/react-license.txt')
+  if(!preview)write('.nojekyll','')
   if(preview)write('version',version)
 }
 build()
