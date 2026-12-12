@@ -2,7 +2,6 @@ import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {editions,html,markdown} from '../src/content.mjs'
-import {illustrate} from '../src/examples.mjs'
 import {scene,seek} from '../src/order.mjs'
 
 const read=file=>readFileSync(new URL('../'+file,import.meta.url),'utf8')
@@ -56,9 +55,7 @@ test('every Markdown link opens the matching lesson or scene in the same languag
           assert.ok(text.includes('('+guide.url+'#'+side+'-'+id+')'))
           assert.ok(text.includes(copy))
           assert.ok(page.includes(copy))
-          const {frames,still}=illustrate(id,side==='before')
-          assert.ok(frames[still]?.order,id)
-          assert.ok(frames.every(({aim})=>['','prints','total','plus','send','undo'].includes(aim)),id)
+          assert.ok(page.includes('id="'+side+'-'+id+'"'))
         }
       }
     }

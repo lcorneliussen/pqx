@@ -626,8 +626,8 @@ groups:
             en: Back to eight
             de: Zurück auf acht
           before:
-            en: “Try another quantity” made you remember the old number and enter it again.
-            de: Bei „Andere Menge wählen“ musstest du die alte Zahl noch wissen und erneut eingeben.
+            en: I added three prints by mistake. Now I have to remember the old quantity and type it in again.
+            de: Ich habe versehentlich drei Drucke hinzugefügt. Jetzt muss ich die alte Menge noch wissen und erneut eingeben.
           after:
             en: Undo puts the eight back. The server records the change and its reversal.
             de: „Rückgängig“ stellt die acht Drucke wieder her. Der Server hält beide Änderungen fest.

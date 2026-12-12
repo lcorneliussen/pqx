@@ -12,7 +12,7 @@ Edit [content/guide.yaml](content/guide.yaml). It holds the cycle, groups, princ
 
 Use `try.scene` and `try.step` to open an order at a particular step. The scene names come from `scene` in `src/order.mjs`. An optional `hint` introduces the interaction.
 
-A `comparison` includes the shared example ID, a title and the before and after text. The page uses catalog order for the walkthrough. Define the demonstration in `src/examples.mjs`. Keep both versions on the same simulated server.
+A `comparison` includes the shared example ID, a title and the before and after text. Each comparison belongs to its principle. Keep the live order at the top independent of reading and scrolling.
 
 Run `npm run build` after editing. It generates both web pages and both Markdown downloads. It also updates the copies of the downloads at the repository root so you can read them offline. The preview watches the canonical content and regenerates these files on save.
 

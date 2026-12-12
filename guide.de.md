@@ -286,7 +286,7 @@ Und wenn jemand anders die Bestellung ändert? Wähle „Als Mira freigeben“. 
 
 > **Zurück auf acht**
 >
-> **[Vorher](https://pqx.design/de.html#before-undo)** Bei „Andere Menge wählen“ musstest du die alte Zahl noch wissen und erneut eingeben.
+> **[Vorher](https://pqx.design/de.html#before-undo)** Ich habe versehentlich drei Drucke hinzugefügt. Jetzt muss ich die alte Menge noch wissen und erneut eingeben.
 >
 > **[Nachher](https://pqx.design/de.html#after-undo)** „Rückgängig“ stellt die acht Drucke wieder her. Der Server hält beide Änderungen fest.
 

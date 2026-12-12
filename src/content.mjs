@@ -110,15 +110,13 @@ export function html({name,status,tagline,cycle,groups,notes,t},template){
     if(note)return `<article id="${anchor}"><h3><a href="#${anchor}">${heading}</a></h3>${copy}</article>`
     if(recipe)copy+=recipeHtml(recipe,t)
     const trial=action?`<a class="try" href="${target(action)}">${t('Try it','Ausprobieren')} ↑</a>`:''
-    let compare=''
     if(comparison){
       const {id,title,before,after}=comparison
       copy+=`<blockquote data-example="${id}">
 <p><strong>${escape(title)}</strong></p>
-<p><strong>${t('Before','Vorher')}</strong> ${escape(before)}</p>
-<p><strong>${t('After','Nachher')}</strong> ${escape(after)}${action&&!action.hint?' '+trial:''}</p>
+<p id="before-${id}"><strong>${t('Before','Vorher')}</strong> ${escape(before)}</p>
+<p id="after-${id}"><strong>${t('After','Nachher')}</strong> ${escape(after)}${action&&!action.hint?' '+trial:''}</p>
 </blockquote>\n`
-      compare=`<a class="revisit" href="#before-${id}">${t('See before and after','Vorher und nachher ansehen')} ↑</a>`
     }
     if(action?.hint){
       const hint=`<p>${marked.parseInline(action.hint)} ${trial}</p>\n`
@@ -127,7 +125,7 @@ export function html({name,status,tagline,cycle,groups,notes,t},template){
     return `<article id="${anchor}">
         <details><summary><h3>${heading}</h3></summary>
         <div class="advice">${copy}
-        ${compare}<a class="permalink" href="#${anchor}">${t('Link to this section','Link zu diesem Abschnitt')}</a></div>
+        <a class="permalink" href="#${anchor}">${t('Link to this section','Link zu diesem Abschnitt')}</a></div>
         </details></article>`
   }
   function section({anchor,title,intro,items},kind){
