@@ -12,4 +12,10 @@ After `npm ci`, run `npx playwright install chromium --only-shell` once. Run `np
 
 Use `npm run test:unit` for the order rules or `npm run test:ui` for the browser checks. If a browser check fails, look in `test-results/` for the screenshot and trace. Keep those files local.
 
-After editorial and privacy review, serve the contents of `dist/` at any path, including a GitHub Pages project path.
+## Publish a reviewed build
+
+GitHub Pages serves the root of `gh-pages`. Run `npm test` first. Review both guides, the sample order and the generated files for private details.
+
+Copy the contents of `dist/`, including `.nojekyll`, to a separate checkout of `gh-pages`. Preserve its `CNAME` file if the site uses a custom domain. Review the staged files, commit and push that branch. Keep preview files, test traces and local checkpoints out of the release.
+
+Once GitHub finishes deploying, open both language pages and their Markdown links. Try changing the quantity, printing and cancelling the job.
