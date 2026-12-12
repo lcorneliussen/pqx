@@ -1,6 +1,7 @@
 import {useEffect, useState, useRef, useLayoutEffect} from 'react'
 import {ServerFlight} from './ServerFlight.jsx'
 import {createRoot} from 'react-dom/client'
+import {flushSync} from 'react-dom'
 import {NumberInput, NumberInputGroup, NumberInputControl, NumberInputIncrement, NumberInputDecrement} from '@ui-sdk/react/number-input'
 
 import {
@@ -580,5 +581,7 @@ function Order(){
  </figure>
 }
 
-createRoot(document.querySelector('#example')).render(<Order/>)
+// Lay out the order before the browser follows a link to a principle below it.
+const root=createRoot(document.querySelector('#example'))
 document.querySelector('#hero').hidden=false
+flushSync(()=>root.render(<Order/>))

@@ -210,3 +210,29 @@ test('the saving example shows work in progress before it confirms the new total
   await page.emulateMedia({reducedMotion:'reduce'})
   await expect.poll(()=>mark.evaluate(el=>el.getAnimations({subtree:true}).length)).toBe(0)
 })
+
+test('a direct caption link lands on the whole example even if the browser realigns the fragment',async({page})=>{
+  await page.addInitScript(()=>{
+    window.addEventListener('DOMContentLoaded',()=>{
+      window.initialOrderHeight=document.querySelector('#order')?.getBoundingClientRect().height
+    })
+  })
+  for(const [width,file] of [[390,'de.html#before-saving'],[1366,'index.html#after-paging']]){
+    await page.setViewportSize({width,height:820})
+    await page.goto(new URL('../../dist/'+file,import.meta.url).href)
+    const note=page.locator(new URL(page.url()).hash)
+    await expect(note).toBeInViewport()
+    const height=await page.locator('#order').evaluate(node=>node.getBoundingClientRect().height)
+    expect(await page.evaluate(()=>window.initialOrderHeight)).toBe(height)
+    // WebKit can apply the native fragment position again after the page load handler runs.
+    const positions=await note.evaluate(node=>{
+      const article=node.closest('article')
+      const start=article.getBoundingClientRect().top
+      node.scrollIntoView()
+      return [start,article.getBoundingClientRect().top]
+    })
+    expect(Math.abs(positions[1]-positions[0])).toBeLessThan(1)
+    await expect(note.locator('xpath=ancestor::article').locator('summary')).toBeInViewport()
+    await expect(note.locator('xpath=ancestor::article').getByRole('slider')).toBeInViewport({ratio:1})
+  }
+})
