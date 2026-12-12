@@ -24,7 +24,7 @@ I can change the quantity or send the order to print. I point anywhere in the ro
 
 What happens if I add three?
 
-I press + three times. Eleven prints would cost €550. Over €500, I need approval. The order still shows eight.
+I press + three times. The 8 becomes 11 and the total rises to €550. Over €500, I need approval. A small spinner tells me the app is saving.
 
 ### Command
 
@@ -42,7 +42,7 @@ The server checks the request and records `QuantityChanged`. That event is the p
 
 What’s true now?
 
-The 8 becomes 11. The total rises to €550. “Request approval” takes the place of “Send to print.” Mira hasn’t received a request yet.
+The spinner disappears. The draft now holds eleven prints for €550. I can request approval. Mira hasn’t received a request yet.
 
 This is step one again. I can ask Mira for approval, change the quantity or undo my edit. Undo goes through the same cycle. The server records a second change, from eleven back to eight. Both events stay in the history.
 
@@ -161,7 +161,15 @@ Why do I have to click Next to see item 26?
 - If you reject my change, keep my input and show me what I can fix.
 - If you don’t know whether it went through, say so.
 
-> Press + three times quickly. You’ll see +3 beside the 8. When the server confirms the change, the 8 becomes 11. <!-- try quantity 2 -->
+> Press + three times quickly. Watch the quantity change three times. How many commands reach the server? <!-- try quantity 2 -->
+
+### Fake it until you make it (but be true to what you promise)
+
+- I press +. Show me the new quantity and price right away.
+- While you save, show me you’re working. If the save fails, put the old quantity and price back. Tell me what happened and let me try again.
+- When may you say “In print queue”? Once the queue accepts the job.
+
+> Try a failed save. Press + and watch what happens to the quantity and price. <!-- try failure 2 -->
 
 ### Say who decides
 

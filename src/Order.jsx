@@ -4,7 +4,8 @@ import {NumberInput, NumberInputGroup, NumberInputControl, NumberInputIncrement,
 
 import {
   draft, read, current, statusOf, canRestore, primary, valid, needsApproval,
-  preview, edit, commit, record, represent, timeline, seek, scene, trace, discover
+  preview, edit, commit, record, represent, timeline, seek, scene, trace, discover,
+  displayedCount, rejectChange
 } from './order.mjs'
 
 const de = document.documentElement.lang === 'de'
@@ -57,7 +58,8 @@ function Journal({order}){
    <div className="row"><small>{t('Simulated server','Simulierter Server')}</small>
    <small>{events.length} {events.length===1?t('event','Ereignis'):t('events','Ereignisse')}</small></div>
    <div className="entry" key={events.length+':'+command}>
-     {command?<><span className="moving">↓</span> {command} · {request}</>:
+     {order.failed?t('ChangeQuantity failed','ChangeQuantity fehlgeschlagen')+' · '+order.failed:
+      command?<><span className="moving">↓</span> {command} · {request}</>:
       last?<><b>#{events.length} {last.type}</b> · {last.from!==last.quantity?last.from+' → ':''}{last.quantity} · {last.command==='Approve'?'Mira':t('You','Du')}</>:
       t('No command yet.','Noch kein Auftrag.')}
    </div>
@@ -163,50 +165,54 @@ function Quantity({order,lit,update,confirm,cancel}){
  const [typing,setTyping]=useState(false)
  const [stepping,setStepping]=useState(false)
  const pending=step===3||step===4
- useEffect(()=>{if(proposed===undefined)setTyping(false)},[proposed])
- const value=typing&&proposed!==undefined?proposed:count
+ useLayoutEffect(()=>{if(proposed===undefined)setTyping(false)},[proposed])
+ const editing=typing&&!pending
  const target=proposed===undefined?count:proposed
- const diff=valid(target)?target-count:0
+ const value=editing?target:displayedCount(order)
+ const saving=!editing&&value!==count
 
  function change(n,details){
    if(pending||details.reason==='input-commit')return details.cancel()
    if(details.reason==='input-change'){
+     setStepping(false)
      setTyping(true)
-     return update(n)
+     return update(n,true)
    }
-   // Stepping changes the proposal. Leave the confirmed number on the order.
+   // The draft owns the value while the SDK handles stepping and keyboard input.
    details.cancel()
    setTyping(false)
-   const delta=n-(value??0)
-   update(Math.max(1,Math.min(99,(target??0)+delta)))
+   update(Math.max(1,Math.min(99,n)))
  }
  function type(e){
    const raw=e.currentTarget.value
    if(!pending&&/^\d+$/.test(raw)&&!valid(Number(raw))){
      setTyping(true)
-     update(Number(raw))
+     update(Number(raw),true)
    }
  }
  function keys(e){
-   setStepping(false)
    if(e.key==='Escape'&&!pending){setTyping(false);cancel()}
    if(e.key==='Enter'){
      if(proposed===undefined)setTyping(false)
      confirm()
    }
  }
- return <NumberInput id="quantity" data-editing={typing} className={'quantity'+(lit?' reveal':'')+(stepping?' stepping':'')}
+ return <NumberInput id="quantity" data-editing={editing} className={'quantity'+(lit?' reveal':'')+(stepping?' stepping':'')}
    min={0} max={100} value={value} readOnly={pending} onValueChange={change}>
    <NumberInputGroup className="quantity-group"
       onPointerDownCapture={e=>setStepping(e.target.tagName==='BUTTON')}
-      onKeyDownCapture={keys} onBlurCapture={()=>{setStepping(false);if(proposed===undefined)setTyping(false)}}>
+      onKeyDownCapture={keys} onBlurCapture={()=>{
+        setStepping(false)
+        if(proposed===undefined)setTyping(false)
+        else if(editing)confirm()
+      }}>
      <NumberInputIncrement id="plus" disabled={target>=99} aria-label={t('One more print','Ein Druck mehr')}>+</NumberInputIncrement>
      <NumberInputControl id="qty" onInput={type} onPointerDown={e=>{
          if(!pending&&(e.pointerType!=='touch'||document.activeElement===e.currentTarget))setTyping(true)
-       }} aria-invalid={!valid(target)}
+       }} aria-invalid={!valid(target)} aria-busy={saving}
        aria-label={t('Quantity','Menge')} aria-describedby="rule"/>
      <NumberInputDecrement id="minus" disabled={target!==null&&target<=1} aria-label={t('One fewer print','Ein Druck weniger')}>−</NumberInputDecrement>
-     {!typing&&diff!==0&&<span className="difference" aria-hidden="true">{diff>0?'+':'−'}{Math.abs(diff)}</span>}
+     {saving&&<span id="saving" role="status" aria-label={t('Saving quantity','Menge wird gespeichert')}>…</span>}
    </NumberInputGroup>
  </NumberInput>
 }
@@ -218,6 +224,7 @@ function Order(){
  const [running,setRunning]=useState(initialPosition!==null)
  const [exploring,setExploring]=useState(null)
  const [found,setFound]=useState([])
+ const [failNext,setFailNext]=useState(false)
  const [notice,setNotice]=useState(false)
  const [returnTo,setReturnTo]=useState(null)
  const stage=useRef(null)
@@ -225,13 +232,14 @@ function Order(){
  const frame=frames[index]
  const order=frame?.order??manual
  const {step,count,events,proposed,choice}=order
+ const shown=displayedCount(order)
  const status=statusOf(order)
  const last=current(order)
  const isDraft=status==='draft'
  const pending=step===3||step===4
  const changing=proposed!==undefined
  const invalid=changing&&!valid(proposed)
- const send=primary(order)
+ const send=primary({...order,count:shown})
  const choices=isDraft?(canRestore(order)&&!invalid?['quantity','undo','send']:['quantity','send']):
    status==='waiting'?['approve','send']:['send']
  const hover=exploring==='all'||choices.includes(exploring)?exploring:null
@@ -266,8 +274,8 @@ function Order(){
    setManual(next)
    setNotice(false)
  }
- function update(n){
-   if(!pending)takeOver(edit(order,n))
+ function update(n,typing){
+   if(!pending)takeOver(edit(order,n,typing))
  }
  function confirm(){
    if(step===2&&choice==='quantity'&&!invalid)takeOver(commit(order))
@@ -326,6 +334,7 @@ function Order(){
      const sequence=scene(parts[1])
      if(!sequence)return
      const phase=Number(parts[2])-1
+     setFailNext(parts[1]==='failure')
      setFound([])
      setFrames(sequence)
      setIndex(seek(sequence,0,phase))
@@ -355,9 +364,15 @@ function Order(){
    }
  },[])
 
+ const rejecting=failNext&&order.command==='ChangeQuantity'
+ function reject(){
+   setFailNext(false)
+   takeOver(rejectChange(order))
+ }
  useEffect(()=>{
    if(!running||pauseForHover)return
    const timer=setTimeout(()=>{
+     if(rejecting)return reject()
      if(index===frames.length-2){
        const end=frames.at(-1).order
        takeOver(end)
@@ -372,22 +387,23 @@ function Order(){
      document.removeEventListener('visibilitychange',stop)
      motion.removeEventListener('change',stop)
    }
- },[running,index,frames,pauseForHover])
+ },[running,index,frames,pauseForHover,rejecting])
 
  // Each new edit replaces the timer. Only the final quantity crosses the boundary.
  useEffect(()=>{
    if(frame)return
    const transition={
-     2:choice==='quantity'&&!invalid?[750,commit]:null,
+     2:choice==='quantity'&&!invalid&&!manual.typing?[750,commit]:null,
      3:[700,record],4:[500,represent],5:[2100,read]
    }[step]
    if(!transition)return
    const timer=setTimeout(()=>{
+     if(rejecting)return reject()
      setManual(transition[1])
      if(step===4&&choice==='undo')setNotice(true)
    },transition[0])
    return ()=>clearTimeout(timer)
- },[frame,manual])
+ },[frame,manual,rejecting])
  useEffect(()=>{
    if(!notice)return
    const timer=setTimeout(()=>setNotice(false),3900)
@@ -453,10 +469,12 @@ function Order(){
      t('The server records its decision.','Der Server hält seine Entscheidung fest.'),
    results[status]
  ]
- const caption=!frame&&choice==='quantity'&&changing&&!invalid?options.quantity:captions[active]
+ const caption=failNext&&step===1?t('Try +. The next save will fail.','Drück auf +. Der nächste Speicherversuch schlägt fehl.'):
+   !frame&&choice==='quantity'&&changing&&!invalid?options.quantity:captions[active]
  const playLabel=running?'Pause':frame&&index<frames.length-1?t('Continue','Weiter'):step===0&&!events.length?t('Play demo','Demo starten'):t('Replay demo','Demo wiederholen')
- const rule=invalid?t('Enter a whole number from 1 to 99.','Gib eine ganze Zahl von 1 bis 99 ein.'):
-   isDraft?needsApproval(count)?t('Over €500. Mira must approve.','Über 500 €. Mira muss zustimmen.'):t('Up to €500, you can print directly.','Bis 500 € kannst du direkt drucken.'):
+ const rule=order.failed?t('Couldn’t save '+prints(order.failed)+'. Restored '+count+'.',prints(order.failed)+' konnte ich nicht speichern. Es bleibt bei '+count+'.'):
+   invalid?t('Enter a whole number from 1 to 99.','Gib eine ganze Zahl von 1 bis 99 ein.'):
+   isDraft?needsApproval(shown)?t('Over €500. Mira must approve.','Über 500 €. Mira muss zustimmen.'):t('Up to €500, you can print directly.','Bis 500 € kannst du direkt drucken.'):
    status==='waiting'?t('Mira has your request.','Mira hat deine Anfrage.'):
    status==='approved'?t('Mira approved this order.','Mira hat die Bestellung freigegeben.'):
    t('Printing hasn’t started.','Der Druck hat noch nicht begonnen.')
@@ -472,11 +490,12 @@ function Order(){
          {isDraft?<Quantity order={order} lit={lit==='quantity'||lit==='all'} update={update} confirm={confirm} cancel={cancel}/>:<span className="fixed-count">{count}</span>}
        </div>
        <div id="sum" className="row">
-         <span id="rule" key={status} className={invalid?'warn':''}>{rule}</span>
-         <output id="total" htmlFor="qty">{money(count)}</output>
+         <span id="rule" key={status} className={invalid||order.failed?'warn':''} role={order.failed?'alert':undefined}>{rule}</span>
+         <output id="total" htmlFor="qty">{money(shown)}</output>
        </div>
        <div className="row controls">
-         {status==='waiting'?<button className="mira" id="approve" {...link('approve')} aria-disabled={pending} onClick={()=>act('approve')}>{labels.approve}</button>:
+         {order.failed?<button id="retry" onClick={()=>takeOver(commit(edit(order,order.failed)))}>{t('Try again','Erneut versuchen')}</button>:
+           status==='waiting'?<button className="mira" id="approve" {...link('approve')} aria-disabled={pending} onClick={()=>act('approve')}>{labels.approve}</button>:
            canRestore(order)&&!invalid?<button id="undo" {...link('undo')} aria-disabled={pending} onClick={()=>act('undo')}>{t('↶ Undo','↶ Rückgängig')}</button>:
            invalid?<button id="reset" onClick={cancel}>{t('Cancel edit','Abbrechen')}</button>:
            <span id="hint" role="status">{notice?<span className="notice">{t('Change undone','Rückgängig gemacht')}</span>:''}</span>}

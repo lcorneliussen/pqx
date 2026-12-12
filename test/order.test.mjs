@@ -2,10 +2,27 @@ import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {
   draft, read, offer, edit, preview, commit, record, represent,
-  primary, statusOf, canRestore, scene, seek, trace, discover
+  primary, statusOf, canRestore, scene, seek, trace, discover, displayedCount, rejectChange
 } from '../src/order.mjs'
 
 const decide = action => represent(record(commit(action)))
+
+test('a failed save restores the last decision and leaves the attempted value available for retry', () => {
+  const ten = decide(edit(draft(), 10))
+  const change = edit(ten, 11)
+  const request = commit(change)
+  assert.equal(displayedCount(change), 11)
+  assert.equal(displayedCount(request), 11)
+  assert.equal(request.count, 10)
+  const failed = rejectChange(request)
+  assert.equal(displayedCount(failed), 10)
+  assert.equal(failed.failed, 11)
+  assert.equal(failed.events, ten.events)
+  const saved = decide(edit(failed, failed.failed))
+  assert.equal(saved.count, 11)
+  assert.equal(saved.events.length, 2)
+  assert.equal(saved.failed, undefined)
+})
 
 test('new choices appear only when found and existing choices stay in place', () => {
   const before = ['quantity', 'SendToPrint']

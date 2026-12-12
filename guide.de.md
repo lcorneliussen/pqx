@@ -24,7 +24,7 @@ Ich kann die Menge ändern oder den Druck starten. Ich zeige auf eine beliebige 
 
 Was passiert, wenn ich drei hinzufüge?
 
-Ich drücke dreimal auf +. Elf Drucke würden 550 € kosten. Über 500 € brauche ich eine Freigabe. In der Bestellung stehen noch acht.
+Ich drücke dreimal auf +. Aus der 8 wird eine 11 und die Summe steigt auf 550 €. Über 500 € brauche ich eine Freigabe. Ein kleiner Kreis dreht sich, solange die App speichert.
 
 ### Auftrag
 
@@ -42,7 +42,7 @@ Der Server prüft den Auftrag und hält seine Entscheidung fest. Das Ereignis `Q
 
 Was gilt jetzt?
 
-Aus der 8 wird eine 11. Die Summe steigt auf 550 €. An der Stelle von „Drucken“ steht jetzt „Freigabe anfragen“. Mira hat noch keine Anfrage bekommen.
+Der Kreis verschwindet. Im Entwurf stehen jetzt elf Drucke für 550 €. Ich kann die Freigabe anfragen. Mira hat noch keine Anfrage bekommen.
 
 Damit bin ich wieder bei Schritt eins. Ich kann Mira um Freigabe bitten, die Menge ändern oder meine Änderung zurücknehmen. Auch „Rückgängig“ durchläuft den ganzen Zyklus. Der Server hält die zweite Änderung fest, von elf zurück auf acht. Beide Ereignisse bleiben im Verlauf.
 
@@ -161,7 +161,15 @@ Warum muss ich für Eintrag 26 auf „Weiter“ klicken?
 - Wenn du die Änderung ablehnst, behalte meine Eingabe und zeig mir, was ich korrigieren kann.
 - Weißt du noch nicht, ob die Änderung durchging? Zeig das.
 
-> Drück dreimal schnell auf +. Neben der 8 erscheint +3. Sobald der Server die Änderung bestätigt, wird aus der 8 eine 11. <!-- try quantity 2 -->
+> Drück dreimal schnell auf +. Die Menge ändert sich dreimal. Wie viele Aufträge kommen beim Server an? <!-- try quantity 2 -->
+
+### Fake it until you make it (aber halte, was du versprichst)
+
+- Ich drücke auf +. Zeig mir sofort die neue Menge und den neuen Preis.
+- Zeig mir, solange du speicherst, dass du noch dran bist. Klappt es nicht, stell die alte Menge und den alten Preis wieder her. Sag mir, was passiert ist, und lass mich es noch einmal versuchen.
+- Wann darf da „Druck vorgemerkt“ stehen? Sobald der Druckauftrag in der Warteschlange steht.
+
+> Diesmal schlägt das Speichern fehl. Drück auf + und beobachte, was mit Menge und Preis passiert. <!-- try failure 2 -->
 
 ### Sag direkt, wer entscheidet
 

@@ -5,7 +5,12 @@ export function draft(count = 8) {
   return {count, events: [], step: 0}
 }
 
-// While the journal shows the latest decision, the order still shows the previous one.
+// The draft can show an edit before the server decides. Keep its saved state intact.
+export function displayedCount(order) {
+  const changing = order.choice === 'quantity' || order.step >= 3
+  return changing && valid(order.proposed) ? order.proposed : order.count
+}
+
 export function current(order) {
   return order.events.at(order.step === 4 ? -2 : -1)
 }
@@ -55,10 +60,10 @@ export function preview(order, choice, quantity) {
   return action
 }
 
-export function edit(order, quantity) {
+export function edit(order, quantity, typing = false) {
   if (statusOf(order) !== 'draft' || order.step === 3 || order.step === 4) return order
   if (quantity === order.count) return offer(order, 'quantity')
-  return preview(order, 'quantity', quantity)
+  return {...preview(order, 'quantity', quantity), typing}
 }
 
 function intentOf(action) {
@@ -75,7 +80,12 @@ export function commit(action) {
   const command = intentOf(action)
   if (!command) return action
   if (command === 'ChangeQuantity' && (!valid(action.proposed) || action.proposed === action.count)) return action
-  return {...action, step: 3, command}
+  return {...action, step: 3, command, typing: false}
+}
+
+export function rejectChange(order) {
+  if (order.command !== 'ChangeQuantity') throw Error('Expected a quantity change')
+  return {...read(order), failed: order.proposed}
 }
 
 // The simulated server checks the request and appends its decision.
@@ -163,7 +173,7 @@ export function seek(frames, index, step) {
 // Named scenes let a principle link straight to the relevant moment.
 export function scene(name) {
   const eight = draft()
-  if (name === 'quantity') return timeline(eight)
+  if (name === 'quantity' || name === 'failure') return timeline(eight)
   if (name === 'print') return timeline(eight, 'send')
   const eleven = represent(record(commit(edit(eight, 11))))
   if (name === 'approval') return timeline(eleven, 'send')

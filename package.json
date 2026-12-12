@@ -2,7 +2,9 @@
   "private": true,
   "scripts": {
     "build": "node build.mjs",
-    "test": "node --test",
+    "test": "npm run test:unit && npm run test:ui",
+    "test:unit": "node --test test/*.test.mjs",
+    "test:ui": "npm run build && playwright test",
     "preview": "node build.mjs --watch"
   },
   "dependencies": {
@@ -13,6 +15,7 @@
   },
   "name": "pqx",
   "devDependencies": {
+    "@playwright/test": "1.66.0",
     "esbuild": "0.28.2",
     "marked": "18.4.1",
     "sirv": "3.0.2"
