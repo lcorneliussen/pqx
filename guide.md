@@ -1,0 +1,235 @@
+# pqx
+
+Most advanced, yet likable.
+
+Draft UX principles. Use these as questions during design and review. Name the decision a principle changed and the evidence that would make you reconsider.
+
+## The affordance cycle
+
+What’s here? What can I change? After each change, show me what’s true now and what I can do next.
+
+### Representation
+
+What’s here?
+
+Eight art prints at €50 each. My draft comes to €400.
+
+### Affordances
+
+What can I change?
+
+I can change the quantity or send the order to print. I point at the 8. A + appears above it and a − below it.
+
+### Action
+
+What happens if I add three?
+
+I press + three times. Eleven prints would cost €550. Over €500, I need approval. The order still shows eight.
+
+### Command
+
+When do I commit?
+
+I stop pressing +. After a short pause, the app sends one `ChangeQuantity` command for eleven prints. Sending the order to print takes a separate click.
+
+### Event
+
+What did the server decide?
+
+The server checks the request and records `QuantityChanged`. That event is the primary record of its decision.
+
+### Representation
+
+What’s true now?
+
+The 8 becomes 11. The total rises to €550. “Request approval” takes the place of “Send to print.” Mira hasn’t received a request yet.
+
+This is step one again. I can ask Mira for approval, change the quantity or undo my edit. Undo goes through the same cycle. The server records a second change, from eleven back to eight. Both events stay in the history.
+
+## Finding the work
+
+### Don’t start a funeral with logistics
+
+If I came for a blank canvas, give me a blank canvas.
+
+- ~~Create an account → Set up a team → Skip the tour~~
+- Let me write, paste or drop a photo straight away.
+- Ask for a name when I need one.
+
+> Open the order. You can already change the quantity. <!-- try quantity 1 -->
+
+### Show what belongs together
+
+Does the title belong to the app or the recipe?
+
+- Put the title closer to the recipe than to the toolbar. Often you can just close the gap below the title.
+- Line up the ingredients. Indent a note under the ingredient it belongs to.
+- Make the recipe title stand out. A tall toolbar, a line across the page and a bold Print button all compete for attention. I came here to cook.
+
+<!-- hierarchy -->
+
+Squint. What do you see first? What looks like it belongs together?
+
+> Look at the 8 above €400. The quantity and the total share a right edge. <!-- try quantity 1 -->
+
+### Your navigation shouldn’t read like a list of database tables
+
+I’m editing a presentation. Why would I switch between Slides, Text Boxes and Images to do that?
+
+- Let me edit the slide where I see it.
+- Give images their own place when I want to manage my image library.
+- Let the API answer my question or take my command. When I copy a slide, I shouldn’t have to copy each text box separately.
+
+> Change the quantity, check the price and ask for approval on the same order. <!-- try approval 2 -->
+
+### Nobody wants paging
+
+~~1–25 of 12,480 · Previous · Next~~
+
+Why do I have to click Next to see item 26?
+
+- Let me scroll continuously. Fetch the next batch in the background.
+- For long lists, use **virtual scrolling**. Keep just the visible rows and a few on either side in the DOM.
+- Search, sort and filter the whole list. Tell me how many items “Select all” includes.
+- Let me jump to the end by keyboard. When I open an item and come back, keep my place.
+
+### Multiple languages and light and dark modes by day two
+
+- Support multiple languages. Keep my text, selection and reading position when I switch.
+- Leave room for longer words. Check plurals, writing direction, dates and numbers.
+- One button. Each press cycles through Auto → Light → Dark → Auto. Show the current choice. Auto follows the system. Remember my choice.
+- Check every color and contrast in both modes. Can I spot focus, selection and errors without relying on color?
+
+### Read first. Invite experimentation.
+
+- Show me what I can change right where I’m reading. Hover, focus, tap or zoom can reveal a handle.
+- Nothing jumps when the handle appears or disappears.
+- Hide the controls. Would you still put the content there?
+- Let me see the effect and back out.
+
+> Point at the 8. Move away. Does the number stay put when + and − disappear? <!-- try quantity 1 -->
+
+### Let me follow the change
+
+- Keep the order in place. Show what changed and who changed it right on the order.
+- When Mira approves it, “Awaiting approval” becomes “Approved.” Where I could withdraw the request, I can now send it to print.
+- Keep my place, my input and my keyboard focus. Make the result clear even if I turn off motion.
+
+> Choose “Approve as Mira.” Watch the status and the action change together. <!-- try approval 6 -->
+
+### Show me what I can do next
+
+- Return the available actions with the current state. What inputs do I need? What will change? Who can do it?
+- Check permissions again when the action runs.
+- Let me preview a change. After a lost connection, let me check whether the command went through before retrying.
+
+> Point at each choice under “Affordances.” Where can you act on the order? <!-- try quantity 2 -->
+
+## Shaping an action
+
+### Show the current state
+
+~~Dark~~ — Is it dark now, or will it turn dark when I click?
+
+- Mark the current choice even when there are only two. A check beside “Show notes” means I can see the notes.
+- Name a command after what it does. “Hide notes” tells me what happens next.
+- If I chose Auto, show Auto even when the screen looks dark. Give screen readers the same answer.
+
+> “Draft” tells me where the order stands. “Send to print” tells me what the button does. <!-- try print 2 -->
+
+### Just edit it
+
+**How much room do I need?**
+
+1. Edit text in place. For a number, a field with a unit often helps.
+2. Missing something? Add a field beside the edit. Explain errors where I can fix them.
+3. Need more room for an approval? Open a dialog, pull-up panel or sidebar. Keep the work in view.
+4. I rarely need a whole page.
+
+**How much confirmation do I need?**
+
+- A small correction can save when I leave the field. Tapping away doesn’t mean I approve.
+- Enter or an inline Save button often does the job.
+- Does one number change twelve entries? Say “Apply to all 12 entries.” That still fits inline.
+
+> Does + change my draft or place an order? Make that clear before I press it. Here the quantity saves after a short pause. Printing takes an explicit click. <!-- try quantity 2 -->
+
+### Show when the change takes effect
+
+- Let me preview the result. Ask only for what’s missing.
+- If you reject my change, keep my input and show me what I can fix.
+- If you don’t know whether it went through, say so.
+
+> Press + three times quickly. The preview shows eleven. The order still shows eight until the server confirms the change. <!-- try quantity 2 -->
+
+### Say who decides
+
+~~`RecordAcceptance`~~ → `Accept` → `Accepted`
+
+- Does this system decide? `AcceptInvitation` → `InvitationAccepted`.
+- Did another system already decide? `ObserveAcceptance` → `AcceptanceObserved`. Check the report. Leave the decision alone.
+
+> The app asks the server to `ChangeQuantity`. The server records `QuantityChanged`. <!-- try quantity 4 -->
+
+## Understanding consequences
+
+### Show how far a change reaches
+
+Am I changing this appointment or the whole series?
+
+- Show which changes succeed or fail together and which can go ahead independently.
+- What must still be true when the command arrives? With event sourcing, dynamic consistency boundaries let you check those facts across several entities.
+- Someone corrects the title while I change the location. Can both edits go through? What if we both change the location?
+
+> Eleven prints need approval. Changing the quantity changes the price and the available actions. Only “Request approval” sends a request to Mira. <!-- try quantity 6 -->
+
+### Make actions reversible
+
+~~×~~ — Cancel, archive or delete?
+
+- Cancel drops my draft. Archive keeps the item around. Delete removes it.
+- Let me undo my edit without overwriting someone else’s later work.
+- Warn me about effects I can’t undo. I can revoke a link. I can’t take back a copy.
+
+> Undo the quantity change. The order shows eight again. The server keeps both events. <!-- try undo 2 -->
+
+### Protect each contribution
+
+- Keep my draft and focus when someone else makes a change.
+- Merge independent edits. If two edits conflict, keep both versions.
+- Try it with two people. Let one go offline for a while.
+
+## Growing together
+
+### Start sharing with a link
+
+- Let me check, change and revoke permissions for each link.
+- Reveal more settings as I need them. Let me add an organization later and keep the work and the links.
+
+### Let me see what the recipient sees
+
+- Let me check a link with the recipient’s permissions.
+- Apply those same permissions to previews, live updates, related content and exports.
+
+### Plan for the second one
+
+- If you have accounts, support several people per organization and several organizations per person from day one. The role belongs to the membership.
+- Can I add a second item without replacing the first or reorganizing everything?
+
+### Keep links working through renames
+
+- Does the ID identify the work? Look it up by ID and update the name in the address.
+- Does the name identify it? Reserve old names and redirect them. An old link should never lead to someone else’s work.
+
+## Field notes
+
+### Where these ideas come from
+
+I’m a generalist engineer. These notes come from twenty years of solving problems in different fields, watching people use what I built and trying again.
+
+### Related reading
+
+I don’t remember where I first came across the word *affordance*. The affordance cycle is my term for the pattern I’ve described here.
+
+- [Don Norman, *Signifiers, not affordances*](https://jnd.org/signifiers-not-affordances/) distinguishes what we can do from the cues that help us discover it.
+- [Juan Fernando Pacheco, *Affordances in UX Design*](https://juanfernandopacheco.com/affordances-in-ux-design/) gives examples of how cues, feedback and constraints work together.

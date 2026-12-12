@@ -1,0 +1,20 @@
+{
+  "private": true,
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test",
+    "preview": "node build.mjs --watch"
+  },
+  "dependencies": {
+    "@ui-sdk/core": "0.1.0-beta.25",
+    "@ui-sdk/react": "0.1.0-beta.25",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "name": "pqx",
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "marked": "18.4.1",
+    "sirv": "3.0.2"
+  }
+}

@@ -1,0 +1,85 @@
+import {copyFileSync, mkdirSync, readFileSync, watch, writeFileSync} from 'node:fs'
+import {createServer} from 'node:http'
+import {buildSync} from 'esbuild'
+import {marked} from 'marked'
+import sirv from 'sirv'
+
+const preview = process.argv.includes('--watch')
+const dir = preview ? '.preview' : 'dist'
+const read = file => readFileSync(file, 'utf8')
+const write = (file, data) => writeFileSync(dir+'/'+file, data)
+const slug = title => title.toLowerCase().replace(/[^a-z0-9\s]/g,'').trim().split(/\s+/).join('-')
+
+function hierarchy(de) {
+  const recipe = `<div class="recipe">
+    <div class="tools">${de?'Kochbuch':'Cookbook'}<span>${de?'Drucken':'Print'}</span></div>
+    <strong>${de?'Zitronenkuchen':'Lemon cake'}</strong>
+    ${de?'2 Zitronen':'2 lemons'}<em>${de?'Nur die Schale':'Zest only'}</em>
+    ${de?'150 g Zucker':'150 g sugar'}
+  </div>`
+  return `<div class="compare">
+    <div class="before"><small>${de?'Vorher':'Before'}</small>${recipe}</div>
+    <div><small>${de?'Nachher':'After'}</small>${recipe}</div>
+  </div>`
+}
+
+function guide(source, german) {
+  const [intro,...sections] = source.split('\n## ')
+  const nav = []
+  const ids = new Set()
+  const body = sections.map((section,i)=>{
+    const [head,...articles] = section.split('\n### ')
+    const [title,...lead] = head.split('\n')
+    const id = slug(title)
+    if(i)nav.push(`<a href="#${id}">${String(i).padStart(2,'0')} &nbsp; ${title}</a>`)
+    const content = articles.map(article=>{
+      const [name,...lines] = article.split('\n')
+      const base = slug(name)
+      const key = ids.has(base) ? base+"-2" : base
+      ids.add(key)
+      const copy=marked.parse(lines.join('\n')).replace(/<!-- try (\w+) ([1-6]) -->/g,
+        (_,scene,step)=>`<a class="try" href="#try-${scene}-${step}">${german?'Ausprobieren':'Try it'} ↑</a>`)
+      return `<article id="${key}"><h3><a href="#${key}">${name}</a></h3>${copy}</article>`
+    }).join('\n')
+    return `<section id="${id}"><h2>${title}</h2>${marked.parse(lead.join('\n'))}${content}</section>`
+  }).join('\n')
+  return read('src/page.html')
+    .replace(/{{([^|]+)\|([^}]+)}}/g,(_,en,de)=>german?de:en)
+    .replace('@tagline',intro.split('\n')[2])
+    .replace('@nav',nav.join('\n'))
+    .replace('@body',()=>body.replace('<!-- hierarchy -->',hierarchy(german)))
+}
+
+function build(){
+  mkdirSync(dir,{recursive:true})
+  buildSync({entryPoints:['src/Order.jsx'],outfile:dir+'/order.js',bundle:true,jsx:'automatic',minify:true,legalComments:'inline'})
+  const version = String(Date.now())
+  const refresh = preview ? `<script>
+    setInterval(async()=>{
+      if(document.hidden)return
+      try {
+        const r=await fetch('./version',{cache:'no-store'})
+        if(r.ok && await r.text()!=='${version}') location.reload()
+      } catch {}
+    },1200)
+  </script>` : ''
+  for(const [file,out] of [['guide.md','index.html'],['guide.de.md','de.html']]){
+    const source=read(file)
+    write(file,source)
+    write(out,guide(source,out==='de.html').replace('<!--reload-->',refresh))
+  }
+  copyFileSync('src/favicon.svg',dir+'/favicon.svg')
+  copyFileSync('node_modules/@ui-sdk/react/LICENSE',dir+'/ui-sdk-license.txt')
+  if(preview)write('version',version)
+}
+build()
+if(preview){
+  const port = Number(process.env.PQX_PORT || 8080)
+  createServer(sirv(dir,{dev:true})).listen(port,'127.0.0.1',()=>console.log('Serving pqx on port',port))
+  let timer
+  for(const path of ['.','src'])watch(path,(_,file)=>{
+    if(!file?.match(/\.(md|jsx|mjs|html|svg)$/))return
+    clearTimeout(timer)
+    timer=setTimeout(()=>{try{build()}catch(error){console.error(error)}},80)
+  })
+}

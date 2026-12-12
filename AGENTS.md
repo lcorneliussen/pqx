@@ -1,0 +1,17 @@
+# Editing pqx
+
+Stay close to the curator’s words. Say it directly. Use active verbs. Cut filler and abstract introductions. If a sentence could describe almost any interface, delete it.
+
+For a bad example, show the actual words or controls and cross them out. Follow with what to do instead.
+
+> Nobody wants paging.
+>
+> ~~1–25 of 12,480 · Previous · Next~~
+>
+> Let me scroll. Load the next batch in the background.
+
+Keep `guide.md` and `guide.de.md` in sync. Read each language aloud. Keep the same point in both.
+
+“The affordance cycle” is the curator’s term. Credit specific ideas where you use them. List related reading separately. Never invent a source or a personal history.
+
+This repository is public. Invent examples from scratch. Keep private details out of text, images, links, filenames, commits and discussions.
