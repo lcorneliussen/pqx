@@ -8,6 +8,8 @@ Draft UX principles. Use these as questions during design and review. Name the d
 
 What’s here? What can I change? After each change, show me what’s true now and what I can do next.
 
+[Try the print order](https://pqx.design/)
+
 ### Representation
 
 What’s here?
@@ -56,7 +58,7 @@ If I came for a blank canvas, give me a blank canvas.
 - Let me write, paste or drop a photo straight away.
 - Ask for a name when I need one.
 
-> Open the order. You can already change the quantity. <!-- try quantity 1 -->
+Open the order. You can already change the quantity. [Try it](https://pqx.design/#try-quantity-1)
 
 ### Your navigation shouldn’t read like a list of database tables
 
@@ -68,7 +70,7 @@ I’m editing a slide. Why make me switch between three screens?
 - Give images their own place when I want to manage my image library.
 - Let the API answer my question or take my command. When I copy a slide, I shouldn’t have to copy each text box separately.
 
-> Change the quantity, check the price and ask for approval on the same order. <!-- try approval 2 -->
+Change the quantity, check the price and ask for approval on the same order. [Try it](https://pqx.design/#try-approval-2)
 
 ### Nobody wants paging
 
@@ -91,17 +93,38 @@ Does the title belong to the app or the recipe?
 - Line up the ingredients. Indent a note under the ingredient it belongs to.
 - Make the recipe title stand out. A tall toolbar, a line across the page and a bold Print button all compete for attention. I came here to cook.
 
-<!-- hierarchy -->
+**Before**
+
+```text
+Cookbook          Print
+───────────────────────
+Lemon cake
+
+2 lemons
+Zest only
+150 g sugar
+```
+
+**After**
+
+```text
+Cookbook          Print
+
+Lemon cake
+2 lemons
+  Zest only
+150 g sugar
+```
 
 Squint. What do you see first? What looks like it belongs together?
 
-<!-- example align -->
-
 > **Where does the 8 go?**
 >
-> **Before** We left room for the + to the right of the 8. Once the + disappeared, the 8 sat too far left.
+> **[Before](https://pqx.design/#before-align)** We left room for the + to the right of the 8. Once the + disappeared, the 8 sat too far left.
 >
-> **After** Line up the 8 with €400. Put + above the number and − below it. <!-- try quantity 1 -->
+> **[After](https://pqx.design/#after-align)** Line up the 8 with €400. Put + above the number and − below it.
+
+[Try it](https://pqx.design/#try-quantity-1)
 
 ### Read first. Invite experimentation.
 
@@ -110,13 +133,13 @@ Squint. What do you see first? What looks like it belongs together?
 - Hide the controls. Would you still put the content there?
 - Let me see the effect and back out.
 
-<!-- example reach -->
-
 > **Find the +**
 >
-> **Before** Point at the artwork. Nothing happens. You have to get right up to the 8 to find the +.
+> **[Before](https://pqx.design/#before-reach)** Point at the artwork. Nothing happens. You have to get right up to the 8 to find the +.
 >
-> **After** Point anywhere in the row. The + and − appear, even if you start at the other end. <!-- try quantity 1 -->
+> **[After](https://pqx.design/#after-reach)** Point anywhere in the row. The + and − appear, even if you start at the other end.
+
+[Try it](https://pqx.design/#try-quantity-1)
 
 ### The principle of least movement
 
@@ -126,13 +149,13 @@ I’m about to click “Orders” and it moves. Now I have to find it again.
 - Reveal controls without pushing the content aside. Hide them again. Does everything still line up?
 - When a change needs movement, let me follow it. Keep the rest still.
 
-<!-- example quiet -->
-
 > **Watch the order**
 >
-> **Before** Move from the prints to the button. The dark flash at the top keeps drawing your eye away.
+> **[Before](https://pqx.design/#before-quiet)** Move from the prints to the button. The dark flash at the top keeps drawing your eye away.
 >
-> **After** Let the matching action fade in. Keep the 8 and the buttons in place. <!-- try quantity 1 -->
+> **[After](https://pqx.design/#after-quiet)** Let the matching action fade in. Keep the 8 and the buttons in place.
+
+[Try it](https://pqx.design/#try-quantity-1)
 
 ### Show me what I can do next
 
@@ -140,7 +163,7 @@ I’m about to click “Orders” and it moves. Now I have to find it again.
 - Check permissions again when the action runs.
 - Let me preview a change. After a lost connection, let me check whether the command went through before retrying.
 
-> Point at the artwork, then at “Send to print.” Watch the two actions appear under “Affordances.” <!-- try quantity 1 -->
+Point at the artwork, then at “Send to print.” Watch the two actions appear under “Affordances.” [Try it](https://pqx.design/#try-quantity-1)
 
 ### Show the current state
 
@@ -150,7 +173,7 @@ I’m about to click “Orders” and it moves. Now I have to find it again.
 - Name a command after what it does. “Hide notes” tells me what happens next.
 - If I chose Auto, show Auto even when the screen looks dark. Give screen readers the same answer.
 
-> “Draft” tells me where the order stands. “Send to print” tells me what the button does. <!-- try print 2 -->
+“Draft” tells me where the order stands. “Send to print” tells me what the button does. [Try it](https://pqx.design/#try-print-2)
 
 ### Multiple languages and light and dark modes by day two
 
@@ -176,13 +199,13 @@ I’m about to click “Orders” and it moves. Now I have to find it again.
 - Enter or an inline Save button often does the job.
 - Does one number change twelve entries? Say “Apply to all 12 entries.” That still fits inline.
 
-<!-- example edit -->
-
 > **I just pressed +**
 >
-> **Before** We turned the number into a field. Did we expect you to type something too?
+> **[Before](https://pqx.design/#before-edit)** We turned the number into a field. Did we expect you to type something too?
 >
-> **After** Press + to add one. Click the number to type instead. The controls fade out as you type. <!-- try quantity 2 -->
+> **[After](https://pqx.design/#after-edit)** Press + to add one. Click the number to type instead. The controls fade out as you type.
+
+[Try it](https://pqx.design/#try-quantity-2)
 
 ### Show when the change takes effect
 
@@ -190,13 +213,13 @@ I’m about to click “Orders” and it moves. Now I have to find it again.
 - If you reject my change, keep my input and show me what I can fix.
 - If you don’t know whether it went through, say so.
 
-<!-- example commit -->
-
 > **Did that save?**
 >
-> **Before** “Demo only” told you nothing about the +. Do you have to press “Send to print” to keep the change?
+> **[Before](https://pqx.design/#before-commit)** “Demo only” told you nothing about the +. Do you have to press “Send to print” to keep the change?
 >
-> **After** Press + three times. The app saves the quantity once. Only “Request approval” contacts Mira. <!-- try quantity 2 -->
+> **[After](https://pqx.design/#after-commit)** Press + three times. The app saves the quantity once. Only “Request approval” contacts Mira.
+
+[Try it](https://pqx.design/#try-quantity-2)
 
 ### Fake it until you make it (but be true to what you promise)
 
@@ -204,15 +227,13 @@ I’m about to click “Orders” and it moves. Now I have to find it again.
 - While you save, show me you’re working. If the save fails, put the old quantity and price back. Tell me what happened and let me try again.
 - When may you say “In print queue”? Once the queue accepts the job.
 
-<!-- example saving -->
-
 > **Does 9 include the +1?**
 >
-> **Before** We put “+1” beside 9. How many prints will you get? The total still says €450.
+> **[Before](https://pqx.design/#before-saving)** We put “+1” beside 9. How many prints will you get? The total still says €450.
 >
-> **After** Show 10 and €500 right away. The dots turn into a check when the server confirms the change.
+> **[After](https://pqx.design/#after-saving)** Show 10 and €500 right away. The dots turn into a check when the server confirms the change.
 
-What if the save fails? Press + and watch the quantity and price. <!-- try failure 2 -->
+What if the save fails? Press + and watch the quantity and price. [Try it](https://pqx.design/#try-failure-2)
 
 ### Show how far a change reaches
 
@@ -222,13 +243,13 @@ Am I changing this appointment or the whole series?
 - What must still be true when the command arrives? With event sourcing, [dynamic consistency boundaries](https://dcb.events/) let you check those facts across several entities.
 - Someone corrects the title while I change the location. Can both edits go through? What if we both change the location?
 
-<!-- example scope -->
-
 > **Who got my order?**
 >
-> **Before** “Submitted ✓” could mean the printer has the job. At €550, Mira needs to approve it first.
+> **[Before](https://pqx.design/#before-scope)** “Submitted ✓” could mean the printer has the job. At €550, Mira needs to approve it first.
 >
-> **After** Call the action “Request approval”. Show who has the request and let me withdraw it. <!-- try quantity 6 -->
+> **[After](https://pqx.design/#after-scope)** Call the action “Request approval”. Show who has the request and let me withdraw it.
+
+[Try it](https://pqx.design/#try-quantity-6)
 
 ## Follow the result
 
@@ -239,7 +260,7 @@ Am I changing this appointment or the whole series?
 - Does this system decide? `AcceptInvitation` → `InvitationAccepted`.
 - Did another system already decide? `ObserveAcceptance` → `AcceptanceObserved`. Check the report. Leave the decision alone.
 
-> The app asks the server to `ChangeQuantity`. The server records `QuantityChanged`. <!-- try quantity 4 -->
+The app asks the server to `ChangeQuantity`. The server records `QuantityChanged`. [Try it](https://pqx.design/#try-quantity-4)
 
 ### Let me follow the change
 
@@ -247,15 +268,13 @@ Am I changing this appointment or the whole series?
 - When Mira approves it, “Awaiting approval” becomes “Approved.” Where I could withdraw the request, I can now send it to print.
 - Keep my place, my input and my keyboard focus. Make the result clear even if I turn off motion.
 
-<!-- example history -->
-
 > **Did I print or cancel?**
 >
-> **Before** We put “Cancel print job” on the line that says you sent ten prints to the queue.
+> **[Before](https://pqx.design/#before-history)** We put “Cancel print job” on the line that says you sent ten prints to the queue.
 >
-> **After** Keep the print job on its own line. Start a new line for cancellation. Move it up when the server confirms.
+> **[After](https://pqx.design/#after-history)** Keep the print job on its own line. Start a new line for cancellation. Move it up when the server confirms.
 
-What if someone else changes the order? Choose “Approve as Mira.” <!-- try approval 6 -->
+What if someone else changes the order? Choose “Approve as Mira.” [Try it](https://pqx.design/#try-approval-6)
 
 ### Make actions reversible
 
@@ -265,13 +284,13 @@ What if someone else changes the order? Choose “Approve as Mira.” <!-- try a
 - Let me undo my edit without overwriting someone else’s later work.
 - Warn me about effects I can’t undo. I can revoke a link. I can’t take back a copy.
 
-<!-- example undo -->
-
 > **Back to eight**
 >
-> **Before** “Try another quantity” made you remember the old number and enter it again.
+> **[Before](https://pqx.design/#before-undo)** “Try another quantity” made you remember the old number and enter it again.
 >
-> **After** Undo puts the eight back. The server records the change and its reversal. <!-- try undo 2 -->
+> **[After](https://pqx.design/#after-undo)** Undo puts the eight back. The server records the change and its reversal.
+
+[Try it](https://pqx.design/#try-undo-2)
 
 ### Protect each contribution
 
