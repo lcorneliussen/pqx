@@ -104,9 +104,8 @@ function Quantity({order,lit,update,confirm,cancel}){
  const [typing,setTyping]=useState(false)
  const [stepping,setStepping]=useState(false)
  const pending=step===3||step===4
- const editing=typing&&proposed!==undefined&&order.choice==='quantity'
  useEffect(()=>{if(proposed===undefined)setTyping(false)},[proposed])
- const value=editing?proposed:count
+ const value=typing&&proposed!==undefined?proposed:count
  const target=proposed===undefined?count:proposed
  const diff=valid(target)?target-count:0
 
@@ -132,18 +131,23 @@ function Quantity({order,lit,update,confirm,cancel}){
  function keys(e){
    setStepping(false)
    if(e.key==='Escape'&&!pending){setTyping(false);cancel()}
-   if(e.key==='Enter')confirm()
+   if(e.key==='Enter'){
+     if(proposed===undefined)setTyping(false)
+     confirm()
+   }
  }
- return <NumberInput id="quantity" data-digits={String(value??count).length} data-editing={editing} className={'quantity'+(lit?' reveal':'')+(stepping?' stepping':'')}
+ return <NumberInput id="quantity" data-editing={typing} className={'quantity'+(lit?' reveal':'')+(stepping?' stepping':'')}
    min={0} max={100} value={value} readOnly={pending} onValueChange={change}>
    <NumberInputGroup className="quantity-group"
-      onPointerDownCapture={e=>setStepping(e.pointerType==='mouse'&&e.target.tagName==='BUTTON')}
-      onKeyDownCapture={keys} onBlurCapture={()=>setStepping(false)}>
+      onPointerDownCapture={e=>setStepping(e.target.tagName==='BUTTON')}
+      onKeyDownCapture={keys} onBlurCapture={()=>{setStepping(false);if(proposed===undefined)setTyping(false)}}>
      <NumberInputIncrement id="plus" disabled={target>=99} aria-label={t('One more print','Ein Druck mehr')}>+</NumberInputIncrement>
-     <NumberInputControl id="qty" onInput={type} onPointerDown={()=>{if(!pending)setTyping(true)}} aria-invalid={!valid(target)}
+     <NumberInputControl id="qty" onInput={type} onPointerDown={e=>{
+         if(!pending&&(e.pointerType!=='touch'||document.activeElement===e.currentTarget))setTyping(true)
+       }} aria-invalid={!valid(target)}
        aria-label={t('Quantity','Menge')} aria-describedby="rule"/>
      <NumberInputDecrement id="minus" disabled={target!==null&&target<=1} aria-label={t('One fewer print','Ein Druck weniger')}>−</NumberInputDecrement>
-     {!editing&&diff!==0&&<span className="difference" aria-hidden="true">{diff>0?'+':'−'}{Math.abs(diff)}</span>}
+     {!typing&&diff!==0&&<span className="difference" aria-hidden="true">{diff>0?'+':'−'}{Math.abs(diff)}</span>}
    </NumberInputGroup>
  </NumberInput>
 }
@@ -360,22 +364,22 @@ function Order(){
    CancelPrint:t('You can cancel before printing starts.','Du kannst abbrechen, solange der Druck noch nicht läuft.')
  }
  const action=lit==='send'?send:lit
- const caption=[
+ const captions=[
    last?results[status]:count===8?t('Eight prints cost €400. We need three more.','Acht Drucke kosten 400 €. Wir brauchen noch drei.'):results[status],
    options[action]??results[status],
    invalid?t('How many prints do you want?','Wie viele Drucke möchtest du?'):
-     changing?t(prints(proposed)+' would cost '+money(proposed)+'. '+(needsApproval(proposed)?'You’d need approval.':'You could print directly.'),
-       prints(proposed)+' für '+money(proposed)+'. '+(needsApproval(proposed)?'Dafür brauchst du eine Freigabe.':'Du könntest direkt drucken.')):
+     choice==='undo'?t('Undo restores '+prints(proposed)+' for '+money(proposed)+'.','Danach stehen wieder '+prints(proposed)+' für '+money(proposed)+' im Entwurf.'):
+     changing?t('Above €500, you’ll need approval before you can print.','Über 500 € brauchst du vor dem Druck eine Freigabe.'):
        options[choice==='send'?send:choice],
    changing?t('The app asks the server to change the quantity from '+count+' to '+proposed+'.','Die App schickt dem Server die Änderung von '+count+' auf '+proposed+'.'):
      t('The server checks whether it can do this now.','Der Server prüft, ob der Auftrag jetzt möglich ist.'),
    changing?t('The server records the change from '+count+' to '+proposed+'.','Der Server hält die Änderung von '+count+' auf '+proposed+' fest.'):
      t('The server records its decision.','Der Server hält seine Entscheidung fest.'),
    results[status]
- ][active]
+ ]
+ const caption=!frame&&choice==='quantity'&&changing&&!invalid?options.quantity:captions[active]
  const playLabel=running?'Pause':frame&&index<frames.length-1?t('Continue','Weiter'):step===0&&!events.length?t('Play demo','Demo starten'):t('Replay demo','Demo wiederholen')
  const rule=invalid?t('Enter a whole number from 1 to 99.','Gib eine ganze Zahl von 1 bis 99 ein.'):
-   changing?count+' → '+prints(proposed)+' · '+money(proposed):
    isDraft?needsApproval(count)?t('Over €500. Mira must approve.','Über 500 €. Mira muss zustimmen.'):t('Up to €500, you can print directly.','Bis 500 € kannst du direkt drucken.'):
    status==='waiting'?t('Mira has your request.','Mira hat deine Anfrage.'):
    status==='approved'?t('Mira approved this order.','Mira hat die Bestellung freigegeben.'):
@@ -384,22 +388,19 @@ function Order(){
    draft:t('Draft','Entwurf'),waiting:t('Awaiting approval','Wartet auf Freigabe'),
    approved:t('Approved','Freigegeben'),queued:t('In print queue','Druck vorgemerkt')
  }
- const badge=step===5&&last?.type==='QuantityChanged'?t('Draft · Saved','Entwurf · Gespeichert'):
-   pending?(changing?t('Saving quantity…','Speichere Menge…'):t('Sending…','Sende…')):
-   changing?t('Draft · Preview','Entwurf · Vorschau'):statuses[status]
  const block=pending||changing
  return <figure>
    <Cycle step={active} choices={choices} lit={lit} link={link} onSeek={jump} choose={choose} send={send}/>
    <div id="stage" ref={stage}>
-     <div id="order" data-lit={lit} data-updated={step===5&&last?.type==='QuantityChanged'}>
-       <div className="row"><small>{t('Print order','Druckauftrag')} · 018</small><span className="tag status" key={status} role="status">{badge}</span></div>
+     <div id="order" data-lit={lit}>
+       <div className="row"><small>{t('Print order','Druckauftrag')} · 018</small><span className="tag status" key={status} role="status">{statuses[status]}</span></div>
        <div id="product" {...link('quantity')}>
          <Prints/>
          <div><strong>{t('Art prints','Kunstdrucke')}</strong><span>{t('€50 each','50 € pro Stück')}</span></div>
          {isDraft?<Quantity order={order} lit={lit==='quantity'||lit==='all'} update={update} confirm={confirm} cancel={cancel}/>:<span className="fixed-count">{count}</span>}
        </div>
        <div id="sum" className="row">
-         <span id="rule" key={status} className={invalid||isDraft&&needsApproval(proposed??count)?'warn':''}>{rule}</span>
+         <span id="rule" key={status} className={invalid?'warn':''}>{rule}</span>
          <output id="total" htmlFor="qty">{money(count)}</output>
        </div>
        <div className="row controls">
