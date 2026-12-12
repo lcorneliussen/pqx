@@ -345,9 +345,14 @@ figcaption{grid-area:caption;display:flex;flex-direction:column;align-items:star
 <script>
 const q=s=>document.querySelector(s), system=matchMedia('(prefers-color-scheme: dark)');
 const modes=['auto','light','dark'];
-let mode='auto';
-try{mode=localStorage.getItem('pqx.theme')||mode}catch{}
-if(!modes.includes(mode))mode='auto';
+const toneKey='pqx.theme';
+function rememberedMode(fallback='auto'){
+ try{
+  const choice=localStorage.getItem(toneKey);
+  return modes.includes(choice)?choice:'auto'
+ }catch{return fallback}
+}
+let mode=rememberedMode();
 function paint(){
  document.documentElement.dataset.tone=mode==='auto'?(system.matches?'dark':'light'):mode
 }
@@ -389,8 +394,15 @@ theme.onclick=()=>{
  mode=modes[(modes.indexOf(mode)+1)%modes.length];
  paint();
  showMode();
- try{localStorage.setItem('pqx.theme',mode)}catch{}
+ try{localStorage.setItem(toneKey,mode)}catch{}
 };
+function syncMode(){
+ mode=rememberedMode(mode);
+ paint();
+ showMode()
+}
+window.addEventListener('storage',e=>{if(e.key===toneKey||e.key===null)syncMode()});
+window.addEventListener('pageshow',e=>{if(e.persisted)syncMode()});
 const cycle=q('.guide-cycle');
 q('h1').textContent=cycle.querySelector('h2').textContent;
 q('#lead>p').innerHTML=cycle.querySelector('p').innerHTML;
