@@ -355,6 +355,7 @@ figcaption{grid-area:caption;display:flex;flex-direction:column;align-items:star
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}#server-ball{display:none}}
 @media print{#hero,header{display:none}section{display:block}section h2{position:static}article{break-inside:avoid}}
+@proofStyles
 </style>
 <script>
 const q=s=>document.querySelector(s), system=matchMedia('(prefers-color-scheme: dark)');
@@ -420,6 +421,7 @@ window.addEventListener('pageshow',e=>{if(e.persisted)syncMode()});
 const cycle=q('.guide-cycle');
 q('h1').textContent=cycle.querySelector('h2').textContent;
 q('#lead>p').innerHTML=cycle.querySelector('p').innerHTML;
+@proofScript
 const all=q('#expand-all'), entries=[...document.querySelectorAll('#principles details')];
 function showExpansion(){
  const open=entries.every(e=>e.open);
@@ -432,6 +434,9 @@ all.onclick=()=>{
  for(const item of entries)item.open=expand;
  showExpansion()
 };
+if((!location.hash||location.hash==='#principles')&&!new URLSearchParams(location.search).has('at')){
+ entries[0].open=true
+}
 entries.forEach(item=>item.addEventListener('toggle',showExpansion));
 showExpansion();
 const anchors=[...document.querySelectorAll('#principles,section,article')];
@@ -443,7 +448,11 @@ function followAnchor(){
  if(!entry||!anchors.includes(entry))return;
  const article=entry.querySelector(':scope > details');
  if(article)article.open=true;
- el.scrollIntoView();
+ const pair=name.match(/^(before|after)-([a-z]+)$/);
+ if(pair&&comparisons.has(pair[2])){
+   comparisons.get(pair[2])(pair[1]==='after'?100:0);
+   entry.scrollIntoView();
+ }else el.scrollIntoView();
 }
 window.addEventListener('load',followAnchor);
 window.addEventListener('hashchange',followAnchor);

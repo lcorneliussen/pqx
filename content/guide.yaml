@@ -148,6 +148,17 @@ groups:
           hint:
             en: Open the order. You can already change the quantity.
             de: Öffne die Bestellung. Du kannst sofort die Menge ändern.
+        comparison:
+          id: canvas
+          title:
+            en: I came here to draw
+            de: Ich will zeichnen
+          before:
+            en: I have to get past three questions before I can draw a line.
+            de: Ich muss erst drei Fragen wegklicken, bevor ich einen Strich ziehen kann.
+          after:
+            en: Give me the canvas. Ask about a team when I invite someone.
+            de: Gib mir die Zeichenfläche. Frag nach einem Team, wenn ich jemanden einlade.
       - anchor:
           en: your-navigation-shouldnt-read-like-a-list-of-database-tables
           de: die-navigation-ist-kein-datenbankeditor
@@ -177,6 +188,17 @@ groups:
           hint:
             en: Change the quantity, check the price and ask for approval on the same order.
             de: Ändere die Menge, prüfe den Preis und bitte Mira um Freigabe. Alles in derselben Bestellung.
+        comparison:
+          id: slides
+          title:
+            en: Change the slide title
+            de: Den Folientitel ändern
+          before:
+            en: To edit the title I have to leave the slide and find its text box.
+            de: Ich muss die Folie verlassen und ihr Textfeld suchen.
+          after:
+            en: Let me click the title and type. I can see how the words fit.
+            de: Lass mich direkt in den Titel klicken und schreiben. Dabei sehe ich, ob der Text passt.
       - anchor:
           en: nobody-wants-paging
           de: niemand-will-blttern
@@ -202,6 +224,17 @@ groups:
             - Nutze für lange Listen **Virtualisierung**. Halte nur die sichtbaren Zeilen und ein paar davor und danach im DOM.
             - Durchsuche, sortiere und filtere die ganze Liste. Sag mir, wie viele Einträge „Alle auswählen“ erfasst.
             - Lass mich per Tastatur ans Ende springen. Wenn ich einen Eintrag öffne und zurückkehre, will ich genau dort weiterlesen.
+        comparison:
+          id: paging
+          title:
+            en: Where’s print 26?
+            de: Wo ist Druck 26?
+          before:
+            en: The list stops at 25. I need another page to compare 25 and 26.
+            de: Die Liste endet bei 25. Für den Vergleich mit 26 muss ich umblättern.
+          after:
+            en: Let me scroll until I can see both at once.
+            de: Lass mich scrollen, bis ich beide Drucke gleichzeitig sehe.
   - anchor:
       en: see-whats-possible
       de: moeglichkeiten-entdecken
@@ -349,6 +382,17 @@ groups:
           hint:
             en: Point at the artwork, then at “Send to print.” Watch the two actions appear under “Affordances.”
             de: Zeig auf das Bild, dann auf „Drucken“. Unter „Möglichkeiten“ erscheinen nacheinander beide Aktionen.
+        comparison:
+          id: actions
+          title:
+            en: What can I do with this order?
+            de: Was kann ich mit dem Entwurf tun?
+          before:
+            en: The order says “Draft”. I have to guess which changes I can make.
+            de: Da steht „Entwurf“. Was ich daran ändern kann, muss ich erraten.
+          after:
+            en: Point at the prints to find the quantity controls. Point at the print button to see the other action.
+            de: Zeig auf die Drucke, um die Menge zu ändern. Zeig auf „Drucken“, um die zweite Möglichkeit zu sehen.
       - anchor:
           en: show-the-current-state
           de: zeig-was-gerade-gilt
@@ -374,6 +418,17 @@ groups:
           hint:
             en: “Draft” tells me where the order stands. “Send to print” tells me what the button does.
             de: „Entwurf“ sagt mir, wo die Bestellung steht. „Drucken“ sagt mir, was der Knopf tut.
+        comparison:
+          id: toggle
+          title:
+            en: Are notes on?
+            de: Sind die Notizen an?
+          before:
+            en: Does “Show notes” tell me what I’ll see when I click or what I see now?
+            de: Heißt „Notizen anzeigen“, dass ich sie gerade sehe? Oder erst, wenn ich klicke?
+          after:
+            en: The check tells me I can see the notes. Clear it to hide them.
+            de: Das Häkchen zeigt mir, dass die Notizen an sind. Ich entferne es, um sie auszublenden.
       - anchor:
           en: multiple-languages-and-light-and-dark-modes-by-day-two
           de: mehrere-sprachen-und-hell-und-dunkelmodus-ab-tag-zwei
@@ -391,6 +446,17 @@ groups:
             - Plane Platz für längere Wörter ein. Prüfe Mehrzahl, Schreibrichtung, Datums- und Zahlenformate.
             - Ein Knopf. Jeder Druck schaltet weiter. Automatisch → Hell → Dunkel → Automatisch. Zeig die aktuelle Wahl und merke sie dir. Automatisch folgt dem System.
             - Prüfe jede Farbe und jeden Kontrast in beiden Modi. Erkenne ich Fokus, Auswahl und Fehler auch ohne Farbe?
+        comparison:
+          id: theme
+          title:
+            en: Switch to dark mode
+            de: Zum Dunkelmodus wechseln
+          before:
+            en: I have to open a menu and pick a mode.
+            de: Ich muss ein Menü öffnen und einen Modus auswählen.
+          after:
+            en: One button shows the current choice. Each click takes me to the next one. Remember it in this browser.
+            de: Ein Knopf zeigt die aktuelle Wahl. Jeder Klick schaltet weiter. Merk dir die Wahl in diesem Browser.
   - anchor:
       en: make-a-change
       de: etwas-aendern
@@ -569,6 +635,17 @@ groups:
           hint:
             en: The app asks the server to `ChangeQuantity`. The server records `QuantityChanged`.
             de: Die App schickt den Auftrag `ChangeQuantity`. Der Server hält die Entscheidung mit `QuantityChanged` fest.
+        comparison:
+          id: decision
+          title:
+            en: Who accepts the invitation?
+            de: Wer nimmt die Einladung an?
+          before:
+            en: “RecordAcceptance” sounds like someone has already decided.
+            de: „RecordAcceptance“ klingt, als hätte jemand schon entschieden.
+          after:
+            en: I ask the system to accept. When it agrees, it records “Accepted”.
+            de: Ich gebe den Auftrag „Accept“. Wenn das System zustimmt, hält es „Accepted“ fest.
       - anchor:
           en: let-me-follow-the-change
           de: lass-mich-der-nderung-folgen
@@ -649,6 +726,17 @@ groups:
             - Behalte Entwurf und Fokus, wenn jemand anders etwas ändert.
             - Führe unabhängige Änderungen zusammen. Bei einem Konflikt behalte beide Fassungen.
             - Probiere das mit zwei Personen aus. Eine davon geht kurz offline.
+        comparison:
+          id: conflict
+          title:
+            en: We both changed the time
+            de: Wir ändern beide die Uhrzeit
+          before:
+            en: Mira’s edit replaces mine. My pickup time disappears.
+            de: Miras Änderung überschreibt meine. Meine Abholzeit verschwindet.
+          after:
+            en: Keep both times and let us choose which one to use.
+            de: Lass beide Zeiten stehen, bis wir uns für eine entscheiden.
   - anchor:
       en: work-together
       de: zusammenarbeiten
@@ -669,6 +757,17 @@ groups:
           de: |-
             - Lass mich für jeden Link Rechte prüfen, ändern und entziehen.
             - Zeig weitere Einstellungen, sobald ich sie brauche. Auch wenn später eine Organisation dazukommt, bleiben Arbeit und Links erhalten.
+        comparison:
+          id: share
+          title:
+            en: Let Mira see the order
+            de: Mira die Bestellung zeigen
+          before:
+            en: I have to create an account before I can show Mira the order.
+            de: Ich brauche erst ein Konto, um Mira die Bestellung zu zeigen.
+          after:
+            en: Give me a link I can copy. Let me change what it allows and revoke it later.
+            de: Gib mir einen Link zum Kopieren. Lass mich die Rechte ändern und den Link später sperren.
       - anchor:
           en: let-me-see-what-the-recipient-sees
           de: zeig-mir-was-beim-empfnger-ankommt
@@ -682,6 +781,17 @@ groups:
           de: |-
             - Lass mich den Link mit den Rechten des Empfängers prüfen.
             - Prüfe dieselben Rechte bei Vorschauen, Live-Änderungen, verknüpften Inhalten und Exporten.
+        comparison:
+          id: recipient
+          title:
+            en: Can Mira edit this?
+            de: Kann Mira hier etwas ändern?
+          before:
+            en: My preview offers Edit. Mira opens the same link and can only read.
+            de: Meine Vorschau zeigt „Bearbeiten“. Mira kann mit demselben Link nur lesen.
+          after:
+            en: Show the preview with Mira’s permissions. Now I can see exactly what she can do.
+            de: Zeig die Vorschau mit Miras Rechten. So sehe ich, was sie tun kann.
       - anchor:
           en: plan-for-the-second-one
           de: denk-das-zweite-exemplar-mit
@@ -699,6 +809,17 @@ groups:
             - Kann ich einen zweiten Eintrag hinzufügen, ohne den ersten zu ersetzen oder alles umzubauen?
 
             Dazu passt [Andrew Culver über Teams ab dem ersten Tag](https://blog.bullettrain.co/teams-should-be-an-mvp-feature/).
+        comparison:
+          id: second
+          title:
+            en: Mira joins a second organization
+            de: Mira tritt einer zweiten Organisation bei
+          before:
+            en: To join the museum, Mira has to leave the studio.
+            de: Um ins Museum zu wechseln, muss Mira das Atelier verlassen.
+          after:
+            en: Mira owns the studio and can read the museum’s orders. Each membership has its own role.
+            de: Mira ist Inhaberin im Atelier und kann im Museum Bestellungen lesen. Jede Mitgliedschaft hat ihre eigene Rolle.
       - anchor:
           en: keep-links-working-through-renames
           de: links-berleben-umbenennungen
@@ -712,6 +833,17 @@ groups:
           de: |-
             - Zählt die ID? Finde den Inhalt über die ID und aktualisiere den Namen in der Adresse.
             - Zählt der Name? Reserviere frühere Namen und leite sie weiter. Ein alter Link darf nie bei jemand anderem landen.
+        comparison:
+          id: links
+          title:
+            en: I bookmarked this print
+            de: Ich habe den Druck als Lesezeichen gespeichert
+          before:
+            en: I renamed the print. Now the bookmark leads to a missing page.
+            de: Ich habe den Druck umbenannt. Jetzt führt das Lesezeichen ins Leere.
+          after:
+            en: Find the print by its ID, 18. Put the new name in the address.
+            de: Finde den Druck über die ID 18. Setz den neuen Namen in die Adresse.
 notes:
   anchor:
     en: field-notes

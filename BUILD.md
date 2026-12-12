@@ -12,7 +12,9 @@ Edit [content/guide.yaml](content/guide.yaml). It holds the cycle, groups, princ
 
 Use `try.scene` and `try.step` to open an order at a particular step. The scene names come from `scene` in `src/order.mjs`. An optional `hint` introduces the interaction.
 
-A `comparison` includes the shared example ID, a title and the before and after text. Each comparison belongs to its principle. Keep the live order at the top independent of reading and scrolling.
+Each principle has a `comparison`. Keep its `id` stable so the links in the Markdown guides still work. Add the `title`, `before` and `after` text in both languages.
+
+Use [src/comparisons.mjs](src/comparisons.mjs) to match the ID to two illustrations. Keep shared elements in the same place. With JavaScript off, the reader sees both illustrations and captions in order. With JavaScript on, the reader can drag the divider, press the arrow keys or use “Show the fix”. Only “Try it” opens a scene in the live order.
 
 Run `npm run build` after editing. It generates both web pages and both Markdown downloads. It also updates the copies of the downloads at the repository root so you can read them offline. The preview watches the canonical content and regenerates these files on save.
 

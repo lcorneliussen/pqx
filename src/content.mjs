@@ -1,5 +1,6 @@
 import {parse} from 'yaml'
 import {marked} from 'marked'
+import {compare} from './comparisons.mjs'
 
 // The order, anchors and example targets belong to the guide. Only copy varies by language.
 function translate(value,lang){
@@ -25,6 +26,7 @@ export function editions(source){
         const {anchor,title,comparison}=entry
         if(!title||!anchor||!/^[a-z0-9-]+$/.test(anchor)||anchors.has(anchor))throw Error('Invalid guide anchor: '+anchor)
         anchors.add(anchor)
+        if(section!==entry && groups.includes(section) && !comparison)throw Error('Missing comparison: '+anchor)
         if(comparison){
           if(!/^[a-z]+$/.test(comparison.id)||ids.has(comparison.id))throw Error('Invalid example: '+comparison.id)
           ids.add(comparison.id)
@@ -104,28 +106,27 @@ const formerGroup = {
 }
 
 export function html({name,status,tagline,cycle,groups,notes,t},template){
+  const principles=groups.flatMap(group=>group.items)
+  const nextId=new Map(principles.map((item,i)=>[item.anchor,principles[i+1]?.comparison.id]))
   function article({anchor,title,text,recipe,comparison,try:action},note){
     const heading=escape(title)
     let copy=marked.parse(text)
     if(note)return `<article id="${anchor}"><h3><a href="#${anchor}">${heading}</a></h3>${copy}</article>`
     if(recipe)copy+=recipeHtml(recipe,t)
     const trial=action?`<a class="try" href="${target(action)}">${t('Try it','Ausprobieren')} ↑</a>`:''
-    if(comparison){
-      const {id,title,before,after}=comparison
-      copy+=`<blockquote data-example="${id}">
-<p><strong>${escape(title)}</strong></p>
-<p id="before-${id}"><strong>${t('Before','Vorher')}</strong> ${escape(before)}</p>
-<p id="after-${id}"><strong>${t('After','Nachher')}</strong> ${escape(after)}${action&&!action.hint?' '+trial:''}</p>
-</blockquote>\n`
+    if(comparison)copy=compare(comparison,t)+copy
+    if(action){
+      const hint=action.hint?marked.parseInline(action.hint)+' ':''
+      copy+=`<p>${hint}${trial}</p>\n`
     }
-    if(action?.hint){
-      const hint=`<p>${marked.parseInline(action.hint)} ${trial}</p>\n`
-      copy+=comparison?hint:'<blockquote>\n'+hint+'</blockquote>\n'
-    }
+    const next=nextId.get(anchor)
+    const forward=next?`<a class="next-principle" href="#before-${next}">${t('Next principle','Nächstes Prinzip')} ↓</a>`:''
     return `<article id="${anchor}">
         <details><summary><h3>${heading}</h3></summary>
         <div class="advice">${copy}
-        <a class="permalink" href="#${anchor}">${t('Link to this section','Link zu diesem Abschnitt')}</a></div>
+        <div class="principle-links">
+          <a class="permalink" href="#${anchor}">${t('Link to this section','Link zu diesem Abschnitt')}</a>${forward}
+        </div></div>
         </details></article>`
   }
   function section({anchor,title,intro,items},kind){

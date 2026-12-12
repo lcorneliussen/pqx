@@ -12,7 +12,10 @@ const write = (file, data) => writeFileSync(dir+'/'+file, data)
 
 function build(){
   const guides=editions(read('content/guide.yaml'))
+  const styles=['comparisons','order-scenes','getting-started','collaboration']
   const template=read('src/page.html')
+    .replace('@proofStyles',()=>styles.map(name=>read('src/'+name+'.css')).join('\n'))
+    .replace('@proofScript',()=>read('src/comparisons.js'))
   mkdirSync(dir,{recursive:true})
   buildSync({entryPoints:['src/Order.jsx'],outfile:dir+'/order.js',bundle:true,jsx:'automatic',minify:true,legalComments:'inline'})
   const hash=createHash('sha256').update(readFileSync(dir+'/order.js')).digest('hex').slice(0,12)
@@ -46,7 +49,7 @@ if(preview){
   createServer(sirv(dir,{dev:true})).listen(port,'127.0.0.1',()=>console.log('Serving pqx on port',port))
   let timer
   for(const path of ['content','src'])watch(path,(_,file)=>{
-    if(!file?.match(/\.(yaml|jsx|mjs|html|svg)$/))return
+    if(!file?.match(/\.(yaml|jsx|mjs|js|css|html|svg)$/))return
     clearTimeout(timer)
     timer=setTimeout(()=>{try{build()}catch(error){console.error(error)}},80)
   })
