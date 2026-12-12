@@ -7,7 +7,7 @@
 *{box-sizing:border-box}
 :root{--ink:#172a27;--green:#006456;--paper:#f8f7f0;--line:#c9cfc5;--hot:#b53516}
 body{margin:0 auto;width:min(91%,1240px);background:var(--paper);color:var(--ink);font:17px/1.55 system-ui,sans-serif}
-header,footer,.row,nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+header,footer,.row{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
 header,footer{padding:18px 0;border-bottom:1px solid var(--line);font-size:14px}
 header b{font:bold 34px/1 Georgia;letter-spacing:-3px}
 header .grow{margin-left:auto}
@@ -19,16 +19,31 @@ h1,h2,h3,p{margin:0}
 h1,h2{font:normal clamp(38px,4.6vw,72px)/1.01 Georgia,serif;letter-spacing:-.05em}
 h3{font-size:23px;line-height:1.2;letter-spacing:-.03em}
 h3 a{text-decoration:none}
-small,nav,.tag,footer{font:12px/1.5 monospace;letter-spacing:.07em;text-transform:uppercase}
+small,.tag,footer{font:12px/1.5 monospace;letter-spacing:.07em;text-transform:uppercase}
 .tag{color:var(--green);font-weight:bold}
-nav{border-block:1px solid var(--line);padding:22px 0;justify-content:space-between}
-nav a{text-decoration:none;font-weight:bold}
-section{padding:54px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:33% 1fr;column-gap:5%}
-section h2{font-size:clamp(36px,4vw,55px);position:sticky;top:24px;align-self:start}
-article,section>p{grid-column:2;max-width:70ch}
-article{padding:26px 0;scroll-margin-top:12px}
+#principles,.guide-cycle,.notes{margin-inline:auto;max-width:1010px}
+#principles{scroll-margin:20px}
+.catalog-heading{display:flex;align-items:baseline;justify-content:space-between;padding:18px 0 28px;border-bottom:1px solid var(--edge)}
+.catalog-heading button{padding:10px 0;border:none;background:none;color:var(--green);font-size:15px}
+.catalog-heading button:hover,.permalink:hover{text-decoration:underline;text-underline-offset:4px}
+section{padding:30px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:30% minmax(0,1fr);column-gap:5%;scroll-margin-top:12px}
+section h2{font-size:clamp(26px,2.4vw,36px);position:sticky;top:24px;align-self:start;letter-spacing:-.04em;line-height:1.13;text-wrap:balance;padding:9px 0}
+section h2 a,summary{text-decoration:none}
+article,section>p{grid-column:2;max-width:70ch;scroll-margin-top:18px}
 article+article{border-top:1px solid var(--line)}
-section h2+article{padding-top:0}
+.notes article{padding:16px 0}
+summary{display:flex;gap:15px;align-items:center;justify-content:space-between;cursor:pointer;min-height:54px;padding:12px 0;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary h3{font-size:clamp(17px,1.55vw,20px);font-weight:550;line-height:1.38;letter-spacing:-.02em}
+summary:after{content:'';flex:none;width:16px;height:16px;margin-right:5px;color:var(--green);background:linear-gradient(currentColor 0 0) center / 100% 1.5px no-repeat, linear-gradient(currentColor 0 0) center / 1.5px 100% no-repeat}
+details[open] summary:after{background-size:100% 1.5px,0 0}
+details[open] summary,summary:hover{color:var(--green)}
+.advice{padding:0 24px 24px 0}
+.advice>:first-child{margin-top:0}
+.permalink{display:inline-block;font-size:14px;color:var(--muted);margin-top:20px}
+.guide-cycle>p{padding:12px 0 18px;color:var(--muted)}
+.guide-cycle{counter-reset:phase}
+.guide-cycle h3:before{counter-increment:phase;content:counter(phase);font:500 14px/1 monospace;color:var(--green);margin-right:15px}
 article p,li+li{margin-top:12px}
 ul,ol{padding-left:22px}
 li::marker{color:var(--green)}
@@ -39,7 +54,7 @@ blockquote{margin:18px 0 0;padding-left:16px;border-left:3px solid var(--green);
 .try,.return-link{color:var(--green);font-weight:550;font-size:15px}
 .try{white-space:nowrap;margin-left:.35em}
 .return-link{display:inline-block;margin-top:12px}
-#hero[hidden]~section .try{display:none}
+#hero[hidden]~* .try{display:none}
 #example{scroll-margin-top:52px}
 .compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:16px;margin:22px 0}
 .recipe{background:var(--card);border:1px solid var(--line);margin-top:7px;padding:0 16px 18px;font-size:15px}
@@ -61,7 +76,9 @@ button{color:inherit;background:var(--card);border:1px solid var(--edge);font:in
 #theme span.current{visibility:visible}
 #theme svg{width:17px;height:17px;fill:currentColor}
 header{border:0;gap:22px;color:var(--muted)}
-header b{color:var(--green)}header b:after{content:" · draft";font:12px system-ui;letter-spacing:0;color:var(--muted)}
+header .brand{display:flex;align-items:baseline;gap:10px}
+header b{color:var(--green)}
+header .draft{font:12px system-ui;color:var(--muted)}
 header a{text-decoration:none}
 header a:hover{text-decoration:underline}
 #theme{border:none;background:none;padding:0}
@@ -141,6 +158,7 @@ h1,h2,h3{hyphens:auto}
 .quantity{position:relative;display:grid;align-items:center;justify-items:end;width:50px;height:110px}
 .quantity-group{display:flex;align-items:center;position:absolute;inset:0;justify-content:end}
 #qty,.fixed-count{width:44px;font:600 23px/38px system-ui;font-variant-numeric:tabular-nums;text-align:right;color:var(--ink);height:38px}
+.fixed-count{height:110px;line-height:110px}
 #qty{padding:0;background:none;border:none}
 #qty:focus-visible{outline-offset:0;border-radius:5px}
 .quantity[data-editing=false] #qty{outline:none;caret-color:transparent}
@@ -154,7 +172,11 @@ h1,h2,h3{hyphens:auto}
 .quantity[data-editing=false]:is(.reveal,:not(.stepping):focus-within,:hover) button{opacity:1;pointer-events:auto}
 .quantity button:is(:hover,:focus-visible):not(:disabled){background:var(--green);color:var(--paper)}
 .quantity button:is(:disabled,[aria-disabled=true]){cursor:default;color:var(--edge)}
-#product #saving{position:absolute;right:calc(100% - 6px);color:var(--green);line-height:1;pointer-events:none}
+#product .save-mark{position:absolute;right:calc(100% - 7px);color:var(--green);width:22px;pointer-events:none}
+.save-mark svg{display:block;width:100%;fill:currentColor}
+.save-mark path{stroke-dasharray:1;stroke-dashoffset:1}
+#saved path{stroke-dashoffset:0}
+#saved circle{opacity:0}
 #order:is([data-lit=quantity],[data-lit=all]) #qty{color:var(--green)}
 #order:is([data-lit=quantity],[data-lit=all]) .quantity button{background:color-mix(in srgb,var(--green) 14%,var(--card))}
 #order:is([data-lit=quantity],[data-lit=all]) .quantity button:is(:hover,:focus-visible):not(:disabled){color:var(--paper);background:var(--green)}
@@ -163,8 +185,15 @@ h1,h2,h3{hyphens:auto}
 @media(prefers-reduced-motion:no-preference){
  .quantity button,#qty,#order #send,#order #undo,#approve{transition:opacity .2s,background-color .26s,color .22s,box-shadow .3s}
  #saving,#undo{animation:reveal .2s ease-out}
- #product #saving{width:14px;height:14px;font-size:0;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:reveal .2s ease-out,spin .85s linear infinite}
- @keyframes spin{to{transform:rotate(1turn)}}
+ #saving circle{animation:wave 1.05s ease-in-out infinite}
+ #saving circle:nth-child(2){animation-delay:.12s}
+ #saving circle:nth-child(3){animation-delay:.24s}
+ @keyframes wave{0%,55%,100%{transform:translateY(0);opacity:.65}26%{transform:translateY(-3px);opacity:1}}
+ #saved{animation:fade 1.65s both}
+ #saved circle{transition:transform .19s ease-out,opacity .18s ease-out .13s}
+ #saved circle:nth-child(2){transform:translate(-1.5px,5.5px)}
+ #saved circle:nth-child(3){transform:translate(2px,-5.5px)}
+ #saved path{transition:stroke-dashoffset .32s ease-in-out .1s}
 }
 @media(pointer:coarse){#qty{text-decoration:underline dotted var(--edge) 1px;text-underline-offset:5px}}
 #total{font-size:26px;font-weight:550;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
@@ -225,7 +254,7 @@ figcaption{grid-area:caption;display:flex;flex-direction:column;align-items:star
  #cycle .phase-button span:after{bottom:auto;top:-5px}
  #cycle .choices>*,.fact{font-size:12px}
 }
-@media(max-width:900px){section{display:block}section h2{position:static;margin-bottom:32px}header{gap:14px}header span,header .grow{display:none}header b{margin-right:auto}nav{display:grid}#lead>p{font-size:16px}}
+@media(max-width:900px){section{display:block}section h2{position:static;margin-bottom:12px}section{padding:22px 0}.advice{padding-right:0}header{gap:14px}header span,header .grow{display:none}header .brand{margin-right:auto}#lead>p{font-size:16px}}
 @media(max-width:759px){
  #hero{padding:12px 0 28px;max-width:640px;margin:auto}
  #lead{text-align:left;margin-bottom:22px}
@@ -257,6 +286,8 @@ figcaption{grid-area:caption;display:flex;flex-direction:column;align-items:star
 }
 @media(max-width:540px){
  header a.grow+a{display:none}
+ header{gap:10px}
+ header .brand{gap:7px}
  .entry{font-size:12px}
  .mira{max-width:43%;line-height:1.15}
  #prints{width:17%}
@@ -309,25 +340,128 @@ figcaption{grid-area:caption;display:flex;flex-direction:column;align-items:star
  #order{padding-block:12px}
  #sum{min-height:54px}
 }
+/* The order stays in the same place from one example to the next. */
+#walk{scroll-margin-top:24px;position:relative;overflow-anchor:none}
+#walk[data-compact=false] #example{position:sticky;top:var(--pin);z-index:1}
+#walk[data-compact=false] #track{height:calc(var(--beats)*clamp(245px,44svh,500px));pointer-events:none}
+.walk-links{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;font-size:14px;color:var(--muted)}
+.walk-links a{padding:7px 0}
+.walk-links .first-example{font-size:16px;color:var(--green);font-weight:550}
+#hero[hidden]~* .revisit{display:none}
+.revisit{display:inline-block;font-size:15px;margin-right:24px;color:var(--green);font-weight:550}
+.lesson{padding-block:14px 0;gap:13px}
+.lesson-kicker{display:flex;align-items:center;gap:14px;margin:6px 0 15px}
+.lesson-kicker>span:first-child{color:var(--muted)}
+[data-mistake] .lesson-kicker>span+span{color:var(--hot)}
+.lesson h2{font-size:clamp(25px,2.4vw,36px);line-height:1.13;text-wrap:balance;letter-spacing:-.04em}
+.lesson p{font-size:clamp(16px,1.3vw,19px);line-height:1.46;margin-top:12px;min-height:6em;text-wrap:pretty}
+.lesson h2 a{text-decoration:none}
+.lesson h2 a:hover{text-decoration:underline;text-underline-offset:4px}
+.lesson-controls{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;width:min(100%,258px);align-items:center;gap:10px}
+.lesson-controls>*{display:grid;place-items:center;min-height:44px;text-decoration:none}
+.previous,.replay{border-radius:50%;height:44px;width:44px;font:21px/1 system-ui;background:transparent;color:var(--green);padding:0}
+.previous{border:1px solid var(--line)}
+.replay{border:0}
+.previous:hover,.replay:hover{background:var(--soft)}
+.continue{background:var(--green);color:var(--card);border-radius:8px;font-size:15px;font-weight:550;padding:0 3px;text-align:center}
+.continue:hover{color:var(--card);text-decoration:underline;text-underline-offset:4px}
+#order #hint{display:block;text-wrap:balance}
+@media(min-width:760px){
+ #example figcaption{max-height:100%}
+ .lesson-text{min-height:244px}
+ .lesson-controls{margin-top:auto}
+ .lesson .walk-links{margin-bottom:20px}
+}
+@media(min-width:760px) and (max-width:980px){
+ .lesson p{font-size:15px}
+ .lesson-controls{gap:4px}
+ .continue{font-size:14px;padding:0 2px}
+ .walk-links{gap:0 12px;font-size:13px}
+}
+@media(max-width:759px){
+ #example figcaption{min-height:182px;padding:0;gap:0;justify-content:flex-start}
+ #caption{min-height:4.2em}
+ .walk-links{font-size:13px;gap:0 15px;margin-top:4px}
+ .walk-links .first-example{font-size:14px}
+ .lesson-text{width:100%}
+ .lesson-kicker{font-size:11px;margin:0 0 6px}
+ .lesson h2{font-size:24px}
+ .lesson p{font-size:15px;line-height:1.4;margin-top:6px;min-height:0}
+ .lesson-controls{margin-top:auto;margin-bottom:8px;gap:6px}
+ .lesson .walk-links{position:absolute;top:-10px;right:0;font-size:12px;gap:10px}
+ .lesson .previous,.lesson .replay{font-size:20px;width:42px}
+ .lesson .previous{border:none}
+ .continue{font-size:14px}
+}
+@media(max-width:425px){
+ #example figcaption{min-height:198px}
+ .lesson .walk-links a:first-child{display:none}
+ .lesson h2{font-size:23px}
+ #order #hint{font-size:12px}
+}
+@media(max-width:365px){
+ .lesson p{font-size:14px}
+ .lesson h2{font-size:21px}
+ .walk-links{gap:0 10px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .lesson p,#hint{animation:reveal .26s ease-out}
+ #example .quantity-group{transition:transform .35s ease}
+}
+/* Let the eye trace the common right edge when the controls recede. */
+[data-lesson=align] #product{position:relative}
+[data-lesson=align] #product:after{content:'';position:absolute;pointer-events:none;right:calc(var(--inset) - 5px);top:calc(50% - 12px);bottom:-44px;border-right:1px dashed var(--green);opacity:.65;transition:opacity .25s}
+[data-mistake=align] #product:after{border-color:var(--hot)}
+[data-lesson=align] #product:is(:hover,:focus-within,:has(.reveal)):after{opacity:0}
+/* Each deliberate mistake applies to one Before only. */
+[data-mistake=align] .quantity-group{transform:translateX(-36px)}
+[data-mistake=align] #plus,[data-mistake=align] #minus{top:calc(50% - 18px);right:-38px}
+[data-mistake=align] #minus{right:36px}
+[data-mistake=quiet] #cycle .phase-button[aria-current]:before,
+[data-mistake=quiet] #cycle .choices [data-lit=true]{background:var(--green);transition:none}
+[data-mistake=quiet] #cycle [aria-current],[data-mistake=quiet] #cycle .choices [data-lit=true]{color:var(--card);transition:none}
+#example [data-mistake=edit][data-step="3"] #qty{outline:2px solid var(--green);outline-offset:1px;border-radius:4px}
+#product .old-delta{font-size:17px;width:36px;text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:720px){
+ [data-lesson=history] #history [data-line=last] .fact:nth-child(2){display:block;font-size:clamp(11px,3vw,13px)}
+ [data-lesson=history] #history [data-line=last] .fact:nth-child(2) span:first-child{display:inline}
+ [data-lesson=history] #history [data-line=last] .fact:nth-child(3){display:none}
+}
+@media(max-width:759px) and (max-height:799px){
+ #history{height:92px}
+ #journal{padding-top:18px;min-height:76px}
+ #journal:before{height:16px}
+ #journal.transit:after{animation-name:deliver-short}
+ @keyframes deliver-short{to{transform:translateY(16px)}}
+ #order>.row:first-child{min-height:35px}
+ #sum{min-height:54px}
+ #product{padding-block:3px 6px}
+ #example figcaption{min-height:190px}
+}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}#journal.transit:after{display:none}}
 @media print{#hero,header{display:none}section{display:block}section h2{position:static}article{break-inside:avoid}}
 </style>
 <script>
 const q=s=>document.querySelector(s), system=matchMedia('(prefers-color-scheme: dark)');
 const modes=['auto','light','dark'];
-let mode='auto';
-try{mode=localStorage.getItem('pqx.theme')||mode}catch{}
-if(!modes.includes(mode))mode='auto';
+const toneKey='pqx.theme';
+function rememberedMode(fallback='auto'){
+ try{
+  const choice=localStorage.getItem(toneKey);
+  return modes.includes(choice)?choice:'auto'
+ }catch{return fallback}
+}
+let mode=rememberedMode();
 function paint(){
  document.documentElement.dataset.tone=mode==='auto'?(system.matches?'dark':'light'):mode
 }
 paint();system.addEventListener('change',paint)
 </script>
-<header id="top"><b>pqx</b><span>Most advanced, yet likable.</span>
+<header id="top"><div class="brand"><b>pqx</b><div class="draft">draft</div></div><span>Most advanced, yet likable.</span>
 <a class="grow" href="#principles">Principles</a>
 <a href="./guide.md">Markdown ↗</a>
 <a id="language" href="./de.html" lang="de">Deutsch</a>
-<button id="theme" type="button" aria-live="polite" aria-atomic="true" aria-description="Press to cycle through Auto, Light and Dark.">
+<button id="theme" hidden type="button" aria-live="polite" aria-atomic="true" aria-description="Press to cycle through Auto, Light and Dark.">
 <span data-mode="auto" class="current"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke="currentColor" fill="none" stroke-width="2"/><path d="M12 3a9 9 0 0 0 0 18Z"/></svg>Auto</span>
 <span data-mode="light"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>Light</span>
 <span data-mode="dark"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 15A10 10 0 0 1 9 3a10 10 0 1 0 12 12Z"/></svg>Dark</span>
@@ -337,34 +471,15 @@ paint();system.addEventListener('change',paint)
 <div id="lead">
 <h1></h1><p></p>
 </div>
-<div id="example"></div>
+<div id="walk"><div id="example"></div><div id="track" aria-hidden="true"></div></div>
 </div>
-<nav id="principles" aria-label="Principles"><a href="#finding-the-work">01 &nbsp; Finding the work</a>
-<a href="#shaping-an-action">02 &nbsp; Shaping an action</a>
-<a href="#understanding-consequences">03 &nbsp; Understanding consequences</a>
-<a href="#growing-together">04 &nbsp; Growing together</a>
-<a href="#field-notes">05 &nbsp; Field notes</a></nav>
-<section id="the-affordance-cycle"><h2>The affordance cycle</h2><p>What’s here? What can I change? After each change, show me what’s true now and what I can do next.</p>
-<article id="representation"><h3><a href="#representation">Representation</a></h3><p>What’s here?</p>
-<p>Eight art prints at €50 each. My draft comes to €400.</p>
-</article>
-<article id="affordances"><h3><a href="#affordances">Affordances</a></h3><p>What can I change?</p>
-<p>I can change the quantity or send the order to print. I point anywhere in the row. A + appears above the 8 and a − below it.</p>
-</article>
-<article id="action"><h3><a href="#action">Action</a></h3><p>What happens if I add three?</p>
-<p>I press + three times. The 8 becomes 11 and the total rises to €550. Over €500, I need approval. A small spinner tells me the app is saving.</p>
-</article>
-<article id="command"><h3><a href="#command">Command</a></h3><p>When do I commit?</p>
-<p>I stop pressing +. After a short pause, the app sends one <code>ChangeQuantity</code> command for eleven prints. Sending the order to print takes a separate click.</p>
-</article>
-<article id="event"><h3><a href="#event">Event</a></h3><p>What did the server decide?</p>
-<p>The server checks the request and records <code>QuantityChanged</code>. That event is the primary record of its decision.</p>
-</article>
-<article id="representation-2"><h3><a href="#representation-2">Representation</a></h3><p>What’s true now?</p>
-<p>The spinner disappears. The draft now holds eleven prints for €550. I can request approval. Mira hasn’t received a request yet.</p>
-<p>This is step one again. I can ask Mira for approval, change the quantity or undo my edit. Undo goes through the same cycle. The server records a second change, from eleven back to eight. Both events stay in the history.</p>
-</article></section>
-<section id="finding-the-work"><h2>Finding the work</h2><article id="dont-start-a-funeral-with-logistics"><h3><a href="#dont-start-a-funeral-with-logistics">Don’t start a funeral with logistics</a></h3><p>If I came for a blank canvas, give me a blank canvas.</p>
+<div id="principles">
+<div class="catalog-heading"><h2>Principles</h2><button id="expand-all" type="button" hidden></button></div>
+<section class="group" id="get-to-the-work">
+      <h2 id="finding-the-work"><a href="#get-to-the-work">Get to the work</a></h2>
+      <article id="dont-start-a-funeral-with-logistics">
+        <details><summary><h3>Don’t start a funeral with logistics</h3></summary>
+        <div class="advice"><p>If I came for a blank canvas, give me a blank canvas.</p>
 <ul>
 <li><del>Create an account → Set up a team → Skip the tour</del></li>
 <li>Let me write, paste or drop a photo straight away.</li>
@@ -373,8 +488,42 @@ paint();system.addEventListener('change',paint)
 <blockquote>
 <p>Open the order. You can already change the quantity. <a class="try" href="#try-quantity-1">Try it ↑</a></p>
 </blockquote>
-</article>
-<article id="show-what-belongs-together"><h3><a href="#show-what-belongs-together">Show what belongs together</a></h3><p>Does the title belong to the app or the recipe?</p>
+
+        <a class="permalink" href="#dont-start-a-funeral-with-logistics">Link to this section</a></div>
+        </details></article>
+<article id="your-navigation-shouldnt-read-like-a-list-of-database-tables">
+        <details><summary><h3>Your navigation shouldn’t read like a list of database tables</h3></summary>
+        <div class="advice"><p>I’m editing a slide. Why make me switch between three screens?</p>
+<p><del>Slides · Text Boxes · Images</del></p>
+<ul>
+<li>Let me edit the slide where I see it.</li>
+<li>Give images their own place when I want to manage my image library.</li>
+<li>Let the API answer my question or take my command. When I copy a slide, I shouldn’t have to copy each text box separately.</li>
+</ul>
+<blockquote>
+<p>Change the quantity, check the price and ask for approval on the same order. <a class="try" href="#try-approval-2">Try it ↑</a></p>
+</blockquote>
+
+        <a class="permalink" href="#your-navigation-shouldnt-read-like-a-list-of-database-tables">Link to this section</a></div>
+        </details></article>
+<article id="nobody-wants-paging">
+        <details><summary><h3>Nobody wants paging</h3></summary>
+        <div class="advice"><p><del>1–25 of 12,480 · Previous · Next</del></p>
+<p>Why do I have to click Next to see item 26?</p>
+<ul>
+<li>Let me scroll continuously. Fetch the next batch in the background.</li>
+<li>For long lists, use <strong>virtual scrolling</strong>. Keep just the visible rows and a few on either side in the DOM.</li>
+<li>Search, sort and filter the whole list. Tell me how many items “Select all” includes.</li>
+<li>Let me jump to the end by keyboard. When I open an item and come back, keep my place.</li>
+</ul>
+
+        <a class="permalink" href="#nobody-wants-paging">Link to this section</a></div>
+        </details></article></section>
+<section class="group" id="see-whats-possible">
+      <h2><a href="#see-whats-possible">See what’s possible</a></h2>
+      <article id="show-what-belongs-together">
+        <details><summary><h3>Show what belongs together</h3></summary>
+        <div class="advice"><p>Does the title belong to the app or the recipe?</p>
 <ul>
 <li>Put the title closer to the recipe than to the toolbar. Often you can just close the gap below the title.</li>
 <li>Line up the ingredients. Indent a note under the ingredient it belongs to.</li>
@@ -394,57 +543,49 @@ paint();system.addEventListener('change',paint)
     150 g sugar
   </div></div>
   </div><p>Squint. What do you see first? What looks like it belongs together?</p>
-<blockquote>
-<p>Look at the 8 above €400. The quantity and the total share a right edge. <a class="try" href="#try-quantity-1">Try it ↑</a></p>
+<blockquote data-example="align">
+<p><strong>Where does the 8 go?</strong></p>
+<p><strong>Before</strong> We left room for the + to the right of the 8. Once the + disappeared, the 8 sat too far left.</p>
+<p><strong>After</strong> Line up the 8 with €400. Put + above the number and − below it. <a class="try" href="#try-quantity-1">Try it ↑</a></p>
 </blockquote>
-</article>
-<article id="your-navigation-shouldnt-read-like-a-list-of-database-tables"><h3><a href="#your-navigation-shouldnt-read-like-a-list-of-database-tables">Your navigation shouldn’t read like a list of database tables</a></h3><p>I’m editing a presentation. Why would I switch between Slides, Text Boxes and Images to do that?</p>
-<ul>
-<li>Let me edit the slide where I see it.</li>
-<li>Give images their own place when I want to manage my image library.</li>
-<li>Let the API answer my question or take my command. When I copy a slide, I shouldn’t have to copy each text box separately.</li>
-</ul>
-<blockquote>
-<p>Change the quantity, check the price and ask for approval on the same order. <a class="try" href="#try-approval-2">Try it ↑</a></p>
-</blockquote>
-</article>
-<article id="nobody-wants-paging"><h3><a href="#nobody-wants-paging">Nobody wants paging</a></h3><p><del>1–25 of 12,480 · Previous · Next</del></p>
-<p>Why do I have to click Next to see item 26?</p>
-<ul>
-<li>Let me scroll continuously. Fetch the next batch in the background.</li>
-<li>For long lists, use <strong>virtual scrolling</strong>. Keep just the visible rows and a few on either side in the DOM.</li>
-<li>Search, sort and filter the whole list. Tell me how many items “Select all” includes.</li>
-<li>Let me jump to the end by keyboard. When I open an item and come back, keep my place.</li>
-</ul>
-</article>
-<article id="multiple-languages-and-light-and-dark-modes-by-day-two"><h3><a href="#multiple-languages-and-light-and-dark-modes-by-day-two">Multiple languages and light and dark modes by day two</a></h3><ul>
-<li>Support multiple languages. Keep my text, selection and reading position when I switch.</li>
-<li>Leave room for longer words. Check plurals, writing direction, dates and numbers.</li>
-<li>One button. Each press cycles through Auto → Light → Dark → Auto. Show the current choice. Auto follows the system. Remember my choice.</li>
-<li>Check every color and contrast in both modes. Can I spot focus, selection and errors without relying on color?</li>
-</ul>
-</article>
-<article id="read-first-invite-experimentation"><h3><a href="#read-first-invite-experimentation">Read first. Invite experimentation.</a></h3><ul>
+
+        <a class="revisit" href="#before-align">See before and after ↑</a><a class="permalink" href="#show-what-belongs-together">Link to this section</a></div>
+        </details></article>
+<article id="read-first-invite-experimentation">
+        <details><summary><h3>Read first. Invite experimentation.</h3></summary>
+        <div class="advice"><ul>
 <li>Show me what I can change right where I’m reading. Hover, focus, tap or zoom can reveal a handle.</li>
 <li>Let me point anywhere in the row to find its controls. I shouldn’t have to guess where they’ll appear.</li>
-<li>Nothing jumps when the handle appears or disappears.</li>
 <li>Hide the controls. Would you still put the content there?</li>
 <li>Let me see the effect and back out.</li>
 </ul>
-<blockquote>
-<p>Point at the artwork or the price. Move off the row. Does the 8 stay put as + and − appear and disappear? <a class="try" href="#try-quantity-1">Try it ↑</a></p>
+<blockquote data-example="reach">
+<p><strong>Find the +</strong></p>
+<p><strong>Before</strong> Point at the artwork. Nothing happens. You have to get right up to the 8 to find the +.</p>
+<p><strong>After</strong> Point anywhere in the row. The + and − appear, even if you start at the other end. <a class="try" href="#try-quantity-1">Try it ↑</a></p>
 </blockquote>
-</article>
-<article id="let-me-follow-the-change"><h3><a href="#let-me-follow-the-change">Let me follow the change</a></h3><ul>
-<li>Keep the order in place. Show what changed and who changed it right on the order.</li>
-<li>When Mira approves it, “Awaiting approval” becomes “Approved.” Where I could withdraw the request, I can now send it to print.</li>
-<li>Keep my place, my input and my keyboard focus. Make the result clear even if I turn off motion.</li>
+
+        <a class="revisit" href="#before-reach">See before and after ↑</a><a class="permalink" href="#read-first-invite-experimentation">Link to this section</a></div>
+        </details></article>
+<article id="the-principle-of-least-movement">
+        <details><summary><h3>The principle of least movement</h3></summary>
+        <div class="advice"><p>I’m about to click “Orders” and it moves. Now I have to find it again.</p>
+<ul>
+<li>Keep every link in place when I choose a different link. If the active label gets wider in bold, leave room for it or underline it.</li>
+<li>Reveal controls without pushing the content aside. Hide them again. Does everything still line up?</li>
+<li>When a change needs movement, let me follow it. Keep the rest still.</li>
 </ul>
-<blockquote>
-<p>Choose “Approve as Mira.” Watch the status and the action change together. <a class="try" href="#try-approval-6">Try it ↑</a></p>
+<blockquote data-example="quiet">
+<p><strong>Watch the order</strong></p>
+<p><strong>Before</strong> Move from the prints to the button. The dark flash at the top keeps drawing your eye away.</p>
+<p><strong>After</strong> Let the matching action fade in. Keep the 8 and the buttons in place. <a class="try" href="#try-quantity-1">Try it ↑</a></p>
 </blockquote>
-</article>
-<article id="show-me-what-i-can-do-next"><h3><a href="#show-me-what-i-can-do-next">Show me what I can do next</a></h3><ul>
+
+        <a class="revisit" href="#before-quiet">See before and after ↑</a><a class="permalink" href="#the-principle-of-least-movement">Link to this section</a></div>
+        </details></article>
+<article id="show-me-what-i-can-do-next">
+        <details><summary><h3>Show me what I can do next</h3></summary>
+        <div class="advice"><ul>
 <li>Return the available actions with the current state. What inputs do I need? What will change? Who can do it?</li>
 <li>Check permissions again when the action runs.</li>
 <li>Let me preview a change. After a lost connection, let me check whether the command went through before retrying.</li>
@@ -452,8 +593,12 @@ paint();system.addEventListener('change',paint)
 <blockquote>
 <p>Point at the artwork, then at “Send to print.” Watch the two actions appear under “Affordances.” <a class="try" href="#try-quantity-1">Try it ↑</a></p>
 </blockquote>
-</article></section>
-<section id="shaping-an-action"><h2>Shaping an action</h2><article id="show-the-current-state"><h3><a href="#show-the-current-state">Show the current state</a></h3><p><del>Dark</del> — Is it dark now, or will it turn dark when I click?</p>
+
+        <a class="permalink" href="#show-me-what-i-can-do-next">Link to this section</a></div>
+        </details></article>
+<article id="show-the-current-state">
+        <details><summary><h3>Show the current state</h3></summary>
+        <div class="advice"><p><del>Dark</del> — Is it dark now, or will it turn dark when I click?</p>
 <ul>
 <li>Mark the current choice even when there are only two. A check beside “Show notes” means I can see the notes.</li>
 <li>Name a command after what it does. “Hide notes” tells me what happens next.</li>
@@ -462,8 +607,25 @@ paint();system.addEventListener('change',paint)
 <blockquote>
 <p>“Draft” tells me where the order stands. “Send to print” tells me what the button does. <a class="try" href="#try-print-2">Try it ↑</a></p>
 </blockquote>
-</article>
-<article id="just-edit-it"><h3><a href="#just-edit-it">Just edit it</a></h3><p><strong>How much room do I need?</strong></p>
+
+        <a class="permalink" href="#show-the-current-state">Link to this section</a></div>
+        </details></article>
+<article id="multiple-languages-and-light-and-dark-modes-by-day-two">
+        <details><summary><h3>Multiple languages and light and dark modes by day two</h3></summary>
+        <div class="advice"><ul>
+<li>Support multiple languages. Keep my text, selection and reading position when I switch.</li>
+<li>Leave room for longer words. Check plurals, writing direction, dates and numbers.</li>
+<li>One button. Each press cycles through Auto → Light → Dark → Auto. Show the current choice. Auto follows the system. Remember my choice.</li>
+<li>Check every color and contrast in both modes. Can I spot focus, selection and errors without relying on color?</li>
+</ul>
+
+        <a class="permalink" href="#multiple-languages-and-light-and-dark-modes-by-day-two">Link to this section</a></div>
+        </details></article></section>
+<section class="group" id="make-a-change">
+      <h2 id="shaping-an-action"><a href="#make-a-change">Make a change</a></h2>
+      <article id="just-edit-it">
+        <details><summary><h3>Just edit it</h3></summary>
+        <div class="advice"><p><strong>How much room do I need?</strong></p>
 <ol>
 <li>Edit text in place. For a number, a field with a unit often helps. Let me press + or − without opening the field. If I click the number to type, fade out + and −.</li>
 <li>Missing something? Add a field beside the edit. Explain errors where I can fix them.</li>
@@ -476,29 +638,66 @@ paint();system.addEventListener('change',paint)
 <li>Enter or an inline Save button often does the job.</li>
 <li>Does one number change twelve entries? Say “Apply to all 12 entries.” That still fits inline.</li>
 </ul>
-<blockquote>
-<p>Does + change my draft or place an order? Make that clear before I press it. Here the quantity saves after a short pause. Printing takes an explicit click. <a class="try" href="#try-quantity-2">Try it ↑</a></p>
+<blockquote data-example="edit">
+<p><strong>I just pressed +</strong></p>
+<p><strong>Before</strong> We turned the number into a field. Did we expect you to type something too?</p>
+<p><strong>After</strong> Press + to add one. Click the number to type instead. The controls fade out as you type. <a class="try" href="#try-quantity-2">Try it ↑</a></p>
 </blockquote>
-</article>
-<article id="show-when-the-change-takes-effect"><h3><a href="#show-when-the-change-takes-effect">Show when the change takes effect</a></h3><ul>
+
+        <a class="revisit" href="#before-edit">See before and after ↑</a><a class="permalink" href="#just-edit-it">Link to this section</a></div>
+        </details></article>
+<article id="show-when-the-change-takes-effect">
+        <details><summary><h3>Show when the change takes effect</h3></summary>
+        <div class="advice"><ul>
 <li>Let me preview the result. Ask only for what’s missing.</li>
 <li>If you reject my change, keep my input and show me what I can fix.</li>
 <li>If you don’t know whether it went through, say so.</li>
 </ul>
-<blockquote>
-<p>Press + three times quickly. Watch the quantity change three times. How many commands reach the server? <a class="try" href="#try-quantity-2">Try it ↑</a></p>
+<blockquote data-example="commit">
+<p><strong>Did that save?</strong></p>
+<p><strong>Before</strong> “Demo only” told you nothing about the +. Do you have to press “Send to print” to keep the change?</p>
+<p><strong>After</strong> Press + three times. The app saves the quantity once. Only “Request approval” contacts Mira. <a class="try" href="#try-quantity-2">Try it ↑</a></p>
 </blockquote>
-</article>
-<article id="fake-it-until-you-make-it-but-be-true-to-what-you-promise"><h3><a href="#fake-it-until-you-make-it-but-be-true-to-what-you-promise">Fake it until you make it (but be true to what you promise)</a></h3><ul>
+
+        <a class="revisit" href="#before-commit">See before and after ↑</a><a class="permalink" href="#show-when-the-change-takes-effect">Link to this section</a></div>
+        </details></article>
+<article id="fake-it-until-you-make-it-but-be-true-to-what-you-promise">
+        <details><summary><h3>Fake it until you make it (but be true to what you promise)</h3></summary>
+        <div class="advice"><ul>
 <li>I press +. Show me the new quantity and price right away.</li>
 <li>While you save, show me you’re working. If the save fails, put the old quantity and price back. Tell me what happened and let me try again.</li>
 <li>When may you say “In print queue”? Once the queue accepts the job.</li>
 </ul>
-<blockquote>
-<p>Try a failed save. Press + and watch what happens to the quantity and price. <a class="try" href="#try-failure-2">Try it ↑</a></p>
+<blockquote data-example="saving">
+<p><strong>Does 9 include the +1?</strong></p>
+<p><strong>Before</strong> We put “+1” beside 9. How many prints will you get? The total still says €450.</p>
+<p><strong>After</strong> Show 10 and €500 right away. The dots turn into a check when the server confirms the change.</p>
 </blockquote>
-</article>
-<article id="say-who-decides"><h3><a href="#say-who-decides">Say who decides</a></h3><p><del><code>RecordAcceptance</code></del> → <code>Accept</code> → <code>Accepted</code></p>
+<p>What if the save fails? Press + and watch the quantity and price. <a class="try" href="#try-failure-2">Try it ↑</a></p>
+
+        <a class="revisit" href="#before-saving">See before and after ↑</a><a class="permalink" href="#fake-it-until-you-make-it-but-be-true-to-what-you-promise">Link to this section</a></div>
+        </details></article>
+<article id="show-how-far-a-change-reaches">
+        <details><summary><h3>Show how far a change reaches</h3></summary>
+        <div class="advice"><p>Am I changing this appointment or the whole series?</p>
+<ul>
+<li>Show which changes succeed or fail together and which can go ahead independently.</li>
+<li>What must still be true when the command arrives? With event sourcing, <a href="https://dcb.events/">dynamic consistency boundaries</a> let you check those facts across several entities.</li>
+<li>Someone corrects the title while I change the location. Can both edits go through? What if we both change the location?</li>
+</ul>
+<blockquote data-example="scope">
+<p><strong>Who got my order?</strong></p>
+<p><strong>Before</strong> “Submitted ✓” could mean the printer has the job. At €550, Mira needs to approve it first.</p>
+<p><strong>After</strong> Call the action “Request approval”. Show who has the request and let me withdraw it. <a class="try" href="#try-quantity-6">Try it ↑</a></p>
+</blockquote>
+
+        <a class="revisit" href="#before-scope">See before and after ↑</a><a class="permalink" href="#show-how-far-a-change-reaches">Link to this section</a></div>
+        </details></article></section>
+<section class="group" id="follow-the-result">
+      <h2 id="understanding-consequences"><a href="#follow-the-result">Follow the result</a></h2>
+      <article id="say-who-decides">
+        <details><summary><h3>Say who decides</h3></summary>
+        <div class="advice"><p><del><code>RecordAcceptance</code></del> → <code>Accept</code> → <code>Accepted</code></p>
 <ul>
 <li>Does this system decide? <code>AcceptInvitation</code> → <code>InvitationAccepted</code>.</li>
 <li>Did another system already decide? <code>ObserveAcceptance</code> → <code>AcceptanceObserved</code>. Check the report. Leave the decision alone.</li>
@@ -506,54 +705,140 @@ paint();system.addEventListener('change',paint)
 <blockquote>
 <p>The app asks the server to <code>ChangeQuantity</code>. The server records <code>QuantityChanged</code>. <a class="try" href="#try-quantity-4">Try it ↑</a></p>
 </blockquote>
-</article></section>
-<section id="understanding-consequences"><h2>Understanding consequences</h2><article id="show-how-far-a-change-reaches"><h3><a href="#show-how-far-a-change-reaches">Show how far a change reaches</a></h3><p>Am I changing this appointment or the whole series?</p>
-<ul>
-<li>Show which changes succeed or fail together and which can go ahead independently.</li>
-<li>What must still be true when the command arrives? With event sourcing, dynamic consistency boundaries let you check those facts across several entities.</li>
-<li>Someone corrects the title while I change the location. Can both edits go through? What if we both change the location?</li>
+
+        <a class="permalink" href="#say-who-decides">Link to this section</a></div>
+        </details></article>
+<article id="let-me-follow-the-change">
+        <details><summary><h3>Let me follow the change</h3></summary>
+        <div class="advice"><ul>
+<li>Keep the order in place. Show what changed and who changed it right on the order.</li>
+<li>When Mira approves it, “Awaiting approval” becomes “Approved.” Where I could withdraw the request, I can now send it to print.</li>
+<li>Keep my place, my input and my keyboard focus. Make the result clear even if I turn off motion.</li>
 </ul>
-<blockquote>
-<p>Eleven prints need approval. Changing the quantity changes the price and the available actions. Only “Request approval” sends a request to Mira. <a class="try" href="#try-quantity-6">Try it ↑</a></p>
+<blockquote data-example="history">
+<p><strong>Did I print or cancel?</strong></p>
+<p><strong>Before</strong> We put “Cancel print job” on the line that says you sent ten prints to the queue.</p>
+<p><strong>After</strong> Keep the print job on its own line. Start a new line for cancellation. Move it up when the server confirms.</p>
 </blockquote>
-</article>
-<article id="make-actions-reversible"><h3><a href="#make-actions-reversible">Make actions reversible</a></h3><p><del>×</del> — Cancel, archive or delete?</p>
+<p>What if someone else changes the order? Choose “Approve as Mira.” <a class="try" href="#try-approval-6">Try it ↑</a></p>
+
+        <a class="revisit" href="#before-history">See before and after ↑</a><a class="permalink" href="#let-me-follow-the-change">Link to this section</a></div>
+        </details></article>
+<article id="make-actions-reversible">
+        <details><summary><h3>Make actions reversible</h3></summary>
+        <div class="advice"><p><del>×</del> — Cancel, archive or delete?</p>
 <ul>
 <li>Cancel drops my draft. Archive keeps the item around. Delete removes it.</li>
 <li>Let me undo my edit without overwriting someone else’s later work.</li>
 <li>Warn me about effects I can’t undo. I can revoke a link. I can’t take back a copy.</li>
 </ul>
-<blockquote>
-<p>Undo the quantity change. The order shows eight again. The server keeps both events. <a class="try" href="#try-undo-2">Try it ↑</a></p>
+<blockquote data-example="undo">
+<p><strong>Back to eight</strong></p>
+<p><strong>Before</strong> “Try another quantity” made you remember the old number and enter it again.</p>
+<p><strong>After</strong> Undo puts the eight back. The server records the change and its reversal. <a class="try" href="#try-undo-2">Try it ↑</a></p>
 </blockquote>
-</article>
-<article id="protect-each-contribution"><h3><a href="#protect-each-contribution">Protect each contribution</a></h3><ul>
+
+        <a class="revisit" href="#before-undo">See before and after ↑</a><a class="permalink" href="#make-actions-reversible">Link to this section</a></div>
+        </details></article>
+<article id="protect-each-contribution">
+        <details><summary><h3>Protect each contribution</h3></summary>
+        <div class="advice"><ul>
 <li>Keep my draft and focus when someone else makes a change.</li>
 <li>Merge independent edits. If two edits conflict, keep both versions.</li>
 <li>Try it with two people. Let one go offline for a while.</li>
 </ul>
-</article></section>
-<section id="growing-together"><h2>Growing together</h2><article id="start-sharing-with-a-link"><h3><a href="#start-sharing-with-a-link">Start sharing with a link</a></h3><ul>
+
+        <a class="permalink" href="#protect-each-contribution">Link to this section</a></div>
+        </details></article></section>
+<section class="group" id="work-together">
+      <h2 id="growing-together"><a href="#work-together">Work together</a></h2>
+      <article id="start-sharing-with-a-link">
+        <details><summary><h3>Start sharing with a link</h3></summary>
+        <div class="advice"><ul>
 <li>Let me check, change and revoke permissions for each link.</li>
 <li>Reveal more settings as I need them. Let me add an organization later and keep the work and the links.</li>
 </ul>
-</article>
-<article id="let-me-see-what-the-recipient-sees"><h3><a href="#let-me-see-what-the-recipient-sees">Let me see what the recipient sees</a></h3><ul>
+
+        <a class="permalink" href="#start-sharing-with-a-link">Link to this section</a></div>
+        </details></article>
+<article id="let-me-see-what-the-recipient-sees">
+        <details><summary><h3>Let me see what the recipient sees</h3></summary>
+        <div class="advice"><ul>
 <li>Let me check a link with the recipient’s permissions.</li>
 <li>Apply those same permissions to previews, live updates, related content and exports.</li>
 </ul>
-</article>
-<article id="plan-for-the-second-one"><h3><a href="#plan-for-the-second-one">Plan for the second one</a></h3><ul>
+
+        <a class="permalink" href="#let-me-see-what-the-recipient-sees">Link to this section</a></div>
+        </details></article>
+<article id="plan-for-the-second-one">
+        <details><summary><h3>Plan for the second one</h3></summary>
+        <div class="advice"><ul>
 <li>If you have accounts, support several people per organization and several organizations per person from day one. The role belongs to the membership.</li>
 <li>Can I add a second item without replacing the first or reorganizing everything?</li>
 </ul>
-</article>
-<article id="keep-links-working-through-renames"><h3><a href="#keep-links-working-through-renames">Keep links working through renames</a></h3><ul>
+<p>See <a href="https://blog.bullettrain.co/teams-should-be-an-mvp-feature/">Andrew Culver, <em>Teams should be an MVP feature!</em></a>.</p>
+
+        <a class="permalink" href="#plan-for-the-second-one">Link to this section</a></div>
+        </details></article>
+<article id="keep-links-working-through-renames">
+        <details><summary><h3>Keep links working through renames</h3></summary>
+        <div class="advice"><ul>
 <li>Does the ID identify the work? Look it up by ID and update the name in the address.</li>
 <li>Does the name identify it? Reserve old names and redirect them. An old link should never lead to someone else’s work.</li>
 </ul>
-</article></section>
-<section id="field-notes"><h2>Field notes</h2><article id="where-these-ideas-come-from"><h3><a href="#where-these-ideas-come-from">Where these ideas come from</a></h3><p>I’m a generalist engineer. These notes come from twenty years of solving problems in different fields, watching people use what I built and trying again.</p>
+
+        <a class="permalink" href="#keep-links-working-through-renames">Link to this section</a></div>
+        </details></article></section>
+</div>
+<section class="guide-cycle" id="the-affordance-cycle">
+      <h2><a href="#the-affordance-cycle">The affordance cycle</a></h2>
+      <p>What’s here? What can I change? After each change, show me what’s true now and what I can do next.</p>
+<article id="representation">
+        <details><summary><h3>Representation</h3></summary>
+        <div class="advice"><p>What’s here?</p>
+<p>Eight art prints at €50 each. My draft comes to €400.</p>
+
+        <a class="permalink" href="#representation">Link to this section</a></div>
+        </details></article>
+<article id="affordances">
+        <details><summary><h3>Affordances</h3></summary>
+        <div class="advice"><p>What can I change? An affordance is the availability of an action.</p>
+<p>I can change the quantity or send the order to print. I point anywhere in the row. A + appears above the 8 and a − below it.</p>
+
+        <a class="permalink" href="#affordances">Link to this section</a></div>
+        </details></article>
+<article id="action">
+        <details><summary><h3>Action</h3></summary>
+        <div class="advice"><p>I can start an action and see what it would change. What happens if I add three?</p>
+<p>I press + three times. The 8 becomes 11 and the total rises to €550. Over €500, I need approval. Three dots beside the number tell me the app is saving.</p>
+
+        <a class="permalink" href="#action">Link to this section</a></div>
+        </details></article>
+<article id="command">
+        <details><summary><h3>Command</h3></summary>
+        <div class="advice"><p>When do I commit?</p>
+<p>For the quantity, I just stop pressing +. After a short pause, the app sends one <code>ChangeQuantity</code> command for eleven prints. Printing takes a separate click.</p>
+
+        <a class="permalink" href="#command">Link to this section</a></div>
+        </details></article>
+<article id="event">
+        <details><summary><h3>Event</h3></summary>
+        <div class="advice"><p>What did the server decide?</p>
+<p>The server checks the request and records <code>QuantityChanged</code>. That event is the primary record of its decision.</p>
+
+        <a class="permalink" href="#event">Link to this section</a></div>
+        </details></article>
+<article id="representation-2">
+        <details><summary><h3>Representation</h3></summary>
+        <div class="advice"><p>What’s true now?</p>
+<p>The dots turn into a checkmark. The draft now holds eleven prints for €550. I can request approval. Mira hasn’t received a request yet.</p>
+<p>This is step one again. I can ask Mira for approval, change the quantity or undo my edit. Undo goes through the same cycle. The server records a second change, from eleven back to eight. Both events stay in the history.</p>
+
+        <a class="permalink" href="#representation-2">Link to this section</a></div>
+        </details></article></section>
+<section class="notes" id="field-notes">
+      <h2><a href="#field-notes">Field notes</a></h2>
+      <article id="where-these-ideas-come-from"><h3><a href="#where-these-ideas-come-from">Where these ideas come from</a></h3><p>I’m a generalist engineer. These notes come from twenty years of solving problems in different fields, watching people use what I built and trying again.</p>
 </article>
 <article id="related-reading"><h3><a href="#related-reading">Related reading</a></h3><p>I don’t remember where I first came across the word <em>affordance</em>. The affordance cycle is my term for the pattern I’ve described here.</p>
 <ul>
@@ -565,6 +850,7 @@ paint();system.addEventListener('change',paint)
 <footer><a href="./ui-sdk-license.txt">UI SDK · License</a><a href="./react-license.txt">React · License</a><a href="#top">Back to top ↑</a><a href="./guide.md">Markdown ↗</a></footer>
 <script>
 const theme=q('#theme');
+theme.hidden=false;
 function showMode(){
  for(const label of theme.children)label.classList.toggle('current',label.dataset.mode===mode);
  theme.setAttribute('aria-label','Appearance · '+theme.querySelector('.current').textContent);
@@ -574,16 +860,47 @@ theme.onclick=()=>{
  mode=modes[(modes.indexOf(mode)+1)%modes.length];
  paint();
  showMode();
- try{localStorage.setItem('pqx.theme',mode)}catch{}
+ try{localStorage.setItem(toneKey,mode)}catch{}
 };
-const cycle=q('section');
+function syncMode(){
+ mode=rememberedMode(mode);
+ paint();
+ showMode()
+}
+window.addEventListener('storage',e=>{if(e.key===toneKey||e.key===null)syncMode()});
+window.addEventListener('pageshow',e=>{if(e.persisted)syncMode()});
+const cycle=q('.guide-cycle');
 q('h1').textContent=cycle.querySelector('h2').textContent;
 q('#lead>p').innerHTML=cycle.querySelector('p').innerHTML;
-const at=new URLSearchParams(location.search).get('at');
-if(at!==null&&!location.hash)document.querySelectorAll('section,article')[Number(at)]?.scrollIntoView();
+const all=q('#expand-all'), entries=[...document.querySelectorAll('#principles details')];
+function showExpansion(){
+ const open=entries.every(e=>e.open);
+ all.textContent=open?'Collapse all':'Expand all';
+ all.dataset.expanded=open;
+}
+all.hidden=false;
+all.onclick=()=>{
+ const expand=all.dataset.expanded!=='true';
+ for(const item of entries)item.open=expand;
+ showExpansion()
+};
+entries.forEach(item=>item.addEventListener('toggle',showExpansion));
+showExpansion();
+const anchors=[...document.querySelectorAll('#principles,section,article')];
+function followAnchor(){
+ const name=location.hash.slice(1);
+ const at=new URLSearchParams(location.search).get('at');
+ const el=name?document.getElementById(name):at?anchors[Number(at)]:null;
+ if(!el||!anchors.includes(el))return;
+ const article=el.querySelector(':scope > details');
+ if(article)article.open=true;
+ el.scrollIntoView();
+}
+window.addEventListener('load',followAnchor);
+window.addEventListener('hashchange',followAnchor);
 q('#language').onclick=e=>{
- const anchors=[...document.querySelectorAll('section,article')];
- const target=anchors.findLastIndex(a=>a.getBoundingClientRect().top<=50);
+ const here=anchors.findLastIndex(a=>a.getBoundingClientRect().top<=50);
+ const target=here>=0?here:anchors.indexOf(document.getElementById(location.hash.slice(1)));
  const link=new URL(e.currentTarget.href);
  if(target>=0)link.searchParams.set('at',target);
  const quantity=q('#qty')?.value;
@@ -593,6 +910,6 @@ q('#language').onclick=e=>{
  e.currentTarget.href=link
 };
 </script>
-<script src="./order.js"></script>
+<script src="./order.js?v=66fa693337c7"></script>
 
 </html>

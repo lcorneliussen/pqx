@@ -16,21 +16,21 @@ Acht Kunstdrucke zu je 50 €. Mein Entwurf kommt auf 400 €.
 
 ### Möglichkeiten
 
-Was kann ich ändern?
+Was kann ich ändern? Eine Affordanz ist die Möglichkeit, hier und jetzt etwas zu tun.
 
 Ich kann die Menge ändern oder den Druck starten. Ich zeige auf eine beliebige Stelle in der Zeile. Über der 8 erscheint ein +, darunter ein −.
 
 ### Handlung
 
-Was passiert, wenn ich drei hinzufüge?
+Ich kann eine Handlung beginnen und die Folgen abschätzen. Was passiert, wenn ich drei hinzufüge?
 
-Ich drücke dreimal auf +. Aus der 8 wird eine 11 und die Summe steigt auf 550 €. Über 500 € brauche ich eine Freigabe. Ein kleiner Kreis dreht sich, solange die App speichert.
+Ich drücke dreimal auf +. Aus der 8 wird eine 11 und die Summe steigt auf 550 €. Über 500 € brauche ich eine Freigabe. Drei Punkte neben der Zahl zeigen mir, dass die App speichert.
 
 ### Auftrag
 
 Wann lege ich mich fest?
 
-Ich höre auf, + zu drücken. Nach einer kurzen Pause schickt die App einen einzigen Auftrag für elf Drucke ab, `ChangeQuantity`. Den Druck starte ich mit einem eigenen Klick.
+Bei der Menge reicht es, wenn ich aufhöre, + zu drücken. Nach einer kurzen Pause schickt die App einen einzigen Auftrag für elf Drucke ab, `ChangeQuantity`. Den Druck starte ich mit einem eigenen Klick.
 
 ### Ereignis
 
@@ -42,11 +42,11 @@ Der Server prüft den Auftrag und hält seine Entscheidung fest. Das Ereignis `Q
 
 Was gilt jetzt?
 
-Der Kreis verschwindet. Im Entwurf stehen jetzt elf Drucke für 550 €. Ich kann die Freigabe anfragen. Mira hat noch keine Anfrage bekommen.
+Aus den Punkten wird ein Häkchen. Im Entwurf stehen jetzt elf Drucke für 550 €. Ich kann die Freigabe anfragen. Mira hat noch keine Anfrage bekommen.
 
 Damit bin ich wieder bei Schritt eins. Ich kann Mira um Freigabe bitten, die Menge ändern oder meine Änderung zurücknehmen. Auch „Rückgängig“ durchläuft den ganzen Zyklus. Der Server hält die zweite Änderung fest, von elf zurück auf acht. Beide Ereignisse bleiben im Verlauf.
 
-## Zur Arbeit finden
+## Direkt zur Arbeit
 
 ### Direkt zur Sache
 
@@ -58,23 +58,11 @@ Wer ein leeres Blatt will, bekommt ein leeres Blatt.
 
 > Öffne die Bestellung. Du kannst sofort die Menge ändern. <!-- try quantity 1 -->
 
-### Zeig, was zusammengehört
-
-Wozu gehört die Überschrift? Zur App oder zum Rezept?
-
-- Rück die Überschrift näher an den Inhalt als an die Leiste darüber. Oft reicht es, den Abstand darunter zu verkleinern.
-- Richte gleichrangige Einträge an derselben Kante aus. Rück eine Anmerkung unter der Zutat ein, zu der sie gehört.
-- Heb den Titel des Rezepts hervor. Eine hohe Leiste, eine durchgehende Linie und ein auffälliger „Drucken“-Button ziehen den Blick auf sich. Ich will erst mal kochen.
-
-<!-- hierarchy -->
-
-Kneif die Augen zusammen. Was fällt zuerst auf? Was gehört zusammen?
-
-> Schau auf die 8 über den 400 €. Menge und Summe schließen rechts bündig ab. <!-- try quantity 1 -->
-
 ### Die Navigation ist kein Datenbankeditor
 
-Ich will eine Präsentation bearbeiten. Wieso muss ich dafür zwischen Folien, Textfeldern und Bildern hin und her wechseln?
+Ich bearbeite eine Folie. Wieso muss ich dafür zwischen drei Ansichten wechseln?
+
+~~Folien · Textfelder · Bilder~~
 
 - Lass mich die Folie dort bearbeiten, wo ich sie sehe.
 - Gib Bildern einen eigenen Platz, wenn ich meine Bildersammlung verwalten will.
@@ -93,30 +81,58 @@ Warum muss ich für Eintrag 26 auf „Weiter“ klicken?
 - Durchsuche, sortiere und filtere die ganze Liste. Sag mir, wie viele Einträge „Alle auswählen“ erfasst.
 - Lass mich per Tastatur ans Ende springen. Wenn ich einen Eintrag öffne und zurückkehre, will ich genau dort weiterlesen.
 
-### Mehrere Sprachen und Hell- und Dunkelmodus ab Tag zwei
+## Möglichkeiten entdecken
 
-- Unterstütze mehrere Sprachen. Beim Wechsel bleiben Text, Auswahl und Leseposition erhalten.
-- Plane Platz für längere Wörter ein. Prüfe Mehrzahl, Schreibrichtung, Datums- und Zahlenformate.
-- Ein Knopf. Jeder Druck schaltet weiter. Automatisch → Hell → Dunkel → Automatisch. Zeig die aktuelle Wahl und merke sie dir. Automatisch folgt dem System.
-- Prüfe jede Farbe und jeden Kontrast in beiden Modi. Erkenne ich Fokus, Auswahl und Fehler auch ohne Farbe?
+### Zeig, was zusammengehört
+
+Wozu gehört die Überschrift? Zur App oder zum Rezept?
+
+- Rück die Überschrift näher an den Inhalt als an die Leiste darüber. Oft reicht es, den Abstand darunter zu verkleinern.
+- Richte gleichrangige Einträge an derselben Kante aus. Rück eine Anmerkung unter der Zutat ein, zu der sie gehört.
+- Heb den Titel des Rezepts hervor. Eine hohe Leiste, eine durchgehende Linie und ein auffälliger „Drucken“-Button ziehen den Blick auf sich. Ich will erst mal kochen.
+
+<!-- hierarchy -->
+
+Kneif die Augen zusammen. Was fällt zuerst auf? Was gehört zusammen?
+
+<!-- example align -->
+
+> **Wohin mit der 8?**
+>
+> **Vorher** Wir ließen rechts neben der 8 Platz für das +. Ohne das + stand die 8 zu weit links.
+>
+> **Nachher** Richte die 8 rechts an den 400 € aus. Setz das + darüber und das − darunter. <!-- try quantity 1 -->
 
 ### Erst lesen, dann ausprobieren
 
 - Zeige mir beim Lesen, was ich an Ort und Stelle ändern kann. Dafür reichen oft Mauszeiger, Tastaturfokus, Antippen oder Zoomen.
 - Zeig mir die Bedienelemente, sobald ich auf die Zeile zeige. Ich will nicht raten, wo sie auftauchen.
-- Nichts springt, wenn ein Griff erscheint oder verschwindet.
 - Blende die Bedienelemente aus. Würdest du den Inhalt immer noch so anordnen?
 - Lass mich die Wirkung sehen und den Versuch rückgängig machen.
 
-> Zeig auf das Bild oder den Preis. Beweg die Maus wieder aus der Zeile. Bleibt die 8 an ihrem Platz, wenn + und − erscheinen und verschwinden? <!-- try quantity 1 -->
+<!-- example reach -->
 
-### Lass mich der Änderung folgen
+> **Wo ist das +?**
+>
+> **Vorher** Zeig auf das Bild. Nichts passiert. Du musst der 8 ganz nahe kommen, bis das + auftaucht.
+>
+> **Nachher** Zeig irgendwo auf die Zeile. Das + und das − erscheinen auch dann, wenn du ganz links anfängst. <!-- try quantity 1 -->
 
-- Lass die Bestellung an ihrem Platz. Zeig mir direkt daran, was sich geändert hat und wer es war.
-- Wenn Mira die Bestellung freigibt, wechselt der Status zu „Freigegeben“. An derselben Stelle, an der ich die Anfrage zurückziehen konnte, kann ich jetzt drucken.
-- Behalte meine Leseposition, meine Eingaben und den Tastaturfokus. Auch ohne Animation muss ich erkennen, was jetzt gilt.
+### So wenig Bewegung wie möglich
 
-> Wähle „Als Mira freigeben“. Beobachte, wie sich Status und Handlungsmöglichkeit gemeinsam ändern. <!-- try approval 6 -->
+Ich will gerade auf „Bestellungen“ klicken, da springt der Link weg. Jetzt muss ich ihn wieder suchen.
+
+- Lass beim Wechsel alle Menüpunkte an ihrem Platz. Wird der aktive Eintrag in Fettschrift breiter? Plane den Platz ein oder unterstreiche ihn.
+- Blende Bedienelemente ein, ohne den Inhalt zu verschieben. Blende sie wieder aus. Steht noch alles in einer Linie?
+- Muss sich etwas bewegen, lass mich der Bewegung folgen. Halte den Rest ruhig.
+
+<!-- example quiet -->
+
+> **Schau auf die Bestellung**
+>
+> **Vorher** Geh vom Bild zum Knopf. Oben springt dir jedes Mal eine dunkle Fläche ins Auge.
+>
+> **Nachher** Blende die passende Aktion sanft ein. Lass die 8 und die Knöpfe an ihrem Platz. <!-- try quantity 1 -->
 
 ### Zeig mir, was ich als Nächstes tun kann
 
@@ -125,8 +141,6 @@ Warum muss ich für Eintrag 26 auf „Weiter“ klicken?
 - Lass mich Änderungen vorab prüfen und nach einem Verbindungsabbruch feststellen, ob der Auftrag schon durchging.
 
 > Zeig auf das Bild, dann auf „Drucken“. Unter „Möglichkeiten“ erscheinen nacheinander beide Aktionen. <!-- try quantity 1 -->
-
-## Eine Handlung gestalten
 
 ### Zeig, was gerade gilt
 
@@ -137,6 +151,15 @@ Warum muss ich für Eintrag 26 auf „Weiter“ klicken?
 - Wenn ich „Automatisch“ wähle, zeig „Automatisch“, auch wenn es gerade dunkel ist. Gib dieselbe Auswahl an den Screenreader weiter.
 
 > „Entwurf“ sagt mir, wo die Bestellung steht. „Drucken“ sagt mir, was der Knopf tut. <!-- try print 2 -->
+
+### Mehrere Sprachen und Hell- und Dunkelmodus ab Tag zwei
+
+- Unterstütze mehrere Sprachen. Beim Wechsel bleiben Text, Auswahl und Leseposition erhalten.
+- Plane Platz für längere Wörter ein. Prüfe Mehrzahl, Schreibrichtung, Datums- und Zahlenformate.
+- Ein Knopf. Jeder Druck schaltet weiter. Automatisch → Hell → Dunkel → Automatisch. Zeig die aktuelle Wahl und merke sie dir. Automatisch folgt dem System.
+- Prüfe jede Farbe und jeden Kontrast in beiden Modi. Erkenne ich Fokus, Auswahl und Fehler auch ohne Farbe?
+
+## Etwas ändern
 
 ### Einfach losbearbeiten
 
@@ -153,7 +176,13 @@ Warum muss ich für Eintrag 26 auf „Weiter“ klicken?
 - Enter oder „Speichern“ reicht oft.
 - Ändere ich mit einer Zahl zwölf Einträge? Schreib „Auf alle 12 Einträge anwenden“. Dafür brauche ich keinen Dialog.
 
-> Ändere ich mit + meinen Entwurf oder bestelle ich schon? Das will ich vor dem ersten Klick wissen. Hier speichert die App die Menge nach einer kurzen Pause. Den Druck starte ich ausdrücklich. <!-- try quantity 2 -->
+<!-- example edit -->
+
+> **Ich habe nur + gedrückt**
+>
+> **Vorher** Wir haben aus der Zahl ein Eingabefeld gemacht. Solltest du jetzt noch etwas tippen?
+>
+> **Nachher** Drück auf + für einen weiteren Druck. Klick auf die Zahl, um zu tippen. Dann verschwinden + und −. <!-- try quantity 2 -->
 
 ### Sag, wann die Änderung gilt
 
@@ -161,7 +190,13 @@ Warum muss ich für Eintrag 26 auf „Weiter“ klicken?
 - Wenn du die Änderung ablehnst, behalte meine Eingabe und zeig mir, was ich korrigieren kann.
 - Weißt du noch nicht, ob die Änderung durchging? Zeig das.
 
-> Drück dreimal schnell auf +. Die Menge ändert sich dreimal. Wie viele Aufträge kommen beim Server an? <!-- try quantity 2 -->
+<!-- example commit -->
+
+> **Schon gespeichert?**
+>
+> **Vorher** „Nur eine Demo“ verriet nichts über das +. Muss ich auf „Drucken“ klicken, damit die Menge bleibt?
+>
+> **Nachher** Drück dreimal auf +. Die App speichert die Menge einmal. Erst „Freigabe anfragen“ schickt Mira die Anfrage. <!-- try quantity 2 -->
 
 ### Fake it until you make it (aber halte, was du versprichst)
 
@@ -169,7 +204,33 @@ Warum muss ich für Eintrag 26 auf „Weiter“ klicken?
 - Zeig mir, solange du speicherst, dass du noch dran bist. Klappt es nicht, stell die alte Menge und den alten Preis wieder her. Sag mir, was passiert ist, und lass mich es noch einmal versuchen.
 - Wann darf da „Druck vorgemerkt“ stehen? Sobald der Druckauftrag in der Warteschlange steht.
 
-> Diesmal schlägt das Speichern fehl. Drück auf + und beobachte, was mit Menge und Preis passiert. <!-- try failure 2 -->
+<!-- example saving -->
+
+> **Steckt das +1 in der 9?**
+>
+> **Vorher** Wir schrieben „+1“ neben die 9. Wie viele Drucke bekommst du? Unten stehen immer noch 450 €.
+>
+> **Nachher** Zeig sofort 10 und 500 €. Sobald der Server die Änderung bestätigt, wird aus den Punkten ein Häkchen.
+
+Was passiert, wenn das Speichern fehlschlägt? Drück auf + und beobachte Menge und Preis. <!-- try failure 2 -->
+
+### Zeig, wie weit eine Änderung reicht
+
+Ändere ich diesen Termin oder die ganze Serie?
+
+- Zeig vorab, welche Änderungen zusammen gelingen oder scheitern und welche unabhängig voneinander sind.
+- Welche Fakten müssen noch stimmen, wenn der Auftrag ankommt? Bei Event Sourcing helfen [dynamische Konsistenzgrenzen](https://dcb.events/), genau diese Fakten zu prüfen, auch über mehrere Objekte hinweg.
+- Jemand korrigiert den Titel, während ich den Ort ändere. Geht beides durch? Was passiert, wenn wir beide den Ort ändern?
+
+<!-- example scope -->
+
+> **Wer hat den Auftrag?**
+>
+> **Vorher** „Abgeschickt ✓“ klingt, als würde der Drucker loslegen. Bei 550 € muss erst Mira zustimmen.
+>
+> **Nachher** Nenn die Aktion „Freigabe anfragen“. Zeig, wer die Anfrage hat, und lass mich sie zurückziehen. <!-- try quantity 6 -->
+
+## Das Ergebnis verstehen
 
 ### Sag direkt, wer entscheidet
 
@@ -180,17 +241,21 @@ Warum muss ich für Eintrag 26 auf „Weiter“ klicken?
 
 > Die App schickt den Auftrag `ChangeQuantity`. Der Server hält die Entscheidung mit `QuantityChanged` fest. <!-- try quantity 4 -->
 
-## Folgen verstehen
+### Lass mich der Änderung folgen
 
-### Zeig, wie weit eine Änderung reicht
+- Lass die Bestellung an ihrem Platz. Zeig mir direkt daran, was sich geändert hat und wer es war.
+- Wenn Mira die Bestellung freigibt, wechselt der Status zu „Freigegeben“. An derselben Stelle, an der ich die Anfrage zurückziehen konnte, kann ich jetzt drucken.
+- Behalte meine Leseposition, meine Eingaben und den Tastaturfokus. Auch ohne Animation muss ich erkennen, was jetzt gilt.
 
-Ändere ich diesen Termin oder die ganze Serie?
+<!-- example history -->
 
-- Zeig vorab, welche Änderungen zusammen gelingen oder scheitern und welche unabhängig voneinander sind.
-- Welche Fakten müssen noch stimmen, wenn der Auftrag ankommt? Bei Event Sourcing helfen dynamische Konsistenzgrenzen, genau diese Fakten zu prüfen, auch über mehrere Objekte hinweg.
-- Jemand korrigiert den Titel, während ich den Ort ändere. Geht beides durch? Was passiert, wenn wir beide den Ort ändern?
+> **Drucken oder abbrechen?**
+>
+> **Vorher** Wir setzten „Druck abbrechen“ in die Zeile, in der du gerade zehn Drucke in Auftrag gegeben hast.
+>
+> **Nachher** Lass den Druckauftrag stehen. Der Abbruch bekommt eine eigene Zeile. Sie rückt nach der Bestätigung nach oben.
 
-> Elf Drucke brauchen eine Freigabe. Mit der Menge ändern sich Preis und Möglichkeiten. Erst „Freigabe anfragen“ schickt die Anfrage an Mira. <!-- try quantity 6 -->
+Und wenn jemand anders die Bestellung ändert? Wähle „Als Mira freigeben“. <!-- try approval 6 -->
 
 ### Mach Änderungen rückgängig
 
@@ -200,7 +265,13 @@ Warum muss ich für Eintrag 26 auf „Weiter“ klicken?
 - Lass mich meine Änderung zurücknehmen, ohne spätere Beiträge anderer zu überschreiben.
 - Zeig mir vorher, was sich nicht zurückholen lässt. Einen Link kann ich sperren, eine Kopie bleibt.
 
-> Mach die Änderung der Menge rückgängig. In der Bestellung stehen wieder acht Drucke. Der Server behält beide Ereignisse. <!-- try undo 2 -->
+<!-- example undo -->
+
+> **Zurück auf acht**
+>
+> **Vorher** Bei „Andere Menge wählen“ musstest du die alte Zahl noch wissen und erneut eingeben.
+>
+> **Nachher** „Rückgängig“ stellt die acht Drucke wieder her. Der Server hält beide Änderungen fest. <!-- try undo 2 -->
 
 ### Schütze jeden Beitrag
 
@@ -208,7 +279,7 @@ Warum muss ich für Eintrag 26 auf „Weiter“ klicken?
 - Führe unabhängige Änderungen zusammen. Bei einem Konflikt behalte beide Fassungen.
 - Probiere das mit zwei Personen aus. Eine davon geht kurz offline.
 
-## Gemeinsam wachsen
+## Zusammenarbeiten
 
 ### Teilen fängt mit einem Link an
 
@@ -224,6 +295,8 @@ Warum muss ich für Eintrag 26 auf „Weiter“ klicken?
 
 - Wenn es Konten gibt, plane von Anfang an mehrere Menschen pro Organisation und mehrere Organisationen pro Person ein. Die Rolle gehört zur Mitgliedschaft.
 - Kann ich einen zweiten Eintrag hinzufügen, ohne den ersten zu ersetzen oder alles umzubauen?
+
+Dazu passt [Andrew Culver über Teams ab dem ersten Tag](https://blog.bullettrain.co/teams-should-be-an-mvp-feature/).
 
 ### Links überleben Umbenennungen
 

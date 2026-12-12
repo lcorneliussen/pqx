@@ -16,21 +16,21 @@ Eight art prints at €50 each. My draft comes to €400.
 
 ### Affordances
 
-What can I change?
+What can I change? An affordance is the availability of an action.
 
 I can change the quantity or send the order to print. I point anywhere in the row. A + appears above the 8 and a − below it.
 
 ### Action
 
-What happens if I add three?
+I can start an action and see what it would change. What happens if I add three?
 
-I press + three times. The 8 becomes 11 and the total rises to €550. Over €500, I need approval. A small spinner tells me the app is saving.
+I press + three times. The 8 becomes 11 and the total rises to €550. Over €500, I need approval. Three dots beside the number tell me the app is saving.
 
 ### Command
 
 When do I commit?
 
-I stop pressing +. After a short pause, the app sends one `ChangeQuantity` command for eleven prints. Sending the order to print takes a separate click.
+For the quantity, I just stop pressing +. After a short pause, the app sends one `ChangeQuantity` command for eleven prints. Printing takes a separate click.
 
 ### Event
 
@@ -42,11 +42,11 @@ The server checks the request and records `QuantityChanged`. That event is the p
 
 What’s true now?
 
-The spinner disappears. The draft now holds eleven prints for €550. I can request approval. Mira hasn’t received a request yet.
+The dots turn into a checkmark. The draft now holds eleven prints for €550. I can request approval. Mira hasn’t received a request yet.
 
 This is step one again. I can ask Mira for approval, change the quantity or undo my edit. Undo goes through the same cycle. The server records a second change, from eleven back to eight. Both events stay in the history.
 
-## Finding the work
+## Get to the work
 
 ### Don’t start a funeral with logistics
 
@@ -58,23 +58,11 @@ If I came for a blank canvas, give me a blank canvas.
 
 > Open the order. You can already change the quantity. <!-- try quantity 1 -->
 
-### Show what belongs together
-
-Does the title belong to the app or the recipe?
-
-- Put the title closer to the recipe than to the toolbar. Often you can just close the gap below the title.
-- Line up the ingredients. Indent a note under the ingredient it belongs to.
-- Make the recipe title stand out. A tall toolbar, a line across the page and a bold Print button all compete for attention. I came here to cook.
-
-<!-- hierarchy -->
-
-Squint. What do you see first? What looks like it belongs together?
-
-> Look at the 8 above €400. The quantity and the total share a right edge. <!-- try quantity 1 -->
-
 ### Your navigation shouldn’t read like a list of database tables
 
-I’m editing a presentation. Why would I switch between Slides, Text Boxes and Images to do that?
+I’m editing a slide. Why make me switch between three screens?
+
+~~Slides · Text Boxes · Images~~
 
 - Let me edit the slide where I see it.
 - Give images their own place when I want to manage my image library.
@@ -93,30 +81,58 @@ Why do I have to click Next to see item 26?
 - Search, sort and filter the whole list. Tell me how many items “Select all” includes.
 - Let me jump to the end by keyboard. When I open an item and come back, keep my place.
 
-### Multiple languages and light and dark modes by day two
+## See what’s possible
 
-- Support multiple languages. Keep my text, selection and reading position when I switch.
-- Leave room for longer words. Check plurals, writing direction, dates and numbers.
-- One button. Each press cycles through Auto → Light → Dark → Auto. Show the current choice. Auto follows the system. Remember my choice.
-- Check every color and contrast in both modes. Can I spot focus, selection and errors without relying on color?
+### Show what belongs together
+
+Does the title belong to the app or the recipe?
+
+- Put the title closer to the recipe than to the toolbar. Often you can just close the gap below the title.
+- Line up the ingredients. Indent a note under the ingredient it belongs to.
+- Make the recipe title stand out. A tall toolbar, a line across the page and a bold Print button all compete for attention. I came here to cook.
+
+<!-- hierarchy -->
+
+Squint. What do you see first? What looks like it belongs together?
+
+<!-- example align -->
+
+> **Where does the 8 go?**
+>
+> **Before** We left room for the + to the right of the 8. Once the + disappeared, the 8 sat too far left.
+>
+> **After** Line up the 8 with €400. Put + above the number and − below it. <!-- try quantity 1 -->
 
 ### Read first. Invite experimentation.
 
 - Show me what I can change right where I’m reading. Hover, focus, tap or zoom can reveal a handle.
 - Let me point anywhere in the row to find its controls. I shouldn’t have to guess where they’ll appear.
-- Nothing jumps when the handle appears or disappears.
 - Hide the controls. Would you still put the content there?
 - Let me see the effect and back out.
 
-> Point at the artwork or the price. Move off the row. Does the 8 stay put as + and − appear and disappear? <!-- try quantity 1 -->
+<!-- example reach -->
 
-### Let me follow the change
+> **Find the +**
+>
+> **Before** Point at the artwork. Nothing happens. You have to get right up to the 8 to find the +.
+>
+> **After** Point anywhere in the row. The + and − appear, even if you start at the other end. <!-- try quantity 1 -->
 
-- Keep the order in place. Show what changed and who changed it right on the order.
-- When Mira approves it, “Awaiting approval” becomes “Approved.” Where I could withdraw the request, I can now send it to print.
-- Keep my place, my input and my keyboard focus. Make the result clear even if I turn off motion.
+### The principle of least movement
 
-> Choose “Approve as Mira.” Watch the status and the action change together. <!-- try approval 6 -->
+I’m about to click “Orders” and it moves. Now I have to find it again.
+
+- Keep every link in place when I choose a different link. If the active label gets wider in bold, leave room for it or underline it.
+- Reveal controls without pushing the content aside. Hide them again. Does everything still line up?
+- When a change needs movement, let me follow it. Keep the rest still.
+
+<!-- example quiet -->
+
+> **Watch the order**
+>
+> **Before** Move from the prints to the button. The dark flash at the top keeps drawing your eye away.
+>
+> **After** Let the matching action fade in. Keep the 8 and the buttons in place. <!-- try quantity 1 -->
 
 ### Show me what I can do next
 
@@ -125,8 +141,6 @@ Why do I have to click Next to see item 26?
 - Let me preview a change. After a lost connection, let me check whether the command went through before retrying.
 
 > Point at the artwork, then at “Send to print.” Watch the two actions appear under “Affordances.” <!-- try quantity 1 -->
-
-## Shaping an action
 
 ### Show the current state
 
@@ -137,6 +151,15 @@ Why do I have to click Next to see item 26?
 - If I chose Auto, show Auto even when the screen looks dark. Give screen readers the same answer.
 
 > “Draft” tells me where the order stands. “Send to print” tells me what the button does. <!-- try print 2 -->
+
+### Multiple languages and light and dark modes by day two
+
+- Support multiple languages. Keep my text, selection and reading position when I switch.
+- Leave room for longer words. Check plurals, writing direction, dates and numbers.
+- One button. Each press cycles through Auto → Light → Dark → Auto. Show the current choice. Auto follows the system. Remember my choice.
+- Check every color and contrast in both modes. Can I spot focus, selection and errors without relying on color?
+
+## Make a change
 
 ### Just edit it
 
@@ -153,7 +176,13 @@ Why do I have to click Next to see item 26?
 - Enter or an inline Save button often does the job.
 - Does one number change twelve entries? Say “Apply to all 12 entries.” That still fits inline.
 
-> Does + change my draft or place an order? Make that clear before I press it. Here the quantity saves after a short pause. Printing takes an explicit click. <!-- try quantity 2 -->
+<!-- example edit -->
+
+> **I just pressed +**
+>
+> **Before** We turned the number into a field. Did we expect you to type something too?
+>
+> **After** Press + to add one. Click the number to type instead. The controls fade out as you type. <!-- try quantity 2 -->
 
 ### Show when the change takes effect
 
@@ -161,7 +190,13 @@ Why do I have to click Next to see item 26?
 - If you reject my change, keep my input and show me what I can fix.
 - If you don’t know whether it went through, say so.
 
-> Press + three times quickly. Watch the quantity change three times. How many commands reach the server? <!-- try quantity 2 -->
+<!-- example commit -->
+
+> **Did that save?**
+>
+> **Before** “Demo only” told you nothing about the +. Do you have to press “Send to print” to keep the change?
+>
+> **After** Press + three times. The app saves the quantity once. Only “Request approval” contacts Mira. <!-- try quantity 2 -->
 
 ### Fake it until you make it (but be true to what you promise)
 
@@ -169,7 +204,33 @@ Why do I have to click Next to see item 26?
 - While you save, show me you’re working. If the save fails, put the old quantity and price back. Tell me what happened and let me try again.
 - When may you say “In print queue”? Once the queue accepts the job.
 
-> Try a failed save. Press + and watch what happens to the quantity and price. <!-- try failure 2 -->
+<!-- example saving -->
+
+> **Does 9 include the +1?**
+>
+> **Before** We put “+1” beside 9. How many prints will you get? The total still says €450.
+>
+> **After** Show 10 and €500 right away. The dots turn into a check when the server confirms the change.
+
+What if the save fails? Press + and watch the quantity and price. <!-- try failure 2 -->
+
+### Show how far a change reaches
+
+Am I changing this appointment or the whole series?
+
+- Show which changes succeed or fail together and which can go ahead independently.
+- What must still be true when the command arrives? With event sourcing, [dynamic consistency boundaries](https://dcb.events/) let you check those facts across several entities.
+- Someone corrects the title while I change the location. Can both edits go through? What if we both change the location?
+
+<!-- example scope -->
+
+> **Who got my order?**
+>
+> **Before** “Submitted ✓” could mean the printer has the job. At €550, Mira needs to approve it first.
+>
+> **After** Call the action “Request approval”. Show who has the request and let me withdraw it. <!-- try quantity 6 -->
+
+## Follow the result
 
 ### Say who decides
 
@@ -180,17 +241,21 @@ Why do I have to click Next to see item 26?
 
 > The app asks the server to `ChangeQuantity`. The server records `QuantityChanged`. <!-- try quantity 4 -->
 
-## Understanding consequences
+### Let me follow the change
 
-### Show how far a change reaches
+- Keep the order in place. Show what changed and who changed it right on the order.
+- When Mira approves it, “Awaiting approval” becomes “Approved.” Where I could withdraw the request, I can now send it to print.
+- Keep my place, my input and my keyboard focus. Make the result clear even if I turn off motion.
 
-Am I changing this appointment or the whole series?
+<!-- example history -->
 
-- Show which changes succeed or fail together and which can go ahead independently.
-- What must still be true when the command arrives? With event sourcing, dynamic consistency boundaries let you check those facts across several entities.
-- Someone corrects the title while I change the location. Can both edits go through? What if we both change the location?
+> **Did I print or cancel?**
+>
+> **Before** We put “Cancel print job” on the line that says you sent ten prints to the queue.
+>
+> **After** Keep the print job on its own line. Start a new line for cancellation. Move it up when the server confirms.
 
-> Eleven prints need approval. Changing the quantity changes the price and the available actions. Only “Request approval” sends a request to Mira. <!-- try quantity 6 -->
+What if someone else changes the order? Choose “Approve as Mira.” <!-- try approval 6 -->
 
 ### Make actions reversible
 
@@ -200,7 +265,13 @@ Am I changing this appointment or the whole series?
 - Let me undo my edit without overwriting someone else’s later work.
 - Warn me about effects I can’t undo. I can revoke a link. I can’t take back a copy.
 
-> Undo the quantity change. The order shows eight again. The server keeps both events. <!-- try undo 2 -->
+<!-- example undo -->
+
+> **Back to eight**
+>
+> **Before** “Try another quantity” made you remember the old number and enter it again.
+>
+> **After** Undo puts the eight back. The server records the change and its reversal. <!-- try undo 2 -->
 
 ### Protect each contribution
 
@@ -208,7 +279,7 @@ Am I changing this appointment or the whole series?
 - Merge independent edits. If two edits conflict, keep both versions.
 - Try it with two people. Let one go offline for a while.
 
-## Growing together
+## Work together
 
 ### Start sharing with a link
 
@@ -224,6 +295,8 @@ Am I changing this appointment or the whole series?
 
 - If you have accounts, support several people per organization and several organizations per person from day one. The role belongs to the membership.
 - Can I add a second item without replacing the first or reorganizing everything?
+
+See [Andrew Culver, *Teams should be an MVP feature!*](https://blog.bullettrain.co/teams-should-be-an-mvp-feature/).
 
 ### Keep links working through renames
 
