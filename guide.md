@@ -286,7 +286,7 @@ What if someone else changes the order? Choose “Approve as Mira.” [Try it](h
 
 > **Back to eight**
 >
-> **[Before](https://pqx.design/#before-undo)** “Try another quantity” made you remember the old number and enter it again.
+> **[Before](https://pqx.design/#before-undo)** I added three prints by mistake. Now I have to remember the old quantity and type it in again.
 >
 > **[After](https://pqx.design/#after-undo)** Undo puts the eight back. The server records the change and its reversal.
 

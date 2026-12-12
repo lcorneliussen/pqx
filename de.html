@@ -209,12 +209,10 @@ h1,h2,h3{hyphens:auto}
 #order .controls{min-height:54px}
 #order>.row:first-child{min-height:28px;color:var(--muted)}
 #order .status{overflow-wrap:anywhere;line-height:1.25;font:600 14px/1.3 system-ui;text-transform:none;letter-spacing:0;color:var(--green);font-weight:600}
-#journal{position:relative}
-#journal:before{content:"";position:absolute;left:50%;top:0;height:31px;border-left:1px solid var(--edge)}
-#journal.transit:after{content:"";position:absolute;left:calc(50% - 4px);top:0;width:9px;height:9px;border-radius:50%;background:var(--green)}
-#journal.return:after{animation:deliver .45s ease-in-out reverse both}
-#journal.out:after{animation:deliver .65s ease-in-out both}
-@keyframes deliver{to{transform:translateY(31px)}}
+#example figure{position:relative}
+#server-ball{position:absolute;left:0;top:0;width:10px;height:10px;z-index:3;pointer-events:none;background:var(--green);box-shadow:0 0 0 2px var(--paper);border-radius:50%;offset-rotate:0deg;offset-anchor:center}
+#server-ball:not([style]){display:none}
+#server-ball[data-leg=rejected]{background:var(--hot)}
 #journal .row{justify-content:space-between;flex-wrap:nowrap;gap:6px}
 #journal .row small{max-width:48%}
 #journal .row small:last-child{text-align:right}
@@ -340,105 +338,22 @@ figcaption{grid-area:caption;display:flex;flex-direction:column;align-items:star
  #order{padding-block:12px}
  #sum{min-height:54px}
 }
-/* The order stays in the same place from one example to the next. */
-#walk{scroll-margin-top:24px;position:relative;overflow-anchor:none}
-#walk[data-compact=false] #example{position:sticky;top:var(--pin);z-index:1}
-#walk[data-compact=false] #track{height:calc(var(--beats)*clamp(245px,44svh,500px));pointer-events:none}
-.walk-links{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;font-size:14px;color:var(--muted)}
-.walk-links a{padding:7px 0}
-.walk-links .first-example{font-size:16px;color:var(--green);font-weight:550}
-#hero[hidden]~* .revisit{display:none}
-.revisit{display:inline-block;font-size:15px;margin-right:24px;color:var(--green);font-weight:550}
-.lesson{padding-block:14px 0;gap:13px}
-.lesson-kicker{display:flex;align-items:center;gap:14px;margin:6px 0 15px}
-.lesson-kicker>span:first-child{color:var(--muted)}
-[data-mistake] .lesson-kicker>span+span{color:var(--hot)}
-.lesson h2{font-size:clamp(25px,2.4vw,36px);line-height:1.13;text-wrap:balance;letter-spacing:-.04em}
-.lesson p{font-size:clamp(16px,1.3vw,19px);line-height:1.46;margin-top:12px;min-height:6em;text-wrap:pretty}
-.lesson h2 a{text-decoration:none}
-.lesson h2 a:hover{text-decoration:underline;text-underline-offset:4px}
-.lesson-controls{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;width:min(100%,258px);align-items:center;gap:10px}
-.lesson-controls>*{display:grid;place-items:center;min-height:44px;text-decoration:none}
-.previous,.replay{border-radius:50%;height:44px;width:44px;font:21px/1 system-ui;background:transparent;color:var(--green);padding:0}
-.previous{border:1px solid var(--line)}
-.replay{border:0}
-.previous:hover,.replay:hover{background:var(--soft)}
-.continue{background:var(--green);color:var(--card);border-radius:8px;font-size:15px;font-weight:550;padding:0 3px;text-align:center}
-.continue:hover{color:var(--card);text-decoration:underline;text-underline-offset:4px}
-#order #hint{display:block;text-wrap:balance}
-@media(min-width:760px){
- #example figcaption{max-height:100%}
- .lesson-text{min-height:244px}
- .lesson-controls{margin-top:auto}
- .lesson .walk-links{margin-bottom:20px}
-}
-@media(min-width:760px) and (max-width:980px){
- .lesson p{font-size:15px}
- .lesson-controls{gap:4px}
- .continue{font-size:14px;padding:0 2px}
- .walk-links{gap:0 12px;font-size:13px}
-}
+#order #hint{text-wrap:balance}
+.catalog-link{display:inline-block;font-size:15px;color:var(--green);font-weight:550;margin-top:8px}
 @media(max-width:759px){
- #example figcaption{min-height:182px;padding:0;gap:0;justify-content:flex-start}
+ #example figcaption{min-height:145px}
  #caption{min-height:4.2em}
- .walk-links{font-size:13px;gap:0 15px;margin-top:4px}
- .walk-links .first-example{font-size:14px}
- .lesson-text{width:100%}
- .lesson-kicker{font-size:11px;margin:0 0 6px}
- .lesson h2{font-size:24px}
- .lesson p{font-size:15px;line-height:1.4;margin-top:6px;min-height:0}
- .lesson-controls{margin-top:auto;margin-bottom:8px;gap:6px}
- .lesson .walk-links{position:absolute;top:-10px;right:0;font-size:12px;gap:10px}
- .lesson .previous,.lesson .replay{font-size:20px;width:42px}
- .lesson .previous{border:none}
- .continue{font-size:14px}
+ .catalog-link{font-size:14px}
 }
-@media(max-width:425px){
- #example figcaption{min-height:198px}
- .lesson .walk-links a:first-child{display:none}
- .lesson h2{font-size:23px}
- #order #hint{font-size:12px}
-}
-@media(max-width:365px){
- .lesson p{font-size:14px}
- .lesson h2{font-size:21px}
- .walk-links{gap:0 10px}
-}
-@media(prefers-reduced-motion:no-preference){
- .lesson p,#hint{animation:reveal .26s ease-out}
- #example .quantity-group{transition:transform .35s ease}
-}
-/* Let the eye trace the common right edge when the controls recede. */
-[data-lesson=align] #product{position:relative}
-[data-lesson=align] #product:after{content:'';position:absolute;pointer-events:none;right:calc(var(--inset) - 5px);top:calc(50% - 12px);bottom:-44px;border-right:1px dashed var(--green);opacity:.65;transition:opacity .25s}
-[data-mistake=align] #product:after{border-color:var(--hot)}
-[data-lesson=align] #product:is(:hover,:focus-within,:has(.reveal)):after{opacity:0}
-/* Each deliberate mistake applies to one Before only. */
-[data-mistake=align] .quantity-group{transform:translateX(-36px)}
-[data-mistake=align] #plus,[data-mistake=align] #minus{top:calc(50% - 18px);right:-38px}
-[data-mistake=align] #minus{right:36px}
-[data-mistake=quiet] #cycle .phase-button[aria-current]:before,
-[data-mistake=quiet] #cycle .choices [data-lit=true]{background:var(--green);transition:none}
-[data-mistake=quiet] #cycle [aria-current],[data-mistake=quiet] #cycle .choices [data-lit=true]{color:var(--card);transition:none}
-#example [data-mistake=edit][data-step="3"] #qty{outline:2px solid var(--green);outline-offset:1px;border-radius:4px}
-#product .old-delta{font-size:17px;width:36px;text-align:right;font-variant-numeric:tabular-nums}
-@media(max-width:720px){
- [data-lesson=history] #history [data-line=last] .fact:nth-child(2){display:block;font-size:clamp(11px,3vw,13px)}
- [data-lesson=history] #history [data-line=last] .fact:nth-child(2) span:first-child{display:inline}
- [data-lesson=history] #history [data-line=last] .fact:nth-child(3){display:none}
-}
+@media(max-width:425px){#order #hint{font-size:12px}}
 @media(max-width:759px) and (max-height:799px){
  #history{height:92px}
  #journal{padding-top:18px;min-height:76px}
- #journal:before{height:16px}
- #journal.transit:after{animation-name:deliver-short}
- @keyframes deliver-short{to{transform:translateY(16px)}}
  #order>.row:first-child{min-height:35px}
  #sum{min-height:54px}
  #product{padding-block:3px 6px}
- #example figcaption{min-height:190px}
 }
-@media(prefers-reduced-motion:reduce){*{transition:none!important}#journal.transit:after{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}#server-ball{display:none}}
 @media print{#hero,header{display:none}section{display:block}section h2{position:static}article{break-inside:avoid}}
 </style>
 <script>
@@ -471,7 +386,7 @@ paint();system.addEventListener('change',paint)
 <div id="lead">
 <h1></h1><p></p>
 </div>
-<div id="walk"><div id="example"></div><div id="track" aria-hidden="true"></div></div>
+<div id="example"></div>
 </div>
 <div id="principles">
 <div class="catalog-heading"><h2>Prinzipien</h2><button id="expand-all" type="button" hidden></button></div>
@@ -545,11 +460,11 @@ paint();system.addEventListener('change',paint)
   </div><p>Kneif die Augen zusammen. Was fällt zuerst auf? Was gehört zusammen?</p>
 <blockquote data-example="align">
 <p><strong>Wohin mit der 8?</strong></p>
-<p><strong>Vorher</strong> Wir ließen rechts neben der 8 Platz für das +. Ohne das + stand die 8 zu weit links.</p>
-<p><strong>Nachher</strong> Richte die 8 rechts an den 400 € aus. Setz das + darüber und das − darunter. <a class="try" href="#try-quantity-1">Ausprobieren ↑</a></p>
+<p id="before-align"><strong>Vorher</strong> Wir ließen rechts neben der 8 Platz für das +. Ohne das + stand die 8 zu weit links.</p>
+<p id="after-align"><strong>Nachher</strong> Richte die 8 rechts an den 400 € aus. Setz das + darüber und das − darunter. <a class="try" href="#try-quantity-1">Ausprobieren ↑</a></p>
 </blockquote>
 
-        <a class="revisit" href="#before-align">Vorher und nachher ansehen ↑</a><a class="permalink" href="#zeig-was-zusammengehrt">Link zu diesem Abschnitt</a></div>
+        <a class="permalink" href="#zeig-was-zusammengehrt">Link zu diesem Abschnitt</a></div>
         </details></article>
 <article id="erst-lesen-dann-ausprobieren">
         <details><summary><h3>Erst lesen, dann ausprobieren</h3></summary>
@@ -561,11 +476,11 @@ paint();system.addEventListener('change',paint)
 </ul>
 <blockquote data-example="reach">
 <p><strong>Wo ist das +?</strong></p>
-<p><strong>Vorher</strong> Zeig auf das Bild. Nichts passiert. Du musst der 8 ganz nahe kommen, bis das + auftaucht.</p>
-<p><strong>Nachher</strong> Zeig irgendwo auf die Zeile. Das + und das − erscheinen auch dann, wenn du ganz links anfängst. <a class="try" href="#try-quantity-1">Ausprobieren ↑</a></p>
+<p id="before-reach"><strong>Vorher</strong> Zeig auf das Bild. Nichts passiert. Du musst der 8 ganz nahe kommen, bis das + auftaucht.</p>
+<p id="after-reach"><strong>Nachher</strong> Zeig irgendwo auf die Zeile. Das + und das − erscheinen auch dann, wenn du ganz links anfängst. <a class="try" href="#try-quantity-1">Ausprobieren ↑</a></p>
 </blockquote>
 
-        <a class="revisit" href="#before-reach">Vorher und nachher ansehen ↑</a><a class="permalink" href="#erst-lesen-dann-ausprobieren">Link zu diesem Abschnitt</a></div>
+        <a class="permalink" href="#erst-lesen-dann-ausprobieren">Link zu diesem Abschnitt</a></div>
         </details></article>
 <article id="so-wenig-bewegung-wie-mglich">
         <details><summary><h3>So wenig Bewegung wie möglich</h3></summary>
@@ -577,11 +492,11 @@ paint();system.addEventListener('change',paint)
 </ul>
 <blockquote data-example="quiet">
 <p><strong>Schau auf die Bestellung</strong></p>
-<p><strong>Vorher</strong> Geh vom Bild zum Knopf. Oben springt dir jedes Mal eine dunkle Fläche ins Auge.</p>
-<p><strong>Nachher</strong> Blende die passende Aktion sanft ein. Lass die 8 und die Knöpfe an ihrem Platz. <a class="try" href="#try-quantity-1">Ausprobieren ↑</a></p>
+<p id="before-quiet"><strong>Vorher</strong> Geh vom Bild zum Knopf. Oben springt dir jedes Mal eine dunkle Fläche ins Auge.</p>
+<p id="after-quiet"><strong>Nachher</strong> Blende die passende Aktion sanft ein. Lass die 8 und die Knöpfe an ihrem Platz. <a class="try" href="#try-quantity-1">Ausprobieren ↑</a></p>
 </blockquote>
 
-        <a class="revisit" href="#before-quiet">Vorher und nachher ansehen ↑</a><a class="permalink" href="#so-wenig-bewegung-wie-mglich">Link zu diesem Abschnitt</a></div>
+        <a class="permalink" href="#so-wenig-bewegung-wie-mglich">Link zu diesem Abschnitt</a></div>
         </details></article>
 <article id="zeig-mir-was-ich-als-nchstes-tun-kann">
         <details><summary><h3>Zeig mir, was ich als Nächstes tun kann</h3></summary>
@@ -640,11 +555,11 @@ paint();system.addEventListener('change',paint)
 </ul>
 <blockquote data-example="edit">
 <p><strong>Ich habe nur + gedrückt</strong></p>
-<p><strong>Vorher</strong> Wir haben aus der Zahl ein Eingabefeld gemacht. Solltest du jetzt noch etwas tippen?</p>
-<p><strong>Nachher</strong> Drück auf + für einen weiteren Druck. Klick auf die Zahl, um zu tippen. Dann verschwinden + und −. <a class="try" href="#try-quantity-2">Ausprobieren ↑</a></p>
+<p id="before-edit"><strong>Vorher</strong> Wir haben aus der Zahl ein Eingabefeld gemacht. Solltest du jetzt noch etwas tippen?</p>
+<p id="after-edit"><strong>Nachher</strong> Drück auf + für einen weiteren Druck. Klick auf die Zahl, um zu tippen. Dann verschwinden + und −. <a class="try" href="#try-quantity-2">Ausprobieren ↑</a></p>
 </blockquote>
 
-        <a class="revisit" href="#before-edit">Vorher und nachher ansehen ↑</a><a class="permalink" href="#einfach-losbearbeiten">Link zu diesem Abschnitt</a></div>
+        <a class="permalink" href="#einfach-losbearbeiten">Link zu diesem Abschnitt</a></div>
         </details></article>
 <article id="sag-wann-die-nderung-gilt">
         <details><summary><h3>Sag, wann die Änderung gilt</h3></summary>
@@ -655,11 +570,11 @@ paint();system.addEventListener('change',paint)
 </ul>
 <blockquote data-example="commit">
 <p><strong>Schon gespeichert?</strong></p>
-<p><strong>Vorher</strong> „Nur eine Demo“ verriet nichts über das +. Muss ich auf „Drucken“ klicken, damit die Menge bleibt?</p>
-<p><strong>Nachher</strong> Drück dreimal auf +. Die App speichert die Menge einmal. Erst „Freigabe anfragen“ schickt Mira die Anfrage. <a class="try" href="#try-quantity-2">Ausprobieren ↑</a></p>
+<p id="before-commit"><strong>Vorher</strong> „Nur eine Demo“ verriet nichts über das +. Muss ich auf „Drucken“ klicken, damit die Menge bleibt?</p>
+<p id="after-commit"><strong>Nachher</strong> Drück dreimal auf +. Die App speichert die Menge einmal. Erst „Freigabe anfragen“ schickt Mira die Anfrage. <a class="try" href="#try-quantity-2">Ausprobieren ↑</a></p>
 </blockquote>
 
-        <a class="revisit" href="#before-commit">Vorher und nachher ansehen ↑</a><a class="permalink" href="#sag-wann-die-nderung-gilt">Link zu diesem Abschnitt</a></div>
+        <a class="permalink" href="#sag-wann-die-nderung-gilt">Link zu diesem Abschnitt</a></div>
         </details></article>
 <article id="fake-it-until-you-make-it-aber-halte-was-du-versprichst">
         <details><summary><h3>Fake it until you make it (aber halte, was du versprichst)</h3></summary>
@@ -670,12 +585,12 @@ paint();system.addEventListener('change',paint)
 </ul>
 <blockquote data-example="saving">
 <p><strong>Steckt das +1 in der 9?</strong></p>
-<p><strong>Vorher</strong> Wir schrieben „+1“ neben die 9. Wie viele Drucke bekommst du? Unten stehen immer noch 450 €.</p>
-<p><strong>Nachher</strong> Zeig sofort 10 und 500 €. Sobald der Server die Änderung bestätigt, wird aus den Punkten ein Häkchen.</p>
+<p id="before-saving"><strong>Vorher</strong> Wir schrieben „+1“ neben die 9. Wie viele Drucke bekommst du? Unten stehen immer noch 450 €.</p>
+<p id="after-saving"><strong>Nachher</strong> Zeig sofort 10 und 500 €. Sobald der Server die Änderung bestätigt, wird aus den Punkten ein Häkchen.</p>
 </blockquote>
 <p>Was passiert, wenn das Speichern fehlschlägt? Drück auf + und beobachte Menge und Preis. <a class="try" href="#try-failure-2">Ausprobieren ↑</a></p>
 
-        <a class="revisit" href="#before-saving">Vorher und nachher ansehen ↑</a><a class="permalink" href="#fake-it-until-you-make-it-aber-halte-was-du-versprichst">Link zu diesem Abschnitt</a></div>
+        <a class="permalink" href="#fake-it-until-you-make-it-aber-halte-was-du-versprichst">Link zu diesem Abschnitt</a></div>
         </details></article>
 <article id="zeig-wie-weit-eine-nderung-reicht">
         <details><summary><h3>Zeig, wie weit eine Änderung reicht</h3></summary>
@@ -687,11 +602,11 @@ paint();system.addEventListener('change',paint)
 </ul>
 <blockquote data-example="scope">
 <p><strong>Wer hat den Auftrag?</strong></p>
-<p><strong>Vorher</strong> „Abgeschickt ✓“ klingt, als würde der Drucker loslegen. Bei 550 € muss erst Mira zustimmen.</p>
-<p><strong>Nachher</strong> Nenn die Aktion „Freigabe anfragen“. Zeig, wer die Anfrage hat, und lass mich sie zurückziehen. <a class="try" href="#try-quantity-6">Ausprobieren ↑</a></p>
+<p id="before-scope"><strong>Vorher</strong> „Abgeschickt ✓“ klingt, als würde der Drucker loslegen. Bei 550 € muss erst Mira zustimmen.</p>
+<p id="after-scope"><strong>Nachher</strong> Nenn die Aktion „Freigabe anfragen“. Zeig, wer die Anfrage hat, und lass mich sie zurückziehen. <a class="try" href="#try-quantity-6">Ausprobieren ↑</a></p>
 </blockquote>
 
-        <a class="revisit" href="#before-scope">Vorher und nachher ansehen ↑</a><a class="permalink" href="#zeig-wie-weit-eine-nderung-reicht">Link zu diesem Abschnitt</a></div>
+        <a class="permalink" href="#zeig-wie-weit-eine-nderung-reicht">Link zu diesem Abschnitt</a></div>
         </details></article></section>
 <section class="group" id="das-ergebnis-verstehen">
       <h2 id="folgen-verstehen"><a href="#das-ergebnis-verstehen">Das Ergebnis verstehen</a></h2>
@@ -717,12 +632,12 @@ paint();system.addEventListener('change',paint)
 </ul>
 <blockquote data-example="history">
 <p><strong>Drucken oder abbrechen?</strong></p>
-<p><strong>Vorher</strong> Wir setzten „Druck abbrechen“ in die Zeile, in der du gerade zehn Drucke in Auftrag gegeben hast.</p>
-<p><strong>Nachher</strong> Lass den Druckauftrag stehen. Der Abbruch bekommt eine eigene Zeile. Sie rückt nach der Bestätigung nach oben.</p>
+<p id="before-history"><strong>Vorher</strong> Wir setzten „Druck abbrechen“ in die Zeile, in der du gerade zehn Drucke in Auftrag gegeben hast.</p>
+<p id="after-history"><strong>Nachher</strong> Lass den Druckauftrag stehen. Der Abbruch bekommt eine eigene Zeile. Sie rückt nach der Bestätigung nach oben.</p>
 </blockquote>
 <p>Und wenn jemand anders die Bestellung ändert? Wähle „Als Mira freigeben“. <a class="try" href="#try-approval-6">Ausprobieren ↑</a></p>
 
-        <a class="revisit" href="#before-history">Vorher und nachher ansehen ↑</a><a class="permalink" href="#lass-mich-der-nderung-folgen">Link zu diesem Abschnitt</a></div>
+        <a class="permalink" href="#lass-mich-der-nderung-folgen">Link zu diesem Abschnitt</a></div>
         </details></article>
 <article id="mach-nderungen-rckgngig">
         <details><summary><h3>Mach Änderungen rückgängig</h3></summary>
@@ -734,11 +649,11 @@ paint();system.addEventListener('change',paint)
 </ul>
 <blockquote data-example="undo">
 <p><strong>Zurück auf acht</strong></p>
-<p><strong>Vorher</strong> Bei „Andere Menge wählen“ musstest du die alte Zahl noch wissen und erneut eingeben.</p>
-<p><strong>Nachher</strong> „Rückgängig“ stellt die acht Drucke wieder her. Der Server hält beide Änderungen fest. <a class="try" href="#try-undo-2">Ausprobieren ↑</a></p>
+<p id="before-undo"><strong>Vorher</strong> Ich habe versehentlich drei Drucke hinzugefügt. Jetzt muss ich die alte Menge noch wissen und erneut eingeben.</p>
+<p id="after-undo"><strong>Nachher</strong> „Rückgängig“ stellt die acht Drucke wieder her. Der Server hält beide Änderungen fest. <a class="try" href="#try-undo-2">Ausprobieren ↑</a></p>
 </blockquote>
 
-        <a class="revisit" href="#before-undo">Vorher und nachher ansehen ↑</a><a class="permalink" href="#mach-nderungen-rckgngig">Link zu diesem Abschnitt</a></div>
+        <a class="permalink" href="#mach-nderungen-rckgngig">Link zu diesem Abschnitt</a></div>
         </details></article>
 <article id="schtze-jeden-beitrag">
         <details><summary><h3>Schütze jeden Beitrag</h3></summary>
@@ -891,8 +806,9 @@ function followAnchor(){
  const name=location.hash.slice(1);
  const at=new URLSearchParams(location.search).get('at');
  const el=name?document.getElementById(name):at?anchors[Number(at)]:null;
- if(!el||!anchors.includes(el))return;
- const article=el.querySelector(':scope > details');
+ const entry=el?.closest('article')||el;
+ if(!entry||!anchors.includes(entry))return;
+ const article=entry.querySelector(':scope > details');
  if(article)article.open=true;
  el.scrollIntoView();
 }
@@ -910,6 +826,6 @@ q('#language').onclick=e=>{
  e.currentTarget.href=link
 };
 </script>
-<script src="./order.js?v=66fa693337c7"></script>
+<script src="./order.js?v=8688fc32d2c2"></script>
 
 </html>
