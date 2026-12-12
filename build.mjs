@@ -1,5 +1,6 @@
 import {copyFileSync, mkdirSync, readFileSync, watch, writeFileSync} from 'node:fs'
 import {createServer} from 'node:http'
+import {createHash} from 'node:crypto'
 import {buildSync} from 'esbuild'
 import {marked} from 'marked'
 import sirv from 'sirv'
@@ -77,6 +78,7 @@ function guide(source, german) {
 function build(){
   mkdirSync(dir,{recursive:true})
   buildSync({entryPoints:['src/Order.jsx'],outfile:dir+'/order.js',bundle:true,jsx:'automatic',minify:true,legalComments:'inline'})
+  const hash=createHash('sha256').update(readFileSync(dir+'/order.js')).digest('hex').slice(0,12)
   const version = String(Date.now())
   const refresh = preview ? `<script>
     setInterval(async()=>{
@@ -90,7 +92,7 @@ function build(){
   for(const [file,out] of [['guide.md','index.html'],['guide.de.md','de.html']]){
     const source=read(file)
     write(file,source)
-    write(out,guide(source,out==='de.html').replace('<!--reload-->',refresh))
+    write(out,guide(source,out==='de.html').replace('@bundle',hash).replace('<!--reload-->',refresh))
   }
   copyFileSync('src/favicon.svg',dir+'/favicon.svg')
   copyFileSync('node_modules/@ui-sdk/react/LICENSE',dir+'/ui-sdk-license.txt')

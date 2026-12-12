@@ -408,6 +408,11 @@ figcaption{grid-area:caption;display:flex;flex-direction:column;align-items:star
  .lesson p,#hint{animation:reveal .26s ease-out}
  #example .quantity-group{transition:transform .35s ease}
 }
+/* Let the eye trace the common right edge when the controls recede. */
+[data-lesson=align] #product{position:relative}
+[data-lesson=align] #product:after{content:'';position:absolute;pointer-events:none;right:calc(var(--inset) - 5px);top:calc(50% - 12px);bottom:-44px;border-right:1px dashed var(--green);opacity:.65;transition:opacity .25s}
+[data-mistake=align] #product:after{border-color:var(--hot)}
+[data-lesson=align] #product:is(:hover,:focus-within,:has(.reveal)):after{opacity:0}
 /* Each deliberate mistake applies to one Before only. */
 [data-mistake=align] .quantity-group{transform:translateX(-36px)}
 [data-mistake=align] #plus,[data-mistake=align] #minus{top:calc(50% - 18px);right:-38px}
@@ -538,6 +543,6 @@ q('#language').onclick=e=>{
  e.currentTarget.href=link
 };
 </script>
-<script src="./order.js"></script>
+<script src="./order.js?v=@bundle"></script>
 <!--reload-->
 </html>

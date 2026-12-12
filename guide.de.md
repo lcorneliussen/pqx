@@ -16,13 +16,13 @@ Acht Kunstdrucke zu je 50 €. Mein Entwurf kommt auf 400 €.
 
 ### Möglichkeiten
 
-Was kann ich ändern?
+Was kann ich ändern? Eine Affordanz ist die Möglichkeit, hier und jetzt etwas zu tun.
 
 Ich kann die Menge ändern oder den Druck starten. Ich zeige auf eine beliebige Stelle in der Zeile. Über der 8 erscheint ein +, darunter ein −.
 
 ### Handlung
 
-Was passiert, wenn ich drei hinzufüge?
+Ich kann eine Handlung beginnen und die Folgen abschätzen. Was passiert, wenn ich drei hinzufüge?
 
 Ich drücke dreimal auf +. Aus der 8 wird eine 11 und die Summe steigt auf 550 €. Über 500 € brauche ich eine Freigabe. Drei Punkte neben der Zahl zeigen mir, dass die App speichert.
 
@@ -30,7 +30,7 @@ Ich drücke dreimal auf +. Aus der 8 wird eine 11 und die Summe steigt auf 550 �
 
 Wann lege ich mich fest?
 
-Ich höre auf, + zu drücken. Nach einer kurzen Pause schickt die App einen einzigen Auftrag für elf Drucke ab, `ChangeQuantity`. Den Druck starte ich mit einem eigenen Klick.
+Bei der Menge reicht es, wenn ich aufhöre, + zu drücken. Nach einer kurzen Pause schickt die App einen einzigen Auftrag für elf Drucke ab, `ChangeQuantity`. Den Druck starte ich mit einem eigenen Klick.
 
 ### Ereignis
 
@@ -99,7 +99,7 @@ Kneif die Augen zusammen. Was fällt zuerst auf? Was gehört zusammen?
 
 > **Wohin mit der 8?**
 >
-> **Vorher** Wir ließen rechts neben der 8 Platz für das +. Ohne das + stand die 8 verloren da.
+> **Vorher** Wir ließen rechts neben der 8 Platz für das +. Ohne das + stand die 8 zu weit links.
 >
 > **Nachher** Richte die 8 rechts an den 400 € aus. Setz das + darüber und das − darunter. <!-- try quantity 1 -->
 
@@ -196,7 +196,7 @@ Ich will gerade auf „Bestellungen“ klicken, da springt der Link weg. Jetzt m
 >
 > **Vorher** „Nur eine Demo“ verriet nichts über das +. Muss ich auf „Drucken“ klicken, damit die Menge bleibt?
 >
-> **Nachher** Sag, was die App automatisch speichert. Drück dreimal auf +. Die App speichert die Menge einmal. Drucken geht extra. <!-- try quantity 2 -->
+> **Nachher** Drück dreimal auf +. Die App speichert die Menge einmal. Erst „Freigabe anfragen“ schickt Mira die Anfrage. <!-- try quantity 2 -->
 
 ### Fake it until you make it (aber halte, was du versprichst)
 

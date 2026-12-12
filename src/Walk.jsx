@@ -11,7 +11,12 @@ const cases=[...document.querySelectorAll('#principles [data-example]')].map(quo
     title:title.textContent,
     principle:article.querySelector('h3').textContent,
     href:'#'+article.id,
-    parts:parts.map(p=>p.childNodes[1].textContent.trim())
+    parts:parts.map(p=>{
+      const copy=p.cloneNode(true)
+      copy.querySelector('strong')?.remove()
+      copy.querySelector('.try')?.remove()
+      return copy.textContent.trim()
+    })
   }
 })
 const stops=cases.flatMap((item,i)=>item.parts.map((copy,j)=>{

@@ -16,13 +16,13 @@ Eight art prints at €50 each. My draft comes to €400.
 
 ### Affordances
 
-What can I change?
+What can I change? An affordance is the availability of an action.
 
 I can change the quantity or send the order to print. I point anywhere in the row. A + appears above the 8 and a − below it.
 
 ### Action
 
-What happens if I add three?
+I can start an action and see what it would change. What happens if I add three?
 
 I press + three times. The 8 becomes 11 and the total rises to €550. Over €500, I need approval. Three dots beside the number tell me the app is saving.
 
@@ -30,7 +30,7 @@ I press + three times. The 8 becomes 11 and the total rises to €550. Over €5
 
 When do I commit?
 
-I stop pressing +. After a short pause, the app sends one `ChangeQuantity` command for eleven prints. Sending the order to print takes a separate click.
+For the quantity, I just stop pressing +. After a short pause, the app sends one `ChangeQuantity` command for eleven prints. Printing takes a separate click.
 
 ### Event
 
@@ -99,7 +99,7 @@ Squint. What do you see first? What looks like it belongs together?
 
 > **Where does the 8 go?**
 >
-> **Before** We left room for the + to the right of the 8. When the + disappeared, the 8 looked stranded.
+> **Before** We left room for the + to the right of the 8. Once the + disappeared, the 8 sat too far left.
 >
 > **After** Line up the 8 with €400. Put + above the number and − below it. <!-- try quantity 1 -->
 
@@ -196,7 +196,7 @@ I’m about to click “Orders” and it moves. Now I have to find it again.
 >
 > **Before** “Demo only” told you nothing about the +. Do you have to press “Send to print” to keep the change?
 >
-> **After** Say what saves automatically. Press + three times. The app saves the quantity once. Printing takes a separate click. <!-- try quantity 2 -->
+> **After** Press + three times. The app saves the quantity once. Only “Request approval” contacts Mira. <!-- try quantity 2 -->
 
 ### Fake it until you make it (but be true to what you promise)
 

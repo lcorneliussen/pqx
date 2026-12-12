@@ -179,3 +179,18 @@ test.describe('playing the comparisons',()=>{
     await expect(page.locator('.save-mark')).toHaveCount(0)
   })
 })
+
+test('scrolling to a comparison and back preserves a linked scene and all six working steps',async({page})=>{
+  const errors=[]
+  page.on('pageerror',err=>errors.push(err.message))
+  await page.goto(url('index.html#try-approval-2'))
+  await expect(page.locator('#qty')).toHaveValue('11')
+  await page.mouse.wheel(0,240)
+  await expect(figure(page)).toHaveAttribute('data-mistake','align')
+  await page.mouse.wheel(0,-600)
+  await expect(page.locator('#phase')).toHaveText(/^2 /)
+  await expect(page.locator('#qty')).toHaveValue('11')
+  await page.locator('.phase-button').nth(4).click()
+  await expect(page.locator('#journal')).toContainText('ApprovalRequested')
+  expect(errors).toEqual([])
+})

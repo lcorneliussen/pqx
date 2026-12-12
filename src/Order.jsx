@@ -292,7 +292,6 @@ function Order(){
    }else if(suspended.current){
      const old=suspended.current
      suspended.current=null
-     if(location.hash.startsWith('#try-'))return
      setManual(old.manual)
      setFrames(old.frames)
      setIndex(old.index)
@@ -407,6 +406,8 @@ function Order(){
      const sequence=scene(parts[1])
      if(!sequence)return
      const phase=Number(parts[2])-1
+     // Only following a fresh link replaces a suspended order.
+     suspended.current=null
      setFailNext(parts[1]==='failure')
      setFound([])
      setFrames(sequence)
@@ -448,7 +449,10 @@ function Order(){
      if(rejecting)return reject()
      if(illustrating){
        setIndex(index+1)
-       if(index===frames.length-2)setRunning(false)
+       if(index===frames.length-2){
+         setRunning(false)
+         if(frames.at(-1).order.events.at(-1)?.undo)setNotice(true)
+       }
        return
      }
      if(index===frames.length-2){
