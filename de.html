@@ -2027,6 +2027,9 @@ function followAnchor(){
  const pair=name.match(/^(before|after)-([a-z]+)$/);
  if(pair&&comparisons.has(pair[2])){
    comparisons.get(pair[2])(pair[1]==='after'?100:0);
+   // Keep the entire comparison visible when the browser aligns the caption to its fragment.
+   const offset=el.getBoundingClientRect().top-entry.getBoundingClientRect().top;
+   el.style.scrollMarginTop=offset+parseFloat(getComputedStyle(entry).scrollMarginTop)+'px';
    entry.scrollIntoView();
  }else el.scrollIntoView();
 }
@@ -2043,6 +2046,6 @@ q('#language').onclick=e=>{
  e.currentTarget.href=link
 };
 </script>
-<script src="./order.js?v=202d66de5959"></script>
+<script src="./order.js?v=56432f1b40d1"></script>
 
 </html>
