@@ -95,7 +95,7 @@ function Cycle({step,choices,lit,link,onSeek,choose,send}){
        </div>}
      </li>)}
    </ol>
-   <div className={'back'+(step===5?' next':'')} aria-hidden="true"/>
+   <div className="back" aria-hidden="true"/>
  </div>
 }
 
@@ -254,7 +254,9 @@ function Order(){
      setRunning(false)
      setNotice(false)
      document.getElementById('example').scrollIntoView({block:'start'})
-     document.querySelectorAll('.phase-button')[phase].focus({preventScroll:true})
+     if(document.activeElement.matches('a.try:focus-visible')){
+       document.querySelectorAll('.phase-button')[phase].focus({preventScroll:true})
+     }
      setExploring(null)
    }
    function follow(e){

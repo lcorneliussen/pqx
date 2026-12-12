@@ -83,25 +83,27 @@ h1,h2,h3{hyphens:auto}
 #cycle li:last-child button:before{right:0}
 .phase-button span{font:500 13px/1 monospace}
 .phase-button b{font-weight:550;letter-spacing:-.025em}
-#cycle .phase-button:is(:hover,:focus-visible){color:var(--green)}
-#cycle li:not(.fork) button:is(:hover,:focus-visible):before{background:color-mix(in srgb,var(--green) 16%,var(--paper))}
-#cycle li:not(.fork) button[aria-current]{color:var(--paper)}
-#cycle li:not(.fork) button[aria-current]:before{background:var(--green)}
-#cycle button[aria-current] b{font-weight:750}
 #cycle .fork .phase-button{position:absolute;bottom:100%;height:34px;gap:6px;flex-direction:row}
-#cycle .fork .phase-button[aria-current]{color:var(--green)}
 .choices{display:flex;flex-direction:column;gap:2px;background:var(--paper)}
 #cycle .choices button{font-size:14px;font-weight:550;background:var(--soft);flex:1}
 #cycle .choices button span+span{display:none}
-#cycle .choices[data-active=true] button[data-lit=true],#cycle .choices button:focus-visible{color:var(--paper);background:var(--green)}
-#cycle .choices button:focus-visible{outline-offset:-4px;outline-color:var(--paper)}
-#cycle .choices button[data-lit=true]{font-weight:700}
-#cycle .choices[data-active=false] button[data-lit=true]:not(:focus-visible){color:var(--green);background:color-mix(in srgb,var(--green) 18%,var(--paper))}
+/* The flow stays quiet while the reader follows the pointer on the order. */
+#cycle{--here:color-mix(in srgb,var(--green) 4%,var(--soft));--pointed:color-mix(in srgb,var(--green) 12%,var(--soft))}
+#cycle [aria-current],#cycle .choices button[data-lit=true]{color:var(--green)}
+#cycle li:not(.fork) [aria-current]:before,#cycle .choices[data-active=true] button[data-lit=true]{background:var(--here)}
+#cycle .phase-button span,.choices span{position:relative}
+#cycle .phase-button span:after,.choices span:after{content:"";position:absolute;left:50%;bottom:-5px;width:10px;height:2px;background:currentColor;border-radius:1px;transform:translateX(-50%);opacity:0}
+#cycle [aria-current] span:after,.choices[data-active=true] [data-lit=true] span:after{opacity:.75}
+#cycle button:is(:hover,:focus-visible){color:var(--green)}
+#cycle li:not(.fork) button:is(:hover,:focus-visible):before,#cycle .choices button:is(:hover,:focus-visible){background:var(--pointed)}
+#cycle .choices span:after{bottom:-3px}
+#example :focus-visible{outline-color:var(--green)}
+#cycle button:focus-visible{outline:2px solid var(--green);outline-offset:-4px}
 .back{height:18px;margin:3px 9.4% 0;border:1.5px solid var(--edge);border-top:0;border-radius:0 0 12px 12px;position:relative;color:var(--edge)}
 .back:before{content:"";position:absolute;width:7px;height:7px;border:solid currentColor;border-width:1.5px 1.5px 0 0;left:-.5px;top:2px;transform:translateX(-50%) rotate(-45deg)}
-.back.next{border-color:var(--green);color:var(--green)}
 @media(prefers-reduced-motion:no-preference){
- #cycle button,#cycle button:before,.back{transition:background-color .28s,color .22s,border-color .22s}
+ #cycle button,#cycle button:before,#cycle span:after{transition:background-color .45s ease,color .4s ease,opacity .45s ease}
+ #cycle button:is(:hover,:focus-visible),#cycle button:is(:hover,:focus-visible):before{transition-duration:.18s}
  .notice{animation:fade 3.9s both}
  @keyframes fade{80%{opacity:1}to{opacity:0}}
 }
@@ -123,7 +125,7 @@ h1,h2,h3{hyphens:auto}
 #qty{padding:0;background:none;border:none}
 #qty:focus-visible{outline-offset:0;border-radius:5px}
 .quantity[data-editing=true] #qty{background:var(--soft);border-radius:4px;box-shadow:0 0 0 2px var(--soft)}
-#qty[aria-invalid=true]{outline:2px solid var(--hot)}
+#example #qty[aria-invalid=true]{outline:2px solid var(--hot)}
 .quantity button{position:absolute;right:calc(var(--axis) - 18px);height:36px;width:36px;font-size:22px;line-height:1;padding:0;border:0;background:var(--soft);color:var(--green);opacity:0;pointer-events:none}
 #plus{top:0}
 #minus{bottom:0}
@@ -203,6 +205,7 @@ figcaption{grid-area:caption;display:flex;flex-direction:column;align-items:star
 @media(min-width:760px) and (max-width:960px){#example figure{grid-template-columns:33% minmax(0,1fr);column-gap:4%}}
 @media(max-width:960px){
  #cycle .phase-button{flex-direction:column;font-size:13px}
+ #cycle li:not(.fork) .phase-button span:after{bottom:auto;top:-6px}
 }
 @media(max-width:900px){section{display:block}section h2{position:static;margin-bottom:32px}header{gap:14px}header span,header .grow{display:none}header b{margin-right:auto}nav{display:grid}#lead>p{font-size:16px}}
 @media(max-width:759px){
