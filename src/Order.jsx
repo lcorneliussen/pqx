@@ -12,7 +12,7 @@ const de = document.documentElement.lang === 'de'
 const t = (en, german) => de ? german : en
 const currency = new Intl.NumberFormat(de?'de-DE':'en-IE',{style:'currency',currency:'EUR',maximumFractionDigits:0})
 const motion = matchMedia('(prefers-reduced-motion: reduce)')
-const stages = [...document.querySelectorAll('section:first-of-type article h3')].map(h=>h.textContent)
+const stages = [...document.querySelectorAll('.guide-cycle article h3')].map(h=>h.textContent)
 const params = new URLSearchParams(location.search)
 const saved = Number(params.get('qty'))
 const example = timeline()

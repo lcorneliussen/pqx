@@ -46,7 +46,7 @@ The dots turn into a checkmark. The draft now holds eleven prints for €550. I 
 
 This is step one again. I can ask Mira for approval, change the quantity or undo my edit. Undo goes through the same cycle. The server records a second change, from eleven back to eight. Both events stay in the history.
 
-## Finding the work
+## Get to the work
 
 ### Don’t start a funeral with logistics
 
@@ -58,23 +58,11 @@ If I came for a blank canvas, give me a blank canvas.
 
 > Open the order. You can already change the quantity. <!-- try quantity 1 -->
 
-### Show what belongs together
-
-Does the title belong to the app or the recipe?
-
-- Put the title closer to the recipe than to the toolbar. Often you can just close the gap below the title.
-- Line up the ingredients. Indent a note under the ingredient it belongs to.
-- Make the recipe title stand out. A tall toolbar, a line across the page and a bold Print button all compete for attention. I came here to cook.
-
-<!-- hierarchy -->
-
-Squint. What do you see first? What looks like it belongs together?
-
-> Look at the 8 above €400. The quantity and the total share a right edge. <!-- try quantity 1 -->
-
 ### Your navigation shouldn’t read like a list of database tables
 
-I’m editing a presentation. Why would I switch between Slides, Text Boxes and Images to do that?
+I’m editing a slide. Why make me switch between three screens?
+
+~~Slides · Text Boxes · Images~~
 
 - Let me edit the slide where I see it.
 - Give images their own place when I want to manage my image library.
@@ -93,12 +81,21 @@ Why do I have to click Next to see item 26?
 - Search, sort and filter the whole list. Tell me how many items “Select all” includes.
 - Let me jump to the end by keyboard. When I open an item and come back, keep my place.
 
-### Multiple languages and light and dark modes by day two
+## See what’s possible
 
-- Support multiple languages. Keep my text, selection and reading position when I switch.
-- Leave room for longer words. Check plurals, writing direction, dates and numbers.
-- One button. Each press cycles through Auto → Light → Dark → Auto. Show the current choice. Auto follows the system. Remember my choice.
-- Check every color and contrast in both modes. Can I spot focus, selection and errors without relying on color?
+### Show what belongs together
+
+Does the title belong to the app or the recipe?
+
+- Put the title closer to the recipe than to the toolbar. Often you can just close the gap below the title.
+- Line up the ingredients. Indent a note under the ingredient it belongs to.
+- Make the recipe title stand out. A tall toolbar, a line across the page and a bold Print button all compete for attention. I came here to cook.
+
+<!-- hierarchy -->
+
+Squint. What do you see first? What looks like it belongs together?
+
+> Look at the 8 above €400. The quantity and the total share a right edge. <!-- try quantity 1 -->
 
 ### Read first. Invite experimentation.
 
@@ -113,19 +110,11 @@ Why do I have to click Next to see item 26?
 
 I’m about to click “Orders” and it moves. Now I have to find it again.
 
-- Keep every link in place when I switch tabs. If the active label gets wider in bold, leave room for it or underline it.
+- Keep every link in place when I choose a different link. If the active label gets wider in bold, leave room for it or underline it.
 - Reveal controls without pushing the content aside. Hide them again. Does everything still line up?
 - When a change needs movement, let me follow it. Keep the rest still.
 
 > Point anywhere in the row. The + and − appear above and below the 8. The 8 stays put. <!-- try quantity 1 -->
-
-### Let me follow the change
-
-- Keep the order in place. Show what changed and who changed it right on the order.
-- When Mira approves it, “Awaiting approval” becomes “Approved.” Where I could withdraw the request, I can now send it to print.
-- Keep my place, my input and my keyboard focus. Make the result clear even if I turn off motion.
-
-> Choose “Approve as Mira.” Watch the status and the action change together. <!-- try approval 6 -->
 
 ### Show me what I can do next
 
@@ -134,8 +123,6 @@ I’m about to click “Orders” and it moves. Now I have to find it again.
 - Let me preview a change. After a lost connection, let me check whether the command went through before retrying.
 
 > Point at the artwork, then at “Send to print.” Watch the two actions appear under “Affordances.” <!-- try quantity 1 -->
-
-## Shaping an action
 
 ### Show the current state
 
@@ -146,6 +133,15 @@ I’m about to click “Orders” and it moves. Now I have to find it again.
 - If I chose Auto, show Auto even when the screen looks dark. Give screen readers the same answer.
 
 > “Draft” tells me where the order stands. “Send to print” tells me what the button does. <!-- try print 2 -->
+
+### Multiple languages and light and dark modes by day two
+
+- Support multiple languages. Keep my text, selection and reading position when I switch.
+- Leave room for longer words. Check plurals, writing direction, dates and numbers.
+- One button. Each press cycles through Auto → Light → Dark → Auto. Show the current choice. Auto follows the system. Remember my choice.
+- Check every color and contrast in both modes. Can I spot focus, selection and errors without relying on color?
+
+## Make a change
 
 ### Just edit it
 
@@ -180,6 +176,18 @@ I’m about to click “Orders” and it moves. Now I have to find it again.
 
 > Try a failed save. Press + and watch what happens to the quantity and price. <!-- try failure 2 -->
 
+### Show how far a change reaches
+
+Am I changing this appointment or the whole series?
+
+- Show which changes succeed or fail together and which can go ahead independently.
+- What must still be true when the command arrives? With event sourcing, [dynamic consistency boundaries](https://dcb.events/) let you check those facts across several entities.
+- Someone corrects the title while I change the location. Can both edits go through? What if we both change the location?
+
+> Eleven prints need approval. Changing the quantity changes the price and the available actions. Only “Request approval” sends a request to Mira. <!-- try quantity 6 -->
+
+## Follow the result
+
 ### Say who decides
 
 ~~`RecordAcceptance`~~ → `Accept` → `Accepted`
@@ -189,17 +197,13 @@ I’m about to click “Orders” and it moves. Now I have to find it again.
 
 > The app asks the server to `ChangeQuantity`. The server records `QuantityChanged`. <!-- try quantity 4 -->
 
-## Understanding consequences
+### Let me follow the change
 
-### Show how far a change reaches
+- Keep the order in place. Show what changed and who changed it right on the order.
+- When Mira approves it, “Awaiting approval” becomes “Approved.” Where I could withdraw the request, I can now send it to print.
+- Keep my place, my input and my keyboard focus. Make the result clear even if I turn off motion.
 
-Am I changing this appointment or the whole series?
-
-- Show which changes succeed or fail together and which can go ahead independently.
-- What must still be true when the command arrives? With event sourcing, dynamic consistency boundaries let you check those facts across several entities.
-- Someone corrects the title while I change the location. Can both edits go through? What if we both change the location?
-
-> Eleven prints need approval. Changing the quantity changes the price and the available actions. Only “Request approval” sends a request to Mira. <!-- try quantity 6 -->
+> Choose “Approve as Mira.” Watch the status and the action change together. <!-- try approval 6 -->
 
 ### Make actions reversible
 
@@ -217,7 +221,7 @@ Am I changing this appointment or the whole series?
 - Merge independent edits. If two edits conflict, keep both versions.
 - Try it with two people. Let one go offline for a while.
 
-## Growing together
+## Work together
 
 ### Start sharing with a link
 
@@ -233,6 +237,8 @@ Am I changing this appointment or the whole series?
 
 - If you have accounts, support several people per organization and several organizations per person from day one. The role belongs to the membership.
 - Can I add a second item without replacing the first or reorganizing everything?
+
+See [Andrew Culver, *Teams should be an MVP feature!*](https://blog.bullettrain.co/teams-should-be-an-mvp-feature/).
 
 ### Keep links working through renames
 

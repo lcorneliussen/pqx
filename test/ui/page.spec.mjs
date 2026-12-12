@@ -30,3 +30,48 @@ for(const [file, language, draft] of [['index.html','en','draft'], ['de.html','d
     }
   })
 }
+
+test('the catalog keeps the five groups and a link opens the requested principle', async ({page})=>{
+  await openOrder(page, 'index.html#the-principle-of-least-movement')
+  await expect(page.locator('#principles section h2')).toHaveText([
+    'Get to the work','See what’s possible','Make a change','Follow the result','Work together'
+  ])
+  const least=page.locator('#the-principle-of-least-movement')
+  await expect(least.locator('summary')).toBeInViewport()
+  await expect(least.locator('.advice')).toBeVisible()
+  await expect(page.locator('#principles details[open]')).toHaveCount(1)
+  await least.locator('.try').click()
+  await expect(page.locator('#order')).toBeInViewport()
+  await page.locator('.return-link').click()
+  await expect(least.locator('summary')).toBeInViewport()
+  await expect(least.locator('.advice')).toBeVisible()
+  await page.locator('#expand-all').click()
+  await expect(page.locator('#principles details[open]')).toHaveCount(21)
+  await expect(page.locator('#expand-all')).toHaveText('Collapse all')
+  await page.locator('#expand-all').click()
+  await expect(page.locator('#principles details[open]')).toHaveCount(0)
+})
+
+test('the German guide opens at the same text when I change languages', async ({page})=>{
+  await openOrder(page, 'index.html#nobody-wants-paging')
+  await expect(page.locator('#nobody-wants-paging summary')).toBeInViewport()
+  await page.locator('#language').click()
+  await expect(page.locator('#niemand-will-blttern summary')).toBeInViewport()
+  await expect(page.locator('#niemand-will-blttern .advice')).toBeVisible()
+})
+
+test.describe('static guide',()=>{
+  test.use({javaScriptEnabled:false})
+  test('all principles, six stages and sources are readable without the demo', async ({page})=>{
+    for(const file of ['index.html','de.html']){
+      await page.goto(new URL('../../dist/'+file,import.meta.url).href)
+      await expect(page.locator('#hero')).toBeHidden()
+      await expect(page.locator('#principles summary')).toHaveCount(21)
+      await expect(page.locator('.guide-cycle summary')).toHaveCount(6)
+      await page.locator('#principles summary').first().click()
+      await expect(page.locator('#principles .advice').first()).toBeVisible()
+      await expect(page.locator('.try:visible')).toHaveCount(0)
+      await expect(page.locator('.notes a[href^="https"]')).toHaveCount(2)
+    }
+  })
+})

@@ -46,7 +46,7 @@ Aus den Punkten wird ein Häkchen. Im Entwurf stehen jetzt elf Drucke für 550 �
 
 Damit bin ich wieder bei Schritt eins. Ich kann Mira um Freigabe bitten, die Menge ändern oder meine Änderung zurücknehmen. Auch „Rückgängig“ durchläuft den ganzen Zyklus. Der Server hält die zweite Änderung fest, von elf zurück auf acht. Beide Ereignisse bleiben im Verlauf.
 
-## Zur Arbeit finden
+## Direkt zur Arbeit
 
 ### Direkt zur Sache
 
@@ -58,23 +58,11 @@ Wer ein leeres Blatt will, bekommt ein leeres Blatt.
 
 > Öffne die Bestellung. Du kannst sofort die Menge ändern. <!-- try quantity 1 -->
 
-### Zeig, was zusammengehört
-
-Wozu gehört die Überschrift? Zur App oder zum Rezept?
-
-- Rück die Überschrift näher an den Inhalt als an die Leiste darüber. Oft reicht es, den Abstand darunter zu verkleinern.
-- Richte gleichrangige Einträge an derselben Kante aus. Rück eine Anmerkung unter der Zutat ein, zu der sie gehört.
-- Heb den Titel des Rezepts hervor. Eine hohe Leiste, eine durchgehende Linie und ein auffälliger „Drucken“-Button ziehen den Blick auf sich. Ich will erst mal kochen.
-
-<!-- hierarchy -->
-
-Kneif die Augen zusammen. Was fällt zuerst auf? Was gehört zusammen?
-
-> Schau auf die 8 über den 400 €. Menge und Summe schließen rechts bündig ab. <!-- try quantity 1 -->
-
 ### Die Navigation ist kein Datenbankeditor
 
-Ich will eine Präsentation bearbeiten. Wieso muss ich dafür zwischen Folien, Textfeldern und Bildern hin und her wechseln?
+Ich bearbeite eine Folie. Wieso muss ich dafür zwischen drei Ansichten wechseln?
+
+~~Folien · Textfelder · Bilder~~
 
 - Lass mich die Folie dort bearbeiten, wo ich sie sehe.
 - Gib Bildern einen eigenen Platz, wenn ich meine Bildersammlung verwalten will.
@@ -93,12 +81,21 @@ Warum muss ich für Eintrag 26 auf „Weiter“ klicken?
 - Durchsuche, sortiere und filtere die ganze Liste. Sag mir, wie viele Einträge „Alle auswählen“ erfasst.
 - Lass mich per Tastatur ans Ende springen. Wenn ich einen Eintrag öffne und zurückkehre, will ich genau dort weiterlesen.
 
-### Mehrere Sprachen und Hell- und Dunkelmodus ab Tag zwei
+## Möglichkeiten entdecken
 
-- Unterstütze mehrere Sprachen. Beim Wechsel bleiben Text, Auswahl und Leseposition erhalten.
-- Plane Platz für längere Wörter ein. Prüfe Mehrzahl, Schreibrichtung, Datums- und Zahlenformate.
-- Ein Knopf. Jeder Druck schaltet weiter. Automatisch → Hell → Dunkel → Automatisch. Zeig die aktuelle Wahl und merke sie dir. Automatisch folgt dem System.
-- Prüfe jede Farbe und jeden Kontrast in beiden Modi. Erkenne ich Fokus, Auswahl und Fehler auch ohne Farbe?
+### Zeig, was zusammengehört
+
+Wozu gehört die Überschrift? Zur App oder zum Rezept?
+
+- Rück die Überschrift näher an den Inhalt als an die Leiste darüber. Oft reicht es, den Abstand darunter zu verkleinern.
+- Richte gleichrangige Einträge an derselben Kante aus. Rück eine Anmerkung unter der Zutat ein, zu der sie gehört.
+- Heb den Titel des Rezepts hervor. Eine hohe Leiste, eine durchgehende Linie und ein auffälliger „Drucken“-Button ziehen den Blick auf sich. Ich will erst mal kochen.
+
+<!-- hierarchy -->
+
+Kneif die Augen zusammen. Was fällt zuerst auf? Was gehört zusammen?
+
+> Schau auf die 8 über den 400 €. Menge und Summe schließen rechts bündig ab. <!-- try quantity 1 -->
 
 ### Erst lesen, dann ausprobieren
 
@@ -119,14 +116,6 @@ Ich will gerade auf „Bestellungen“ klicken, da springt der Link weg. Jetzt m
 
 > Zeig irgendwo auf die Zeile. Über der 8 erscheint ein +, darunter ein −. Die 8 bleibt stehen. <!-- try quantity 1 -->
 
-### Lass mich der Änderung folgen
-
-- Lass die Bestellung an ihrem Platz. Zeig mir direkt daran, was sich geändert hat und wer es war.
-- Wenn Mira die Bestellung freigibt, wechselt der Status zu „Freigegeben“. An derselben Stelle, an der ich die Anfrage zurückziehen konnte, kann ich jetzt drucken.
-- Behalte meine Leseposition, meine Eingaben und den Tastaturfokus. Auch ohne Animation muss ich erkennen, was jetzt gilt.
-
-> Wähle „Als Mira freigeben“. Beobachte, wie sich Status und Handlungsmöglichkeit gemeinsam ändern. <!-- try approval 6 -->
-
 ### Zeig mir, was ich als Nächstes tun kann
 
 - Gib mit dem aktuellen Stand die möglichen Aktionen zurück. Was fehlt noch? Was ändert sich? Wer darf das?
@@ -134,8 +123,6 @@ Ich will gerade auf „Bestellungen“ klicken, da springt der Link weg. Jetzt m
 - Lass mich Änderungen vorab prüfen und nach einem Verbindungsabbruch feststellen, ob der Auftrag schon durchging.
 
 > Zeig auf das Bild, dann auf „Drucken“. Unter „Möglichkeiten“ erscheinen nacheinander beide Aktionen. <!-- try quantity 1 -->
-
-## Eine Handlung gestalten
 
 ### Zeig, was gerade gilt
 
@@ -146,6 +133,15 @@ Ich will gerade auf „Bestellungen“ klicken, da springt der Link weg. Jetzt m
 - Wenn ich „Automatisch“ wähle, zeig „Automatisch“, auch wenn es gerade dunkel ist. Gib dieselbe Auswahl an den Screenreader weiter.
 
 > „Entwurf“ sagt mir, wo die Bestellung steht. „Drucken“ sagt mir, was der Knopf tut. <!-- try print 2 -->
+
+### Mehrere Sprachen und Hell- und Dunkelmodus ab Tag zwei
+
+- Unterstütze mehrere Sprachen. Beim Wechsel bleiben Text, Auswahl und Leseposition erhalten.
+- Plane Platz für längere Wörter ein. Prüfe Mehrzahl, Schreibrichtung, Datums- und Zahlenformate.
+- Ein Knopf. Jeder Druck schaltet weiter. Automatisch → Hell → Dunkel → Automatisch. Zeig die aktuelle Wahl und merke sie dir. Automatisch folgt dem System.
+- Prüfe jede Farbe und jeden Kontrast in beiden Modi. Erkenne ich Fokus, Auswahl und Fehler auch ohne Farbe?
+
+## Etwas ändern
 
 ### Einfach losbearbeiten
 
@@ -180,6 +176,18 @@ Ich will gerade auf „Bestellungen“ klicken, da springt der Link weg. Jetzt m
 
 > Diesmal schlägt das Speichern fehl. Drück auf + und beobachte, was mit Menge und Preis passiert. <!-- try failure 2 -->
 
+### Zeig, wie weit eine Änderung reicht
+
+Ändere ich diesen Termin oder die ganze Serie?
+
+- Zeig vorab, welche Änderungen zusammen gelingen oder scheitern und welche unabhängig voneinander sind.
+- Welche Fakten müssen noch stimmen, wenn der Auftrag ankommt? Bei Event Sourcing helfen [dynamische Konsistenzgrenzen](https://dcb.events/), genau diese Fakten zu prüfen, auch über mehrere Objekte hinweg.
+- Jemand korrigiert den Titel, während ich den Ort ändere. Geht beides durch? Was passiert, wenn wir beide den Ort ändern?
+
+> Elf Drucke brauchen eine Freigabe. Mit der Menge ändern sich Preis und Möglichkeiten. Erst „Freigabe anfragen“ schickt die Anfrage an Mira. <!-- try quantity 6 -->
+
+## Das Ergebnis verstehen
+
 ### Sag direkt, wer entscheidet
 
 ~~`RecordAcceptance`~~ → `Accept` → `Accepted`
@@ -189,17 +197,13 @@ Ich will gerade auf „Bestellungen“ klicken, da springt der Link weg. Jetzt m
 
 > Die App schickt den Auftrag `ChangeQuantity`. Der Server hält die Entscheidung mit `QuantityChanged` fest. <!-- try quantity 4 -->
 
-## Folgen verstehen
+### Lass mich der Änderung folgen
 
-### Zeig, wie weit eine Änderung reicht
+- Lass die Bestellung an ihrem Platz. Zeig mir direkt daran, was sich geändert hat und wer es war.
+- Wenn Mira die Bestellung freigibt, wechselt der Status zu „Freigegeben“. An derselben Stelle, an der ich die Anfrage zurückziehen konnte, kann ich jetzt drucken.
+- Behalte meine Leseposition, meine Eingaben und den Tastaturfokus. Auch ohne Animation muss ich erkennen, was jetzt gilt.
 
-Ändere ich diesen Termin oder die ganze Serie?
-
-- Zeig vorab, welche Änderungen zusammen gelingen oder scheitern und welche unabhängig voneinander sind.
-- Welche Fakten müssen noch stimmen, wenn der Auftrag ankommt? Bei Event Sourcing helfen dynamische Konsistenzgrenzen, genau diese Fakten zu prüfen, auch über mehrere Objekte hinweg.
-- Jemand korrigiert den Titel, während ich den Ort ändere. Geht beides durch? Was passiert, wenn wir beide den Ort ändern?
-
-> Elf Drucke brauchen eine Freigabe. Mit der Menge ändern sich Preis und Möglichkeiten. Erst „Freigabe anfragen“ schickt die Anfrage an Mira. <!-- try quantity 6 -->
+> Wähle „Als Mira freigeben“. Beobachte, wie sich Status und Handlungsmöglichkeit gemeinsam ändern. <!-- try approval 6 -->
 
 ### Mach Änderungen rückgängig
 
@@ -217,7 +221,7 @@ Ich will gerade auf „Bestellungen“ klicken, da springt der Link weg. Jetzt m
 - Führe unabhängige Änderungen zusammen. Bei einem Konflikt behalte beide Fassungen.
 - Probiere das mit zwei Personen aus. Eine davon geht kurz offline.
 
-## Gemeinsam wachsen
+## Zusammenarbeiten
 
 ### Teilen fängt mit einem Link an
 
@@ -233,6 +237,8 @@ Ich will gerade auf „Bestellungen“ klicken, da springt der Link weg. Jetzt m
 
 - Wenn es Konten gibt, plane von Anfang an mehrere Menschen pro Organisation und mehrere Organisationen pro Person ein. Die Rolle gehört zur Mitgliedschaft.
 - Kann ich einen zweiten Eintrag hinzufügen, ohne den ersten zu ersetzen oder alles umzubauen?
+
+Dazu passt [Andrew Culver über Teams ab dem ersten Tag](https://blog.bullettrain.co/teams-should-be-an-mvp-feature/).
 
 ### Links überleben Umbenennungen
 

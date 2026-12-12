@@ -23,31 +23,50 @@ function hierarchy(de) {
   </div>`
 }
 
+// Keep links to groups from the first edition working after regrouping.
+const formerGroup = {
+  'get-to-the-work':'finding-the-work', 'direkt-zur-arbeit':'zur-arbeit-finden',
+  'make-a-change':'shaping-an-action', 'etwas-aendern':'eine-handlung-gestalten',
+  'follow-the-result':'understanding-consequences', 'das-ergebnis-verstehen':'folgen-verstehen',
+  'work-together':'growing-together', 'zusammenarbeiten':'gemeinsam-wachsen'
+}
+
 function guide(source, german) {
   const [intro,...sections] = source.split('\n## ')
-  const nav = []
   const ids = new Set()
-  const body = sections.map((section,i)=>{
+  const t=(en,de)=>german?de:en
+  const parts=sections.map((section,i)=>{
     const [head,...articles] = section.split('\n### ')
     const [title,...lead] = head.split('\n')
-    const id = slug(title)
-    if(i)nav.push(`<a href="#${id}">${String(i).padStart(2,'0')} &nbsp; ${title}</a>`)
+    const id = slug(title.replaceAll('ö','oe').replaceAll('ä','ae'))
+    const group=i===0?'guide-cycle':i===sections.length-1?'notes':'group'
     const content = articles.map(article=>{
       const [name,...lines] = article.split('\n')
       const base = slug(name)
       const key = ids.has(base) ? base+"-2" : base
+      if(ids.has(key))throw Error('Duplicate guide link: '+key)
       ids.add(key)
       const copy=marked.parse(lines.join('\n')).replace(/<!-- try (\w+) ([1-6]) -->/g,
-        (_,scene,step)=>`<a class="try" href="#try-${scene}-${step}">${german?'Ausprobieren':'Try it'} ↑</a>`)
-      return `<article id="${key}"><h3><a href="#${key}">${name}</a></h3>${copy}</article>`
+        (_,scene,step)=>`<a class="try" href="#try-${scene}-${step}">${t('Try it','Ausprobieren')} ↑</a>`)
+      if(group==='notes')return `<article id="${key}"><h3><a href="#${key}">${name}</a></h3>${copy}</article>`
+      return `<article id="${key}">
+        <details><summary><h3>${name}</h3></summary>
+        <div class="advice">${copy}
+        <a class="permalink" href="#${key}">${t('Link to this section','Link zu diesem Abschnitt')}</a></div>
+        </details></article>`
     }).join('\n')
-    return `<section id="${id}"><h2>${title}</h2>${marked.parse(lead.join('\n'))}${content}</section>`
-  }).join('\n')
+    const alias=formerGroup[id]?` id="${formerGroup[id]}"`:''
+    return `<section class="${group}" id="${id}">
+      <h2${alias}><a href="#${id}">${title}</a></h2>
+      ${marked.parse(lead.join('\n'))}${content}</section>`
+  })
+  const cycle=parts.shift(), notes=parts.pop()
   return read('src/page.html')
-    .replace(/{{([^|]+)\|([^}]+)}}/g,(_,en,de)=>german?de:en)
+    .replace(/{{([^|]+)\|([^}]+)}}/g,(_,en,de)=>t(en,de))
     .replace('@tagline',intro.split('\n')[2])
-    .replace('@nav',nav.join('\n'))
-    .replace('@body',()=>body.replace('<!-- hierarchy -->',hierarchy(german)))
+    .replace('@catalog',()=>parts.join('\n').replace('<!-- hierarchy -->',hierarchy(german)))
+    .replace('@cycle',()=>cycle)
+    .replace('@notes',()=>notes)
 }
 
 function build(){

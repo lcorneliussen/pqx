@@ -7,7 +7,7 @@
 *{box-sizing:border-box}
 :root{--ink:#172a27;--green:#006456;--paper:#f8f7f0;--line:#c9cfc5;--hot:#b53516}
 body{margin:0 auto;width:min(91%,1240px);background:var(--paper);color:var(--ink);font:17px/1.55 system-ui,sans-serif}
-header,footer,.row,nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+header,footer,.row{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
 header,footer{padding:18px 0;border-bottom:1px solid var(--line);font-size:14px}
 header b{font:bold 34px/1 Georgia;letter-spacing:-3px}
 header .grow{margin-left:auto}
@@ -19,16 +19,31 @@ h1,h2,h3,p{margin:0}
 h1,h2{font:normal clamp(38px,4.6vw,72px)/1.01 Georgia,serif;letter-spacing:-.05em}
 h3{font-size:23px;line-height:1.2;letter-spacing:-.03em}
 h3 a{text-decoration:none}
-small,nav,.tag,footer{font:12px/1.5 monospace;letter-spacing:.07em;text-transform:uppercase}
+small,.tag,footer{font:12px/1.5 monospace;letter-spacing:.07em;text-transform:uppercase}
 .tag{color:var(--green);font-weight:bold}
-nav{border-block:1px solid var(--line);padding:22px 0;justify-content:space-between}
-nav a{text-decoration:none;font-weight:bold}
-section{padding:54px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:33% 1fr;column-gap:5%}
-section h2{font-size:clamp(36px,4vw,55px);position:sticky;top:24px;align-self:start}
-article,section>p{grid-column:2;max-width:70ch}
-article{padding:26px 0;scroll-margin-top:12px}
+#principles,.guide-cycle,.notes{margin-inline:auto;max-width:1010px}
+#principles{scroll-margin:20px}
+.catalog-heading{display:flex;align-items:baseline;justify-content:space-between;padding:18px 0 28px;border-bottom:1px solid var(--edge)}
+.catalog-heading button{padding:10px 0;border:none;background:none;color:var(--green);font-size:15px}
+.catalog-heading button:hover,.permalink:hover{text-decoration:underline;text-underline-offset:4px}
+section{padding:30px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:30% minmax(0,1fr);column-gap:5%;scroll-margin-top:12px}
+section h2{font-size:clamp(26px,2.4vw,36px);position:sticky;top:24px;align-self:start;letter-spacing:-.04em;line-height:1.13;text-wrap:balance;padding:9px 0}
+section h2 a,summary{text-decoration:none}
+article,section>p{grid-column:2;max-width:70ch;scroll-margin-top:18px}
 article+article{border-top:1px solid var(--line)}
-section h2+article{padding-top:0}
+.notes article{padding:16px 0}
+summary{display:flex;gap:15px;align-items:center;justify-content:space-between;cursor:pointer;min-height:54px;padding:12px 0;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary h3{font-size:clamp(17px,1.55vw,20px);font-weight:550;line-height:1.38;letter-spacing:-.02em}
+summary:after{content:'';flex:none;width:16px;height:16px;margin-right:5px;color:var(--green);background:linear-gradient(currentColor 0 0) center / 100% 1.5px no-repeat, linear-gradient(currentColor 0 0) center / 1.5px 100% no-repeat}
+details[open] summary:after{background-size:100% 1.5px,0 0}
+details[open] summary,summary:hover{color:var(--green)}
+.advice{padding:0 24px 24px 0}
+.advice>:first-child{margin-top:0}
+.permalink{display:inline-block;font-size:14px;color:var(--muted);margin-top:20px}
+.guide-cycle>p{padding:12px 0 18px;color:var(--muted)}
+.guide-cycle{counter-reset:phase}
+.guide-cycle h3:before{counter-increment:phase;content:counter(phase);font:500 14px/1 monospace;color:var(--green);margin-right:15px}
 article p,li+li{margin-top:12px}
 ul,ol{padding-left:22px}
 li::marker{color:var(--green)}
@@ -39,7 +54,7 @@ blockquote{margin:18px 0 0;padding-left:16px;border-left:3px solid var(--green);
 .try,.return-link{color:var(--green);font-weight:550;font-size:15px}
 .try{white-space:nowrap;margin-left:.35em}
 .return-link{display:inline-block;margin-top:12px}
-#hero[hidden]~section .try{display:none}
+#hero[hidden]~* .try{display:none}
 #example{scroll-margin-top:52px}
 .compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:16px;margin:22px 0}
 .recipe{background:var(--card);border:1px solid var(--line);margin-top:7px;padding:0 16px 18px;font-size:15px}
@@ -238,7 +253,7 @@ figcaption{grid-area:caption;display:flex;flex-direction:column;align-items:star
  #cycle .phase-button span:after{bottom:auto;top:-5px}
  #cycle .choices>*,.fact{font-size:12px}
 }
-@media(max-width:900px){section{display:block}section h2{position:static;margin-bottom:32px}header{gap:14px}header span,header .grow{display:none}header .brand{margin-right:auto}nav{display:grid}#lead>p{font-size:16px}}
+@media(max-width:900px){section{display:block}section h2{position:static;margin-bottom:12px}section{padding:22px 0}.advice{padding-right:0}header{gap:14px}header span,header .grow{display:none}header .brand{margin-right:auto}#lead>p{font-size:16px}}
 @media(max-width:759px){
  #hero{padding:12px 0 28px;max-width:640px;margin:auto}
  #lead{text-align:left;margin-bottom:22px}
@@ -342,7 +357,7 @@ paint();system.addEventListener('change',paint)
 <a class="grow" href="#principles">{{Principles|Prinzipien}}</a>
 <a href="./{{guide.md|guide.de.md}}">Markdown ↗</a>
 <a id="language" href="./{{de|index}}.html" lang="{{de|en}}">{{Deutsch|English}}</a>
-<button id="theme" type="button" aria-live="polite" aria-atomic="true" aria-description="{{Press to cycle through Auto, Light and Dark.|Drücken wechselt zwischen Automatisch, Hell und Dunkel.}}">
+<button id="theme" hidden type="button" aria-live="polite" aria-atomic="true" aria-description="{{Press to cycle through Auto, Light and Dark.|Drücken wechselt zwischen Automatisch, Hell und Dunkel.}}">
 <span data-mode="auto" class="current"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke="currentColor" fill="none" stroke-width="2"/><path d="M12 3a9 9 0 0 0 0 18Z"/></svg>{{Auto|Automatisch}}</span>
 <span data-mode="light"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>{{Light|Hell}}</span>
 <span data-mode="dark"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 15A10 10 0 0 1 9 3a10 10 0 1 0 12 12Z"/></svg>{{Dark|Dunkel}}</span>
@@ -354,12 +369,17 @@ paint();system.addEventListener('change',paint)
 </div>
 <div id="example"></div>
 </div>
-<nav id="principles" aria-label="{{Principles|Prinzipien}}">@nav</nav>
-@body
+<div id="principles">
+<div class="catalog-heading"><h2>{{Principles|Prinzipien}}</h2><button id="expand-all" type="button" hidden></button></div>
+@catalog
+</div>
+@cycle
+@notes
 </main>
 <footer><a href="./ui-sdk-license.txt">UI SDK · {{License|Lizenz}}</a><a href="./react-license.txt">React · {{License|Lizenz}}</a><a href="#top">{{Back to top|Nach oben}} ↑</a><a href="./{{guide.md|guide.de.md}}">Markdown ↗</a></footer>
 <script>
 const theme=q('#theme');
+theme.hidden=false;
 function showMode(){
  for(const label of theme.children)label.classList.toggle('current',label.dataset.mode===mode);
  theme.setAttribute('aria-label','{{Appearance|Darstellung}} · '+theme.querySelector('.current').textContent);
@@ -371,14 +391,38 @@ theme.onclick=()=>{
  showMode();
  try{localStorage.setItem('pqx.theme',mode)}catch{}
 };
-const cycle=q('section');
+const cycle=q('.guide-cycle');
 q('h1').textContent=cycle.querySelector('h2').textContent;
 q('#lead>p').innerHTML=cycle.querySelector('p').innerHTML;
-const at=new URLSearchParams(location.search).get('at');
-if(at!==null&&!location.hash)document.querySelectorAll('section,article')[Number(at)]?.scrollIntoView();
+const all=q('#expand-all'), entries=[...document.querySelectorAll('#principles details')];
+function showExpansion(){
+ const open=entries.every(e=>e.open);
+ all.textContent=open?'{{Collapse all|Alle schließen}}':'{{Expand all|Alle öffnen}}';
+ all.dataset.expanded=open;
+}
+all.hidden=false;
+all.onclick=()=>{
+ const expand=all.dataset.expanded!=='true';
+ for(const item of entries)item.open=expand;
+ showExpansion()
+};
+entries.forEach(item=>item.addEventListener('toggle',showExpansion));
+showExpansion();
+const anchors=[...document.querySelectorAll('#principles,section,article')];
+function followAnchor(){
+ const name=location.hash.slice(1);
+ const at=new URLSearchParams(location.search).get('at');
+ const el=name?document.getElementById(name):at?anchors[Number(at)]:null;
+ if(!el||!anchors.includes(el))return;
+ const article=el.querySelector(':scope > details');
+ if(article)article.open=true;
+ el.scrollIntoView();
+}
+window.addEventListener('load',followAnchor);
+window.addEventListener('hashchange',followAnchor);
 q('#language').onclick=e=>{
- const anchors=[...document.querySelectorAll('section,article')];
- const target=anchors.findLastIndex(a=>a.getBoundingClientRect().top<=50);
+ const here=anchors.findLastIndex(a=>a.getBoundingClientRect().top<=50);
+ const target=here>=0?here:anchors.indexOf(document.getElementById(location.hash.slice(1)));
  const link=new URL(e.currentTarget.href);
  if(target>=0)link.searchParams.set('at',target);
  const quantity=q('#qty')?.value;
