@@ -210,7 +210,9 @@ Ich will gerade auf „Bestellungen“ klicken, da springt der Link weg. Jetzt m
 >
 > **Vorher** Wir schrieben „+1“ neben die 9. Wie viele Drucke bekommst du? Unten stehen immer noch 450 €.
 >
-> **Nachher** Zeig sofort 10 und 500 €. Sobald der Server die Änderung bestätigt, wird aus den Punkten ein Häkchen. <!-- try failure 2 -->
+> **Nachher** Zeig sofort 10 und 500 €. Sobald der Server die Änderung bestätigt, wird aus den Punkten ein Häkchen.
+
+Was passiert, wenn das Speichern fehlschlägt? Drück auf + und beobachte Menge und Preis. <!-- try failure 2 -->
 
 ### Zeig, wie weit eine Änderung reicht
 
@@ -251,7 +253,9 @@ Ich will gerade auf „Bestellungen“ klicken, da springt der Link weg. Jetzt m
 >
 > **Vorher** Wir setzten „Druck abbrechen“ in die Zeile, in der du gerade zehn Drucke in Auftrag gegeben hast.
 >
-> **Nachher** Lass den Druckauftrag stehen. Der Abbruch bekommt eine eigene Zeile. Sie rückt nach der Bestätigung nach oben. <!-- try approval 6 -->
+> **Nachher** Lass den Druckauftrag stehen. Der Abbruch bekommt eine eigene Zeile. Sie rückt nach der Bestätigung nach oben.
+
+Und wenn jemand anders die Bestellung ändert? Wähle „Als Mira freigeben“. <!-- try approval 6 -->
 
 ### Mach Änderungen rückgängig
 

@@ -210,7 +210,9 @@ I’m about to click “Orders” and it moves. Now I have to find it again.
 >
 > **Before** We put “+1” beside 9. How many prints will you get? The total still says €450.
 >
-> **After** Show 10 and €500 right away. The dots turn into a check when the server confirms the change. <!-- try failure 2 -->
+> **After** Show 10 and €500 right away. The dots turn into a check when the server confirms the change.
+
+What if the save fails? Press + and watch the quantity and price. <!-- try failure 2 -->
 
 ### Show how far a change reaches
 
@@ -251,7 +253,9 @@ Am I changing this appointment or the whole series?
 >
 > **Before** We put “Cancel print job” on the line that says you sent ten prints to the queue.
 >
-> **After** Keep the print job on its own line. Start a new line for cancellation. Move it up when the server confirms. <!-- try approval 6 -->
+> **After** Keep the print job on its own line. Start a new line for cancellation. Move it up when the server confirms.
+
+What if someone else changes the order? Choose “Approve as Mira.” <!-- try approval 6 -->
 
 ### Make actions reversible
 
