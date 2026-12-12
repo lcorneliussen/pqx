@@ -159,7 +159,7 @@ function Cycle({order,step,choices,lit,link,onSeek,choose,send,found}){
        <button className="phase-button" type="button" {...(i===1?link('all'):{})} aria-current={i===step?'step':undefined} aria-controls="stage caption"
          aria-label={t('Show step ','Schritt ')+(i+1)+' · '+name+(names[i]?' · '+names[i]:'')}
          onKeyDown={e=>navigate(e,i)} onClick={()=>onSeek(i)}>
-         <span>{i+1}</span><b>{name}</b>
+         <span>{i+1}</span>{' '}<b>{name}</b>
        </button>
        {i===1&&picking&&<div className="choices" data-active={step===1}>
          {found.map((action,slot)=>{

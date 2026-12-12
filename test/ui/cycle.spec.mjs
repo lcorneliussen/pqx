@@ -136,3 +136,15 @@ test.describe('automatic playback on a narrow screen', () => {
     await expect(page.locator('#cursor')).toHaveCount(0)
   })
 })
+
+test('the text of each step matches its spoken name',async({page})=>{
+  await openOrder(page)
+  const buttons=page.locator('#cycle .phase-button')
+  await expect(buttons).toHaveCount(6)
+  for(const button of await buttons.all()){
+    const text=await button.textContent()
+    expect(text).toMatch(/^[1-6] \S/)
+    const label=await button.getAttribute('aria-label')
+    expect(label.replaceAll(' · ',' ')).toContain(text)
+  }
+})
