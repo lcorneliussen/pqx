@@ -35,8 +35,7 @@ function recipient(fixed,t){
   const eye=icon('M2 12q10-16 20 0-10 16-20 0Zm10-3a3 3 0 1 0 .01 6A3 3 0 0 0 12 9')
   const view = owner => `<div class="co-view">
     <div>${owner?t('Your preview','Deine Vorschau'):t('Mira’s screen','Miras Bildschirm')}</div>
-    <div class="co-proof">
-      ${owner && fixed ? `<div class="co-preview">${eye}${t('Previewing a shared link','Vorschau des Freigabelinks')}</div>` : ''}
+    <div class="co-proof">${owner && fixed ? `<div class="co-preview">${eye}${t('Previewing a shared link','Vorschau des Freigabelinks')}</div>` : ''}
       ${art}<span class="co-summary">${t('8 prints','8 Drucke')}</span>
       ${owner && !fixed ? `<span class="co-keep">${t('Edit','Bearbeiten')}</span>` : `<span>${t('View only','Nur lesen')}</span>`}
     </div>
