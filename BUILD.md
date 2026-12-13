@@ -16,6 +16,10 @@ The guide opens with all principles expanded. Readers can collapse one principle
 
 Use [src/comparisons.mjs](src/comparisons.mjs) to match the ID to two illustrations. Keep shared elements in the same place. With JavaScript off, the reader sees both illustrations and captions in order. With JavaScript on, the reader can drag the divider, press the arrow keys or use “Show the fix”. Scrolling reveals each fix as the reader moves past the illustration. Direct interaction keeps that slider where the reader leaves it. Reduced motion turns off the automatic reveal. Only “Try it” opens a scene in the live order.
 
+For a moving comparison, pair the replay control in [src/comparisons.mjs](src/comparisons.mjs) with the gesture in [src/interactions.js](src/interactions.js). Each frame gives a delay in milliseconds, a pointer target and a cue. Both pictures run the same gesture. Keep the end result readable with motion off. A real tap, click or keystroke takes over.
+
+Keep each illustrated order local to its comparison. [src/illustrated-order.js](src/illustrated-order.js) shares the quantity limits and approval rule with the main demo. In the bookmark example, open the old address inside the illustration. Leave the reader’s browser on the same principle.
+
 Run `npm run build` after editing. It generates both web pages and both Markdown downloads. It also updates the copies of the downloads at the repository root so you can read them offline. The preview watches the canonical content and regenerates these files on save.
 
 ## Test the example
@@ -23,6 +27,8 @@ Run `npm run build` after editing. It generates both web pages and both Markdown
 After `npm ci`, run `npx playwright install chromium --only-shell` once. Run `npm test` to check the order rules and the browser interactions. Playwright opens the freshly built pages in `dist/` directly.
 
 Use `npm run test:unit` for the order rules or `npm run test:ui` for the browser checks. If a browser check fails, look in `test-results/` for the screenshot and trace. Keep those files local.
+
+When a comparison depends on motion, test it as it plays. Advance the clock through each press and the server reply. Measure the position of the text while controls appear and disappear. Check the same interaction on a narrow screen. See [the gesture tests](test/ui/gestures.spec.mjs), [the save tests](test/ui/save-feedback.spec.mjs) and [the bookmark tests](test/ui/collaboration.spec.mjs).
 
 ## Publish a reviewed build
 
