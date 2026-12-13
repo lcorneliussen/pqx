@@ -695,15 +695,43 @@ figcaption{grid-area:caption;display:flex;flex-direction:column;align-items:star
 .co-setting .co-icon{width:1.05em}
 .co-views{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,4cqi,20px)}
 .co-view{text-align:center;font-size:.95em;color:var(--muted)}
-.co-proof{display:grid;justify-items:center;align-content:center;align-items:center;gap:8px;grid-template-rows:66px auto 34px;border:1px solid var(--line);border-radius:9px;background:var(--paper);margin-top:10px;padding-block:12px}
-.co-proof .co-print{height:100%}
+.co-proof{
+  display:grid;justify-items:center;align-items:center;gap:7px;
+  grid-template-rows:38px 60px auto 34px;border:1px solid var(--line);border-radius:9px;
+  background:var(--paper);margin-top:8px;padding-bottom:7px;overflow:hidden
+}
+.co-preview{
+  display:flex;align-items:center;justify-content:center;gap:.45em;align-self:stretch;width:100%;
+  color:var(--green);background:var(--soft);font-size:clamp(11px,3cqi,14px);line-height:1.15;font-weight:600;
+  padding-inline:4px;text-wrap:balance
+}
+.co-proof .co-print{grid-row:2;height:100%}
+.co-proof .co-summary{grid-row:3}
+.co-proof>span:last-child{grid-row:4}
 .co-print{box-sizing:border-box;height:70px;padding:4px;background:#fffdf3;box-shadow:0 1px 3px #162b233d}
-.co-bookmark{color:var(--muted);margin-bottom:13px}
-.co-bookmark .co-address{margin-left:auto}
+.co-title .co-badge{font:600 16px system-ui}
+.co-role{color:var(--green);background:var(--soft);padding:4px 11px;border-radius:20px}
+[data-example=links] .co-scene{padding-block:11px}
+.co-rename{display:flex;align-items:center;justify-content:center;gap:.65em;font:normal clamp(18px,5cqi,25px)/1.1 Georgia,serif;margin-bottom:10px}
+.co-rename .co-print{height:44px;transform:rotate(-5deg)}
+.co-rename s{color:var(--muted);text-decoration-thickness:1px}
+.co-rename strong{font-weight:normal}
 .co-window{border:1px solid var(--line);border-radius:10px;overflow:hidden}
-.co-location{padding:9px 13px;background:var(--soft)}
-.co-page{justify-content:center;gap:16px;height:103px;padding-inline:12px;font:normal clamp(20px,5cqi,26px)/1.15 Georgia,serif}
-.co-page .co-error{font:500 1.15em/1 system-ui,sans-serif}
+.co-bookmark,.co-location{padding:7px clamp(8px,3cqi,15px);font-size:clamp(12px,3.8cqi,15px)}
+.co-bookmark{color:var(--ink);background:var(--soft);font-weight:600}
+.co-bookmark .co-icon{fill:currentColor}
+.co-window .co-address{margin-left:auto;font-weight:400}
+.co-window .co-address b{color:var(--green);font-weight:700}
+.co-location{background:var(--paper);border-bottom:1px solid var(--line)}
+.co-page{justify-content:center;gap:13px;height:89px;padding-inline:12px;font:normal clamp(18px,5cqi,25px)/1.15 Georgia,serif}
+.co-page .co-error{display:flex;gap:.3em;align-items:center;font:550 1.15em/1 system-ui,sans-serif}
+.co-page .co-icon{color:inherit}
+@container proof (max-width:350px){
+  .co-preview .co-icon{display:none}
+  .co-page{gap:9px}
+  .co-page .co-icon{display:none}
+  .co-bookmark,.co-location{gap:5px}
+}
 
 </style>
 <script>
@@ -1734,46 +1762,49 @@ paint();system.addEventListener('change',paint)
     <div class="proof">
       <div class="proof-scene before-scene" aria-hidden="true"><div class="co-scene" aria-hidden="true"><div class="co-views"><div class="co-view">
     <div>Your preview</div>
-    <div class="co-proof"><svg class="co-print" viewBox="0 0 53 66">
+    <div class="co-proof">
+      <svg class="co-print" viewBox="0 0 53 66">
   <rect width="53" height="66" fill="#fed392"/><circle cx="32" cy="21" r="13" fill="#e5542e"/>
   <path d="M0 37Q19 22 53 32V66H0Z" fill="#eb8850"/><path d="M0 42Q28 44 53 32V66H0Z" fill="#659891"/>
   <path d="M0 42Q40 50 53 63V66H0Z" fill="#163f40"/><path d="M28 42h14m-19 4h16m-7 4h13" stroke="#ffedc5"/>
-</svg>8 prints
+</svg><span class="co-summary">8 prints</span>
       <span class="co-keep">Edit</span>
     </div>
-  </div>
-    <div class="co-view">
-    <div>Mira’s view</div>
-    <div class="co-proof"><svg class="co-print" viewBox="0 0 53 66">
+  </div><div class="co-view">
+    <div>Mira’s screen</div>
+    <div class="co-proof">
+      <svg class="co-print" viewBox="0 0 53 66">
   <rect width="53" height="66" fill="#fed392"/><circle cx="32" cy="21" r="13" fill="#e5542e"/>
   <path d="M0 37Q19 22 53 32V66H0Z" fill="#eb8850"/><path d="M0 42Q28 44 53 32V66H0Z" fill="#659891"/>
   <path d="M0 42Q40 50 53 63V66H0Z" fill="#163f40"/><path d="M28 42h14m-19 4h16m-7 4h13" stroke="#ffedc5"/>
-</svg>8 prints
+</svg><span class="co-summary">8 prints</span>
       <span>View only</span>
     </div>
   </div></div></div></div>
       <p class="proof-note" id="before-recipient"><b>Before</b> My preview offers Edit. Mira opens the same link and can only read.</p>
       <div class="proof-scene after-scene" aria-hidden="true"><div class="co-scene" aria-hidden="true"><div class="co-views"><div class="co-view">
     <div>Your preview</div>
-    <div class="co-proof"><svg class="co-print" viewBox="0 0 53 66">
+    <div class="co-proof"><div class="co-preview"><svg class="co-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+  stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12q10-16 20 0-10 16-20 0Zm10-3a3 3 0 1 0 .01 6A3 3 0 0 0 12 9"/></svg>Previewing a shared link</div>
+      <svg class="co-print" viewBox="0 0 53 66">
   <rect width="53" height="66" fill="#fed392"/><circle cx="32" cy="21" r="13" fill="#e5542e"/>
   <path d="M0 37Q19 22 53 32V66H0Z" fill="#eb8850"/><path d="M0 42Q28 44 53 32V66H0Z" fill="#659891"/>
   <path d="M0 42Q40 50 53 63V66H0Z" fill="#163f40"/><path d="M28 42h14m-19 4h16m-7 4h13" stroke="#ffedc5"/>
-</svg>8 prints
+</svg><span class="co-summary">8 prints</span>
       <span>View only</span>
     </div>
-  </div>
-    <div class="co-view">
-    <div>Mira’s view</div>
-    <div class="co-proof"><svg class="co-print" viewBox="0 0 53 66">
+  </div><div class="co-view">
+    <div>Mira’s screen</div>
+    <div class="co-proof">
+      <svg class="co-print" viewBox="0 0 53 66">
   <rect width="53" height="66" fill="#fed392"/><circle cx="32" cy="21" r="13" fill="#e5542e"/>
   <path d="M0 37Q19 22 53 32V66H0Z" fill="#eb8850"/><path d="M0 42Q28 44 53 32V66H0Z" fill="#659891"/>
   <path d="M0 42Q40 50 53 63V66H0Z" fill="#163f40"/><path d="M28 42h14m-19 4h16m-7 4h13" stroke="#ffedc5"/>
-</svg>8 prints
+</svg><span class="co-summary">8 prints</span>
       <span>View only</span>
     </div>
   </div></div></div></div>
-      <p class="proof-note" id="after-recipient"><b>After</b> Show the preview with Mira’s permissions. Now I can see exactly what she can do.</p>
+      <p class="proof-note" id="after-recipient"><b>After</b> Mark my preview and show me the link with Mira’s permissions. We both see “View only”.</p>
       <div class="proof-bar" aria-hidden="true" hidden>
         <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10l-5 5 5 5m6-10 5 5-5 5"/></svg>
       </div>
@@ -1789,29 +1820,29 @@ paint();system.addEventListener('change',paint)
         </div></div>
         </details></article>
 <article id="plan-for-the-second-one">
-        <details open><summary><h3>Plan for the second one</h3></summary>
+        <details open><summary><h3>Give each membership a role</h3></summary>
         <div class="advice"><div class="proof-block" data-example="second" role="group" aria-labelledby="compare-second">
     <div class="proof-heading">
-      <h4 id="compare-second">Mira joins a second organization</h4>
+      <h4 id="compare-second">One person, two memberships</h4>
       <button type="button" class="flip" hidden>
         <span>Show the fix →</span><span>← Show before</span>
       </button>
     </div>
     <div class="proof">
-      <div class="proof-scene before-scene" aria-hidden="true"><div class="co-scene" aria-hidden="true"><div class="co-title">Mira’s organizations</div>
+      <div class="proof-scene before-scene" aria-hidden="true"><div class="co-scene" aria-hidden="true"><div class="co-title co-person"><span class="co-badge">M</span>Mira</div>
     <div class="co-row"><span class="co-person"><svg class="co-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-  stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V10l9-7 9 7v11H3Zm6 0v-8h6v8"/></svg>Atelier</span>Owner</div>
+  stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V10l9-7 9 7v11H3Zm6 0v-8h6v8"/></svg>Atelier</span><span class="co-role">Owner</span></div>
     <div class="co-row"><span class="co-person"><svg class="co-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
   stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9h20L12 3 2 9Zm3 3v6m7-6v6m7-6v6M2 21h20"/></svg>Museum</span>
       <span class="co-error">Leave Atelier first</span>
     </div></div></div>
       <p class="proof-note" id="before-second"><b>Before</b> To join the museum, Mira has to leave the studio.</p>
-      <div class="proof-scene after-scene" aria-hidden="true"><div class="co-scene" aria-hidden="true"><div class="co-title">Mira’s organizations</div>
+      <div class="proof-scene after-scene" aria-hidden="true"><div class="co-scene" aria-hidden="true"><div class="co-title co-person"><span class="co-badge">M</span>Mira</div>
     <div class="co-row"><span class="co-person"><svg class="co-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-  stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V10l9-7 9 7v11H3Zm6 0v-8h6v8"/></svg>Atelier</span>Owner</div>
+  stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V10l9-7 9 7v11H3Zm6 0v-8h6v8"/></svg>Atelier</span><span class="co-role">Owner</span></div>
     <div class="co-row"><span class="co-person"><svg class="co-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
   stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9h20L12 3 2 9Zm3 3v6m7-6v6m7-6v6M2 21h20"/></svg>Museum</span>
-      Viewer
+      <span class="co-role">Viewer</span>
     </div></div></div>
       <p class="proof-note" id="after-second"><b>After</b> Mira owns the studio and can read the museum’s orders. Each membership has its own role.</p>
       <div class="proof-bar" aria-hidden="true" hidden>
@@ -1820,8 +1851,8 @@ paint();system.addEventListener('change',paint)
       <input type="range" class="wipe" min="0" max="100" value="0" aria-label="Compare before and after" hidden>
     </div>
   </div><ul>
-<li>If you have accounts, support several people per organization and several organizations per person from day one. The role belongs to the membership.</li>
-<li>Can I add a second item without replacing the first or reorganizing everything?</li>
+<li>As soon as you introduce accounts, let several people join one organization and one person join several organizations.</li>
+<li>Keep the role on the membership. I can run one organization and just read along in another.</li>
 </ul>
 <p>See <a href="https://blog.bullettrain.co/teams-should-be-an-mvp-feature/">Andrew Culver, <em>Teams should be an MVP feature!</em></a>.</p>
 
@@ -1833,30 +1864,45 @@ paint();system.addEventListener('change',paint)
         <details open><summary><h3>Keep links working through renames</h3></summary>
         <div class="advice"><div class="proof-block" data-example="links" role="group" aria-labelledby="compare-links">
     <div class="proof-heading">
-      <h4 id="compare-links">I bookmarked this print</h4>
+      <h4 id="compare-links">Will my old bookmark still work?</h4>
       <button type="button" class="flip" hidden>
         <span>Show the fix →</span><span>← Show before</span>
       </button>
     </div>
     <div class="proof">
-      <div class="proof-scene before-scene" aria-hidden="true"><div class="co-scene" aria-hidden="true"><div class="co-bookmark"><svg class="co-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-  stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18l-7-5-7 5V3Z"/></svg>Bookmark<span class="co-address">/p/18/coast</span></div>
-    <div class="co-window"><div class="co-location"><svg class="co-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-  stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span class="co-address">/p/18/coast</span></div>
-      <div class="co-page"><span class="co-error">404</span>Page not found</div>
+      <div class="proof-scene before-scene" aria-hidden="true"><div class="co-scene" aria-hidden="true"><div class="co-rename"><svg class="co-print" viewBox="0 0 53 66">
+  <rect width="53" height="66" fill="#fed392"/><circle cx="32" cy="21" r="13" fill="#e5542e"/>
+  <path d="M0 37Q19 22 53 32V66H0Z" fill="#eb8850"/><path d="M0 42Q28 44 53 32V66H0Z" fill="#659891"/>
+  <path d="M0 42Q40 50 53 63V66H0Z" fill="#163f40"/><path d="M28 42h14m-19 4h16m-7 4h13" stroke="#ffedc5"/>
+</svg><s>Coast</s><svg class="co-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+  stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-6-6 6 6-6 6"/></svg><strong>Sunset</strong></div>
+    <div class="co-window">
+      <div class="co-bookmark"><svg class="co-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+  stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18l-7-5-7 5V3Z"/></svg>Old bookmark<span class="co-address">/p/<b>18</b>/coast</span></div>
+      <div class="co-location"><svg class="co-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+  stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17m-6-6 6 6 6-6"/></svg><span class="co-address">/p/<b>18</b>/coast</span></div>
+      <div class="co-page"><span class="co-error"><svg class="co-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+  stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l5 5v13H5V3h1m8 0v5h5m-9 4 4 5m0-5-4 5"/></svg>404</span>Page not found</div>
     </div></div></div>
-      <p class="proof-note" id="before-links"><b>Before</b> I renamed the print. Now the bookmark leads to a missing page.</p>
-      <div class="proof-scene after-scene" aria-hidden="true"><div class="co-scene" aria-hidden="true"><div class="co-bookmark"><svg class="co-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-  stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18l-7-5-7 5V3Z"/></svg>Bookmark<span class="co-address">/p/18/coast</span></div>
-    <div class="co-window"><div class="co-location"><svg class="co-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-  stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span class="co-address">/p/18/sunset</span></div>
+      <p class="proof-note" id="before-links"><b>Before</b> I renamed “Coast” to “Sunset”. Now my bookmark gives me a 404.</p>
+      <div class="proof-scene after-scene" aria-hidden="true"><div class="co-scene" aria-hidden="true"><div class="co-rename"><svg class="co-print" viewBox="0 0 53 66">
+  <rect width="53" height="66" fill="#fed392"/><circle cx="32" cy="21" r="13" fill="#e5542e"/>
+  <path d="M0 37Q19 22 53 32V66H0Z" fill="#eb8850"/><path d="M0 42Q28 44 53 32V66H0Z" fill="#659891"/>
+  <path d="M0 42Q40 50 53 63V66H0Z" fill="#163f40"/><path d="M28 42h14m-19 4h16m-7 4h13" stroke="#ffedc5"/>
+</svg><s>Coast</s><svg class="co-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+  stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-6-6 6 6-6 6"/></svg><strong>Sunset</strong></div>
+    <div class="co-window">
+      <div class="co-bookmark"><svg class="co-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+  stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18l-7-5-7 5V3Z"/></svg>Old bookmark<span class="co-address">/p/<b>18</b>/coast</span></div>
+      <div class="co-location"><svg class="co-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+  stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17m-6-6 6 6 6-6"/></svg><span class="co-address">/p/<b>18</b>/sunset</span></div>
       <div class="co-page"><svg class="co-print" viewBox="0 0 53 66">
   <rect width="53" height="66" fill="#fed392"/><circle cx="32" cy="21" r="13" fill="#e5542e"/>
   <path d="M0 37Q19 22 53 32V66H0Z" fill="#eb8850"/><path d="M0 42Q28 44 53 32V66H0Z" fill="#659891"/>
   <path d="M0 42Q40 50 53 63V66H0Z" fill="#163f40"/><path d="M28 42h14m-19 4h16m-7 4h13" stroke="#ffedc5"/>
 </svg>Sunset</div>
     </div></div></div>
-      <p class="proof-note" id="after-links"><b>After</b> Find the print by its ID, 18. Put the new name in the address.</p>
+      <p class="proof-note" id="after-links"><b>After</b> Open the same print by its ID, 18. Update the address to “sunset”.</p>
       <div class="proof-bar" aria-hidden="true" hidden>
         <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10l-5 5 5 5m6-10 5 5-5 5"/></svg>
       </div>
