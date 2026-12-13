@@ -438,13 +438,19 @@ figcaption{grid-area:caption;display:flex;flex-direction:column;align-items:star
  .proof{--handle:min(28px,9vw)}
  .principle-links a{font-size:13px}
 }
+@media screen{
+  [data-interactive=before] .wipe{clip-path:inset(0 calc(100% - var(--handle)) 0 0)}
+  [data-interactive=after] .wipe{clip-path:inset(0 0 0 calc(100% - var(--handle)))}
+  [data-interactive] .proof-scene:not([inert]) button{pointer-events:auto}
+}
+:where(.proof-scene) button{background:none;border:0;border-radius:0;padding:0}
 
-.ex-order,.ex-history,.ex-decision,.ex-notes,.ex-appearance{
+.ex-order,.ex-history,.ex-decision,.ex-settings,.ex-series,.ex-appearance{
   width:min(100%,520px);margin:auto;padding:16px clamp(21px,5cqi,30px);color:var(--ink);
   font:500 clamp(13px,3.8cqi,16px)/1.35 system-ui,sans-serif;font-variant-numeric:tabular-nums
 }
 .ex-order{display:grid;grid-template-rows:minmax(34px,auto) 108px minmax(56px,auto)}
-.ex-top,.ex-bottom,.ex-product,.ex-note{display:flex;align-items:center;justify-content:space-between;gap:clamp(8px,3cqi,18px)}
+.ex-top,.ex-bottom,.ex-product{display:flex;align-items:center;justify-content:space-between;gap:clamp(8px,3cqi,18px)}
 .ex-top,.ex-bottom{font-size:.92em;color:var(--muted)}
 .ex-top b{color:var(--green)}
 .ex-bottom{border-top:1px solid var(--line);padding-top:12px}
@@ -487,7 +493,6 @@ figcaption{grid-area:caption;display:flex;flex-direction:column;align-items:star
 .ex-choice{width:50%;background:none;color:var(--muted);padding:.6em .2em}
 [data-example=quiet] .before-scene .ex-choice:last-child{background:var(--green);color:var(--card)}
 [data-example=quiet] .after-scene .ex-choice:last-child,[data-example=actions] .ex-choice:first-child{background:var(--soft);color:var(--green)}
-[data-example=scope] .before-scene .ex-button{background:var(--muted);color:var(--card)}
 [data-example=undo] .after-scene .ex-bottom{justify-content:start;gap:18px;font:500 1em/1.3 ui-monospace,monospace}
 [data-example=undo] .after-scene .ex-bottom span+span{color:var(--green)}
 .ex-title{font:normal clamp(22px,6cqi,28px)/1.1 Georgia,serif;letter-spacing:-.035em;margin-bottom:16px}
@@ -496,12 +501,47 @@ figcaption{grid-area:caption;display:flex;flex-direction:column;align-items:star
 .ex-decision b,.ex-history div+div span+span{font:500 1em/1.25 ui-monospace,monospace}
 .ex-history>div:first-child{min-height:44px;border:0}
 .after-scene :is(.ex-decision b,.ex-history div:last-child span){color:var(--green)}
-.ex-notes{text-align:center}
-.ex-toggle{display:inline-flex;align-items:center;gap:10px;height:44px;color:var(--green)}
-.before-scene .ex-toggle{border:1px solid var(--green);padding-inline:16px;border-radius:8px}
-.ex-toggle span{border-radius:4px;line-height:1.3;width:1.3em;background:var(--green);color:var(--card)}
-.ex-note{justify-content:center;margin-top:16px;color:var(--muted);text-align:left;border-top:1px solid var(--line);padding-top:20px}
-.ex-note svg{width:42px}
+.ex-settings,.ex-series{max-width:480px}
+.ex-settings>div,.ex-meeting,.ex-options{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.ex-settings>div{min-height:64px}
+.ex-settings>div+div{border-top:1px solid var(--line)}
+.ex-setting,.ex-pair>*{display:inline-flex;align-items:center;gap:8px;line-height:1.2}
+.ex-setting{font-weight:550;min-height:36px;color:var(--green)}
+.before-scene .ex-setting,.ex-pair{border:1px solid var(--edge);border-radius:8px;overflow:hidden}
+.before-scene .ex-setting:not(.ex-pair){justify-content:center;min-width:76px;padding:0 12px}
+.ex-setting.ex-pair{gap:0}
+.ex-pair>*{height:36px;padding:0 clamp(9px,2.6cqi,13px)}
+.ex-pair>*+*{border-left:1px solid var(--edge)}
+.ex-tick{display:grid;place-items:center;line-height:1;font-style:normal}
+.ex-label .ex-tick{width:1.35em;height:1.35em;color:var(--card);background:var(--green);border-radius:4px;border:1px solid var(--green)}
+.ex-label[aria-checked=false] .ex-tick{color:transparent;background:none}
+.ex-alert span{min-width:2em;text-align:left}
+.ex-switch{display:flex;align-items:center;border:1px solid var(--edge);border-radius:20px;padding:3px;width:40px;height:24px}
+.ex-switch:before{content:'';background:var(--muted);border-radius:50%;width:16px;height:16px}
+.ex-alert[aria-checked=true] .ex-switch{justify-content:end;background:var(--green)}
+.ex-alert[aria-checked=true] .ex-switch:before{background:var(--card)}
+.ex-pair button[aria-pressed=true]{color:var(--card);background:var(--green)}
+.ex-pair button[aria-pressed=false] .ex-tick{visibility:hidden}
+.ex-pair button:focus-visible{outline-offset:-3px}
+.ex-pair button{gap:4px}
+@container proof (max-width:330px){
+  .ex-pair>*{padding-inline:7px}
+}
+.ex-meeting{font:normal clamp(19px,4.4cqi,24px)/1.1 Georgia,serif;letter-spacing:-.03em}
+.ex-meeting span{font:500 clamp(13px,3.8cqi,16px)/1.2 system-ui,sans-serif;white-space:nowrap;letter-spacing:normal;color:var(--muted)}
+.ex-dates{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:17px 0}
+.ex-date{display:grid;justify-items:center;gap:5px;border:1px solid var(--line);border-radius:8px;padding:9px 0}
+.ex-date span{color:var(--muted)}
+.ex-date b{font-size:1.35em;font-weight:550}
+.ex-selected{border-color:var(--green);background:var(--soft);color:var(--green)}
+.ex-options{justify-content:end;font-size:.95em}
+.ex-options .ex-button{padding:.75em}
+.ex-options .ex-button:not([aria-pressed=false]){color:var(--card);background:var(--green)}
+@container proof (max-width:365px){
+  .ex-series{padding-inline:15px}
+  .ex-meeting{font-size:18px}
+  .ex-options{font-size:12px}
+}
 .ex-appearance{display:grid;justify-items:center}
 .ex-mode,.ex-choices span{display:flex;align-items:center;gap:8px;min-height:34px}
 .ex-mode{border:1px solid var(--edge);background:var(--card);padding:4px 14px;border-radius:24px;color:var(--green)}
@@ -1208,33 +1248,28 @@ paint();system.addEventListener('change',paint)
         </div></div>
         </details></article>
 <article id="show-the-current-state">
-        <details open><summary><h3>Show the current state</h3></summary>
+        <details open><summary><h3>Make toggles unambiguous</h3></summary>
         <div class="advice"><div class="proof-block" data-example="toggle" role="group" aria-labelledby="compare-toggle">
     <div class="proof-heading">
-      <h4 id="compare-toggle">Are notes on?</h4>
+      <h4 id="compare-toggle">Which settings are on?</h4>
       <button type="button" class="flip" hidden>
         <span>Show the fix →</span><span>← Show before</span>
       </button>
     </div>
     <div class="proof">
-      <div class="proof-scene before-scene" aria-hidden="true"><div class="ex-notes">
-    <div class="ex-toggle">Show notes</div>
-    <div class="ex-note"><svg class="ex-print" viewBox="0 0 53 66">
-  <rect width="53" height="66" fill="#fed392"/><circle cx="32" cy="21" r="13" fill="#e5542e"/>
-  <path d="M0 37Q19 22 53 32V66H0Z" fill="#eb8850"/><path d="M0 42Q28 44 53 32V66H0Z" fill="#659891"/>
-  <path d="M0 42Q40 50 53 63V66H0Z" fill="#163f40"/><path d="M28 42h14m-19 4h16m-7 4h13" stroke="#ffedc5"/>
-</svg><span>Print on matte paper.</span></div>
+      <div class="proof-scene before-scene" aria-hidden="true"><div class="ex-settings">
+    <div><span>Notes</span><span class="ex-setting">Show notes</span></div>
+    <div><span>Alerts</span><span class="ex-setting">Off</span></div>
+    <div><span>View</span><span class="ex-setting ex-pair"><span>List</span><span>Grid</span></span></div>
   </div></div>
-      <p class="proof-note" id="before-toggle"><b>Before</b> Does “Show notes” tell me what I’ll see when I click or what I see now?</p>
-      <div class="proof-scene after-scene" aria-hidden="true"><div class="ex-notes">
-    <div class="ex-toggle"><span>✓</span>Show notes</div>
-    <div class="ex-note"><svg class="ex-print" viewBox="0 0 53 66">
-  <rect width="53" height="66" fill="#fed392"/><circle cx="32" cy="21" r="13" fill="#e5542e"/>
-  <path d="M0 37Q19 22 53 32V66H0Z" fill="#eb8850"/><path d="M0 42Q28 44 53 32V66H0Z" fill="#659891"/>
-  <path d="M0 42Q40 50 53 63V66H0Z" fill="#163f40"/><path d="M28 42h14m-19 4h16m-7 4h13" stroke="#ffedc5"/>
-</svg><span>Print on matte paper.</span></div>
+      <p class="proof-note" id="before-toggle"><b>Before</b> Does “Off” tell me that alerts are off or offer to turn them off? Which view did I pick?</p>
+      <div class="proof-scene after-scene" aria-hidden="true" inert><div class="ex-settings">
+    <div><span>Notes</span><button class="ex-setting ex-label" role="checkbox" aria-checked="true"><i class="ex-tick" aria-hidden="true">✓</i>Show notes</button></div>
+    <div><span>Alerts</span><button class="ex-setting ex-alert" aria-label="Alerts" role="switch" aria-checked="false">
+      <i class="ex-switch"></i><span data-on="On" data-off="Off">Off</span></button></div>
+    <div><span>View</span><span class="ex-setting ex-pair"><button aria-pressed="true"><i class="ex-tick" aria-hidden="true">✓</i>List</button><button aria-pressed="false"><i class="ex-tick" aria-hidden="true">✓</i>Grid</button></span></div>
   </div></div>
-      <p class="proof-note" id="after-toggle"><b>After</b> The check tells me I can see the notes. Clear it to hide them.</p>
+      <p class="proof-note" id="after-toggle"><b>After</b> Use a checkbox for notes. Label the switch with its current state. Mark the selected view.</p>
       <div class="proof-bar" aria-hidden="true" hidden>
         <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10l-5 5 5 5m6-10 5 5-5 5"/></svg>
       </div>
@@ -1246,7 +1281,6 @@ paint();system.addEventListener('change',paint)
 <li>Name a command after what it does. “Hide notes” tells me what happens next.</li>
 <li>If I chose Auto, show Auto even when the screen looks dark. Give screen readers the same answer.</li>
 </ul>
-<p>“Draft” tells me where the order stands. “Send to print” tells me what the button does. <a class="try" href="#try-print-2">Try it ↑</a></p>
 
         <div class="principle-links">
           <a class="permalink" href="#show-the-current-state">Link to this section</a><a class="next-principle" href="#before-theme">Next principle ↓</a>
@@ -1476,45 +1510,37 @@ paint();system.addEventListener('change',paint)
         <details open><summary><h3>Show how far a change reaches</h3></summary>
         <div class="advice"><div class="proof-block" data-example="scope" role="group" aria-labelledby="compare-scope">
     <div class="proof-heading">
-      <h4 id="compare-scope">Who got my order?</h4>
+      <h4 id="compare-scope">Which meetings will move?</h4>
       <button type="button" class="flip" hidden>
         <span>Show the fix →</span><span>← Show before</span>
       </button>
     </div>
     <div class="proof">
-      <div class="proof-scene before-scene" aria-hidden="true"><div class="ex-order">
-    <div class="ex-top"><span></span><b class="ex-total">€550</b></div>
-    <div class="ex-product">
-      <div class="ex-stack"><svg class="ex-print" viewBox="0 0 53 66">
-  <rect width="53" height="66" fill="#fed392"/><circle cx="32" cy="21" r="13" fill="#e5542e"/>
-  <path d="M0 37Q19 22 53 32V66H0Z" fill="#eb8850"/><path d="M0 42Q28 44 53 32V66H0Z" fill="#659891"/>
-  <path d="M0 42Q40 50 53 63V66H0Z" fill="#163f40"/><path d="M28 42h14m-19 4h16m-7 4h13" stroke="#ffedc5"/>
-</svg></div>
-      <div class="ex-name">Art prints<span>€50 each</span></div>
-      <div class="ex-quantity">
-        <b>11</b>
-      </div>
-    </div>
-    <div class="ex-bottom"><span></span><span class="ex-button">Submitted ✓</span></div>
+      <div class="proof-scene before-scene" aria-hidden="true"><div class="ex-series">
+    <div class="ex-meeting">Weekly meeting<span>10:00 → 11:00</span></div>
+    <div class="ex-dates"><div class="ex-date">
+    <span>7 May</span><b>10:00</b>
+  </div><div class="ex-date ex-selected">
+    <span>14 May</span><b>11:00</b>
+  </div><div class="ex-date">
+    <span>21 May</span><b>10:00</b>
   </div></div>
-      <p class="proof-note" id="before-scope"><b>Before</b> “Submitted ✓” could mean the printer has the job. At €550, Mira needs to approve it first.</p>
-      <div class="proof-scene after-scene" aria-hidden="true"><div class="ex-order">
-    <div class="ex-top"><span>Awaiting approval</span><b class="ex-total">€550</b></div>
-    <div class="ex-product">
-      <div class="ex-stack"><svg class="ex-print" viewBox="0 0 53 66">
-  <rect width="53" height="66" fill="#fed392"/><circle cx="32" cy="21" r="13" fill="#e5542e"/>
-  <path d="M0 37Q19 22 53 32V66H0Z" fill="#eb8850"/><path d="M0 42Q28 44 53 32V66H0Z" fill="#659891"/>
-  <path d="M0 42Q40 50 53 63V66H0Z" fill="#163f40"/><path d="M28 42h14m-19 4h16m-7 4h13" stroke="#ffedc5"/>
-</svg></div>
-      <div class="ex-name">Art prints<span>€50 each</span></div>
-      <div class="ex-quantity">
-        <b>11</b>
-      </div>
-    </div>
-    <div class="ex-bottom"><span>Mira has your request.</span>
-      <span class="ex-button">Withdraw request</span></div>
+    <div class="ex-options"><span class="ex-button">Save</span></div>
   </div></div>
-      <p class="proof-note" id="after-scope"><b>After</b> Call the action “Request approval”. Show who has the request and let me withdraw it.</p>
+      <p class="proof-note" id="before-scope"><b>Before</b> I moved the meeting on 14 May to 11:00. Will “Save” move the other two as well?</p>
+      <div class="proof-scene after-scene" aria-hidden="true" inert><div class="ex-series">
+    <div class="ex-meeting">Weekly meeting<span>10:00 → 11:00</span></div>
+    <div class="ex-dates"><div class="ex-date">
+    <span>7 May</span><b>10:00</b>
+  </div><div class="ex-date ex-selected">
+    <span>14 May</span><b>11:00</b>
+  </div><div class="ex-date">
+    <span>21 May</span><b>10:00</b>
+  </div></div>
+    <div class="ex-options"><button class="ex-button" data-scope="one" aria-pressed="true">14 May only</button>
+      <button class="ex-button" data-scope="all" aria-pressed="false">All 3 meetings</button></div>
+  </div></div>
+      <p class="proof-note" id="after-scope"><b>After</b> Let me choose between 14 May and all three meetings. Show me which times will change before I confirm.</p>
       <div class="proof-bar" aria-hidden="true" hidden>
         <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10l-5 5 5 5m6-10 5 5-5 5"/></svg>
       </div>
@@ -1526,7 +1552,6 @@ paint();system.addEventListener('change',paint)
 <li>What must still be true when the command arrives? With event sourcing, <a href="https://dcb.events/">dynamic consistency boundaries</a> let you check those facts across several entities.</li>
 <li>Someone corrects the title while I change the location. Can both edits go through? What if we both change the location?</li>
 </ul>
-<p><a class="try" href="#try-quantity-6">Try it ↑</a></p>
 
         <div class="principle-links">
           <a class="permalink" href="#show-how-far-a-change-reaches">Link to this section</a><a class="next-principle" href="#before-decision">Next principle ↓</a>
@@ -2013,6 +2038,57 @@ window.addEventListener('pageshow',e=>{if(e.persisted)syncMode()});
 const cycle=q('.guide-cycle');
 q('h1').textContent=cycle.querySelector('h2').textContent;
 q('#lead>p').innerHTML=cycle.querySelector('p').innerHTML;
+// Treat each comparison as a self-contained example. It never writes to the order.
+function prepareInteraction(block){
+ const sides=[...block.querySelectorAll('.proof-scene[inert]')]
+ if(!sides.length)return ()=>{}
+
+ const notes=block.querySelector('.ex-label[role=checkbox]')
+ if(notes){
+   notes.onclick=()=>notes.setAttribute('aria-checked',notes.getAttribute('aria-checked')!=='true')
+   const alerts=block.querySelector('.ex-alert')
+   const label=alerts.querySelector('span')
+   alerts.onclick=()=>{
+     const on=alerts.getAttribute('aria-checked')!=='true'
+     alerts.setAttribute('aria-checked',on)
+     label.textContent=on?label.dataset.on:label.dataset.off
+   }
+   const views=block.querySelectorAll('.ex-pair button')
+   for(const button of views)button.onclick=()=>{
+     for(const view of views)view.setAttribute('aria-pressed',view===button)
+   }
+ }
+
+ const options=block.querySelectorAll('[data-scope]')
+ for(const option of options){
+   const select=()=>{
+     for(const item of options)item.setAttribute('aria-pressed',item===option)
+     block.querySelectorAll('.after-scene .ex-date').forEach((date,index)=>{
+       const moves=index===1||option.dataset.scope==='all'
+       date.classList.toggle('ex-selected',moves)
+       date.querySelector('b').textContent=moves?'11:00':'10:00'
+     })
+   }
+   option.onclick=select
+   option.onpointerenter=event=>{if(event.pointerType==='mouse')select()}
+ }
+ // While the divider crosses the picture the range owns the whole surface.
+ // At either end keep the grip draggable and free the visible controls for use.
+ let lastSide
+ return value=>{
+   const side=value===100?'after':value===0?'before':'partial'
+   if(side===lastSide)return
+   lastSide=side
+   block.removeAttribute('data-interactive')
+   for(const scene of sides){
+     const active=scene.classList.contains(side+'-scene')
+     scene.inert=!active
+     scene.setAttribute('aria-hidden',!active)
+     if(active)block.dataset.interactive=side
+   }
+ }
+}
+
 // The range lives entirely in the article. Only an explicit “Try it” link opens the order.
 function prepareComparison(block){
  const slider=block.querySelector('.wipe')
@@ -2022,6 +2098,7 @@ function prepareComparison(block){
  const after=notes[1].querySelector('b').textContent
  const article=block.closest('details')
  const picture=block.querySelector('.before-scene')
+ const interact=prepareInteraction(block)
  let position=0
  let manual=false
  let start
@@ -2029,6 +2106,7 @@ function prepareComparison(block){
 
  function show(value,source){
    position=value
+   interact(value,source)
    const fixed=value>=50
    const note=notes[Number(fixed)]
    slider.value=value

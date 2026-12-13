@@ -160,7 +160,7 @@ Ich will gerade auf „Bestellungen“ klicken, da springt der Link weg. Jetzt m
 
 Zeig erst auf das Bild, dann auf die Summe. Am Handy tippst du beides nacheinander an. Mit Tab kommst du von der Menge zu „Drucken“. [Ausprobieren](https://pqx.design/de.html#try-quantity-1)
 
-### Zeig, was gerade gilt
+### Zeig bei Schaltern eindeutig, was gerade gilt
 
 ~~Dunkel~~ – Ist es jetzt dunkel oder wird es dunkel, wenn ich drücke?
 
@@ -168,13 +168,11 @@ Zeig erst auf das Bild, dann auf die Summe. Am Handy tippst du beides nacheinand
 - Eine Schaltfläche für eine Aktion sagt, was sie tut. „Notizen ausblenden“.
 - Wenn ich „Automatisch“ wähle, zeig „Automatisch“, auch wenn es gerade dunkel ist. Gib dieselbe Auswahl an den Screenreader weiter.
 
-> **Sind die Notizen an?**
+> **Was ist gerade eingeschaltet?**
 >
-> **[Vorher](https://pqx.design/de.html#before-toggle)** Heißt „Notizen anzeigen“, dass ich sie gerade sehe? Oder erst, wenn ich klicke?
+> **[Vorher](https://pqx.design/de.html#before-toggle)** Sind die Hinweise aus oder schalte ich sie mit „Aus“ aus? Welche Ansicht habe ich gewählt?
 >
-> **[Nachher](https://pqx.design/de.html#after-toggle)** Das Häkchen zeigt mir, dass die Notizen an sind. Ich entferne es, um sie auszublenden.
-
-„Entwurf“ sagt mir, wo die Bestellung steht. „Drucken“ sagt mir, was der Knopf tut. [Ausprobieren](https://pqx.design/de.html#try-print-2)
+> **[Nachher](https://pqx.design/de.html#after-toggle)** Nimm ein Kontrollkästchen für die Notizen. Beschrifte den Schalter mit dem aktuellen Zustand. Markiere die gewählte Ansicht.
 
 ### Mehrere Sprachen und Hell- und Dunkelmodus ab Tag zwei
 
@@ -250,13 +248,11 @@ Was passiert, wenn das Speichern fehlschlägt? Drück auf + und beobachte Menge 
 - Welche Fakten müssen noch stimmen, wenn der Auftrag ankommt? Bei Event Sourcing helfen [dynamische Konsistenzgrenzen](https://dcb.events/), genau diese Fakten zu prüfen, auch über mehrere Objekte hinweg.
 - Jemand korrigiert den Titel, während ich den Ort ändere. Geht beides durch? Was passiert, wenn wir beide den Ort ändern?
 
-> **Wer hat den Auftrag?**
+> **Welche Termine verschiebe ich?**
 >
-> **[Vorher](https://pqx.design/de.html#before-scope)** „Abgeschickt ✓“ klingt, als würde der Drucker loslegen. Bei 550 € muss erst Mira zustimmen.
+> **[Vorher](https://pqx.design/de.html#before-scope)** Für den 14. Mai habe ich 11 Uhr gewählt. Ändert „Speichern“ auch die anderen beiden Termine?
 >
-> **[Nachher](https://pqx.design/de.html#after-scope)** Nenn die Aktion „Freigabe anfragen“. Zeig, wer die Anfrage hat, und lass mich sie zurückziehen.
-
-[Ausprobieren](https://pqx.design/de.html#try-quantity-6)
+> **[Nachher](https://pqx.design/de.html#after-scope)** Lass mich zwischen dem 14. Mai und allen drei Terminen wählen. Zeig mir vor dem Bestätigen, welche Uhrzeiten sich ändern.
 
 ## Das Ergebnis verstehen
 
