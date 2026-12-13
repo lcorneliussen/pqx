@@ -6,7 +6,7 @@ const print=`<svg class="ex-print" viewBox="0 0 53 66">
   <path d="M0 42Q40 50 53 63V66H0Z" fill="#163f40"/><path d="M28 42h14m-19 4h16m-7 4h13" stroke="#ffedc5"/>
 </svg>`
 
-const check='<span class="ex-check"><i></i><i></i><i></i><span>✓</span></span>'
+const check=t=>`<span class="ex-check" role="img" aria-label="${t('Saved','Gespeichert')}"><i></i><i></i><i></i><span>✓</span></span>`
 
 function navigation(t){
   const tabs=[['overview',t('Overview','Übersicht')],['orders',t('Orders','Bestellungen')],['team',t('Team','Team')]]
@@ -34,32 +34,33 @@ function printOrder(id,fixed,t){
   const price=t('€'+count*50,count*50+' €')
   const send=t('Send to print','Drucken')
   const draft=t('Draft','Entwurf')
+  const printButton=`<button class="ex-button ex-send" data-send="${send}" data-cancel="${t('Cancel print job','Druck abbrechen')}">${send}</button>`
   const heading=`<span>${t('Print order','Druckauftrag')} · 018</span>`
   let top=heading+'<b>'+draft+'</b>'
   let bottom=`<span>${t('Total','Summe')}</span><b class="ex-total">${price}</b>`
   if(id==='quiet')top=navigation(t)
   if(id==='actions'){
     bottom=`<button class="ex-hit" data-find="total" aria-label="${t('Show printing options','Druckoptionen anzeigen')}"></button>
-      <button class="ex-button ex-send" data-send="${send}" data-cancel="${t('Cancel print job','Druck abbrechen')}">${send}</button>
+      ${printButton}
       <b class="ex-total">${price}</b>`
   }
   if(commit){
-    top=`<span>${draft}</span><b class="ex-total">${price}</b>`
+    top=`<span class="ex-status">${draft}</span><b class="ex-total">${price}</b>`
     const label=fixed?t('Quantity saves automatically.','Die App speichert die Menge automatisch.'):t('Demo only','Nur eine Demo')
-    bottom=`<span>${label}</span><span class="ex-button">${send}</span>`
+    bottom=`<span>${label}</span>${printButton}`
   }
   if(id==='undo'){
     top=`<span>${fixed?t('↶ Change undone','↶ Rückgängig gemacht'):draft}</span><b class="ex-total">${price}</b>`
     bottom=fixed?`<span>8 → 11</span><span>11 → 8</span>`:
       `<span>${t('Enter quantity','Menge eingeben')}</span><span class="ex-input">11</span>`
   }
-  const hint=fixed&&(saving||commit)?check:saving?'<span class="ex-delta">+1</span>':''
-  const button=(key,symbol,label)=>discover
+  const hint=fixed&&(saving||commit)?check(t):saving?'<span class="ex-delta">+1</span>':''
+  const button=(key,symbol,label)=>discover||saving||commit
     ?`<button class="ex-${key}" data-step="${key==='plus'?1:-1}" aria-label="${label}">${symbol}</button>`
-    :commit?`<span class="ex-${key}">${symbol}</span>`:''
+    :''
   const narrow=id==='reach'&&!fixed
   const reveal=discover?`<button class="ex-hit" data-find="${narrow?'number':'row'}" aria-label="${t('Show quantity controls','Mengenwahl anzeigen')}"></button>`:''
-  const cue=discover||id==='quiet'?pointer:''
+  const cue=discover||commit||saving||id==='quiet'?pointer:''
   return `<div class="ex-order">
     <div class="ex-top">${top}</div>
     <div class="ex-product">${narrow?'':reveal}

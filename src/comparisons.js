@@ -22,7 +22,6 @@ function prepareComparison(block){
    const note=notes[Number(fixed)]
    slider.value=value
    block.classList.toggle('swiping',source==='button')
-   block.classList.toggle('revealed',source==='scroll'&&value===100)
    block.classList.toggle('fixed',fixed)
    slider.parentElement.style.setProperty('--reveal',value+'%')
    slider.setAttribute('aria-valuetext',value===0?before:value===100?after:slider.value+'% '+after)

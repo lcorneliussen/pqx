@@ -1,4 +1,4 @@
-import {needsApproval,valid} from './order.mjs'
+import {prepareIllustratedOrder} from './illustrated-order.js'
 
 // Treat each comparison as a self-contained example. It never writes to the order.
 export function prepareInteraction(block){
@@ -59,7 +59,10 @@ const gestures={
    [490,'team'],[490,null,'team'],[420,'orders'],[500,null,'orders'],[470,'orders'],[580]],
  reach:[[0,'start','rest'],[450,'row'],[430,null,'row'],[1250,'number'],[460,null,'number'],[900,'row'],[490,null,'row'],[550]],
  actions:[[0,'start','rest'],[460,'row'],[390,null,'row'],[1250,'total'],[440,null,'total'],[1400]],
- edit:[[0,'start','rest'],[680,'row'],[360,null,'row'],[1250,'start'],[420,null,'rest'],[670]]
+ edit:[[0,'start','rest'],[680,'row'],[360,null,'row'],[1250,'start'],[420,null,'rest'],[670]],
+ commit:[[0,'row','rest'],[440,'plus'],[510,null,'press'],[140,null,'release'],
+   [200,null,'press'],[140,null,'release'],[310,'row'],[1740]],
+ saving:[[0,'row','rest'],[440,'plus'],[510,null,'press'],[140,null,'release'],[430,'row'],[1740]]
 }
 
 function prepareGestures(block){
@@ -78,11 +81,12 @@ function prepareGestures(block){
  function point(target){
    for(const scene of scenes){
      const pointer=scene.querySelector('.ex-pointer')
-     const items={start:'.ex-top,.ex-field',row:'.ex-stack',number:'.ex-quantity b',total:'.ex-total'}
+     const items={start:'.ex-top,.ex-field',row:'.ex-stack',number:'.ex-quantity b',total:'.ex-total',plus:'.ex-plus'}
      const hit=scene.querySelector('[data-target="'+target+'"]')||scene.querySelector(items[target]||'[data-find="'+target+'"] span')
      const box=hit.getBoundingClientRect(),host=pointer.parentNode.getBoundingClientRect()
-     pointer.style.setProperty('--point-x',box.left-host.left+box.width*.55+'px')
-     pointer.style.setProperty('--point-y',box.top-host.top+box.height*.65+'px')
+     const press=target==='plus'
+     pointer.style.setProperty('--point-x',box.left-host.left+box.width*(press ? .59 : .55)+'px')
+     pointer.style.setProperty('--point-y',box.top-host.top+box.height*(press ? .36 : .65)+'px')
    }
  }
  function stop(){
@@ -97,10 +101,12 @@ function prepareGestures(block){
    stop()
    owned=false
    if(block.hasAttribute('data-sent')){reveal('total');return}
+   order?.start()
    let index=0
    function next(){
      const [,target,cue]=frames[index++]
      if(cue)reveal(cue)
+     if(cue==='press')order.change(1)
      if(target)point(target)
      if(index===frames.length){stop();return}
      block.dataset.playing=String(index)
@@ -126,54 +132,11 @@ function prepareGestures(block){
      if(!zone.contains(event.relatedTarget)&&!zone.matches(':hover'))reveal('rest')
    }
  }
- const german=document.documentElement.lang==='de'
- const t=(en,de)=>german?de:en
- const send=block.querySelector('.ex-send')
- const countNow=()=>Number(block.querySelector('.ex-quantity b').textContent)
- const formCount=block.querySelector('[data-target=row]')
- const formStatus=block.querySelector('[data-target=total]')?.firstChild
- function paintStatus(){
-   if(!send)return
-   const approval=needsApproval(countNow())
-   const sent=block.hasAttribute('data-sent')
-   const primary=approval?t('Request approval','Freigabe anfragen'):send.dataset.send
-   const reverse=approval?t('Withdraw request','Zurückziehen'):send.dataset.cancel
-   const result=approval?t('Awaiting approval','Wartet auf Freigabe'):t('In print queue','Druck vorgemerkt')
-   const status=sent?result:t('Draft','Entwurf')
-   send.textContent=sent?reverse:primary
-   block.querySelector('.after-scene .ex-top b').textContent=status
-   formStatus.nodeValue=status
- }
- for(const button of block.querySelectorAll('[data-step]')){
-   button.onfocus=()=>take('number')
-   button.onclick=()=>{
-     take('number')
-     const count=countNow()+Number(button.dataset.step)
-     if(!valid(count))return
-     if(formCount)formCount.textContent=count
-     for(const quantity of block.querySelectorAll('.ex-quantity b'))quantity.textContent=count
-     for(const total of block.querySelectorAll('.ex-total'))total.textContent=t('€'+count*50,count*50+' €')
-     for(const step of block.querySelectorAll('[data-step]')){
-       step.setAttribute('aria-disabled',!valid(count+Number(step.dataset.step)))
-     }
-     paintStatus()
-   }
- }
- if(send){
-   send.onfocus=()=>take('total')
-   send.onclick=()=>{
-     take('total')
-     block.toggleAttribute('data-sent')
-     paintStatus()
-   }
- }
+ const order=prepareIllustratedOrder(block,take)
  rest()
  replay.hidden=false
  replay.onclick=()=>{
-   if(block.hasAttribute('data-sent')){
-     block.removeAttribute('data-sent')
-     paintStatus()
-   }
+   order?.reset()
    run()
  }
  reduced.addEventListener('change',()=>reduced.matches?rest():visible&&run())

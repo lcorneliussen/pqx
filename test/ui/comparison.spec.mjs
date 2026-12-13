@@ -187,30 +187,6 @@ test('the quantity example separates saving a ten-print draft from sending it to
   await expect(block.locator('.after-scene .ex-bottom')).toContainText('Quantity saves automatically.')
 })
 
-test('the saving example shows work in progress before it confirms the new total',async({page})=>{
-  await page.emulateMedia({reducedMotion:'no-preference'})
-  await page.goto(new URL('../../dist/index.html#before-saving',import.meta.url).href)
-  const block=example(page,'saving')
-  const mark=block.locator('.ex-check')
-  await block.locator('.flip').click()
-  const samples=await mark.evaluate(el=>{
-    const animations=el.getAnimations({subtree:true})
-    const dot=el.querySelector('i'), check=el.querySelector('span')
-    return [700,1480].map(time=>{
-      for(const effect of animations){
-        effect.pause()
-        effect.currentTime=time
-      }
-      return [Number(getComputedStyle(dot).opacity),Number(getComputedStyle(check).opacity)]
-    })
-  })
-  expect(samples[0][0]).toBeGreaterThan(.5)
-  expect(samples[0][1]).toBe(0)
-  expect(samples[1]).toEqual([0,1])
-  await page.emulateMedia({reducedMotion:'reduce'})
-  await expect.poll(()=>mark.evaluate(el=>el.getAnimations({subtree:true}).length)).toBe(0)
-})
-
 test('a direct caption link lands on the whole example even if the browser realigns the fragment',async({page})=>{
   await page.addInitScript(()=>{
     window.addEventListener('DOMContentLoaded',()=>{

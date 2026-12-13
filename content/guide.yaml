@@ -521,11 +521,11 @@ groups:
             en: Did that save?
             de: Schon gespeichert?
           before:
-            en: “Demo only” told you nothing about the +. Do you have to press “Send to print” to keep the change?
-            de: „Nur eine Demo“ verriet nichts über das +. Muss ich auf „Drucken“ klicken, damit die Menge bleibt?
+            en: I press + twice. Do I have to send the order to print to save the quantity?
+            de: Ich drücke zweimal +. Muss ich auf „Drucken“ klicken, damit die Menge bleibt?
           after:
-            en: Press + twice. The app saves the quantity once. “Send to print” puts the job in the queue.
-            de: Drück zweimal auf +. Die App speichert die Menge einmal. Erst „Drucken“ schickt den Auftrag in die Warteschlange.
+            en: Two clicks, one save. The check confirms the new quantity. Only “Send to print” starts the print job.
+            de: Zweimal klicken, einmal speichern. Das Häkchen bestätigt die neue Menge. Erst „Drucken“ schickt den Auftrag in die Warteschlange.
         try:
           scene: quantity
           step: 2
@@ -547,14 +547,14 @@ groups:
         comparison:
           id: saving
           title:
-            en: Does 9 include the +1?
-            de: Steckt das +1 in der 9?
+            en: Show the change while it saves
+            de: Zeig die Änderung schon beim Speichern
           before:
-            en: We put “+1” beside 9. How many prints will you get? The total still says €450.
-            de: Wir schrieben „+1“ neben die 9. Wie viele Drucke bekommst du? Unten stehen immer noch 450 €.
+            en: I press +. A separate “+1” appears. The quantity and price still show the old values.
+            de: Ich drücke +. Neben der Menge erscheint „+1“. Menge und Preis bleiben erst mal beim alten Wert.
           after:
-            en: Show 10 and €500 right away. The dots turn into a check when the server confirms the change.
-            de: Zeig sofort 10 und 500 €. Sobald der Server die Änderung bestätigt, wird aus den Punkten ein Häkchen.
+            en: Update the quantity and price together, right away. Show a check only when the server confirms the save.
+            de: Ändere Menge und Preis sofort zusammen. Zeig das Häkchen erst, wenn der Server das Speichern bestätigt.
         try:
           scene: failure
           step: 2

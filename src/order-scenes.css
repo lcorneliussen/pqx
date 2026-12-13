@@ -121,13 +121,26 @@
 .ex-check i{opacity:0;position:absolute;top:50%;left:0;width:4px;height:4px;margin-top:-2px;border-radius:50%;background:currentColor}
 .ex-check i+i{left:8px}
 .ex-check i+i+i{left:16px}
+[data-saving=ready] .ex-check,[data-saving=ready] .ex-delta,[data-saving=saved] .ex-delta{visibility:hidden}
+[data-saving=pending] .ex-check i{opacity:.7}
+[data-saving=pending] .ex-check span{opacity:0}
+[data-saving=saved] .ex-check span{display:inline-block}
+:is([data-example=commit],[data-example=saving]) :is(.ex-quantity button[data-step],.ex-send){visibility:visible;opacity:1}
+[data-example=commit] .ex-send{max-width:48%}
+[data-example=commit] .ex-bottom{min-height:74px}
+[data-example=commit] .ex-order{grid-template-rows:34px 108px 74px}
+[data-example=commit] .ex-status{font-weight:550;color:var(--green)}
+[data-saving=pending] .ex-send{cursor:default}
+[data-example=commit] .after-scene .ex-send[aria-disabled=true]{background:color-mix(in srgb,var(--soft) 55%,transparent);color:var(--muted)}
+[data-cue=press] .ex-quantity button.ex-plus{background:var(--green);color:var(--card)}
 @media(prefers-reduced-motion:no-preference){
-  [data-example=saving]:is(.swiping.fixed,.revealed) .ex-check i{animation:wait-dot .72s .4s ease-in-out}
-  [data-example=saving]:is(.swiping.fixed,.revealed) .ex-check i+i{animation-delay:.48s}
-  [data-example=saving]:is(.swiping.fixed,.revealed) .ex-check i+i+i{animation-delay:.56s}
-  [data-example=saving]:is(.swiping.fixed,.revealed) .ex-check span{display:inline-block;animation:mark-saved 1.48s ease-out}
-  @keyframes wait-dot{10%,85%{opacity:.6}45%{transform:translateY(-3px);opacity:1}}
-  @keyframes mark-saved{0%,83%{opacity:0;transform:scale(.8)}100%{opacity:1;transform:scale(1)}}
+  [data-saving=pending] .ex-check i{animation:wait-dot .72s ease-in-out infinite}
+  [data-saving=pending] .ex-check i+i{animation-delay:.08s}
+  [data-saving=pending] .ex-check i+i+i{animation-delay:.16s}
+  [data-saving=saved] .ex-check span{animation:mark-saved .2s ease-out}
+  [data-cue=press] .ex-quantity button.ex-plus{box-shadow:0 0 0 4px var(--soft)}
+  @keyframes wait-dot{45%{transform:translateY(-3px);opacity:1}}
+  @keyframes mark-saved{0%{opacity:0;transform:scale(.8)}100%{opacity:1;transform:scale(1)}}
 }
 
 /* Each gesture runs over both pictures, even with the divider halfway across. */
@@ -194,4 +207,13 @@
 @media print{
   .proof-tools,.ex-pointer{display:none}
   .after-scene :is(button[data-step],.ex-send),[data-example=edit] button[data-step]{visibility:visible;opacity:1}
+}
+
+@media(pointer:fine){
+  :is([data-example=commit],[data-example=saving]) .ex-pointer{height:22px}
+}
+@media(pointer:coarse) and (prefers-reduced-motion:no-preference){
+  [data-playing] :is(.ex-form,.ex-order)>.ex-pointer{transition:opacity .15s}
+  [data-cue=press] .ex-pointer g{transform-origin:center;animation:tap-print .14s ease-out}
+  @keyframes tap-print{from{transform:scale(.62)}}
 }
