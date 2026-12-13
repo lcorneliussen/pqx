@@ -11,7 +11,7 @@
   isolation:isolate;position:relative
 }
 .proof-scene{
-  display:grid;background:var(--card);border-radius:14px;min-height:232px;overflow:hidden;
+  display:grid;isolation:isolate;background:var(--card);border-radius:14px;min-height:232px;overflow:hidden;
   border:1px solid var(--line);pointer-events:none;user-select:none
 }
 .proof-note{margin:12px 0 0;font:normal 16px/1.5 system-ui;color:var(--muted)}
@@ -66,3 +66,15 @@
   [data-interactive] .proof-scene:not([inert]) button{pointer-events:auto}
 }
 :where(.proof-scene) button{background:none;border:0;border-radius:0;padding:0}
+.proof-tools{display:flex;align-items:center;gap:6px}
+.proof-block:not(.interactive) .proof-tools{display:none}
+.replay{
+  display:grid;place-items:center;width:40px;height:40px;color:var(--green);
+  padding:0;background:transparent;border-color:transparent
+}
+.replay svg{width:20px;height:20px}
+.replay:is(:hover,:focus-visible){background:var(--soft)}
+@media(max-width:480px){
+  .proof-heading:has(.replay) h4{flex-basis:100%}
+  .proof-heading:has(.replay) .proof-tools{margin-left:auto}
+}

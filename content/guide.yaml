@@ -340,17 +340,20 @@ groups:
         comparison:
           id: quiet
           title:
-            en: Watch the order
-            de: Schau auf die Bestellung
+            en: Keep the link under my pointer
+            de: Lass den Link an Ort und Stelle
           before:
-            en: Look at the total. The dark flash at the top keeps drawing your eye away.
-            de: Schau auf die Summe. Oben springt dir jedes Mal eine dunkle Fläche ins Auge.
+            en: Move from Overview to Orders. Each arrow pushes the next link aside. When it disappears, the link jumps back.
+            de: Geh von „Übersicht“ zu „Bestellungen“. Jeder Pfeil schiebt den nächsten Link zur Seite. Verschwindet er, springt der Link zurück.
           after:
-            en: Let the matching action fade in. Keep the 8 and the buttons in place.
-            de: Blende die passende Aktion sanft ein. Lass die 8 und die Knöpfe an ihrem Platz.
+            en: Leave room for the arrow between the links. I can move across the menu without chasing a link.
+            de: Lass zwischen den Links Platz für den Pfeil. So bleibt jeder Link an seinem Platz.
         try:
           scene: quantity
           step: 1
+          hint:
+            en: In the order, watch the quantity as + and − appear. Does it move?
+            de: Achte beim Druckauftrag auf die Menge. Bewegt sich die Zahl, wenn + und − erscheinen?
       - anchor:
           en: show-me-what-i-can-do-next
           de: zeig-mir-was-ich-als-nchstes-tun-kann
@@ -359,10 +362,12 @@ groups:
           de: Zeig mir, was ich als Nächstes tun kann
         text:
           en: |-
+            - Show the work first. Let me discover what I can change where I’m reading.
             - Return the available actions with the current state. What inputs do I need? What will change? Who can do it?
             - Check permissions again when the action runs.
             - Let me preview a change. After a lost connection, let me check whether the command went through before retrying.
           de: |-
+            - Zeig zuerst den Inhalt. Lass mich beim Lesen entdecken, was ich ändern kann.
             - Gib mit dem aktuellen Stand die möglichen Aktionen zurück. Was fehlt noch? Was ändert sich? Wer darf das?
             - Prüfe die Rechte bei der Ausführung erneut.
             - Lass mich Änderungen vorab prüfen und nach einem Verbindungsabbruch feststellen, ob der Auftrag schon durchging.
@@ -378,11 +383,11 @@ groups:
             en: What can I do with this order?
             de: Was kann ich mit dem Entwurf tun?
           before:
-            en: The order says “Draft”. I have to guess which changes I can make.
-            de: Da steht „Entwurf“. Was ich daran ändern kann, muss ich erraten.
+            en: I just want to read the order. Why am I looking at a form?
+            de: Ich will die Bestellung erst mal lesen. Warum sehe ich ein Formular?
           after:
-            en: The row reveals the quantity controls. The total shows me I can send the order to print.
-            de: In der Zeile entdecke ich, wie ich die Menge ändern kann. Bei der Summe sehe ich, dass ich den Druck starten kann.
+            en: Show the order first. Let me discover the quantity controls on the row and “Send to print” at the total.
+            de: Zeig mir zuerst die Bestellung. In der Zeile entdecke ich die Mengenwahl, bei der Summe „Drucken“.
       - anchor:
           en: show-the-current-state
           de: zeig-was-gerade-gilt
@@ -484,14 +489,14 @@ groups:
         comparison:
           id: edit
           title:
-            en: I just pressed +
-            de: Ich habe nur + gedrückt
+            en: Hide the controls. Does the quantity still line up?
+            de: Passt die Ausrichtung auch ohne die Knöpfe?
           before:
-            en: We turned the number into a field. Did we expect you to type something too?
-            de: Wir haben aus der Zahl ein Eingabefeld gemacht. Solltest du jetzt noch etwas tippen?
+            en: Put − and + beside the quantity. When they disappear, the gap on the right leaves the number out of line.
+            de: Stehen − und + neben der Menge, bleibt rechts eine Lücke, sobald die Knöpfe verschwinden.
           after:
-            en: Press + to add one. Select the number to type. Then + and − fade out.
-            de: Drück auf + für einen Druck mehr. Erst wenn du die Zahl direkt bearbeitest, verschwinden + und −.
+            en: Put + above the number and − below it. The quantity lines up with the total, even when the controls disappear.
+            de: Setz + über die Zahl und − darunter. Die Menge bleibt rechts an der Summe ausgerichtet, auch wenn die Knöpfe verschwinden.
         try:
           scene: quantity
           step: 2

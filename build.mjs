@@ -13,9 +13,11 @@ const write = (file, data) => writeFileSync(dir+'/'+file, data)
 function build(){
   const guides=editions(read('content/guide.yaml'))
   const styles=['comparisons','order-scenes','getting-started','collaboration']
+  const examples=buildSync({entryPoints:['src/comparisons.js'],bundle:true,format:'iife',
+    globalName:'catalog',write:false,minify:true}).outputFiles[0].text
   const template=read('src/page.html')
     .replace('@proofStyles',()=>styles.map(name=>read('src/'+name+'.css')).join('\n'))
-    .replace('@proofScript',()=>read('src/interactions.js')+'\n'+read('src/comparisons.js'))
+    .replace('@proofScript',()=>examples)
   mkdirSync(dir,{recursive:true})
   buildSync({entryPoints:['src/Order.jsx'],outfile:dir+'/order.js',bundle:true,jsx:'automatic',minify:true,legalComments:'inline'})
   const hash=createHash('sha256').update(readFileSync(dir+'/order.js')).digest('hex').slice(0,12)

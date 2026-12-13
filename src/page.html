@@ -443,6 +443,7 @@ const cycle=q('.guide-cycle');
 q('h1').textContent=cycle.querySelector('h2').textContent;
 q('#lead>p').innerHTML=cycle.querySelector('p').innerHTML;
 @proofScript
+const {comparisons}=catalog;
 const all=q('#expand-all'), entries=[...document.querySelectorAll('#principles details')];
 function showExpansion(){
  const open=entries.every(e=>e.open);

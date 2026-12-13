@@ -1,3 +1,5 @@
+import {prepareInteraction} from './interactions.js'
+
 // The range lives entirely in the article. Only an explicit “Try it” link opens the order.
 function prepareComparison(block){
  const slider=block.querySelector('.wipe')
@@ -119,7 +121,7 @@ function prepareComparison(block){
  return {open,follow,begin}
 }
 
-const comparisons=new Map()
+export const comparisons=new Map()
 for(const block of document.querySelectorAll('[data-example]')){
  comparisons.set(block.dataset.example,prepareComparison(block))
 }

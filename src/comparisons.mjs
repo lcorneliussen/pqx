@@ -17,6 +17,8 @@ function scene(id,fixed,t,recipe){
 
 // Each illustration and its caption also work as an ordinary pair without JavaScript.
 export function compare({id,title,before,after,recipe},t){
+  const plays=['quiet','reach','actions','edit'].includes(id)
+  const replay=t('Replay example','Beispiel wiederholen')
   const example = (fixed,copy)=>{
     const side=fixed?'after':'before'
     const label=fixed?t('After','Nachher'):t('Before','Vorher')
@@ -27,9 +29,11 @@ export function compare({id,title,before,after,recipe},t){
   return `<div class="proof-block" data-example="${id}" role="group" aria-labelledby="compare-${id}">
     <div class="proof-heading">
       <h4 id="compare-${id}">${escape(title)}</h4>
-      <button type="button" class="flip" hidden>
+      <div class="proof-tools">${plays?`<button type="button" class="replay" title="${replay}" aria-label="${replay}" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 2.4 8.3"/><path d="m10 8 6 4-6 4Z" fill="currentColor" stroke="none"/></svg>
+      </button>`:''}<button type="button" class="flip" hidden>
         <span>${t('Show the fix','Lösung zeigen')} →</span><span>← ${t('Show before','Vorher zeigen')}</span>
-      </button>
+      </button></div>
     </div>
     <div class="proof">
       ${example(false,before)}

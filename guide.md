@@ -138,25 +138,26 @@ I’m about to click “Orders” and it moves. Now I have to find it again.
 - Reveal controls without pushing the content aside. Hide them again. Does everything still line up?
 - When a change needs movement, let me follow it. Keep the rest still.
 
-> **Watch the order**
+> **Keep the link under my pointer**
 >
-> **[Before](https://pqx.design/#before-quiet)** Look at the total. The dark flash at the top keeps drawing your eye away.
+> **[Before](https://pqx.design/#before-quiet)** Move from Overview to Orders. Each arrow pushes the next link aside. When it disappears, the link jumps back.
 >
-> **[After](https://pqx.design/#after-quiet)** Let the matching action fade in. Keep the 8 and the buttons in place.
+> **[After](https://pqx.design/#after-quiet)** Leave room for the arrow between the links. I can move across the menu without chasing a link.
 
-[Try it](https://pqx.design/#try-quantity-1)
+In the order, watch the quantity as + and − appear. Does it move? [Try it](https://pqx.design/#try-quantity-1)
 
 ### Show me what I can do next
 
+- Show the work first. Let me discover what I can change where I’m reading.
 - Return the available actions with the current state. What inputs do I need? What will change? Who can do it?
 - Check permissions again when the action runs.
 - Let me preview a change. After a lost connection, let me check whether the command went through before retrying.
 
 > **What can I do with this order?**
 >
-> **[Before](https://pqx.design/#before-actions)** The order says “Draft”. I have to guess which changes I can make.
+> **[Before](https://pqx.design/#before-actions)** I just want to read the order. Why am I looking at a form?
 >
-> **[After](https://pqx.design/#after-actions)** The row reveals the quantity controls. The total shows me I can send the order to print.
+> **[After](https://pqx.design/#after-actions)** Show the order first. Let me discover the quantity controls on the row and “Send to print” at the total.
 
 Point at the artwork, then at the total. On a phone, tap each one. With a keyboard, Tab from the quantity to “Send to print”. [Try it](https://pqx.design/#try-quantity-1)
 
@@ -204,11 +205,11 @@ Point at the artwork, then at the total. On a phone, tap each one. With a keyboa
 - Enter or an inline Save button often does the job.
 - Does one number change twelve entries? Say “Apply to all 12 entries.” That still fits inline.
 
-> **I just pressed +**
+> **Hide the controls. Does the quantity still line up?**
 >
-> **[Before](https://pqx.design/#before-edit)** We turned the number into a field. Did we expect you to type something too?
+> **[Before](https://pqx.design/#before-edit)** Put − and + beside the quantity. When they disappear, the gap on the right leaves the number out of line.
 >
-> **[After](https://pqx.design/#after-edit)** Press + to add one. Select the number to type. Then + and − fade out.
+> **[After](https://pqx.design/#after-edit)** Put + above the number and − below it. The quantity lines up with the total, even when the controls disappear.
 
 [Try it](https://pqx.design/#try-quantity-2)
 

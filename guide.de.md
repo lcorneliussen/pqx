@@ -138,25 +138,26 @@ Ich will gerade auf „Bestellungen“ klicken, da springt der Link weg. Jetzt m
 - Blende Bedienelemente ein, ohne den Inhalt zu verschieben. Blende sie wieder aus. Steht noch alles in einer Linie?
 - Muss sich etwas bewegen, lass mich der Bewegung folgen. Halte den Rest ruhig.
 
-> **Schau auf die Bestellung**
+> **Lass den Link an Ort und Stelle**
 >
-> **[Vorher](https://pqx.design/de.html#before-quiet)** Schau auf die Summe. Oben springt dir jedes Mal eine dunkle Fläche ins Auge.
+> **[Vorher](https://pqx.design/de.html#before-quiet)** Geh von „Übersicht“ zu „Bestellungen“. Jeder Pfeil schiebt den nächsten Link zur Seite. Verschwindet er, springt der Link zurück.
 >
-> **[Nachher](https://pqx.design/de.html#after-quiet)** Blende die passende Aktion sanft ein. Lass die 8 und die Knöpfe an ihrem Platz.
+> **[Nachher](https://pqx.design/de.html#after-quiet)** Lass zwischen den Links Platz für den Pfeil. So bleibt jeder Link an seinem Platz.
 
-[Ausprobieren](https://pqx.design/de.html#try-quantity-1)
+Achte beim Druckauftrag auf die Menge. Bewegt sich die Zahl, wenn + und − erscheinen? [Ausprobieren](https://pqx.design/de.html#try-quantity-1)
 
 ### Zeig mir, was ich als Nächstes tun kann
 
+- Zeig zuerst den Inhalt. Lass mich beim Lesen entdecken, was ich ändern kann.
 - Gib mit dem aktuellen Stand die möglichen Aktionen zurück. Was fehlt noch? Was ändert sich? Wer darf das?
 - Prüfe die Rechte bei der Ausführung erneut.
 - Lass mich Änderungen vorab prüfen und nach einem Verbindungsabbruch feststellen, ob der Auftrag schon durchging.
 
 > **Was kann ich mit dem Entwurf tun?**
 >
-> **[Vorher](https://pqx.design/de.html#before-actions)** Da steht „Entwurf“. Was ich daran ändern kann, muss ich erraten.
+> **[Vorher](https://pqx.design/de.html#before-actions)** Ich will die Bestellung erst mal lesen. Warum sehe ich ein Formular?
 >
-> **[Nachher](https://pqx.design/de.html#after-actions)** In der Zeile entdecke ich, wie ich die Menge ändern kann. Bei der Summe sehe ich, dass ich den Druck starten kann.
+> **[Nachher](https://pqx.design/de.html#after-actions)** Zeig mir zuerst die Bestellung. In der Zeile entdecke ich die Mengenwahl, bei der Summe „Drucken“.
 
 Zeig erst auf das Bild, dann auf die Summe. Am Handy tippst du beides nacheinander an. Mit Tab kommst du von der Menge zu „Drucken“. [Ausprobieren](https://pqx.design/de.html#try-quantity-1)
 
@@ -204,11 +205,11 @@ Zeig erst auf das Bild, dann auf die Summe. Am Handy tippst du beides nacheinand
 - Enter oder „Speichern“ reicht oft.
 - Ändere ich mit einer Zahl zwölf Einträge? Schreib „Auf alle 12 Einträge anwenden“. Dafür brauche ich keinen Dialog.
 
-> **Ich habe nur + gedrückt**
+> **Passt die Ausrichtung auch ohne die Knöpfe?**
 >
-> **[Vorher](https://pqx.design/de.html#before-edit)** Wir haben aus der Zahl ein Eingabefeld gemacht. Solltest du jetzt noch etwas tippen?
+> **[Vorher](https://pqx.design/de.html#before-edit)** Stehen − und + neben der Menge, bleibt rechts eine Lücke, sobald die Knöpfe verschwinden.
 >
-> **[Nachher](https://pqx.design/de.html#after-edit)** Drück auf + für einen Druck mehr. Erst wenn du die Zahl direkt bearbeitest, verschwinden + und −.
+> **[Nachher](https://pqx.design/de.html#after-edit)** Setz + über die Zahl und − darunter. Die Menge bleibt rechts an der Summe ausgerichtet, auch wenn die Knöpfe verschwinden.
 
 [Ausprobieren](https://pqx.design/de.html#try-quantity-2)
 
