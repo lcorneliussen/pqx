@@ -145,11 +145,11 @@
 
 /* Each gesture runs over both pictures, even with the divider halfway across. */
 .ex-order,.ex-product,.ex-bottom,.ex-form{position:relative}
-:is(.ex-form,.ex-order)>.ex-pointer{
+:is(.ex-form,.ex-order,.co-scene)>.ex-pointer{
   left:0;top:0;pointer-events:none;z-index:3;opacity:0;
   transform:translate(var(--point-x,0),var(--point-y,0))
 }
-[data-playing] :is(.ex-form,.ex-order)>.ex-pointer{opacity:1}
+[data-playing] :is(.ex-form,.ex-order,.co-scene)>.ex-pointer{opacity:1}
 .ex-hit{position:absolute;inset:0;width:100%;height:100%;z-index:1;cursor:pointer}
 .ex-hit[data-find=number]{inset:50% -6px auto auto;translate:0 -50%;width:30px;height:34px}
 .ex-hit:focus-visible{outline-offset:0;border-radius:5px}
@@ -189,7 +189,7 @@
 [data-example=quiet] .ex-order{grid-template-rows:50px 100px 48px}
 [data-example=quiet] .ex-top{border-bottom:1px solid var(--line)}
 @media(prefers-reduced-motion:no-preference){
-  [data-playing] :is(.ex-form,.ex-order)>.ex-pointer{transition:transform .48s cubic-bezier(.27,.12,.17,1),opacity .15s}
+  [data-playing] :is(.ex-form,.ex-order,.co-scene)>.ex-pointer{transition:transform .48s cubic-bezier(.27,.12,.17,1),opacity .15s}
   [data-playing] .ex-pointer g{transition:opacity .14s}
   .ex-quantity button[data-step],.ex-send{transition:opacity .16s,visibility .16s}
   .after-scene .ex-nav svg{transition:opacity .14s,visibility .14s}
@@ -213,7 +213,7 @@
   :is([data-example=commit],[data-example=saving]) .ex-pointer{height:22px}
 }
 @media(pointer:coarse) and (prefers-reduced-motion:no-preference){
-  [data-playing] :is(.ex-form,.ex-order)>.ex-pointer{transition:opacity .15s}
+  [data-playing] :is(.ex-form,.ex-order,.co-scene)>.ex-pointer{transition:opacity .15s}
   [data-cue=press] .ex-pointer g{transform-origin:center;animation:tap-print .14s ease-out}
   @keyframes tap-print{from{transform:scale(.62)}}
 }

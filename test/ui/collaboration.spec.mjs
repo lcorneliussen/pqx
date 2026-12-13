@@ -1,4 +1,5 @@
 import {test,expect} from '@playwright/test'
+import {openOrder} from './order.mjs'
 
 for(const [width,file] of [[1280,'index.html'],[320,'de.html']]){
   test('my preview matches the recipient and only I see the banner at '+width+'px',async({page})=>{
@@ -46,3 +47,56 @@ test('the same bookmark opens the renamed print by ID and updates its URL',async
   await expect(prints).toHaveCount(2)
   expect(await prints.first().innerHTML()).toEqual(await prints.last().innerHTML())
 })
+
+for(const touch of [false,true]){
+  test.describe(touch?'tap the old bookmark':'open the old bookmark with a keyboard',()=>{
+    test.use({hasTouch:touch,isMobile:touch,viewport:{width:touch?320:1280,height:820},reducedMotion:'no-preference'})
+    test('rename the print, open its old address and keep the ID in place',async({page})=>{
+      const old=touch?'kueste':'coast',current=touch?'abendrot':'sunset'
+      const name=touch?'Abendrot':'Sunset'
+      await openOrder(page,(touch?'de':'index')+'.html?qty=7#before-links')
+      const block=page.locator('[data-example=links]')
+      const location=block.locator('.co-location .co-address')
+      const addresses=()=>location.allTextContents()
+      const positions=()=>block.locator('.co-window .co-address b').evaluateAll(nodes=>
+        nodes.map(n=>[n.getBoundingClientRect().x,n.getBoundingClientRect().y]))
+      const oldAddress='/p/18/'+old,newAddress='/p/18/'+current
+      await expect(block).toHaveAttribute('data-cue','original')
+      expect(await addresses()).toEqual([oldAddress,oldAddress])
+      const start=await positions()
+      for(const [x] of start)expect(x).toBeCloseTo(start[0][0],0)
+      await page.clock.runFor(950)
+      await expect(block).toHaveAttribute('data-cue','rename')
+      expect(await addresses()).toEqual([newAddress,newAddress])
+      await page.clock.runFor(1210)
+      await expect(block).toHaveAttribute('data-cue','open')
+      expect(await addresses()).toEqual([oldAddress,oldAddress])
+      await page.clock.runFor(500)
+      await expect(block.locator('.co-missing')).toBeVisible()
+      expect(await addresses()).toEqual([oldAddress,newAddress])
+      expect(await positions()).toEqual(start)
+      await block.locator('.flip').click()
+      await page.clock.runFor(880)
+      // The script clock does not advance the browser's CSS wipe. Let it expose the whole button.
+      await block.locator('.after-scene').evaluate(node=>Promise.all(node.getAnimations().map(a=>a.finished)))
+      expect(await positions()).toEqual(start)
+      const bookmark=block.locator('.after-scene .co-bookmark')
+      if(touch)await bookmark.tap()
+      else await bookmark.press('Enter')
+      await expect(block).not.toHaveAttribute('data-playing',/.+/)
+      expect(await addresses()).toEqual([oldAddress,oldAddress])
+      const result=block.locator('.after-scene .co-result')
+      const art=await result.locator('svg').boundingBox()
+      await page.clock.runFor(680)
+      await expect(block).toHaveAttribute('data-cue','resolved')
+      expect(await addresses()).toEqual([oldAddress,newAddress])
+      expect(await result.locator('svg').boundingBox()).toEqual(art)
+      await expect(result).toHaveText(name)
+      await expect(bookmark.locator('.co-address')).toHaveText(oldAddress)
+      await expect(block.locator('.wipe')).toHaveValue('100')
+      await expect(page).toHaveURL(/#after-links$/)
+      await expect(page.locator('#qty')).toHaveValue('7')
+      expect(await positions()).toEqual(start)
+    })
+  })
+}

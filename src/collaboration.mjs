@@ -1,8 +1,5 @@
-const art = `<svg class="co-print" viewBox="0 0 53 66">
-  <rect width="53" height="66" fill="#fed392"/><circle cx="32" cy="21" r="13" fill="#e5542e"/>
-  <path d="M0 37Q19 22 53 32V66H0Z" fill="#eb8850"/><path d="M0 42Q28 44 53 32V66H0Z" fill="#659891"/>
-  <path d="M0 42Q40 50 53 63V66H0Z" fill="#163f40"/><path d="M28 42h14m-19 4h16m-7 4h13" stroke="#ffedc5"/>
-</svg>`
+import {artwork,pointer} from './illustrations.mjs'
+const art=artwork('co-print')
 
 const icon = d => `<svg class="co-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
   stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`
@@ -58,18 +55,20 @@ function links(fixed,t){
   const bookmark=icon('M5 3h14v18l-7-5-7 5V3Z')
   const rename=icon('M3 12h17m-6-6 6 6-6 6')
   const file=icon('M6 3h8l5 5v13H5V3h1m8 0v5h5m-9 4 4 5m0-5-4 5')
-  const address=updated=>`<span class="co-address">/p/<b>18</b>/${updated?t('sunset','abendrot'):t('coast','kueste')}</span>`
-  return `<div class="co-rename">${art}<s>${oldName}</s>${rename}<strong>${newName}</strong></div>
+  const address=updated=>`<span class="co-address">/p/<b>18</b>/<span>${updated?t('sunset','abendrot'):t('coast','kueste')}</span></span>`
+  const error=`<span class="co-missing"><span class="co-error">${file}404</span>${t('Page not found','Seite nicht gefunden')}</span>`
+  return `<div class="co-rename">${art}<s>${oldName}</s>${rename}<strong data-target="rename">${newName}</strong></div>
     <div class="co-window">
-      <div class="co-bookmark">${bookmark}${t('Old bookmark','Altes Lesezeichen')}${address(false)}</div>
+      <button type="button" class="co-bookmark" data-target="bookmark">${bookmark}${t('Old bookmark','Altes Lesezeichen')}${address(false)}</button>
       <div class="co-location">${icon('M12 3v17m-6-6 6 6 6-6')}${address(fixed)}</div>
-      <div class="co-page">${fixed ? art+newName :
-        `<span class="co-error">${file}404</span>${t('Page not found','Seite nicht gefunden')}`}</div>
-    </div>`
+      <div class="co-page">
+        <span class="co-result"${fixed?'':' hidden'}>${art}<span>${newName}</span></span>${fixed?'':error}
+      </div>
+    </div>${pointer}`
 }
 
 const scenes = {conflict,share,recipient,second,links}
 
 export function collaborationScene(id, fixed, t){
-  return `<div class="co-scene" aria-hidden="true">${scenes[id](fixed,t)}</div>`
+  return `<div class="co-scene">${scenes[id](fixed,t)}</div>`
 }

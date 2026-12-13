@@ -17,7 +17,7 @@ function scene(id,fixed,t,recipe){
 
 // Each illustration and its caption also work as an ordinary pair without JavaScript.
 export function compare({id,title,before,after,recipe},t){
-  const plays=['quiet','reach','actions','edit','commit','saving'].includes(id)
+  const plays=['quiet','reach','actions','edit','commit','saving','links'].includes(id)
   const replay=t('Replay example','Beispiel wiederholen')
   const example = (fixed,copy)=>{
     const side=fixed?'after':'before'

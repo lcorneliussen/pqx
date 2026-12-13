@@ -66,9 +66,32 @@ export function prepareInteraction(block){
  }
 }
 
+function prepareBookmark(block){
+ if(block.dataset.example!=='links')return
+ const oldName=block.querySelector('.co-rename s').textContent
+ const newName=block.querySelector('.co-rename strong').textContent
+ const oldSlug=block.querySelector('.co-bookmark .co-address>span').textContent
+ const newSlug=block.querySelector('.after-scene .co-location .co-address>span').textContent
+ const pictures=block.querySelectorAll('.co-window')
+ return cue=>{
+   const resolved=cue==='resolved'||cue==='rest'
+   for(const picture of pictures){
+     const result=picture.querySelector('.co-result')
+     const error=picture.querySelector('.co-missing')
+     const missing=resolved&&!!error
+     const original=cue==='original'
+     picture.querySelector('.co-location .co-address>span').textContent=original||cue==='open'||missing?oldSlug:newSlug
+     result.querySelector('span').textContent=original?oldName:newName
+     result.hidden=missing
+     if(error)error.hidden=!missing
+   }
+ }
+}
+
 // A frame gives the delay, the pointer target and the control it reveals.
 // Navigate across a label before the previous arrow disappears, then correct the aim.
 const gestures={
+ links:[[0,'rename','original'],[800,null,'rename'],[630,'bookmark'],[560,null,'open'],[640,null,'resolved'],[540]],
  quiet:[[0,'overview','overview'],[650,'orders'],[490,null,'orders'],[470,'orders'],
    [490,'team'],[490,null,'team'],[420,'orders'],[500,null,'orders'],[470,'orders'],[580]],
  reach:[[0,'start','rest'],[450,'row'],[430,null,'row'],[1250,'number'],[460,null,'number'],[900,'row'],[490,null,'row'],[550]],
@@ -88,8 +111,10 @@ function prepareGestures(block){
  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
  let visible=false,timer,owned=false
  const links=block.querySelectorAll('.ex-nav button')
+ const bookmark=prepareBookmark(block)
  function reveal(cue){
    block.dataset.cue=cue
+   bookmark?.(cue)
    for(const link of links)link.setAttribute('aria-pressed',link.dataset.find===cue)
  }
  function point(target){
@@ -109,12 +134,13 @@ function prepareGestures(block){
  }
  function rest(){
    stop()
-   reveal(id==='quiet'?'overview':'row')
+   reveal(id==='quiet'?'overview':bookmark?'rest':'row')
  }
  function run(){
    stop()
    owned=false
    if(block.hasAttribute('data-sent')){reveal('total');return}
+   for(const node of block.querySelectorAll('.co-page[aria-live]'))node.removeAttribute('aria-live')
    order?.start()
    let index=0
    function next(){
@@ -132,6 +158,14 @@ function prepareGestures(block){
    stop()
    owned=true
    reveal(cue)
+ }
+ for(const button of block.querySelectorAll('.co-bookmark')){
+   button.onclick=()=>{
+     const output=button.closest('.co-window').querySelector('.co-page')
+     output.setAttribute('aria-live','polite')
+     take('open')
+     timer=setTimeout(()=>reveal('resolved'),640)
+   }
  }
  for(const hit of block.querySelectorAll('[data-find]')){
    const select=()=>take(hit.dataset.find)
@@ -168,6 +202,7 @@ function prepareGestures(block){
    if(!entry.isIntersecting&&visible){
      visible=false
      stop()
+     if(bookmark)reveal('rest')
    }
  },{threshold:[0,.6]}).observe(scenes[0])
 

@@ -46,24 +46,40 @@
 .co-print{box-sizing:border-box;height:70px;padding:4px;background:#fffdf3;box-shadow:0 1px 3px #162b233d}
 .co-title .co-badge{font:600 16px system-ui}
 .co-role{color:var(--green);background:var(--soft);padding:4px 11px;border-radius:20px}
-[data-example=links] .co-scene{padding-block:11px}
+[data-example=links] .co-scene{position:relative;padding-block:11px}
 .co-rename{display:flex;align-items:center;justify-content:center;gap:.65em;font:normal clamp(18px,5cqi,25px)/1.1 Georgia,serif;margin-bottom:10px}
 .co-rename .co-print{height:44px;transform:rotate(-5deg)}
 .co-rename s{color:var(--muted);text-decoration-thickness:1px}
 .co-rename strong{font-weight:normal}
 .co-window{border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .co-bookmark,.co-location{padding:7px clamp(8px,3cqi,15px);font-size:clamp(12px,3.8cqi,15px)}
-.co-bookmark{color:var(--ink);background:var(--soft);font-weight:600}
+.co-bookmark{width:100%;text-align:left;color:var(--ink);background:var(--soft);font-weight:600;min-height:42px}
+.co-bookmark:focus-visible{outline-offset:-3px}
+.co-bookmark:is(:hover,:focus-visible),[data-cue=open] .co-bookmark{background:color-mix(in srgb,var(--green) 15%,var(--card));color:var(--ink)}
+[data-cue=open] .co-bookmark .co-icon{transform:scale(.85)}
+[data-cue=original] .co-rename s{text-decoration:none;color:var(--ink)}
+[data-cue=original] .co-rename :is(strong,svg.co-icon){color:var(--muted)}
+.co-window .co-address{width:12ch;flex:none;white-space:nowrap;letter-spacing:0;margin-left:auto;font-weight:400}
+:lang(de) .co-window .co-address{width:14ch}
 .co-bookmark .co-icon{fill:currentColor}
-.co-window .co-address{margin-left:auto;font-weight:400}
 .co-window .co-address b{color:var(--green);font-weight:700}
 .co-location{background:var(--paper);border-bottom:1px solid var(--line)}
 .co-page{justify-content:center;gap:13px;height:89px;padding-inline:12px;font:normal clamp(18px,5cqi,25px)/1.15 Georgia,serif}
+.co-result,.co-missing{display:flex;align-items:center;gap:inherit}
+.co-result>span{width:7ch}
+:lang(de) .co-result>span{width:9ch}
 .co-page .co-error{display:flex;gap:.3em;align-items:center;font:550 1.15em/1 system-ui,sans-serif}
 .co-page .co-icon{color:inherit}
 @container proof (max-width:350px){
   .co-preview .co-icon{display:none}
   .co-page{gap:9px}
   .co-page .co-icon{display:none}
+  .co-bookmark,.co-location{padding-inline:7px}
   .co-bookmark,.co-location{gap:5px}
+}
+
+@media(prefers-reduced-motion:no-preference){
+ .co-bookmark,.co-rename :is(strong,svg.co-icon){transition:background .16s,color .22s}
+ [data-cue=resolved] .after-scene .co-location .co-address>span{animation:heal-link .85s ease-out}
+ @keyframes heal-link{from{background:var(--soft);color:var(--green)}}
 }
