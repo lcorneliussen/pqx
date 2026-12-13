@@ -780,30 +780,30 @@ groups:
             en: My preview offers Edit. Mira opens the same link and can only read.
             de: Meine Vorschau zeigt „Bearbeiten“. Mira kann mit demselben Link nur lesen.
           after:
-            en: Show the preview with Mira’s permissions. Now I can see exactly what she can do.
-            de: Zeig die Vorschau mit Miras Rechten. So sehe ich, was sie tun kann.
+            en: Mark my preview and show me the link with Mira’s permissions. We both see “View only”.
+            de: Kennzeichne meine Vorschau und zeig mir den Link mit Miras Rechten. Wir sehen beide „Nur lesen“.
       - anchor:
           en: plan-for-the-second-one
           de: denk-das-zweite-exemplar-mit
         title:
-          en: Plan for the second one
-          de: Denk das zweite Exemplar mit
+          en: Give each membership a role
+          de: Gib jeder Mitgliedschaft eine Rolle
         text:
           en: |-
-            - If you have accounts, support several people per organization and several organizations per person from day one. The role belongs to the membership.
-            - Can I add a second item without replacing the first or reorganizing everything?
+            - As soon as you introduce accounts, let several people join one organization and one person join several organizations.
+            - Keep the role on the membership. I can run one organization and just read along in another.
 
             See [Andrew Culver, *Teams should be an MVP feature!*](https://blog.bullettrain.co/teams-should-be-an-mvp-feature/).
           de: |-
-            - Wenn es Konten gibt, plane von Anfang an mehrere Menschen pro Organisation und mehrere Organisationen pro Person ein. Die Rolle gehört zur Mitgliedschaft.
-            - Kann ich einen zweiten Eintrag hinzufügen, ohne den ersten zu ersetzen oder alles umzubauen?
+            - Sobald es Konten gibt, plane mehrere Menschen pro Organisation und mehrere Organisationen pro Person ein.
+            - Die Rolle gehört zur Mitgliedschaft. Ich kann eine Organisation leiten und in einer anderen nur mitlesen.
 
             Dazu passt [Andrew Culver über Teams ab dem ersten Tag](https://blog.bullettrain.co/teams-should-be-an-mvp-feature/).
         comparison:
           id: second
           title:
-            en: Mira joins a second organization
-            de: Mira tritt einer zweiten Organisation bei
+            en: One person, two memberships
+            de: Eine Person, zwei Mitgliedschaften
           before:
             en: To join the museum, Mira has to leave the studio.
             de: Um ins Museum zu wechseln, muss Mira das Atelier verlassen.
@@ -826,14 +826,14 @@ groups:
         comparison:
           id: links
           title:
-            en: I bookmarked this print
-            de: Ich habe den Druck als Lesezeichen gespeichert
+            en: Will my old bookmark still work?
+            de: Funktioniert mein Lesezeichen noch?
           before:
-            en: I renamed the print. Now the bookmark leads to a missing page.
-            de: Ich habe den Druck umbenannt. Jetzt führt das Lesezeichen ins Leere.
+            en: I renamed “Coast” to “Sunset”. Now my bookmark gives me a 404.
+            de: Aus „Küste“ wurde „Abendrot“. Mein Lesezeichen führt jetzt ins Leere.
           after:
-            en: Find the print by its ID, 18. Put the new name in the address.
-            de: Finde den Druck über die ID 18. Setz den neuen Namen in die Adresse.
+            en: Open the same print by its ID, 18. Update the address to “sunset”.
+            de: Öffne denselben Druck über die ID 18. Aktualisiere die Adresse auf „abendrot“.
 notes:
   anchor:
     en: field-notes

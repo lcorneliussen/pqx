@@ -339,16 +339,16 @@ What if someone else changes the order? Choose “Approve as Mira.” [Try it](h
 >
 > **[Before](https://pqx.design/#before-recipient)** My preview offers Edit. Mira opens the same link and can only read.
 >
-> **[After](https://pqx.design/#after-recipient)** Show the preview with Mira’s permissions. Now I can see exactly what she can do.
+> **[After](https://pqx.design/#after-recipient)** Mark my preview and show me the link with Mira’s permissions. We both see “View only”.
 
-### Plan for the second one
+### Give each membership a role
 
-- If you have accounts, support several people per organization and several organizations per person from day one. The role belongs to the membership.
-- Can I add a second item without replacing the first or reorganizing everything?
+- As soon as you introduce accounts, let several people join one organization and one person join several organizations.
+- Keep the role on the membership. I can run one organization and just read along in another.
 
 See [Andrew Culver, *Teams should be an MVP feature!*](https://blog.bullettrain.co/teams-should-be-an-mvp-feature/).
 
-> **Mira joins a second organization**
+> **One person, two memberships**
 >
 > **[Before](https://pqx.design/#before-second)** To join the museum, Mira has to leave the studio.
 >
@@ -359,11 +359,11 @@ See [Andrew Culver, *Teams should be an MVP feature!*](https://blog.bullettrain.
 - Does the ID identify the work? Look it up by ID and update the name in the address.
 - Does the name identify it? Reserve old names and redirect them. An old link should never lead to someone else’s work.
 
-> **I bookmarked this print**
+> **Will my old bookmark still work?**
 >
-> **[Before](https://pqx.design/#before-links)** I renamed the print. Now the bookmark leads to a missing page.
+> **[Before](https://pqx.design/#before-links)** I renamed “Coast” to “Sunset”. Now my bookmark gives me a 404.
 >
-> **[After](https://pqx.design/#after-links)** Find the print by its ID, 18. Put the new name in the address.
+> **[After](https://pqx.design/#after-links)** Open the same print by its ID, 18. Update the address to “sunset”.
 
 ## Field notes
 

@@ -32,35 +32,40 @@ function share(fixed,t){
 }
 
 function recipient(fixed,t){
-  const view = (title,editable) => `<div class="co-view">
-    <div>${title}</div>
-    <div class="co-proof">${art}${t('8 prints','8 Drucke')}
-      ${editable ? `<span class="co-keep">${t('Edit','Bearbeiten')}</span>` : `<span>${t('View only','Nur lesen')}</span>`}
+  const eye=icon('M2 12q10-16 20 0-10 16-20 0Zm10-3a3 3 0 1 0 .01 6A3 3 0 0 0 12 9')
+  const view = owner => `<div class="co-view">
+    <div>${owner?t('Your preview','Deine Vorschau'):t('Mira’s screen','Miras Bildschirm')}</div>
+    <div class="co-proof">
+      ${owner && fixed ? `<div class="co-preview">${eye}${t('Previewing a shared link','Vorschau des Freigabelinks')}</div>` : ''}
+      ${art}<span class="co-summary">${t('8 prints','8 Drucke')}</span>
+      ${owner && !fixed ? `<span class="co-keep">${t('Edit','Bearbeiten')}</span>` : `<span>${t('View only','Nur lesen')}</span>`}
     </div>
   </div>`
-  return `<div class="co-views">${view(t('Your preview','Deine Vorschau'),!fixed)}
-    ${view(t('Mira’s view','Miras Ansicht'),false)}</div>`
+  return `<div class="co-views">${view(true)}${view(false)}</div>`
 }
 
 function second(fixed,t){
   const studio = icon('M3 21V10l9-7 9 7v11H3Zm6 0v-8h6v8')
   const museum = icon('M2 9h20L12 3 2 9Zm3 3v6m7-6v6m7-6v6M2 21h20')
-  return `<div class="co-title">${t('Mira’s organizations','Miras Organisationen')}</div>
-    <div class="co-row"><span class="co-person">${studio}Atelier</span>${t('Owner','Inhaberin')}</div>
+  return `<div class="co-title co-person"><span class="co-badge">M</span>Mira</div>
+    <div class="co-row"><span class="co-person">${studio}Atelier</span><span class="co-role">${t('Owner','Inhaberin')}</span></div>
     <div class="co-row"><span class="co-person">${museum}Museum</span>
-      ${fixed ? t('Viewer','Betrachterin') : `<span class="co-error">${t('Leave Atelier first','Erst Atelier verlassen')}</span>`}
+      ${fixed ? `<span class="co-role">${t('Viewer','Betrachterin')}</span>` : `<span class="co-error">${t('Leave Atelier first','Erst Atelier verlassen')}</span>`}
     </div>`
 }
 
 function links(fixed,t){
-  const bookmark = icon('M5 3h14v18l-7-5-7 5V3Z')
-  const from = t('/p/18/coast','/p/18/kueste')
-  const to = t('/p/18/sunset','/p/18/abendrot')
-  const page = fixed ? art + t('Sunset','Abendrot')
-    : `<span class="co-error">404</span>${t('Page not found','Seite nicht gefunden')}`
-  return `<div class="co-bookmark">${bookmark}${t('Bookmark','Lesezeichen')}<span class="co-address">${from}</span></div>
-    <div class="co-window"><div class="co-location">${icon('M20 12H4m7-7-7 7 7 7')}<span class="co-address">${fixed?to:from}</span></div>
-      <div class="co-page">${page}</div>
+  const oldName=t('Coast','Küste'),newName=t('Sunset','Abendrot')
+  const bookmark=icon('M5 3h14v18l-7-5-7 5V3Z')
+  const rename=icon('M3 12h17m-6-6 6 6-6 6')
+  const file=icon('M6 3h8l5 5v13H5V3h1m8 0v5h5m-9 4 4 5m0-5-4 5')
+  const address=updated=>`<span class="co-address">/p/<b>18</b>/${updated?t('sunset','abendrot'):t('coast','kueste')}</span>`
+  return `<div class="co-rename">${art}<s>${oldName}</s>${rename}<strong>${newName}</strong></div>
+    <div class="co-window">
+      <div class="co-bookmark">${bookmark}${t('Old bookmark','Altes Lesezeichen')}${address(false)}</div>
+      <div class="co-location">${icon('M12 3v17m-6-6 6 6 6-6')}${address(fixed)}</div>
+      <div class="co-page">${fixed ? art+newName :
+        `<span class="co-error">${file}404</span>${t('Page not found','Seite nicht gefunden')}`}</div>
     </div>`
 }
 

@@ -339,16 +339,16 @@ Und wenn jemand anders die Bestellung ändert? Wähle „Als Mira freigeben“. 
 >
 > **[Vorher](https://pqx.design/de.html#before-recipient)** Meine Vorschau zeigt „Bearbeiten“. Mira kann mit demselben Link nur lesen.
 >
-> **[Nachher](https://pqx.design/de.html#after-recipient)** Zeig die Vorschau mit Miras Rechten. So sehe ich, was sie tun kann.
+> **[Nachher](https://pqx.design/de.html#after-recipient)** Kennzeichne meine Vorschau und zeig mir den Link mit Miras Rechten. Wir sehen beide „Nur lesen“.
 
-### Denk das zweite Exemplar mit
+### Gib jeder Mitgliedschaft eine Rolle
 
-- Wenn es Konten gibt, plane von Anfang an mehrere Menschen pro Organisation und mehrere Organisationen pro Person ein. Die Rolle gehört zur Mitgliedschaft.
-- Kann ich einen zweiten Eintrag hinzufügen, ohne den ersten zu ersetzen oder alles umzubauen?
+- Sobald es Konten gibt, plane mehrere Menschen pro Organisation und mehrere Organisationen pro Person ein.
+- Die Rolle gehört zur Mitgliedschaft. Ich kann eine Organisation leiten und in einer anderen nur mitlesen.
 
 Dazu passt [Andrew Culver über Teams ab dem ersten Tag](https://blog.bullettrain.co/teams-should-be-an-mvp-feature/).
 
-> **Mira tritt einer zweiten Organisation bei**
+> **Eine Person, zwei Mitgliedschaften**
 >
 > **[Vorher](https://pqx.design/de.html#before-second)** Um ins Museum zu wechseln, muss Mira das Atelier verlassen.
 >
@@ -359,11 +359,11 @@ Dazu passt [Andrew Culver über Teams ab dem ersten Tag](https://blog.bullettrai
 - Zählt die ID? Finde den Inhalt über die ID und aktualisiere den Namen in der Adresse.
 - Zählt der Name? Reserviere frühere Namen und leite sie weiter. Ein alter Link darf nie bei jemand anderem landen.
 
-> **Ich habe den Druck als Lesezeichen gespeichert**
+> **Funktioniert mein Lesezeichen noch?**
 >
-> **[Vorher](https://pqx.design/de.html#before-links)** Ich habe den Druck umbenannt. Jetzt führt das Lesezeichen ins Leere.
+> **[Vorher](https://pqx.design/de.html#before-links)** Aus „Küste“ wurde „Abendrot“. Mein Lesezeichen führt jetzt ins Leere.
 >
-> **[Nachher](https://pqx.design/de.html#after-links)** Finde den Druck über die ID 18. Setz den neuen Namen in die Adresse.
+> **[Nachher](https://pqx.design/de.html#after-links)** Öffne denselben Druck über die ID 18. Aktualisiere die Adresse auf „abendrot“.
 
 ## Feldnotizen
 
