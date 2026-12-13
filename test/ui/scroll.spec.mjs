@@ -57,6 +57,17 @@ test.describe('comparisons follow the reader',()=>{
     await expect(page).toHaveURL(/#before-canvas$/)
   })
 
+  test('release at the starting value still takes over and updates the link',async({page})=>{
+    await page.goto(address('index.html#principles'))
+    const canvas=block(page)
+    const slider=canvas.getByRole('slider')
+    const picture=await canvas.locator('.before-scene').boundingBox()
+    await page.mouse.click(picture.x,picture.y+picture.height/2)
+    await expect(page).toHaveURL(/#before-canvas$/)
+    await moveTo(canvas,0)
+    await expect(slider).toHaveValue('0')
+  })
+
   test('Next opens on the problem. A button or keyboard choice survives later scrolling',async({page})=>{
     await page.goto(address('index.html#before-canvas'))
     const canvas=block(page)

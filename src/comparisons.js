@@ -76,6 +76,11 @@ function prepareComparison(block){
    if(e.pointerType==='touch')touch={x:e.clientX,y:e.clientY,value:position}
    else manual=true
  }
+ // A drag can finish at the exact value the moving slider had on press.
+ // In that case the range fires no change event, but the reader took over.
+ slider.onpointerup=e=>{
+   if(manual&&e.pointerType!=='touch')keepLink()
+ }
  slider.onpointermove=e=>{
    if(!touch||touch.dragging)return
    const dx=Math.abs(e.clientX-touch.x)
