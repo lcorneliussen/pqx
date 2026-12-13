@@ -30,7 +30,7 @@ test('both Markdown downloads come from the same content as the corresponding pa
 test('one edit reaches both outputs while preserving the original link',()=>{
   const edited=editions(source.replace('Nobody wants paging','Try scrolling'))[0]
   assert.match(markdown(edited),/### Try scrolling/)
-  assert.match(html(edited,template),/id="nobody-wants-paging">\s*<details><summary><h3>Try scrolling/)
+  assert.match(html(edited,template),/id="nobody-wants-paging">\s*<details open><summary><h3>Try scrolling/)
   assert.throws(()=>editions(source.replace('de: Niemand will blättern','')),/Missing de translation/)
 })
 

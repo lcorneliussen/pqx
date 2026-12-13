@@ -5,7 +5,7 @@ const example=(page,id)=>page.locator('[data-example="'+id+'"]')
 
 test('each principle starts with its own mistake and can show the fix without changing the order',async({page})=>{
   await openOrder(page,'index.html?qty=7#principles')
-  await expect(page.locator('#principles details[open]')).toHaveCount(1)
+  await expect(page.locator('#principles details[open]')).toHaveCount(21)
   await expect(example(page,'canvas')).toBeInViewport()
   const entries=page.locator('#principles article')
   await expect(entries).toHaveCount(21)
@@ -110,7 +110,7 @@ test('a direct link and ordinary scrolling keep the result and the header intact
 for(const file of ['index.html','de.html']){
   test('both versions fit a narrow screen without moving their neighbours in '+file,async({page})=>{
     await openOrder(page,file+'#principles')
-    await page.locator('#expand-all').click()
+    await expect(page.locator('#principles .proof-block:visible')).toHaveCount(21)
     for(const width of [320,390,768,1024,1440]){
       await page.setViewportSize({width,height:820})
       const errors=await page.evaluate(()=>{
@@ -162,7 +162,7 @@ test.describe('static comparisons',()=>{
   test.use({javaScriptEnabled:false})
   test('show both examples and captions in reading order without controls',async({page})=>{
     await page.goto(new URL('../../dist/index.html',import.meta.url).href)
-    await page.locator('#nobody-wants-paging summary').click()
+    await expect(page.locator('#principles .proof-scene:visible')).toHaveCount(42)
     const block=example(page,'paging')
     await expect(block.locator('.proof-scene:visible')).toHaveCount(2)
     await expect(block.locator('.proof-note:visible')).toHaveCount(2)

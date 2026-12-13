@@ -122,7 +122,7 @@ export function html({name,status,tagline,cycle,groups,notes,t},template){
     const next=nextId.get(anchor)
     const forward=next?`<a class="next-principle" href="#before-${next}">${t('Next principle','Nächstes Prinzip')} ↓</a>`:''
     return `<article id="${anchor}">
-        <details><summary><h3>${heading}</h3></summary>
+        <details open><summary><h3>${heading}</h3></summary>
         <div class="advice">${copy}
         <div class="principle-links">
           <a class="permalink" href="#${anchor}">${t('Link to this section','Link zu diesem Abschnitt')}</a>${forward}

@@ -39,18 +39,41 @@ test('the catalog keeps the five groups and a link opens the requested principle
   const least=page.locator('#the-principle-of-least-movement')
   await expect(least.locator('summary')).toBeInViewport()
   await expect(least.locator('.advice')).toBeVisible()
-  await expect(page.locator('#principles details[open]')).toHaveCount(1)
+  await expect(page.locator('#principles details[open]')).toHaveCount(21)
   await least.locator('.try').click()
   await expect(page.locator('#order')).toBeInViewport()
   await page.locator('.return-link').click()
   await expect(least.locator('summary')).toBeInViewport()
   await expect(least.locator('.advice')).toBeVisible()
-  await page.locator('#expand-all').click()
   await expect(page.locator('#principles details[open]')).toHaveCount(21)
-  await expect(page.locator('#expand-all')).toHaveText('Collapse all')
-  await page.locator('#expand-all').click()
-  await expect(page.locator('#principles details[open]')).toHaveCount(0)
 })
+
+for(const [file,collapse,expand] of [
+  ['index.html','Collapse all','Expand all'],['de.html','Alle schließen','Alle öffnen']
+]){
+  test(file+' opens the whole catalog with individual and group controls',async({page})=>{
+    await openOrder(page,file)
+    const toggle=page.locator('#expand-all')
+    const open=page.locator('#principles details[open]')
+    const sliders=page.locator('#principles').getByRole('slider')
+    await expect(open).toHaveCount(21)
+    await expect(sliders).toHaveCount(21)
+    await expect(toggle).toHaveText(collapse)
+    await page.locator('#principles summary').nth(1).click()
+    await expect(open).toHaveCount(20)
+    await expect(sliders).toHaveCount(20)
+    await expect(toggle).toHaveText(expand)
+    await toggle.click()
+    await expect(open).toHaveCount(21)
+    await expect(toggle).toHaveText(collapse)
+    await toggle.click()
+    await expect(open).toHaveCount(0)
+    await expect(sliders).toHaveCount(0)
+    await expect(toggle).toHaveText(expand)
+    await toggle.click()
+    await expect(sliders).toHaveCount(21)
+  })
+}
 
 test('the German guide opens at the same text when I change languages', async ({page})=>{
   await openOrder(page, 'index.html#nobody-wants-paging')
@@ -68,8 +91,8 @@ test.describe('static guide',()=>{
       await expect(page.locator('#hero')).toBeHidden()
       await expect(page.locator('#principles summary')).toHaveCount(21)
       await expect(page.locator('.guide-cycle summary')).toHaveCount(6)
-      await page.locator('#principles summary').first().click()
-      await expect(page.locator('#principles .advice').first()).toBeVisible()
+      await expect(page.locator('#principles .advice:visible')).toHaveCount(21)
+      await expect(page.locator('.guide-cycle .advice:visible')).toHaveCount(6)
       await expect(page.locator('.try:visible')).toHaveCount(0)
       await expect(page.locator('.notes a[href^="https"]')).toHaveCount(2)
     }

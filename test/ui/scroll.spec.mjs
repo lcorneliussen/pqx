@@ -47,7 +47,7 @@ test.describe('comparisons follow the reader',()=>{
     await page.mouse.move(x+.32*width,y+height/2,{steps:5})
     await page.mouse.up()
     await expect(slider).toHaveValue('32')
-    await page.locator('#expand-all').click()
+    await expect(page.locator('#principles .wipe:visible')).toHaveCount(21)
     await moveTo(block(page,'paging'),80)
     await expect(block(page,'paging').getByRole('slider')).toHaveValue('100')
     await moveTo(canvas,80)

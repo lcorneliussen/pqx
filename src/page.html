@@ -464,9 +464,6 @@ all.onclick=()=>{
  for(const item of entries)item.open=expand;
  showExpansion()
 };
-if((!location.hash||location.hash==='#principles')&&!new URLSearchParams(location.search).has('at')){
- entries[0].open=true
-}
 entries.forEach(item=>item.addEventListener('toggle',showExpansion));
 showExpansion();
 const anchors=[...document.querySelectorAll('#principles,section,article')];
