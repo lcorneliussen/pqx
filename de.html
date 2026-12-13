@@ -389,7 +389,7 @@ figcaption{grid-area:caption;display:flex;flex-direction:column;align-items:star
   isolation:isolate;position:relative
 }
 .proof-scene{
-  display:grid;background:var(--card);border-radius:14px;min-height:232px;overflow:hidden;
+  display:grid;isolation:isolate;background:var(--card);border-radius:14px;min-height:232px;overflow:hidden;
   border:1px solid var(--line);pointer-events:none;user-select:none
 }
 .proof-note{margin:12px 0 0;font:normal 16px/1.5 system-ui;color:var(--muted)}
@@ -444,6 +444,18 @@ figcaption{grid-area:caption;display:flex;flex-direction:column;align-items:star
   [data-interactive] .proof-scene:not([inert]) button{pointer-events:auto}
 }
 :where(.proof-scene) button{background:none;border:0;border-radius:0;padding:0}
+.proof-tools{display:flex;align-items:center;gap:6px}
+.proof-block:not(.interactive) .proof-tools{display:none}
+.replay{
+  display:grid;place-items:center;width:40px;height:40px;color:var(--green);
+  padding:0;background:transparent;border-color:transparent
+}
+.replay svg{width:20px;height:20px}
+.replay:is(:hover,:focus-visible){background:var(--soft)}
+@media(max-width:480px){
+  .proof-heading:has(.replay) h4{flex-basis:100%}
+  .proof-heading:has(.replay) .proof-tools{margin-left:auto}
+}
 
 .ex-order,.ex-history,.ex-decision,.ex-settings,.ex-series,.ex-appearance{
   width:min(100%,520px);margin:auto;padding:16px clamp(21px,5cqi,30px);color:var(--ink);
@@ -472,7 +484,7 @@ figcaption{grid-area:caption;display:flex;flex-direction:column;align-items:star
 .ex-pointer{
   position:absolute;left:55%;top:52%;height:29px;filter:drop-shadow(0 2px 2px #142b2540)
 }
-.ex-button,.ex-choice{font-weight:550;padding:.62em .9em;line-height:1.25;color:var(--green);background:var(--soft);text-align:center;border-radius:8px}
+.ex-button{font-weight:550;padding:.62em .9em;line-height:1.25;color:var(--green);background:var(--soft);text-align:center;border-radius:8px}
 .ex-button{flex:none;max-width:57%}
 .ex-total{position:relative}
 .ex-total .ex-pointer{top:48%;left:98%;height:26px}
@@ -487,12 +499,8 @@ figcaption{grid-area:caption;display:flex;flex-direction:column;align-items:star
   .ex-plus .ex-pointer g{stroke:currentColor}
 }
 .ex-check,.ex-delta{color:var(--green);font-size:1.12em}
-[data-example=edit] .ex-plus{color:var(--card);background:var(--green)}
-[data-example=edit] .before-scene .ex-quantity b,.ex-input{box-shadow:0 0 0 2px var(--green);border-radius:4px;padding-right:2px;min-width:42px;text-align:right}
-[data-example=edit] .before-scene .ex-quantity b:after,.ex-input:after{content:'';border-right:1px solid var(--green)}
-.ex-choice{width:50%;background:none;color:var(--muted);padding:.6em .2em}
-[data-example=quiet] .before-scene .ex-choice:last-child{background:var(--green);color:var(--card)}
-[data-example=quiet] .after-scene .ex-choice:last-child,[data-example=actions] .ex-choice:first-child{background:var(--soft);color:var(--green)}
+.ex-input{box-shadow:0 0 0 2px var(--green);border-radius:4px;padding-right:2px;min-width:42px;text-align:right}
+.ex-input:after{content:'';border-right:1px solid var(--green)}
 [data-example=undo] .after-scene .ex-bottom{justify-content:start;gap:18px;font:500 1em/1.3 ui-monospace,monospace}
 [data-example=undo] .after-scene .ex-bottom span+span{color:var(--green)}
 .ex-title{font:normal clamp(22px,6cqi,28px)/1.1 Georgia,serif;letter-spacing:-.035em;margin-bottom:16px}
@@ -562,7 +570,6 @@ figcaption{grid-area:caption;display:flex;flex-direction:column;align-items:star
   .ex-name{font-size:18px}
   .ex-quantity{gap:4px}
   .ex-decision,.ex-history{padding-inline:12px;font-size:12px}
-  .ex-choice{font-size:12px}
   .ex-stack .ex-print{width:37px}
   .ex-choices svg:not(.ex-pointer){display:none}
   .after-scene .ex-choices{gap:5px}
@@ -580,6 +587,72 @@ figcaption{grid-area:caption;display:flex;flex-direction:column;align-items:star
   [data-example=saving]:is(.swiping.fixed,.revealed) .ex-check span{display:inline-block;animation:mark-saved 1.48s ease-out}
   @keyframes wait-dot{10%,85%{opacity:.6}45%{transform:translateY(-3px);opacity:1}}
   @keyframes mark-saved{0%,83%{opacity:0;transform:scale(.8)}100%{opacity:1;transform:scale(1)}}
+}
+
+/* Each gesture runs over both pictures, even with the divider halfway across. */
+.ex-order,.ex-product,.ex-bottom,.ex-form{position:relative}
+:is(.ex-form,.ex-order)>.ex-pointer{
+  left:0;top:0;pointer-events:none;z-index:3;opacity:0;
+  transform:translate(var(--point-x,0),var(--point-y,0))
+}
+[data-playing] :is(.ex-form,.ex-order)>.ex-pointer{opacity:1}
+.ex-hit{position:absolute;inset:0;width:100%;height:100%;z-index:1;cursor:pointer}
+.ex-hit[data-find=number]{inset:50% -6px auto auto;translate:0 -50%;width:30px;height:34px}
+.ex-hit:focus-visible{outline-offset:0;border-radius:5px}
+.ex-quantity button[data-step],.ex-send{z-index:2;visibility:hidden;opacity:0}
+.ex-quantity button[data-step]{width:32px;height:32px;right:-3px;top:4px}
+.ex-quantity .ex-minus[data-step]{top:auto;bottom:4px}
+[data-example=reach] .ex-quantity button[data-step],[data-example=actions] .ex-quantity button[data-step]{right:-7px}
+.ex-quantity button[data-step]:is(:hover,:focus-visible),.ex-send:is(:hover,:focus-visible){background:var(--green);color:var(--card)}
+[data-cue=row] .after-scene button[data-step],
+[data-example=edit][data-cue=row] button[data-step],
+[data-cue=number] button[data-step],
+[data-cue=total] .ex-send,[data-sent] .ex-send{visibility:visible;opacity:1}
+[data-sent] .ex-product .ex-hit,[data-sent] button[data-step]{display:none}
+[data-example=actions] .ex-bottom{padding-bottom:0}
+[data-example=edit] .before-scene .ex-quantity{padding-inline:38px}
+[data-example=edit] .before-scene .ex-quantity button{top:50%;translate:0 -50%;right:0}
+[data-example=edit] .before-scene .ex-quantity .ex-minus{left:0}
+.ex-form{
+  width:min(100%,480px);margin:auto;display:grid;gap:6px;padding:12px clamp(20px,5cqi,30px);
+  font:500 clamp(13px,3.8cqi,16px)/1.2 system-ui,sans-serif;color:var(--muted)
+}
+.ex-form>div{display:grid;grid-template-columns:37% 1fr;align-items:center}
+.ex-field{display:flex;justify-content:space-between;border:1px solid var(--edge);border-radius:5px;padding:7px 12px;color:var(--ink);height:34px}
+.ex-form .ex-button{justify-self:end;background:var(--green);color:var(--card);line-height:1}
+[data-cue=row] [data-target=row],[data-cue=total] [data-target=total]{box-shadow:0 0 0 1px var(--green)}
+.ex-nav{
+  --space:clamp(17px,5.4cqi,28px);display:flex;align-items:center;gap:clamp(7px,3.6cqi,21px);
+  width:100%;color:var(--muted);font-size:1.13em
+}
+.ex-nav button{display:inline-flex;align-items:center;min-height:44px;white-space:nowrap;position:relative}
+.ex-nav button[aria-pressed=true]{color:var(--green)}
+.ex-nav button[aria-pressed=true] span{box-shadow:0 2px var(--green)}
+.ex-nav svg{margin-left:5px;width:calc(var(--space) - 5px)}
+.before-scene .ex-nav button[aria-pressed=true]{font-weight:700}
+.before-scene .ex-nav button[aria-pressed=false] svg{display:none}
+.after-scene .ex-nav button[aria-pressed=false] svg{visibility:hidden}
+[data-example=quiet] .ex-order{grid-template-rows:50px 100px 48px}
+[data-example=quiet] .ex-top{border-bottom:1px solid var(--line)}
+@media(prefers-reduced-motion:no-preference){
+  [data-playing] :is(.ex-form,.ex-order)>.ex-pointer{transition:transform .48s cubic-bezier(.27,.12,.17,1),opacity .15s}
+  [data-playing] .ex-pointer g{transition:opacity .14s}
+  .ex-quantity button[data-step],.ex-send{transition:opacity .16s,visibility .16s}
+  .after-scene .ex-nav svg{transition:opacity .14s,visibility .14s}
+  .after-scene .ex-nav button[aria-pressed=false] svg{opacity:0}
+}
+@container proof (max-width:365px){
+  .ex-nav{font-size:13px;gap:10px}
+  .ex-nav svg{margin-left:3px}
+  [data-example=edit] .ex-order{padding-inline:18px}
+  [data-example=edit] .ex-name{font-size:17px}
+}
+.proof-block:not(.interactive) .after-scene :is(button[data-step],.ex-send),
+.proof-block:not(.interactive)[data-example=edit] button[data-step]{visibility:visible;opacity:1}
+.ex-quantity button[aria-disabled=true]{cursor:default;color:var(--muted);background:none}
+@media print{
+  .proof-tools,.ex-pointer{display:none}
+  .after-scene :is(button[data-step],.ex-send),[data-example=edit] button[data-step]{visibility:visible;opacity:1}
 }
 
 .gs-scene{
@@ -815,9 +888,9 @@ paint();system.addEventListener('change',paint)
         <div class="advice"><div class="proof-block" data-example="canvas" role="group" aria-labelledby="compare-canvas">
     <div class="proof-heading">
       <h4 id="compare-canvas">Ich will zeichnen</h4>
-      <button type="button" class="flip" hidden>
+      <div class="proof-tools"><button type="button" class="flip" hidden>
         <span>Lösung zeigen →</span><span>← Vorher zeigen</span>
-      </button>
+      </button></div>
     </div>
     <div class="proof">
       <div class="proof-scene before-scene" aria-hidden="true"><div class="gs-scene" aria-hidden="true"><div class="gs-board">
@@ -869,9 +942,9 @@ paint();system.addEventListener('change',paint)
         <div class="advice"><div class="proof-block" data-example="slides" role="group" aria-labelledby="compare-slides">
     <div class="proof-heading">
       <h4 id="compare-slides">Den Folientitel ändern</h4>
-      <button type="button" class="flip" hidden>
+      <div class="proof-tools"><button type="button" class="flip" hidden>
         <span>Lösung zeigen →</span><span>← Vorher zeigen</span>
-      </button>
+      </button></div>
     </div>
     <div class="proof">
       <div class="proof-scene before-scene" aria-hidden="true"><div class="gs-scene" aria-hidden="true"><div class="gs-tables">
@@ -918,9 +991,9 @@ paint();system.addEventListener('change',paint)
         <div class="advice"><div class="proof-block" data-example="paging" role="group" aria-labelledby="compare-paging">
     <div class="proof-heading">
       <h4 id="compare-paging">Nach 25 weiterscrollen</h4>
-      <button type="button" class="flip" hidden>
+      <div class="proof-tools"><button type="button" class="flip" hidden>
         <span>Lösung zeigen →</span><span>← Vorher zeigen</span>
-      </button>
+      </button></div>
     </div>
     <div class="proof">
       <div class="proof-scene before-scene" aria-hidden="true"><div class="gs-scene" aria-hidden="true"><div class="gs-list" tabindex="-1"><div class="gs-item"><span>22</span>
@@ -1036,9 +1109,9 @@ paint();system.addEventListener('change',paint)
         <div class="advice"><div class="proof-block" data-example="align" role="group" aria-labelledby="compare-align">
     <div class="proof-heading">
       <h4 id="compare-align">Wozu gehört die Überschrift?</h4>
-      <button type="button" class="flip" hidden>
+      <div class="proof-tools"><button type="button" class="flip" hidden>
         <span>Lösung zeigen →</span><span>← Vorher zeigen</span>
-      </button>
+      </button></div>
     </div>
     <div class="proof">
       <div class="proof-scene before-scene" aria-hidden="true"><div class="recipe">
@@ -1073,41 +1146,43 @@ paint();system.addEventListener('change',paint)
         <div class="advice"><div class="proof-block" data-example="reach" role="group" aria-labelledby="compare-reach">
     <div class="proof-heading">
       <h4 id="compare-reach">Wo ist das +?</h4>
-      <button type="button" class="flip" hidden>
+      <div class="proof-tools"><button type="button" class="replay" title="Beispiel wiederholen" aria-label="Beispiel wiederholen" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 2.4 8.3"/><path d="m10 8 6 4-6 4Z" fill="currentColor" stroke="none"/></svg>
+      </button><button type="button" class="flip" hidden>
         <span>Lösung zeigen →</span><span>← Vorher zeigen</span>
-      </button>
+      </button></div>
     </div>
     <div class="proof">
-      <div class="proof-scene before-scene" aria-hidden="true"><div class="ex-order">
+      <div class="proof-scene before-scene" aria-hidden="true" inert><div class="ex-order">
     <div class="ex-top"><span>Druckauftrag · 018</span><b>Entwurf</b></div>
     <div class="ex-product">
       <div class="ex-stack"><svg class="ex-print" viewBox="0 0 53 66">
   <rect width="53" height="66" fill="#fed392"/><circle cx="32" cy="21" r="13" fill="#e5542e"/>
   <path d="M0 37Q19 22 53 32V66H0Z" fill="#eb8850"/><path d="M0 42Q28 44 53 32V66H0Z" fill="#659891"/>
   <path d="M0 42Q40 50 53 63V66H0Z" fill="#163f40"/><path d="M28 42h14m-19 4h16m-7 4h13" stroke="#ffedc5"/>
-</svg><svg class="ex-pointer" viewBox="0 0 36 44"><path d="M2 2L5 34 13 25 21 41 29 37 21 22 34 21Z" fill="#192523" stroke="white" stroke-width="3" stroke-linejoin="round"/><g><circle cx="18" cy="22" r="11"/><circle cx="18" cy="22" r="17"/></g></svg></div>
+</svg></div>
       <div class="ex-name">Kunstdrucke<span>50 € pro Stück</span></div>
-      <div class="ex-quantity">
-        <b>8</b>
+      <div class="ex-quantity"><button class="ex-hit" data-find="number" aria-label="Mengenwahl anzeigen"></button><button class="ex-plus" data-step="1" aria-label="Einen Druck mehr">+</button>
+        <b>8</b><button class="ex-minus" data-step="-1" aria-label="Einen Druck weniger">−</button>
       </div>
     </div>
-    <div class="ex-bottom"><span>Summe</span><b class="ex-total">400 €</b></div>
+    <div class="ex-bottom"><span>Summe</span><b class="ex-total">400 €</b></div><svg class="ex-pointer" viewBox="0 0 36 44"><path d="M2 2L5 34 13 25 21 41 29 37 21 22 34 21Z" fill="#192523" stroke="white" stroke-width="3" stroke-linejoin="round"/><g><circle cx="18" cy="22" r="11"/><circle cx="18" cy="22" r="17"/></g></svg>
   </div></div>
       <p class="proof-note" id="before-reach"><b>Vorher</b> Zeig auf das Bild oder tipp es an. Nichts passiert. Erst wenn du die 8 triffst, erscheint das +.</p>
-      <div class="proof-scene after-scene" aria-hidden="true"><div class="ex-order">
+      <div class="proof-scene after-scene" aria-hidden="true" inert><div class="ex-order">
     <div class="ex-top"><span>Druckauftrag · 018</span><b>Entwurf</b></div>
-    <div class="ex-product">
+    <div class="ex-product"><button class="ex-hit" data-find="row" aria-label="Mengenwahl anzeigen"></button>
       <div class="ex-stack"><svg class="ex-print" viewBox="0 0 53 66">
   <rect width="53" height="66" fill="#fed392"/><circle cx="32" cy="21" r="13" fill="#e5542e"/>
   <path d="M0 37Q19 22 53 32V66H0Z" fill="#eb8850"/><path d="M0 42Q28 44 53 32V66H0Z" fill="#659891"/>
   <path d="M0 42Q40 50 53 63V66H0Z" fill="#163f40"/><path d="M28 42h14m-19 4h16m-7 4h13" stroke="#ffedc5"/>
-</svg><svg class="ex-pointer" viewBox="0 0 36 44"><path d="M2 2L5 34 13 25 21 41 29 37 21 22 34 21Z" fill="#192523" stroke="white" stroke-width="3" stroke-linejoin="round"/><g><circle cx="18" cy="22" r="11"/><circle cx="18" cy="22" r="17"/></g></svg></div>
+</svg></div>
       <div class="ex-name">Kunstdrucke<span>50 € pro Stück</span></div>
-      <div class="ex-quantity"><span class="ex-plus">+</span>
-        <b>8</b><span class="ex-minus">−</span>
+      <div class="ex-quantity"><button class="ex-plus" data-step="1" aria-label="Einen Druck mehr">+</button>
+        <b>8</b><button class="ex-minus" data-step="-1" aria-label="Einen Druck weniger">−</button>
       </div>
     </div>
-    <div class="ex-bottom"><span>Summe</span><b class="ex-total">400 €</b></div>
+    <div class="ex-bottom"><span>Summe</span><b class="ex-total">400 €</b></div><svg class="ex-pointer" viewBox="0 0 36 44"><path d="M2 2L5 34 13 25 21 41 29 37 21 22 34 21Z" fill="#192523" stroke="white" stroke-width="3" stroke-linejoin="round"/><g><circle cx="18" cy="22" r="11"/><circle cx="18" cy="22" r="17"/></g></svg>
   </div></div>
       <p class="proof-note" id="after-reach"><b>Nachher</b> Zeig irgendwo auf die Zeile oder tipp sie an. Das + und das − erscheinen. Die 8 bleibt an ihrem Platz.</p>
       <div class="proof-bar" aria-hidden="true" hidden>
@@ -1131,15 +1206,19 @@ paint();system.addEventListener('change',paint)
         <details open><summary><h3>So wenig Bewegung wie möglich</h3></summary>
         <div class="advice"><div class="proof-block" data-example="quiet" role="group" aria-labelledby="compare-quiet">
     <div class="proof-heading">
-      <h4 id="compare-quiet">Schau auf die Bestellung</h4>
-      <button type="button" class="flip" hidden>
+      <h4 id="compare-quiet">Lass den Link an Ort und Stelle</h4>
+      <div class="proof-tools"><button type="button" class="replay" title="Beispiel wiederholen" aria-label="Beispiel wiederholen" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 2.4 8.3"/><path d="m10 8 6 4-6 4Z" fill="currentColor" stroke="none"/></svg>
+      </button><button type="button" class="flip" hidden>
         <span>Lösung zeigen →</span><span>← Vorher zeigen</span>
-      </button>
+      </button></div>
     </div>
     <div class="proof">
-      <div class="proof-scene before-scene" aria-hidden="true"><div class="ex-order">
-    <div class="ex-top"><div class="ex-choice">Menge ändern</div>
-         <div class="ex-choice">Drucken</div></div>
+      <div class="proof-scene before-scene" aria-hidden="true" inert><div class="ex-order">
+    <div class="ex-top"><div class="ex-nav"><button data-find="overview" aria-pressed="true"><span>Übersicht</span>
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button><button data-find="orders" aria-pressed="false"><span>Bestellungen</span>
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button><button data-find="team" aria-pressed="false"><span>Team</span>
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></div></div>
     <div class="ex-product">
       <div class="ex-stack"><svg class="ex-print" viewBox="0 0 53 66">
   <rect width="53" height="66" fill="#fed392"/><circle cx="32" cy="21" r="13" fill="#e5542e"/>
@@ -1151,12 +1230,14 @@ paint();system.addEventListener('change',paint)
         <b>8</b>
       </div>
     </div>
-    <div class="ex-bottom"><b class="ex-total">400 €<svg class="ex-pointer" viewBox="0 0 36 44"><path d="M2 2L5 34 13 25 21 41 29 37 21 22 34 21Z" fill="#192523" stroke="white" stroke-width="3" stroke-linejoin="round"/><g><circle cx="18" cy="22" r="11"/><circle cx="18" cy="22" r="17"/></g></svg></b><span class="ex-button">Drucken</span></div>
+    <div class="ex-bottom"><span>Summe</span><b class="ex-total">400 €</b></div><svg class="ex-pointer" viewBox="0 0 36 44"><path d="M2 2L5 34 13 25 21 41 29 37 21 22 34 21Z" fill="#192523" stroke="white" stroke-width="3" stroke-linejoin="round"/><g><circle cx="18" cy="22" r="11"/><circle cx="18" cy="22" r="17"/></g></svg>
   </div></div>
-      <p class="proof-note" id="before-quiet"><b>Vorher</b> Schau auf die Summe. Oben springt dir jedes Mal eine dunkle Fläche ins Auge.</p>
-      <div class="proof-scene after-scene" aria-hidden="true"><div class="ex-order">
-    <div class="ex-top"><div class="ex-choice">Menge ändern</div>
-         <div class="ex-choice">Drucken</div></div>
+      <p class="proof-note" id="before-quiet"><b>Vorher</b> Geh von „Übersicht“ zu „Bestellungen“. Jeder Pfeil schiebt den nächsten Link zur Seite. Verschwindet er, springt der Link zurück.</p>
+      <div class="proof-scene after-scene" aria-hidden="true" inert><div class="ex-order">
+    <div class="ex-top"><div class="ex-nav"><button data-find="overview" aria-pressed="true"><span>Übersicht</span>
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button><button data-find="orders" aria-pressed="false"><span>Bestellungen</span>
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button><button data-find="team" aria-pressed="false"><span>Team</span>
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></div></div>
     <div class="ex-product">
       <div class="ex-stack"><svg class="ex-print" viewBox="0 0 53 66">
   <rect width="53" height="66" fill="#fed392"/><circle cx="32" cy="21" r="13" fill="#e5542e"/>
@@ -1168,9 +1249,9 @@ paint();system.addEventListener('change',paint)
         <b>8</b>
       </div>
     </div>
-    <div class="ex-bottom"><b class="ex-total">400 €<svg class="ex-pointer" viewBox="0 0 36 44"><path d="M2 2L5 34 13 25 21 41 29 37 21 22 34 21Z" fill="#192523" stroke="white" stroke-width="3" stroke-linejoin="round"/><g><circle cx="18" cy="22" r="11"/><circle cx="18" cy="22" r="17"/></g></svg></b><span class="ex-button">Drucken</span></div>
+    <div class="ex-bottom"><span>Summe</span><b class="ex-total">400 €</b></div><svg class="ex-pointer" viewBox="0 0 36 44"><path d="M2 2L5 34 13 25 21 41 29 37 21 22 34 21Z" fill="#192523" stroke="white" stroke-width="3" stroke-linejoin="round"/><g><circle cx="18" cy="22" r="11"/><circle cx="18" cy="22" r="17"/></g></svg>
   </div></div>
-      <p class="proof-note" id="after-quiet"><b>Nachher</b> Blende die passende Aktion sanft ein. Lass die 8 und die Knöpfe an ihrem Platz.</p>
+      <p class="proof-note" id="after-quiet"><b>Nachher</b> Lass zwischen den Links Platz für den Pfeil. So bleibt jeder Link an seinem Platz.</p>
       <div class="proof-bar" aria-hidden="true" hidden>
         <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10l-5 5 5 5m6-10 5 5-5 5"/></svg>
       </div>
@@ -1182,7 +1263,7 @@ paint();system.addEventListener('change',paint)
 <li>Blende Bedienelemente ein, ohne den Inhalt zu verschieben. Blende sie wieder aus. Steht noch alles in einer Linie?</li>
 <li>Muss sich etwas bewegen, lass mich der Bewegung folgen. Halte den Rest ruhig.</li>
 </ul>
-<p><a class="try" href="#try-quantity-1">Ausprobieren ↑</a></p>
+<p>Achte beim Druckauftrag auf die Menge. Bewegt sich die Zahl, wenn + und − erscheinen? <a class="try" href="#try-quantity-1">Ausprobieren ↑</a></p>
 
         <div class="principle-links">
           <a class="permalink" href="#so-wenig-bewegung-wie-mglich">Link zu diesem Abschnitt</a><a class="next-principle" href="#before-actions">Nächstes Prinzip ↓</a>
@@ -1193,50 +1274,46 @@ paint();system.addEventListener('change',paint)
         <div class="advice"><div class="proof-block" data-example="actions" role="group" aria-labelledby="compare-actions">
     <div class="proof-heading">
       <h4 id="compare-actions">Was kann ich mit dem Entwurf tun?</h4>
-      <button type="button" class="flip" hidden>
+      <div class="proof-tools"><button type="button" class="replay" title="Beispiel wiederholen" aria-label="Beispiel wiederholen" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 2.4 8.3"/><path d="m10 8 6 4-6 4Z" fill="currentColor" stroke="none"/></svg>
+      </button><button type="button" class="flip" hidden>
         <span>Lösung zeigen →</span><span>← Vorher zeigen</span>
-      </button>
+      </button></div>
     </div>
     <div class="proof">
-      <div class="proof-scene before-scene" aria-hidden="true"><div class="ex-order">
+      <div class="proof-scene before-scene" aria-hidden="true"><div class="ex-form">
+    <div><span>Artikel</span><span class="ex-field">Kunstdrucke<span>⌄</span></span></div>
+    <div><span>Menge</span><span class="ex-field" data-target="row">8</span></div>
+    <div><span>Stückpreis</span><span class="ex-field">50 €</span></div>
+    <div><span>Status</span><span class="ex-field" data-target="total">Entwurf<span>⌄</span></span></div>
+    <span class="ex-button">Speichern</span><svg class="ex-pointer" viewBox="0 0 36 44"><path d="M2 2L5 34 13 25 21 41 29 37 21 22 34 21Z" fill="#192523" stroke="white" stroke-width="3" stroke-linejoin="round"/><g><circle cx="18" cy="22" r="11"/><circle cx="18" cy="22" r="17"/></g></svg>
+  </div></div>
+      <p class="proof-note" id="before-actions"><b>Vorher</b> Ich will die Bestellung erst mal lesen. Warum sehe ich ein Formular?</p>
+      <div class="proof-scene after-scene" aria-hidden="true" inert><div class="ex-order">
     <div class="ex-top"><span>Druckauftrag · 018</span><b>Entwurf</b></div>
-    <div class="ex-product">
+    <div class="ex-product"><button class="ex-hit" data-find="row" aria-label="Mengenwahl anzeigen"></button>
       <div class="ex-stack"><svg class="ex-print" viewBox="0 0 53 66">
   <rect width="53" height="66" fill="#fed392"/><circle cx="32" cy="21" r="13" fill="#e5542e"/>
   <path d="M0 37Q19 22 53 32V66H0Z" fill="#eb8850"/><path d="M0 42Q28 44 53 32V66H0Z" fill="#659891"/>
   <path d="M0 42Q40 50 53 63V66H0Z" fill="#163f40"/><path d="M28 42h14m-19 4h16m-7 4h13" stroke="#ffedc5"/>
-</svg><svg class="ex-pointer" viewBox="0 0 36 44"><path d="M2 2L5 34 13 25 21 41 29 37 21 22 34 21Z" fill="#192523" stroke="white" stroke-width="3" stroke-linejoin="round"/><g><circle cx="18" cy="22" r="11"/><circle cx="18" cy="22" r="17"/></g></svg></div>
+</svg></div>
       <div class="ex-name">Kunstdrucke<span>50 € pro Stück</span></div>
-      <div class="ex-quantity">
-        <b>8</b>
+      <div class="ex-quantity"><button class="ex-plus" data-step="1" aria-label="Einen Druck mehr">+</button>
+        <b>8</b><button class="ex-minus" data-step="-1" aria-label="Einen Druck weniger">−</button>
       </div>
     </div>
-    <div class="ex-bottom"><b class="ex-total">400 €</b><span class="ex-button">Drucken</span></div>
+    <div class="ex-bottom"><button class="ex-hit" data-find="total" aria-label="Druckoptionen anzeigen"></button>
+      <button class="ex-button ex-send" data-send="Drucken" data-cancel="Druck abbrechen">Drucken</button>
+      <b class="ex-total">400 €</b></div><svg class="ex-pointer" viewBox="0 0 36 44"><path d="M2 2L5 34 13 25 21 41 29 37 21 22 34 21Z" fill="#192523" stroke="white" stroke-width="3" stroke-linejoin="round"/><g><circle cx="18" cy="22" r="11"/><circle cx="18" cy="22" r="17"/></g></svg>
   </div></div>
-      <p class="proof-note" id="before-actions"><b>Vorher</b> Da steht „Entwurf“. Was ich daran ändern kann, muss ich erraten.</p>
-      <div class="proof-scene after-scene" aria-hidden="true"><div class="ex-order">
-    <div class="ex-top"><div class="ex-choice">Menge ändern</div>
-         <div class="ex-choice">Drucken</div></div>
-    <div class="ex-product">
-      <div class="ex-stack"><svg class="ex-print" viewBox="0 0 53 66">
-  <rect width="53" height="66" fill="#fed392"/><circle cx="32" cy="21" r="13" fill="#e5542e"/>
-  <path d="M0 37Q19 22 53 32V66H0Z" fill="#eb8850"/><path d="M0 42Q28 44 53 32V66H0Z" fill="#659891"/>
-  <path d="M0 42Q40 50 53 63V66H0Z" fill="#163f40"/><path d="M28 42h14m-19 4h16m-7 4h13" stroke="#ffedc5"/>
-</svg><svg class="ex-pointer" viewBox="0 0 36 44"><path d="M2 2L5 34 13 25 21 41 29 37 21 22 34 21Z" fill="#192523" stroke="white" stroke-width="3" stroke-linejoin="round"/><g><circle cx="18" cy="22" r="11"/><circle cx="18" cy="22" r="17"/></g></svg></div>
-      <div class="ex-name">Kunstdrucke<span>50 € pro Stück</span></div>
-      <div class="ex-quantity"><span class="ex-plus">+</span>
-        <b>8</b><span class="ex-minus">−</span>
-      </div>
-    </div>
-    <div class="ex-bottom"><b class="ex-total">400 €</b><span class="ex-button">Drucken</span></div>
-  </div></div>
-      <p class="proof-note" id="after-actions"><b>Nachher</b> In der Zeile entdecke ich, wie ich die Menge ändern kann. Bei der Summe sehe ich, dass ich den Druck starten kann.</p>
+      <p class="proof-note" id="after-actions"><b>Nachher</b> Zeig mir zuerst die Bestellung. In der Zeile entdecke ich die Mengenwahl, bei der Summe „Drucken“.</p>
       <div class="proof-bar" aria-hidden="true" hidden>
         <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10l-5 5 5 5m6-10 5 5-5 5"/></svg>
       </div>
       <input type="range" class="wipe" min="0" max="100" value="0" aria-label="Vorher und nachher vergleichen" hidden>
     </div>
   </div><ul>
+<li>Zeig zuerst den Inhalt. Lass mich beim Lesen entdecken, was ich ändern kann.</li>
 <li>Gib mit dem aktuellen Stand die möglichen Aktionen zurück. Was fehlt noch? Was ändert sich? Wer darf das?</li>
 <li>Prüfe die Rechte bei der Ausführung erneut.</li>
 <li>Lass mich Änderungen vorab prüfen und nach einem Verbindungsabbruch feststellen, ob der Auftrag schon durchging.</li>
@@ -1252,9 +1329,9 @@ paint();system.addEventListener('change',paint)
         <div class="advice"><div class="proof-block" data-example="toggle" role="group" aria-labelledby="compare-toggle">
     <div class="proof-heading">
       <h4 id="compare-toggle">Was ist gerade eingeschaltet?</h4>
-      <button type="button" class="flip" hidden>
+      <div class="proof-tools"><button type="button" class="flip" hidden>
         <span>Lösung zeigen →</span><span>← Vorher zeigen</span>
-      </button>
+      </button></div>
     </div>
     <div class="proof">
       <div class="proof-scene before-scene" aria-hidden="true"><div class="ex-settings">
@@ -1291,9 +1368,9 @@ paint();system.addEventListener('change',paint)
         <div class="advice"><div class="proof-block" data-example="theme" role="group" aria-labelledby="compare-theme">
     <div class="proof-heading">
       <h4 id="compare-theme">Zum Dunkelmodus wechseln</h4>
-      <button type="button" class="flip" hidden>
+      <div class="proof-tools"><button type="button" class="flip" hidden>
         <span>Lösung zeigen →</span><span>← Vorher zeigen</span>
-      </button>
+      </button></div>
     </div>
     <div class="proof">
       <div class="proof-scene before-scene" aria-hidden="true"><div class="ex-appearance">
@@ -1328,44 +1405,46 @@ paint();system.addEventListener('change',paint)
         <details open><summary><h3>Einfach losbearbeiten</h3></summary>
         <div class="advice"><div class="proof-block" data-example="edit" role="group" aria-labelledby="compare-edit">
     <div class="proof-heading">
-      <h4 id="compare-edit">Ich habe nur + gedrückt</h4>
-      <button type="button" class="flip" hidden>
+      <h4 id="compare-edit">Passt die Ausrichtung auch ohne die Knöpfe?</h4>
+      <div class="proof-tools"><button type="button" class="replay" title="Beispiel wiederholen" aria-label="Beispiel wiederholen" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 2.4 8.3"/><path d="m10 8 6 4-6 4Z" fill="currentColor" stroke="none"/></svg>
+      </button><button type="button" class="flip" hidden>
         <span>Lösung zeigen →</span><span>← Vorher zeigen</span>
-      </button>
+      </button></div>
     </div>
     <div class="proof">
-      <div class="proof-scene before-scene" aria-hidden="true"><div class="ex-order">
+      <div class="proof-scene before-scene" aria-hidden="true" inert><div class="ex-order">
     <div class="ex-top"><span>Druckauftrag · 018</span><b>Entwurf</b></div>
-    <div class="ex-product">
+    <div class="ex-product"><button class="ex-hit" data-find="row" aria-label="Mengenwahl anzeigen"></button>
       <div class="ex-stack"><svg class="ex-print" viewBox="0 0 53 66">
   <rect width="53" height="66" fill="#fed392"/><circle cx="32" cy="21" r="13" fill="#e5542e"/>
   <path d="M0 37Q19 22 53 32V66H0Z" fill="#eb8850"/><path d="M0 42Q28 44 53 32V66H0Z" fill="#659891"/>
   <path d="M0 42Q40 50 53 63V66H0Z" fill="#163f40"/><path d="M28 42h14m-19 4h16m-7 4h13" stroke="#ffedc5"/>
 </svg></div>
       <div class="ex-name">Kunstdrucke<span>50 € pro Stück</span></div>
-      <div class="ex-quantity"><span class="ex-plus">+<svg class="ex-pointer" viewBox="0 0 36 44"><path d="M2 2L5 34 13 25 21 41 29 37 21 22 34 21Z" fill="#192523" stroke="white" stroke-width="3" stroke-linejoin="round"/><g><circle cx="18" cy="22" r="11"/><circle cx="18" cy="22" r="17"/></g></svg></span>
-        <b>9</b><span class="ex-minus">−</span>
+      <div class="ex-quantity"><button class="ex-plus" data-step="1" aria-label="Einen Druck mehr">+</button>
+        <b>10</b><button class="ex-minus" data-step="-1" aria-label="Einen Druck weniger">−</button>
       </div>
     </div>
-    <div class="ex-bottom"><span>Summe</span><b class="ex-total">450 €</b></div>
+    <div class="ex-bottom"><span>Summe</span><b class="ex-total">500 €</b></div><svg class="ex-pointer" viewBox="0 0 36 44"><path d="M2 2L5 34 13 25 21 41 29 37 21 22 34 21Z" fill="#192523" stroke="white" stroke-width="3" stroke-linejoin="round"/><g><circle cx="18" cy="22" r="11"/><circle cx="18" cy="22" r="17"/></g></svg>
   </div></div>
-      <p class="proof-note" id="before-edit"><b>Vorher</b> Wir haben aus der Zahl ein Eingabefeld gemacht. Solltest du jetzt noch etwas tippen?</p>
-      <div class="proof-scene after-scene" aria-hidden="true"><div class="ex-order">
+      <p class="proof-note" id="before-edit"><b>Vorher</b> Stehen − und + neben der Menge, bleibt rechts eine Lücke, sobald die Knöpfe verschwinden.</p>
+      <div class="proof-scene after-scene" aria-hidden="true" inert><div class="ex-order">
     <div class="ex-top"><span>Druckauftrag · 018</span><b>Entwurf</b></div>
-    <div class="ex-product">
+    <div class="ex-product"><button class="ex-hit" data-find="row" aria-label="Mengenwahl anzeigen"></button>
       <div class="ex-stack"><svg class="ex-print" viewBox="0 0 53 66">
   <rect width="53" height="66" fill="#fed392"/><circle cx="32" cy="21" r="13" fill="#e5542e"/>
   <path d="M0 37Q19 22 53 32V66H0Z" fill="#eb8850"/><path d="M0 42Q28 44 53 32V66H0Z" fill="#659891"/>
   <path d="M0 42Q40 50 53 63V66H0Z" fill="#163f40"/><path d="M28 42h14m-19 4h16m-7 4h13" stroke="#ffedc5"/>
 </svg></div>
       <div class="ex-name">Kunstdrucke<span>50 € pro Stück</span></div>
-      <div class="ex-quantity"><span class="ex-plus">+<svg class="ex-pointer" viewBox="0 0 36 44"><path d="M2 2L5 34 13 25 21 41 29 37 21 22 34 21Z" fill="#192523" stroke="white" stroke-width="3" stroke-linejoin="round"/><g><circle cx="18" cy="22" r="11"/><circle cx="18" cy="22" r="17"/></g></svg></span>
-        <b>9</b><span class="ex-minus">−</span>
+      <div class="ex-quantity"><button class="ex-plus" data-step="1" aria-label="Einen Druck mehr">+</button>
+        <b>10</b><button class="ex-minus" data-step="-1" aria-label="Einen Druck weniger">−</button>
       </div>
     </div>
-    <div class="ex-bottom"><span>Summe</span><b class="ex-total">450 €</b></div>
+    <div class="ex-bottom"><span>Summe</span><b class="ex-total">500 €</b></div><svg class="ex-pointer" viewBox="0 0 36 44"><path d="M2 2L5 34 13 25 21 41 29 37 21 22 34 21Z" fill="#192523" stroke="white" stroke-width="3" stroke-linejoin="round"/><g><circle cx="18" cy="22" r="11"/><circle cx="18" cy="22" r="17"/></g></svg>
   </div></div>
-      <p class="proof-note" id="after-edit"><b>Nachher</b> Drück auf + für einen Druck mehr. Erst wenn du die Zahl direkt bearbeitest, verschwinden + und −.</p>
+      <p class="proof-note" id="after-edit"><b>Nachher</b> Setz + über die Zahl und − darunter. Die Menge bleibt rechts an der Summe ausgerichtet, auch wenn die Knöpfe verschwinden.</p>
       <div class="proof-bar" aria-hidden="true" hidden>
         <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10l-5 5 5 5m6-10 5 5-5 5"/></svg>
       </div>
@@ -1395,9 +1474,9 @@ paint();system.addEventListener('change',paint)
         <div class="advice"><div class="proof-block" data-example="commit" role="group" aria-labelledby="compare-commit">
     <div class="proof-heading">
       <h4 id="compare-commit">Schon gespeichert?</h4>
-      <button type="button" class="flip" hidden>
+      <div class="proof-tools"><button type="button" class="flip" hidden>
         <span>Lösung zeigen →</span><span>← Vorher zeigen</span>
-      </button>
+      </button></div>
     </div>
     <div class="proof">
       <div class="proof-scene before-scene" aria-hidden="true"><div class="ex-order">
@@ -1453,9 +1532,9 @@ paint();system.addEventListener('change',paint)
         <div class="advice"><div class="proof-block" data-example="saving" role="group" aria-labelledby="compare-saving">
     <div class="proof-heading">
       <h4 id="compare-saving">Steckt das +1 in der 9?</h4>
-      <button type="button" class="flip" hidden>
+      <div class="proof-tools"><button type="button" class="flip" hidden>
         <span>Lösung zeigen →</span><span>← Vorher zeigen</span>
-      </button>
+      </button></div>
     </div>
     <div class="proof">
       <div class="proof-scene before-scene" aria-hidden="true"><div class="ex-order">
@@ -1511,9 +1590,9 @@ paint();system.addEventListener('change',paint)
         <div class="advice"><div class="proof-block" data-example="scope" role="group" aria-labelledby="compare-scope">
     <div class="proof-heading">
       <h4 id="compare-scope">Welche Termine verschiebe ich?</h4>
-      <button type="button" class="flip" hidden>
+      <div class="proof-tools"><button type="button" class="flip" hidden>
         <span>Lösung zeigen →</span><span>← Vorher zeigen</span>
-      </button>
+      </button></div>
     </div>
     <div class="proof">
       <div class="proof-scene before-scene" aria-hidden="true"><div class="ex-series">
@@ -1564,9 +1643,9 @@ paint();system.addEventListener('change',paint)
         <div class="advice"><div class="proof-block" data-example="decision" role="group" aria-labelledby="compare-decision">
     <div class="proof-heading">
       <h4 id="compare-decision">Wer nimmt die Einladung an?</h4>
-      <button type="button" class="flip" hidden>
+      <div class="proof-tools"><button type="button" class="flip" hidden>
         <span>Lösung zeigen →</span><span>← Vorher zeigen</span>
-      </button>
+      </button></div>
     </div>
     <div class="proof">
       <div class="proof-scene before-scene" aria-hidden="true"><div class="ex-decision">
@@ -1602,9 +1681,9 @@ paint();system.addEventListener('change',paint)
         <div class="advice"><div class="proof-block" data-example="history" role="group" aria-labelledby="compare-history">
     <div class="proof-heading">
       <h4 id="compare-history">Drucken oder abbrechen?</h4>
-      <button type="button" class="flip" hidden>
+      <div class="proof-tools"><button type="button" class="flip" hidden>
         <span>Lösung zeigen →</span><span>← Vorher zeigen</span>
-      </button>
+      </button></div>
     </div>
     <div class="proof">
       <div class="proof-scene before-scene" aria-hidden="true"><div class="ex-history">
@@ -1640,9 +1719,9 @@ paint();system.addEventListener('change',paint)
         <div class="advice"><div class="proof-block" data-example="undo" role="group" aria-labelledby="compare-undo">
     <div class="proof-heading">
       <h4 id="compare-undo">Zurück auf acht</h4>
-      <button type="button" class="flip" hidden>
+      <div class="proof-tools"><button type="button" class="flip" hidden>
         <span>Lösung zeigen →</span><span>← Vorher zeigen</span>
-      </button>
+      </button></div>
     </div>
     <div class="proof">
       <div class="proof-scene before-scene" aria-hidden="true"><div class="ex-order">
@@ -1699,9 +1778,9 @@ paint();system.addEventListener('change',paint)
         <div class="advice"><div class="proof-block" data-example="conflict" role="group" aria-labelledby="compare-conflict">
     <div class="proof-heading">
       <h4 id="compare-conflict">Wir ändern beide die Uhrzeit</h4>
-      <button type="button" class="flip" hidden>
+      <div class="proof-tools"><button type="button" class="flip" hidden>
         <span>Lösung zeigen →</span><span>← Vorher zeigen</span>
-      </button>
+      </button></div>
     </div>
     <div class="proof">
       <div class="proof-scene before-scene" aria-hidden="true"><div class="co-scene" aria-hidden="true"><div class="co-title">Abholzeit</div>
@@ -1748,9 +1827,9 @@ paint();system.addEventListener('change',paint)
         <div class="advice"><div class="proof-block" data-example="share" role="group" aria-labelledby="compare-share">
     <div class="proof-heading">
       <h4 id="compare-share">Mira die Bestellung zeigen</h4>
-      <button type="button" class="flip" hidden>
+      <div class="proof-tools"><button type="button" class="flip" hidden>
         <span>Lösung zeigen →</span><span>← Vorher zeigen</span>
-      </button>
+      </button></div>
     </div>
     <div class="proof">
       <div class="proof-scene before-scene" aria-hidden="true"><div class="co-scene" aria-hidden="true"><div class="co-title">Druckauftrag teilen</div>
@@ -1780,9 +1859,9 @@ paint();system.addEventListener('change',paint)
         <div class="advice"><div class="proof-block" data-example="recipient" role="group" aria-labelledby="compare-recipient">
     <div class="proof-heading">
       <h4 id="compare-recipient">Kann Mira hier etwas ändern?</h4>
-      <button type="button" class="flip" hidden>
+      <div class="proof-tools"><button type="button" class="flip" hidden>
         <span>Lösung zeigen →</span><span>← Vorher zeigen</span>
-      </button>
+      </button></div>
     </div>
     <div class="proof">
       <div class="proof-scene before-scene" aria-hidden="true"><div class="co-scene" aria-hidden="true"><div class="co-views"><div class="co-view">
@@ -1849,9 +1928,9 @@ paint();system.addEventListener('change',paint)
         <div class="advice"><div class="proof-block" data-example="second" role="group" aria-labelledby="compare-second">
     <div class="proof-heading">
       <h4 id="compare-second">Eine Person, zwei Mitgliedschaften</h4>
-      <button type="button" class="flip" hidden>
+      <div class="proof-tools"><button type="button" class="flip" hidden>
         <span>Lösung zeigen →</span><span>← Vorher zeigen</span>
-      </button>
+      </button></div>
     </div>
     <div class="proof">
       <div class="proof-scene before-scene" aria-hidden="true"><div class="co-scene" aria-hidden="true"><div class="co-title co-person"><span class="co-badge">M</span>Mira</div>
@@ -1890,9 +1969,9 @@ paint();system.addEventListener('change',paint)
         <div class="advice"><div class="proof-block" data-example="links" role="group" aria-labelledby="compare-links">
     <div class="proof-heading">
       <h4 id="compare-links">Funktioniert mein Lesezeichen noch?</h4>
-      <button type="button" class="flip" hidden>
+      <div class="proof-tools"><button type="button" class="flip" hidden>
         <span>Lösung zeigen →</span><span>← Vorher zeigen</span>
-      </button>
+      </button></div>
     </div>
     <div class="proof">
       <div class="proof-scene before-scene" aria-hidden="true"><div class="co-scene" aria-hidden="true"><div class="co-rename"><svg class="co-print" viewBox="0 0 53 66">
@@ -2038,203 +2117,9 @@ window.addEventListener('pageshow',e=>{if(e.persisted)syncMode()});
 const cycle=q('.guide-cycle');
 q('h1').textContent=cycle.querySelector('h2').textContent;
 q('#lead>p').innerHTML=cycle.querySelector('p').innerHTML;
-// Treat each comparison as a self-contained example. It never writes to the order.
-function prepareInteraction(block){
- const sides=[...block.querySelectorAll('.proof-scene[inert]')]
- if(!sides.length)return ()=>{}
+var catalog=(()=>{var T=Object.defineProperty;var B=Object.getOwnPropertyDescriptor;var H=Object.getOwnPropertyNames;var J=Object.prototype.hasOwnProperty;var j=(t,n)=>{for(var p in n)T(t,p,{get:n[p],enumerable:!0})},z=(t,n,p,u)=>{if(n&&typeof n=="object"||typeof n=="function")for(let d of H(n))!J.call(t,d)&&d!==p&&T(t,d,{get:()=>n[d],enumerable:!(u=B(n,d))||u.enumerable});return t};var D=t=>z(T({},"__esModule",{value:!0}),t);var Z={};j(Z,{comparisons:()=>E});var Q=t=>Number.isInteger(t)&&t>=1&&t<=99,F=t=>t*50>500;function O(t){let n=X(t),p=[...t.querySelectorAll(".proof-scene[inert]")],u=t.querySelector(".ex-label[role=checkbox]");if(u){u.onclick=()=>u.setAttribute("aria-checked",u.getAttribute("aria-checked")!=="true");let i=t.querySelector(".ex-alert"),m=i.querySelector("span");i.onclick=()=>{let c=i.getAttribute("aria-checked")!=="true";i.setAttribute("aria-checked",c),m.textContent=c?m.dataset.on:m.dataset.off};let a=t.querySelectorAll(".ex-pair button");for(let c of a)c.onclick=()=>{for(let s of a)s.setAttribute("aria-pressed",s===c)}}let d=t.querySelectorAll("[data-scope]");for(let i of d){let m=()=>{for(let a of d)a.setAttribute("aria-pressed",a===i);t.querySelectorAll(".after-scene .ex-date").forEach((a,c)=>{let s=c===1||i.dataset.scope==="all";a.classList.toggle("ex-selected",s),a.querySelector("b").textContent=s?"11:00":"10:00"})};i.onclick=m,i.onpointerenter=a=>{a.pointerType==="mouse"&&m()}}let g;return(i,m)=>{let a=i===100?"after":i===0?"before":"partial";if(a!==g){g=a,n(a,m),t.removeAttribute("data-interactive");for(let c of p){let s=c.classList.contains(a+"-scene");c.inert=!s,c.setAttribute("aria-hidden",!s),s&&(t.dataset.interactive=a)}}}}var V={quiet:[[0,"overview","overview"],[650,"orders"],[490,null,"orders"],[470,"orders"],[490,"team"],[490,null,"team"],[420,"orders"],[500,null,"orders"],[470,"orders"],[580]],reach:[[0,"start","rest"],[450,"row"],[430,null,"row"],[1250,"number"],[460,null,"number"],[900,"row"],[490,null,"row"],[550]],actions:[[0,"start","rest"],[460,"row"],[390,null,"row"],[1250,"total"],[440,null,"total"],[1400]],edit:[[0,"start","rest"],[680,"row"],[360,null,"row"],[1250,"start"],[420,null,"rest"],[670]]};function X(t){let n=t.querySelector(".replay");if(!n)return()=>{};let p=t.dataset.example,u=V[p],d=[...t.querySelectorAll(".proof-scene")],g=matchMedia("(prefers-reduced-motion: reduce)"),i=!1,m,a=!1,c=t.querySelectorAll(".ex-nav button");function s(e){t.dataset.cue=e;for(let r of c)r.setAttribute("aria-pressed",r.dataset.find===e)}function P(e){for(let r of d){let f=r.querySelector(".ex-pointer"),C={start:".ex-top,.ex-field",row:".ex-stack",number:".ex-quantity b",total:".ex-total"},b=(r.querySelector('[data-target="'+e+'"]')||r.querySelector(C[e]||'[data-find="'+e+'"] span')).getBoundingClientRect(),I=f.parentNode.getBoundingClientRect();f.style.setProperty("--point-x",b.left-I.left+b.width*.55+"px"),f.style.setProperty("--point-y",b.top-I.top+b.height*.65+"px")}}function l(){clearTimeout(m),t.removeAttribute("data-playing")}function h(){l(),s(p==="quiet"?"overview":"row")}function x(){if(l(),a=!1,t.hasAttribute("data-sent")){s("total");return}let e=0;function r(){let[,f,C]=u[e++];if(C&&s(C),f&&P(f),e===u.length){l();return}t.dataset.playing=String(e),m=setTimeout(r,u[e][0])}r()}function q(e){l(),a=!0,s(e)}for(let e of t.querySelectorAll("[data-find]")){let r=()=>q(e.dataset.find);e.onfocus=e.onclick=r,e.onpointerenter=f=>{f.pointerType==="mouse"&&r()}}for(let e of t.querySelectorAll(".ex-product,.ex-bottom"))e.onpointerleave=r=>{a&&r.pointerType==="mouse"&&p!=="quiet"&&!e.querySelector(":focus-visible")&&s("rest")},e.onfocusout=r=>{!e.contains(r.relatedTarget)&&!e.matches(":hover")&&s("rest")};let N=document.documentElement.lang==="de",A=(e,r)=>N?r:e,o=t.querySelector(".ex-send"),y=()=>Number(t.querySelector(".ex-quantity b").textContent),w=t.querySelector("[data-target=row]"),S=t.querySelector("[data-target=total]")?.firstChild;function v(){if(!o)return;let e=F(y()),r=t.hasAttribute("data-sent"),f=e?A("Request approval","Freigabe anfragen"):o.dataset.send,C=e?A("Withdraw request","Zur\xFCckziehen"):o.dataset.cancel,L=e?A("Awaiting approval","Wartet auf Freigabe"):A("In print queue","Druck vorgemerkt"),b=r?L:A("Draft","Entwurf");o.textContent=r?C:f,t.querySelector(".after-scene .ex-top b").textContent=b,S.nodeValue=b}for(let e of t.querySelectorAll("[data-step]"))e.onfocus=()=>q("number"),e.onclick=()=>{q("number");let r=y()+Number(e.dataset.step);if(Q(r)){w&&(w.textContent=r);for(let f of t.querySelectorAll(".ex-quantity b"))f.textContent=r;for(let f of t.querySelectorAll(".ex-total"))f.textContent=A("\u20AC"+r*50,r*50+" \u20AC");for(let f of t.querySelectorAll("[data-step]"))f.setAttribute("aria-disabled",!Q(r+Number(f.dataset.step)));v()}};return o&&(o.onfocus=()=>q("total"),o.onclick=()=>{q("total"),t.toggleAttribute("data-sent"),v()}),h(),n.hidden=!1,n.onclick=()=>{t.hasAttribute("data-sent")&&(t.removeAttribute("data-sent"),v()),x()},g.addEventListener("change",()=>g.matches?h():i&&x()),new IntersectionObserver(([e])=>{e.intersectionRatio>=.6&&!i&&(i=!0,!a&&!g.matches&&x()),!e.isIntersecting&&i&&(i=!1,l())},{threshold:[0,.6]}).observe(d[0]),(e,r)=>{e==="partial"||g.matches||(r==="button"||i)&&!t.querySelector(".proof-scene:focus-within")&&x()}}function Y(t){let n=t.querySelector(".wipe"),p=t.querySelector(".flip"),u=t.querySelectorAll(".proof-note"),d=u[0].querySelector("b").textContent,g=u[1].querySelector("b").textContent,i=t.closest("details"),m=t.querySelector(".before-scene"),a=O(t),c=0,s=!1,P,l;function h(o,y){c=o,a(o,y);let w=o>=50,S=u[Number(w)];n.value=o,t.classList.toggle("swiping",y==="button"),t.classList.toggle("revealed",y==="scroll"&&o===100),t.classList.toggle("fixed",w),n.parentElement.style.setProperty("--reveal",o+"%"),n.setAttribute("aria-valuetext",o===0?d:o===100?g:n.value+"% "+g),n.setAttribute("aria-describedby",S.id),p.setAttribute("aria-describedby",S.id);for(let v of u)v.setAttribute("aria-hidden",v!==S)}function x(){let o="#"+u[+(n.valueAsNumber>=50)].id;location.hash!==o&&history.replaceState(history.state,"",o)}function q(){document.readyState!=="complete"||!i.open||s||(c&&h(0),P=m.getBoundingClientRect().top-12)}function N(o){s=o===100,h(o),q()}function A(o){if(!i.open||s||l||t.matches(":focus-within"))return;let y=m.getBoundingClientRect();if(y.top>=innerHeight){P=void 0,c&&h(0);return}if(y.bottom<=0){c!==100&&h(100);return}let w=Math.min(P??1/0,innerHeight*.51),S=Math.min(w-112,innerHeight*.13),v=Math.max(0,Math.min(1,(w-y.top)/(w-S))),e=100*v*v*(3-2*v),r=e-c;if(r)if(Math.abs(r)<=o)h(e,"scroll");else return h(c+Math.sign(r)*o,"scroll"),!0}return i.addEventListener("toggle",q),n.onpointerdown=o=>{o.pointerType==="touch"?l={x:o.clientX,y:o.clientY,value:c}:s=!0},n.onpointerup=o=>{s&&o.pointerType!=="touch"&&x()},n.onpointermove=o=>{if(!l||l.dragging)return;let y=Math.abs(o.clientX-l.x);y>5&&y>Math.abs(o.clientY-l.y)&&(l.dragging=!0)},n.onpointercancel=n.ontouchcancel=()=>{l&&(h(l.value),l=null)},n.ontouchend=()=>{l&&(s=!0,h(n.valueAsNumber),x(),l=null)},n.oninput=()=>{l&&!l.dragging||(s=!0,h(n.valueAsNumber))},n.onchange=()=>{s&&!l&&x()},p.onclick=()=>{s=!0,h(n.valueAsNumber>=50?0:100,"button"),x()},h(0),t.classList.add("interactive"),p.hidden=n.hidden=t.querySelector(".proof-bar").hidden=!1,{open:N,follow:A,begin:q}}var E=new Map;for(let t of document.querySelectorAll("[data-example]"))E.set(t.dataset.example,Y(t));var G=matchMedia("(prefers-reduced-motion: reduce)"),M,R;function W(t){if(M=null,G.matches||window.visualViewport?.scale>1)return;let p=100*(R?Math.min(t-R,32):1e3/60)/260,u=!1;for(let d of E.values())d.follow(p)&&(u=!0);R=u?t:void 0,u&&(M=requestAnimationFrame(W))}window.addEventListener("scroll",()=>{M||(M=requestAnimationFrame(W))},{passive:!0});return D(Z);})();
 
- const notes=block.querySelector('.ex-label[role=checkbox]')
- if(notes){
-   notes.onclick=()=>notes.setAttribute('aria-checked',notes.getAttribute('aria-checked')!=='true')
-   const alerts=block.querySelector('.ex-alert')
-   const label=alerts.querySelector('span')
-   alerts.onclick=()=>{
-     const on=alerts.getAttribute('aria-checked')!=='true'
-     alerts.setAttribute('aria-checked',on)
-     label.textContent=on?label.dataset.on:label.dataset.off
-   }
-   const views=block.querySelectorAll('.ex-pair button')
-   for(const button of views)button.onclick=()=>{
-     for(const view of views)view.setAttribute('aria-pressed',view===button)
-   }
- }
-
- const options=block.querySelectorAll('[data-scope]')
- for(const option of options){
-   const select=()=>{
-     for(const item of options)item.setAttribute('aria-pressed',item===option)
-     block.querySelectorAll('.after-scene .ex-date').forEach((date,index)=>{
-       const moves=index===1||option.dataset.scope==='all'
-       date.classList.toggle('ex-selected',moves)
-       date.querySelector('b').textContent=moves?'11:00':'10:00'
-     })
-   }
-   option.onclick=select
-   option.onpointerenter=event=>{if(event.pointerType==='mouse')select()}
- }
- // While the divider crosses the picture the range owns the whole surface.
- // At either end keep the grip draggable and free the visible controls for use.
- let lastSide
- return value=>{
-   const side=value===100?'after':value===0?'before':'partial'
-   if(side===lastSide)return
-   lastSide=side
-   block.removeAttribute('data-interactive')
-   for(const scene of sides){
-     const active=scene.classList.contains(side+'-scene')
-     scene.inert=!active
-     scene.setAttribute('aria-hidden',!active)
-     if(active)block.dataset.interactive=side
-   }
- }
-}
-
-// The range lives entirely in the article. Only an explicit “Try it” link opens the order.
-function prepareComparison(block){
- const slider=block.querySelector('.wipe')
- const button=block.querySelector('.flip')
- const notes=block.querySelectorAll('.proof-note')
- const before=notes[0].querySelector('b').textContent
- const after=notes[1].querySelector('b').textContent
- const article=block.closest('details')
- const picture=block.querySelector('.before-scene')
- const interact=prepareInteraction(block)
- let position=0
- let manual=false
- let start
- let touch
-
- function show(value,source){
-   position=value
-   interact(value,source)
-   const fixed=value>=50
-   const note=notes[Number(fixed)]
-   slider.value=value
-   block.classList.toggle('swiping',source==='button')
-   block.classList.toggle('revealed',source==='scroll'&&value===100)
-   block.classList.toggle('fixed',fixed)
-   slider.parentElement.style.setProperty('--reveal',value+'%')
-   slider.setAttribute('aria-valuetext',value===0?before:value===100?after:slider.value+'% '+after)
-   slider.setAttribute('aria-describedby',note.id)
-   button.setAttribute('aria-describedby',note.id)
-   for(const node of notes)node.setAttribute('aria-hidden',node!==note)
- }
- function keepLink(){
-   const hash='#'+notes[Number(slider.valueAsNumber>=50)].id
-   if(location.hash!==hash)history.replaceState(history.state,'',hash)
- }
-
- // Start with the problem even when a link opens the example halfway up the screen.
- function begin(){
-   if(document.readyState!=='complete'||!article.open||manual)return
-   if(position)show(0)
-   start=picture.getBoundingClientRect().top-12
- }
- function open(value){
-   manual=value===100
-   show(value)
-   begin()
- }
- function follow(budget){
-   if(!article.open||manual||touch||block.matches(':focus-within'))return
-   const box=picture.getBoundingClientRect()
-   if(box.top>=innerHeight){
-     start=undefined
-     if(position)show(0)
-     return
-   }
-   if(box.bottom<=0){
-     if(position!==100)show(100)
-     return
-   }
-   const from=Math.min(start??Infinity,innerHeight*.51)
-   const to=Math.min(from-112,innerHeight*.13)
-   const progress=Math.max(0,Math.min(1,(from-box.top)/(from-to)))
-   // Ordinary motion follows the page exactly. Spread only large wheel
-   // steps over several frames, without delaying a change of direction.
-   const target=100*progress*progress*(3-2*progress)
-   const gap=target-position
-   if(!gap)return
-   if(Math.abs(gap)<=budget)show(target,'scroll')
-   else{
-     show(position+Math.sign(gap)*budget,'scroll')
-     return true
-   }
- }
- article.addEventListener('toggle',begin)
-
- // A native range can jump to the finger on touchstart, even on a vertical scroll.
- // Wait for a horizontal drag or a tap before taking over from scrolling.
- slider.onpointerdown=e=>{
-   if(e.pointerType==='touch')touch={x:e.clientX,y:e.clientY,value:position}
-   else manual=true
- }
- // A drag can finish at the exact value the moving slider had on press.
- // In that case the range fires no change event, but the reader took over.
- slider.onpointerup=e=>{
-   if(manual&&e.pointerType!=='touch')keepLink()
- }
- slider.onpointermove=e=>{
-   if(!touch||touch.dragging)return
-   const dx=Math.abs(e.clientX-touch.x)
-   if(dx>5&&dx>Math.abs(e.clientY-touch.y))touch.dragging=true
- }
- slider.onpointercancel=slider.ontouchcancel=()=>{
-   if(!touch)return
-   show(touch.value)
-   touch=null
- }
- slider.ontouchend=()=>{
-   if(!touch)return
-   manual=true
-   show(slider.valueAsNumber)
-   keepLink()
-   touch=null
- }
- slider.oninput=()=>{
-   if(touch&&!touch.dragging)return
-   manual=true
-   show(slider.valueAsNumber)
- }
- slider.onchange=()=>{
-   if(manual&&!touch)keepLink()
- }
- button.onclick=()=>{
-   manual=true
-   show(slider.valueAsNumber>=50?0:100,'button')
-   keepLink()
- }
- show(0)
- block.classList.add('interactive')
- button.hidden=slider.hidden=block.querySelector('.proof-bar').hidden=false
- return {open,follow,begin}
-}
-
-const comparisons=new Map()
-for(const block of document.querySelectorAll('[data-example]')){
- comparisons.set(block.dataset.example,prepareComparison(block))
-}
-
-const still=matchMedia('(prefers-reduced-motion: reduce)')
-let compareFrame,previousFrame
-function followPage(time){
- compareFrame=null
- if(still.matches||window.visualViewport?.scale>1)return
- // One large wheel jump can cross the entire picture. Cap the speed at
- // one width per 260 ms, even on the first frame after a pause.
- const elapsed=previousFrame?Math.min(time-previousFrame,32):1000/60
- const budget=100*elapsed/260
- let moving=false
- for(const comparison of comparisons.values()){
-   if(comparison.follow(budget))moving=true
- }
- previousFrame=moving?time:undefined
- if(moving)compareFrame=requestAnimationFrame(followPage)
-}
-window.addEventListener('scroll',()=>{
- if(!compareFrame)compareFrame=requestAnimationFrame(followPage)
-},{passive:true})
-
+const {comparisons}=catalog;
 const all=q('#expand-all'), entries=[...document.querySelectorAll('#principles details')];
 function showExpansion(){
  const open=entries.every(e=>e.open);
