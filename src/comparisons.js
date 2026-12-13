@@ -7,20 +7,21 @@ function prepareComparison(block){
  const after=notes[1].querySelector('b').textContent
  const article=block.closest('details')
  const picture=block.querySelector('.before-scene')
+ let position=0
  let manual=false
  let start
  let touch
 
  function show(value,source){
+   position=value
    const fixed=value>=50
    const note=notes[Number(fixed)]
    slider.value=value
    block.classList.toggle('swiping',source==='button')
-   block.classList.toggle('following',source==='scroll')
    block.classList.toggle('revealed',source==='scroll'&&value===100)
    block.classList.toggle('fixed',fixed)
    slider.parentElement.style.setProperty('--reveal',value+'%')
-   slider.setAttribute('aria-valuetext',value===0?before:value===100?after:value+'% '+after)
+   slider.setAttribute('aria-valuetext',value===0?before:value===100?after:slider.value+'% '+after)
    slider.setAttribute('aria-describedby',note.id)
    button.setAttribute('aria-describedby',note.id)
    for(const node of notes)node.setAttribute('aria-hidden',node!==note)
@@ -33,7 +34,7 @@ function prepareComparison(block){
  // Start with the problem even when a link opens the example halfway up the screen.
  function begin(){
    if(document.readyState!=='complete'||!article.open||manual)return
-   if(slider.valueAsNumber)show(0)
+   if(position)show(0)
    start=picture.getBoundingClientRect().top-12
  }
  function open(value){
@@ -41,27 +42,38 @@ function prepareComparison(block){
    show(value)
    begin()
  }
- function follow(){
+ function follow(budget){
    if(!article.open||manual||touch||block.matches(':focus-within'))return
    const box=picture.getBoundingClientRect()
    if(box.top>=innerHeight){
      start=undefined
-     if(slider.valueAsNumber!==0)show(0)
+     if(position)show(0)
      return
    }
-   if(box.bottom<=0&&slider.valueAsNumber===100)return
+   if(box.bottom<=0){
+     if(position!==100)show(100)
+     return
+   }
    const from=Math.min(start??Infinity,innerHeight*.51)
    const to=Math.min(from-112,innerHeight*.13)
    const progress=Math.max(0,Math.min(1,(from-box.top)/(from-to)))
-   const value=Math.round(100*progress*progress*(3-2*progress))
-   if(slider.valueAsNumber!==value)show(value,'scroll')
+   // Ordinary motion follows the page exactly. Spread only large wheel
+   // steps over several frames, without delaying a change of direction.
+   const target=100*progress*progress*(3-2*progress)
+   const gap=target-position
+   if(!gap)return
+   if(Math.abs(gap)<=budget)show(target,'scroll')
+   else{
+     show(position+Math.sign(gap)*budget,'scroll')
+     return true
+   }
  }
  article.addEventListener('toggle',begin)
 
  // A native range can jump to the finger on touchstart, even on a vertical scroll.
  // Wait for a horizontal drag or a tap before taking over from scrolling.
  slider.onpointerdown=e=>{
-   if(e.pointerType==='touch')touch={x:e.clientX,y:e.clientY,value:slider.valueAsNumber}
+   if(e.pointerType==='touch')touch={x:e.clientX,y:e.clientY,value:position}
    else manual=true
  }
  slider.onpointermove=e=>{
@@ -106,11 +118,21 @@ for(const block of document.querySelectorAll('[data-example]')){
 }
 
 const still=matchMedia('(prefers-reduced-motion: reduce)')
-let compareFrame
+let compareFrame,previousFrame
+function followPage(time){
+ compareFrame=null
+ if(still.matches||window.visualViewport?.scale>1)return
+ // One large wheel jump can cross the entire picture. Cap the speed at
+ // one width per 260 ms, even on the first frame after a pause.
+ const elapsed=previousFrame?Math.min(time-previousFrame,32):1000/60
+ const budget=100*elapsed/260
+ let moving=false
+ for(const comparison of comparisons.values()){
+   if(comparison.follow(budget))moving=true
+ }
+ previousFrame=moving?time:undefined
+ if(moving)compareFrame=requestAnimationFrame(followPage)
+}
 window.addEventListener('scroll',()=>{
- if(still.matches||compareFrame||window.visualViewport?.scale>1)return
- compareFrame=requestAnimationFrame(()=>{
-   compareFrame=null
-   for(const comparison of comparisons.values())comparison.follow()
- })
+ if(!compareFrame)compareFrame=requestAnimationFrame(followPage)
 },{passive:true})

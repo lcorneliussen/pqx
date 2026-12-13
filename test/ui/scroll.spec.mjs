@@ -113,3 +113,49 @@ test('reduced motion leaves scroll passive and keeps manual comparisons availabl
   await canvas.locator('.flip').click()
   await expect(canvas.getByRole('slider')).toHaveValue('100')
 })
+
+test.describe('divider motion',()=>{
+  test.use({reducedMotion:'no-preference',viewport:{width:1280,height:840}})
+
+  test('small movements track the page at sub-percent precision and a large wheel tick crosses several frames',async({page})=>{
+    await page.goto(address('index.html?qty=7'))
+    const samples=await block(page).evaluate(async el=>{
+      const picture=el.querySelector('.before-scene')
+      const handle=el.querySelector('.proof-bar')
+      const frame=()=>new Promise(resolve=>requestAnimationFrame(resolve))
+      const read=()=>{
+        const box=picture.getBoundingClientRect()
+        const bar=handle.getBoundingClientRect()
+        const fraction=(bar.left+bar.width/2-box.left)/box.width
+        const progress=(innerHeight*.51-box.top)/(innerHeight*.38)
+        return {position:fraction,target:progress*progress*(3-2*progress)}
+      }
+      scrollBy(0,picture.getBoundingClientRect().top-innerHeight*.51)
+      await frame()
+      await frame()
+      const fine=[]
+      for(let i=0;i<8;i++){
+        scrollBy(0,3)
+        await frame()
+        await frame()
+        fine.push(read())
+      }
+      scrollBy(0,145)
+      const coarse=[]
+      for(let i=0;i<30;i++){
+        await frame()
+        coarse.push(read())
+        if(Math.abs(read().position-read().target)<.0001)break
+      }
+      return {fine,coarse}
+    })
+    for(const {position,target} of samples.fine)expect(Math.abs(position-target)).toBeLessThan(.0001)
+    const points=samples.coarse.map(s=>s.position)
+    expect(points.length).toBeGreaterThan(3)
+    expect(points.at(-1)).toBeCloseTo(samples.coarse.at(-1).target,3)
+    for(let i=1;i<points.length;i++){
+      expect(points[i]).toBeGreaterThanOrEqual(points[i-1])
+      expect(points[i]-points[i-1]).toBeLessThan(.13)
+    }
+  })
+})

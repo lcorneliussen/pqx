@@ -398,7 +398,9 @@ See [Andrew Culver, *Teams should be an MVP feature!*](https://blog.bullettrain.
 
 ### Where these ideas come from
 
-I’m a generalist engineer. These notes come from twenty years of solving problems in different fields, watching people use what I built and trying again.
+I’m a generalist engineer. Around 2001 I was trying to get Netscape and Internet Explorer 4 to agree on every last pixel. `1px.gif`, anyone?
+
+These notes come from twenty years of solving problems in different fields, watching people use what I built and trying again.
 
 ### Related reading
 

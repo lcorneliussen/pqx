@@ -43,8 +43,6 @@
   .proof:has(.wipe:is(:hover,:active)) .proof-bar svg{box-shadow:0 0 0 4px color-mix(in srgb,var(--green) 15%,transparent)}
 }
 @media(prefers-reduced-motion:no-preference){
- .following .proof-bar{transition:left .17s ease-out}
- .following .after-scene{transition:clip-path .17s ease-out}
  .swiping .proof-bar{transition:left .44s cubic-bezier(.35,.07,.17,1)}
  .swiping .after-scene{transition:clip-path .44s cubic-bezier(.35,.07,.17,1)}
 }

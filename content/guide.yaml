@@ -859,8 +859,14 @@ notes:
         en: Where these ideas come from
         de: Woher diese Ideen kommen
       text:
-        en: I’m a generalist engineer. These notes come from twenty years of solving problems in different fields, watching people use what I built and trying again.
-        de: Ich bin Ingenieur und Generalist. Seit zwanzig Jahren löse ich Probleme in unterschiedlichen Bereichen, schaue zu, wie Menschen meine Software nutzen und probiere es noch einmal.
+        en: |-
+          I’m a generalist engineer. Around 2001 I was trying to get Netscape and Internet Explorer 4 to agree on every last pixel. `1px.gif`, anyone?
+
+          These notes come from twenty years of solving problems in different fields, watching people use what I built and trying again.
+        de: |-
+          Ich bin Ingenieur und Generalist. Um 2001 habe ich versucht, Netscape und den Internet Explorer 4 dazu zu bringen, jedes Pixel an dieselbe Stelle zu setzen. Wer kennt noch `1px.gif`?
+
+          Seit zwanzig Jahren löse ich Probleme in unterschiedlichen Bereichen, schaue zu, wie Menschen meine Software nutzen und probiere es noch einmal.
     - anchor:
         en: related-reading
         de: zum-weiterlesen

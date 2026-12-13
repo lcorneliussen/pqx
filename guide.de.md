@@ -398,7 +398,9 @@ Dazu passt [Andrew Culver über Teams ab dem ersten Tag](https://blog.bullettrai
 
 ### Woher diese Ideen kommen
 
-Ich bin Ingenieur und Generalist. Seit zwanzig Jahren löse ich Probleme in unterschiedlichen Bereichen, schaue zu, wie Menschen meine Software nutzen und probiere es noch einmal.
+Ich bin Ingenieur und Generalist. Um 2001 habe ich versucht, Netscape und den Internet Explorer 4 dazu zu bringen, jedes Pixel an dieselbe Stelle zu setzen. Wer kennt noch `1px.gif`?
+
+Seit zwanzig Jahren löse ich Probleme in unterschiedlichen Bereichen, schaue zu, wie Menschen meine Software nutzen und probiere es noch einmal.
 
 ### Zum Weiterlesen
 
