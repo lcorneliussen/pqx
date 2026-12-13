@@ -84,8 +84,8 @@
 .gs-numbers b{border-radius:6px;box-shadow:inset 0 0 0 1px var(--green);color:var(--green);background:var(--soft)}
 .after-scene .gs-list{overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--edge) transparent}
 @media screen{
-  /* The browser handles the short scroll and passes it back at either end.
-     The handle and the unrevealed part remain a normal comparison slider. */
+  /* Expose the revealed list to wheel and touch input. Keep the handle
+     and the unrevealed part available for dragging the divider. */
   [data-example=paging] .after-scene .gs-list{pointer-events:auto}
   [data-example=paging] .wipe{clip-path:inset(0 0 0 max(0%,var(--reveal) - var(--handle)))}
 }

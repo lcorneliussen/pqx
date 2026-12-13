@@ -5,6 +5,20 @@ export function prepareInteraction(block){
  const play=prepareGestures(block)
  const sides=[...block.querySelectorAll('.proof-scene[inert]')]
 
+ const list=block.querySelector('.after-scene .gs-list')
+ if(list)list.addEventListener('wheel',event=>{
+   if(!event.cancelable||event.ctrlKey||event.metaKey||event.shiftKey)return
+   const {deltaMode,deltaY,deltaX}=event
+   if(!deltaY||Math.abs(deltaX)>Math.abs(deltaY))return
+   // Firefox can hold a wheel gesture on a list for several ticks past its end.
+   // Consume only ticks that move this list. Leave both boundaries to the page.
+   const end=list.scrollHeight-list.clientHeight
+   if(deltaY>0?list.scrollTop>=end-.5:list.scrollTop<=0)return
+   const unit=deltaMode===1?parseFloat(getComputedStyle(list).lineHeight):deltaMode===2?list.clientHeight:1
+   event.preventDefault()
+   list.scrollTop+=deltaY*unit
+ },{passive:false})
+
  const notes=block.querySelector('.ex-label[role=checkbox]')
  if(notes){
    notes.onclick=()=>notes.setAttribute('aria-checked',notes.getAttribute('aria-checked')!=='true')
@@ -125,11 +139,17 @@ function prepareGestures(block){
    hit.onpointerenter=event=>{if(event.pointerType==='mouse')select()}
  }
  for(const zone of block.querySelectorAll('.ex-product,.ex-bottom')){
+   function leave(){
+     // WebKit can blur a hidden + after the total already revealed its action.
+     // Only dismiss the controls owned by the row we actually left.
+     const cues=zone.matches('.ex-product')?['row','number']:['total']
+     if(cues.includes(block.dataset.cue))reveal('rest')
+   }
    zone.onpointerleave=event=>{
-     if(owned&&event.pointerType==='mouse'&&id!=='quiet'&&!zone.querySelector(':focus-visible'))reveal('rest')
+     if(owned&&event.pointerType==='mouse'&&!zone.querySelector(':focus-visible'))leave()
    }
    zone.onfocusout=event=>{
-     if(!zone.contains(event.relatedTarget)&&!zone.matches(':hover'))reveal('rest')
+     if(!zone.contains(event.relatedTarget)&&!zone.matches(':hover'))leave()
    }
  }
  const order=prepareIllustratedOrder(block,take)

@@ -158,6 +158,9 @@ test('the local order offers the correct action above the approval limit',async(
   await block.locator('[data-find=total]').hover()
   const send=block.locator('.ex-send')
   await expect(send).toHaveText('Request approval')
+  // Reproduce the late focusout WebKit delivers when + becomes hidden.
+  await block.locator('.ex-plus').dispatchEvent('focusout')
+  await expect(send).toBeVisible()
   await send.click()
   await expect(block.locator('.ex-top b')).toHaveText('Awaiting approval')
   await expect(send).toHaveText('Withdraw request')

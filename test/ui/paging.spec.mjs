@@ -44,3 +44,25 @@ for(const [width,file] of [[1280,'index.html'],[390,'de.html']]){
     await expect(page.locator('#qty')).toHaveValue('8')
   })
 }
+
+test('the list uses only vertical wheel ticks with room to scroll',async({page})=>{
+  await page.goto(new URL('../../dist/index.html#after-paging',import.meta.url).href)
+  const list=page.locator('[data-example=paging] .after-scene .gs-list')
+  const wheel=event=>list.evaluate((n,event)=>{
+    const allowed=n.dispatchEvent(new WheelEvent('wheel',{bubbles:true,cancelable:true,...event}))
+    return [allowed,n.scrollTop]
+  },event)
+  expect(await wheel({deltaY:-40})).toEqual([true,0])
+  expect(await wheel({deltaY:40,ctrlKey:true})).toEqual([true,0])
+  expect(await wheel({deltaY:40,metaKey:true})).toEqual([true,0])
+  expect(await wheel({deltaY:40,shiftKey:true})).toEqual([true,0])
+  expect(await wheel({deltaY:2,deltaX:20})).toEqual([true,0])
+  const [allowed,position]=await wheel({deltaY:1,deltaMode:1})
+  expect(allowed).toBe(false)
+  expect(position).toBeGreaterThan(10)
+  const max=await list.evaluate(n=>n.scrollHeight-n.clientHeight)
+  expect(await wheel({deltaY:1,deltaMode:2})).toEqual([false,max])
+  expect(await wheel({deltaY:20})).toEqual([true,max])
+  expect(await wheel({deltaY:-999})).toEqual([false,0])
+  expect(await wheel({deltaY:-20})).toEqual([true,0])
+})
