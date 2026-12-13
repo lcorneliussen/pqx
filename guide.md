@@ -160,7 +160,7 @@ I’m about to click “Orders” and it moves. Now I have to find it again.
 
 Point at the artwork, then at the total. On a phone, tap each one. With a keyboard, Tab from the quantity to “Send to print”. [Try it](https://pqx.design/#try-quantity-1)
 
-### Show the current state
+### Make toggles unambiguous
 
 ~~Dark~~ — Is it dark now, or will it turn dark when I click?
 
@@ -168,13 +168,11 @@ Point at the artwork, then at the total. On a phone, tap each one. With a keyboa
 - Name a command after what it does. “Hide notes” tells me what happens next.
 - If I chose Auto, show Auto even when the screen looks dark. Give screen readers the same answer.
 
-> **Are notes on?**
+> **Which settings are on?**
 >
-> **[Before](https://pqx.design/#before-toggle)** Does “Show notes” tell me what I’ll see when I click or what I see now?
+> **[Before](https://pqx.design/#before-toggle)** Does “Off” tell me that alerts are off or offer to turn them off? Which view did I pick?
 >
-> **[After](https://pqx.design/#after-toggle)** The check tells me I can see the notes. Clear it to hide them.
-
-“Draft” tells me where the order stands. “Send to print” tells me what the button does. [Try it](https://pqx.design/#try-print-2)
+> **[After](https://pqx.design/#after-toggle)** Use a checkbox for notes. Label the switch with its current state. Mark the selected view.
 
 ### Multiple languages and light and dark modes by day two
 
@@ -250,13 +248,11 @@ Am I changing this appointment or the whole series?
 - What must still be true when the command arrives? With event sourcing, [dynamic consistency boundaries](https://dcb.events/) let you check those facts across several entities.
 - Someone corrects the title while I change the location. Can both edits go through? What if we both change the location?
 
-> **Who got my order?**
+> **Which meetings will move?**
 >
-> **[Before](https://pqx.design/#before-scope)** “Submitted ✓” could mean the printer has the job. At €550, Mira needs to approve it first.
+> **[Before](https://pqx.design/#before-scope)** I moved the meeting on 14 May to 11:00. Will “Save” move the other two as well?
 >
-> **[After](https://pqx.design/#after-scope)** Call the action “Request approval”. Show who has the request and let me withdraw it.
-
-[Try it](https://pqx.design/#try-quantity-6)
+> **[After](https://pqx.design/#after-scope)** Let me choose between 14 May and all three meetings. Show me which times will change before I confirm.
 
 ## Follow the result
 

@@ -10,7 +10,7 @@ function quantity(id,fixed){
   if(id==='edit')return 9
   if(id==='saving')return fixed?10:9
   if(id==='commit')return 10
-  if(id==='scope'||(id==='undo'&&!fixed))return 11
+  if(id==='undo'&&!fixed)return 11
   return 8
 }
 
@@ -40,12 +40,6 @@ function printOrder(id,fixed,t){
   if(id==='saving'||id==='commit'){
     if(fixed)hint='<span class="ex-check"><i></i><i></i><i></i><span>✓</span></span>'
     else if(id==='saving')hint='<span class="ex-delta">+1</span>'
-  }
-  if(id==='scope'){
-    top=`<span>${fixed?t('Awaiting approval','Wartet auf Freigabe'):''}</span><b class="ex-total">${price}</b>`
-    bottom=fixed?`<span>${t('Mira has your request.','Mira hat deine Anfrage.')}</span>
-      <span class="ex-button">${t('Withdraw request','Zurückziehen')}</span>`:
-      `<span></span><span class="ex-button">${t('Submitted','Abgeschickt')} ✓</span>`
   }
   if(id==='undo'){
     top=`<span>${fixed?t('↶ Change undone','↶ Rückgängig gemacht'):draft}</span><b class="ex-total">${price}</b>`
@@ -82,10 +76,37 @@ function invitation(fixed,t){
   </div>`
 }
 
-function notes(fixed,t){
-  return `<div class="ex-notes">
-    <div class="ex-toggle">${fixed?'<span>✓</span>':''}${t('Show notes','Notizen anzeigen')}</div>
-    <div class="ex-note">${print}<span>${t('Print on matte paper.','Auf mattem Papier drucken.')}</span></div>
+function settings(fixed,t){
+  const show=t('Show notes','Notizen anzeigen')
+  const alerts=t('Alerts','Hinweise')
+  const on=t('On','An'),off=t('Off','Aus')
+  const list=t('List','Liste'),grid=t('Grid','Raster')
+  const check='<i class="ex-tick" aria-hidden="true">✓</i>'
+  const notes=fixed?`<button class="ex-setting ex-label" role="checkbox" aria-checked="true">${check}${show}</button>`
+    :`<span class="ex-setting">${show}</span>`
+  const notifications=fixed?`<button class="ex-setting ex-alert" aria-label="${alerts}" role="switch" aria-checked="false">
+      <i class="ex-switch"></i><span data-on="${on}" data-off="${off}">${off}</span></button>`
+    :`<span class="ex-setting">${off}</span>`
+  const view=fixed?`<button aria-pressed="true">${check}${list}</button><button aria-pressed="false">${check}${grid}</button>`
+    :`<span>${list}</span><span>${grid}</span>`
+  return `<div class="ex-settings">
+    <div><span>${t('Notes','Notizen')}</span>${notes}</div>
+    <div><span>${alerts}</span>${notifications}</div>
+    <div><span>${t('View','Ansicht')}</span><span class="ex-setting ex-pair">${view}</span></div>
+  </div>`
+}
+
+function series(fixed,t){
+  const dates=[7,14,21].map(day=>`<div class="ex-date${day===14?' ex-selected':''}">
+    <span>${day}${t(' May','. Mai')}</span><b>${day===14?'11:00':'10:00'}</b>
+  </div>`).join('')
+  const choice=fixed?`<button class="ex-button" data-scope="one" aria-pressed="true">${t('14 May only','Nur 14. Mai')}</button>
+      <button class="ex-button" data-scope="all" aria-pressed="false">${t('All 3 meetings','Alle 3 Termine')}</button>`:
+    `<span class="ex-button">${t('Save','Speichern')}</span>`
+  return `<div class="ex-series">
+    <div class="ex-meeting">${t('Weekly meeting','Wöchentlicher Termin')}<span>10:00 → 11:00</span></div>
+    <div class="ex-dates">${dates}</div>
+    <div class="ex-options">${choice}</div>
   </div>`
 }
 
@@ -108,8 +129,9 @@ export function orderScene(id,fixed,t){
   if(id==='history')return history(fixed,t)
   if(id==='decision')return invitation(fixed,t)
   if(id==='theme')return appearance(fixed,t)
-  if(id==='toggle')return notes(fixed,t)
-  if(!['reach','quiet','actions','edit','commit','saving','scope','undo'].includes(id)){
+  if(id==='toggle')return settings(fixed,t)
+  if(id==='scope')return series(fixed,t)
+  if(!['reach','quiet','actions','edit','commit','saving','undo'].includes(id)){
     throw Error('Missing comparison for '+id)
   }
   return printOrder(id,fixed,t)

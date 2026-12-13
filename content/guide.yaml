@@ -387,8 +387,8 @@ groups:
           en: show-the-current-state
           de: zeig-was-gerade-gilt
         title:
-          en: Show the current state
-          de: Zeig, was gerade gilt
+          en: Make toggles unambiguous
+          de: Zeig bei Schaltern eindeutig, was gerade gilt
         text:
           en: |-
             ~~Dark~~ — Is it dark now, or will it turn dark when I click?
@@ -402,23 +402,17 @@ groups:
             - Markiere die aktuelle Wahl, auch bei nur zwei Möglichkeiten. Ein Häkchen bei „Notizen anzeigen“ heißt, dass ich die Notizen sehe.
             - Eine Schaltfläche für eine Aktion sagt, was sie tut. „Notizen ausblenden“.
             - Wenn ich „Automatisch“ wähle, zeig „Automatisch“, auch wenn es gerade dunkel ist. Gib dieselbe Auswahl an den Screenreader weiter.
-        try:
-          scene: print
-          step: 2
-          hint:
-            en: “Draft” tells me where the order stands. “Send to print” tells me what the button does.
-            de: „Entwurf“ sagt mir, wo die Bestellung steht. „Drucken“ sagt mir, was der Knopf tut.
         comparison:
           id: toggle
           title:
-            en: Are notes on?
-            de: Sind die Notizen an?
+            en: Which settings are on?
+            de: Was ist gerade eingeschaltet?
           before:
-            en: Does “Show notes” tell me what I’ll see when I click or what I see now?
-            de: Heißt „Notizen anzeigen“, dass ich sie gerade sehe? Oder erst, wenn ich klicke?
+            en: Does “Off” tell me that alerts are off or offer to turn them off? Which view did I pick?
+            de: Sind die Hinweise aus oder schalte ich sie mit „Aus“ aus? Welche Ansicht habe ich gewählt?
           after:
-            en: The check tells me I can see the notes. Clear it to hide them.
-            de: Das Häkchen zeigt mir, dass die Notizen an sind. Ich entferne es, um sie auszublenden.
+            en: Use a checkbox for notes. Label the switch with its current state. Mark the selected view.
+            de: Nimm ein Kontrollkästchen für die Notizen. Beschrifte den Schalter mit dem aktuellen Zustand. Markiere die gewählte Ansicht.
       - anchor:
           en: multiple-languages-and-light-and-dark-modes-by-day-two
           de: mehrere-sprachen-und-hell-und-dunkelmodus-ab-tag-zwei
@@ -584,17 +578,14 @@ groups:
         comparison:
           id: scope
           title:
-            en: Who got my order?
-            de: Wer hat den Auftrag?
+            en: Which meetings will move?
+            de: Welche Termine verschiebe ich?
           before:
-            en: “Submitted ✓” could mean the printer has the job. At €550, Mira needs to approve it first.
-            de: „Abgeschickt ✓“ klingt, als würde der Drucker loslegen. Bei 550 € muss erst Mira zustimmen.
+            en: I moved the meeting on 14 May to 11:00. Will “Save” move the other two as well?
+            de: Für den 14. Mai habe ich 11 Uhr gewählt. Ändert „Speichern“ auch die anderen beiden Termine?
           after:
-            en: Call the action “Request approval”. Show who has the request and let me withdraw it.
-            de: Nenn die Aktion „Freigabe anfragen“. Zeig, wer die Anfrage hat, und lass mich sie zurückziehen.
-        try:
-          scene: quantity
-          step: 6
+            en: Let me choose between 14 May and all three meetings. Show me which times will change before I confirm.
+            de: Lass mich zwischen dem 14. Mai und allen drei Terminen wählen. Zeig mir vor dem Bestätigen, welche Uhrzeiten sich ändern.
   - anchor:
       en: follow-the-result
       de: das-ergebnis-verstehen

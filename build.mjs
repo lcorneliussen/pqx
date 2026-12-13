@@ -15,7 +15,7 @@ function build(){
   const styles=['comparisons','order-scenes','getting-started','collaboration']
   const template=read('src/page.html')
     .replace('@proofStyles',()=>styles.map(name=>read('src/'+name+'.css')).join('\n'))
-    .replace('@proofScript',()=>read('src/comparisons.js'))
+    .replace('@proofScript',()=>read('src/interactions.js')+'\n'+read('src/comparisons.js'))
   mkdirSync(dir,{recursive:true})
   buildSync({entryPoints:['src/Order.jsx'],outfile:dir+'/order.js',bundle:true,jsx:'automatic',minify:true,legalComments:'inline'})
   const hash=createHash('sha256').update(readFileSync(dir+'/order.js')).digest('hex').slice(0,12)

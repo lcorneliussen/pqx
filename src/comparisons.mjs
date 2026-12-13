@@ -20,7 +20,8 @@ export function compare({id,title,before,after,recipe},t){
   const example = (fixed,copy)=>{
     const side=fixed?'after':'before'
     const label=fixed?t('After','Nachher'):t('Before','Vorher')
-    return `<div class="proof-scene ${side}-scene" aria-hidden="true">${scene(id,fixed,t,recipe)}</div>
+    const illustration=scene(id,fixed,t,recipe)
+    return `<div class="proof-scene ${side}-scene" aria-hidden="true"${illustration.includes('<button')?' inert':''}>${illustration}</div>
       <p class="proof-note" id="${side}-${id}"><b>${label}</b> ${escape(copy)}</p>`
   }
   return `<div class="proof-block" data-example="${id}" role="group" aria-labelledby="compare-${id}">

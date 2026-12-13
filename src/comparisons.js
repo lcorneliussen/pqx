@@ -7,6 +7,7 @@ function prepareComparison(block){
  const after=notes[1].querySelector('b').textContent
  const article=block.closest('details')
  const picture=block.querySelector('.before-scene')
+ const interact=prepareInteraction(block)
  let position=0
  let manual=false
  let start
@@ -14,6 +15,7 @@ function prepareComparison(block){
 
  function show(value,source){
    position=value
+   interact(value,source)
    const fixed=value>=50
    const note=notes[Number(fixed)]
    slider.value=value

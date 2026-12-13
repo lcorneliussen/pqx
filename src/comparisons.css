@@ -60,3 +60,9 @@
  .proof{--handle:min(28px,9vw)}
  .principle-links a{font-size:13px}
 }
+@media screen{
+  [data-interactive=before] .wipe{clip-path:inset(0 calc(100% - var(--handle)) 0 0)}
+  [data-interactive=after] .wipe{clip-path:inset(0 0 0 calc(100% - var(--handle)))}
+  [data-interactive] .proof-scene:not([inert]) button{pointer-events:auto}
+}
+:where(.proof-scene) button{background:none;border:0;border-radius:0;padding:0}
