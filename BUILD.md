@@ -12,7 +12,9 @@ Edit [content/guide.yaml](content/guide.yaml). It holds the cycle, groups, princ
 
 Use `try.scene` and `try.step` to open an order at a particular step. The scene names come from `scene` in `src/order.mjs`. An optional `hint` introduces the interaction.
 
-The guide opens with all principles expanded. Readers can collapse one principle or the whole catalog. Each principle has a `comparison`. Keep its `id` stable so the links in the Markdown guides still work. Add the `title`, `before` and `after` text in both languages.
+The whole catalog stays visible. Link to a principle by its heading. If an address has to change, add the old anchor under the new one in `formerAnchors` so bookmarks still work.
+
+Each principle has a `comparison`. Keep its `id` stable. Add the `title`, `before` and `after` text in both languages. The example heading links to the side currently on screen, such as `#before-edit` or `#after-edit`. The Markdown guides link to each principle and both sides of each example.
 
 Use [src/comparisons.mjs](src/comparisons.mjs) to match the ID to two illustrations. Keep shared elements in the same place. With JavaScript off, the reader sees both illustrations and captions in order. With JavaScript on, the reader can drag the divider, press the arrow keys or use “Show the fix”. Scrolling reveals each fix as the reader moves past the illustration. Direct interaction keeps that slider where the reader leaves it. Reduced motion turns off the automatic reveal. Only “Try it” opens a scene in the live order.
 

@@ -167,7 +167,7 @@ for(const touch of [false,true]){
     test.use({hasTouch:touch,isMobile:touch,viewport:touch?{width:360,height:800}:{width:1280,height:840}})
     test('the examples match the available input',async({page})=>{
       await openOrder(page,'index.html#before-reach')
-      await expect(page.locator('#principles details[open]')).toHaveCount(21)
+      await expect(page.locator('#principles .advice:visible')).toHaveCount(21)
       for(const id of ['reach','quiet','actions','edit','theme']){
         const cue=page.locator('[data-example='+id+'] .after-scene .ex-pointer')
         await expect(cue.locator('g')).toHaveCSS('display',touch?'block':'none')

@@ -18,8 +18,8 @@ cycle:
     en: The affordance cycle
     de: Der Affordance Cycle
   intro:
-    en: Ten prints cost €500. Add one more and “Send to print” becomes “Request approval”.
-    de: Zehn Drucke kosten 500 €. Beim elften wird aus „Drucken“ „Freigabe anfragen“.
+    en: Once the total passes €500, “Send to print” becomes “Request approval”.
+    de: Steigt die Summe über 500 €, wird aus „Drucken“ „Freigabe anfragen“.
   items:
     - anchor:
         en: representation
@@ -34,7 +34,7 @@ cycle:
           In meinem Entwurf stehen acht Kunstdrucke zu je 50 €. Zusammen kosten sie 400 €.
     - anchor:
         en: affordances
-        de: mglichkeiten
+        de: moeglichkeiten
       title:
         en: Affordances
         de: Möglichkeiten
@@ -181,7 +181,7 @@ groups:
             de: Lass mich direkt in den Titel klicken und schreiben. Dabei sehe ich, ob der Text passt.
       - anchor:
           en: nobody-wants-paging
-          de: niemand-will-blttern
+          de: niemand-will-blaettern
         title:
           en: Nobody wants paging
           de: Niemand will blättern
@@ -220,7 +220,7 @@ groups:
     items:
       - anchor:
           en: show-what-belongs-together
-          de: zeig-was-zusammengehrt
+          de: zeig-was-zusammengehoert
         title:
           en: Show what belongs together
           de: Zeig, was zusammengehört
@@ -294,7 +294,7 @@ groups:
           step: 1
       - anchor:
           en: the-principle-of-least-movement
-          de: so-wenig-bewegung-wie-mglich
+          de: so-wenig-bewegung-wie-moeglich
         title:
           en: The principle of least movement
           de: So wenig Bewegung wie möglich
@@ -330,7 +330,7 @@ groups:
             de: Die Menge bleibt stehen, wenn + und − erscheinen.
       - anchor:
           en: show-me-what-i-can-do-next
-          de: zeig-mir-was-ich-als-nchstes-tun-kann
+          de: zeig-mir-was-ich-als-naechstes-tun-kann
         title:
           en: Show me what I can do next
           de: Zeig mir, was ich als Nächstes tun kann
@@ -391,8 +391,8 @@ groups:
             en: Use a checkbox for notes. Label the switch with its current state. Mark the selected view.
             de: Nimm ein Kontrollkästchen für die Notizen. Beschrifte den Schalter mit dem aktuellen Zustand. Markiere die gewählte Ansicht.
       - anchor:
-          en: multiple-languages-and-light-and-dark-modes-by-day-two
-          de: mehrere-sprachen-und-hell-und-dunkelmodus-ab-tag-zwei
+          en: languages-and-themes
+          de: sprachen-und-farbschemata
         title:
           en: Test translations and contrast early
           de: Prüfe Übersetzungen und Kontraste früh
@@ -472,7 +472,7 @@ groups:
           step: 2
       - anchor:
           en: show-when-the-change-takes-effect
-          de: sag-wann-die-nderung-gilt
+          de: sag-wann-die-aenderung-gilt
         title:
           en: Show when the change takes effect
           de: Sag, wann die Änderung gilt
@@ -533,7 +533,7 @@ groups:
             de: Drück auf + und schau, was bei einem Fehler passiert.
       - anchor:
           en: show-how-far-a-change-reaches
-          de: zeig-wie-weit-eine-nderung-reicht
+          de: zeig-wie-weit-eine-aenderung-reicht
         title:
           en: Show how far a change reaches
           de: Zeig, wie weit eine Änderung reicht
@@ -600,7 +600,7 @@ groups:
             de: Ich gebe den Auftrag „Accept“. Wenn das System zustimmt, hält es „Accepted“ fest.
       - anchor:
           en: let-me-follow-the-change
-          de: lass-mich-der-nderung-folgen
+          de: lass-mich-der-aenderung-folgen
         title:
           en: Let me follow the change
           de: Lass mich der Änderung folgen
@@ -632,7 +632,7 @@ groups:
             de: Wähle „Als Mira freigeben“. Du siehst ihre Entscheidung direkt in deiner Bestellung.
       - anchor:
           en: make-actions-reversible
-          de: mach-nderungen-rckgngig
+          de: mach-aenderungen-rueckgaengig
         title:
           en: Make actions reversible
           de: Mach Änderungen rückgängig
@@ -665,7 +665,7 @@ groups:
           step: 2
       - anchor:
           en: protect-each-contribution
-          de: schtze-jeden-beitrag
+          de: schuetze-jeden-beitrag
         title:
           en: Protect each contribution
           de: Schütze jeden Beitrag
@@ -698,7 +698,7 @@ groups:
     items:
       - anchor:
           en: start-sharing-with-a-link
-          de: teilen-fngt-mit-einem-link-an
+          de: teilen-faengt-mit-einem-link-an
         title:
           en: Start sharing with a link
           de: Teilen fängt mit einem Link an
@@ -722,7 +722,7 @@ groups:
             de: Gib mir einen Link zum Kopieren. Lass mich die Rechte ändern und den Link später sperren.
       - anchor:
           en: let-me-see-what-the-recipient-sees
-          de: zeig-mir-was-beim-empfnger-ankommt
+          de: zeig-mir-was-beim-empfaenger-ankommt
         title:
           en: Let me see what the recipient sees
           de: Zeig mir, was beim Empfänger ankommt
@@ -745,8 +745,8 @@ groups:
             en: Mark my preview and show me the link with Mira’s permissions. We both see “View only”.
             de: Kennzeichne meine Vorschau und zeig mir den Link mit Miras Rechten. Wir sehen beide „Nur lesen“.
       - anchor:
-          en: plan-for-the-second-one
-          de: denk-das-zweite-exemplar-mit
+          en: memberships
+          de: mitgliedschaften
         title:
           en: Give each membership a role
           de: Gib jeder Mitgliedschaft eine Rolle
@@ -774,7 +774,7 @@ groups:
             de: Mira ist Inhaberin im Atelier und kann im Museum Bestellungen lesen. Jede Mitgliedschaft hat ihre eigene Rolle.
       - anchor:
           en: keep-links-working-through-renames
-          de: links-berleben-umbenennungen
+          de: links-ueberleben-umbenennungen
         title:
           en: Keep links working through renames
           de: Links überleben Umbenennungen
@@ -836,3 +836,31 @@ notes:
 
           - [Don Norman über Signale](https://jnd.org/signifiers-not-affordances/) unterscheidet die Möglichkeit zu handeln von dem Hinweis, der sie sichtbar macht.
           - [Juan Fernando Pacheco über Affordanzen im UX-Design](https://juanfernandopacheco.com/affordances-in-ux-design/) erläutert anhand von Beispielen, wie Hinweise, Rückmeldungen und Einschränkungen zusammenspielen.
+
+# Keep old bookmarks working. Each current anchor points to its former spelling.
+formerAnchors:
+  get-to-the-work: finding-the-work
+  direkt-zur-arbeit: zur-arbeit-finden
+  make-a-change: shaping-an-action
+  etwas-aendern: eine-handlung-gestalten
+  follow-the-result: understanding-consequences
+  das-ergebnis-verstehen: folgen-verstehen
+  work-together: growing-together
+  zusammenarbeiten: gemeinsam-wachsen
+  languages-and-themes: multiple-languages-and-light-and-dark-modes-by-day-two
+  sprachen-und-farbschemata: mehrere-sprachen-und-hell-und-dunkelmodus-ab-tag-zwei
+  memberships: plan-for-the-second-one
+  mitgliedschaften: denk-das-zweite-exemplar-mit
+  moeglichkeiten: mglichkeiten
+  niemand-will-blaettern: niemand-will-blttern
+  zeig-was-zusammengehoert: zeig-was-zusammengehrt
+  so-wenig-bewegung-wie-moeglich: so-wenig-bewegung-wie-mglich
+  zeig-mir-was-ich-als-naechstes-tun-kann: zeig-mir-was-ich-als-nchstes-tun-kann
+  sag-wann-die-aenderung-gilt: sag-wann-die-nderung-gilt
+  zeig-wie-weit-eine-aenderung-reicht: zeig-wie-weit-eine-nderung-reicht
+  lass-mich-der-aenderung-folgen: lass-mich-der-nderung-folgen
+  mach-aenderungen-rueckgaengig: mach-nderungen-rckgngig
+  schuetze-jeden-beitrag: schtze-jeden-beitrag
+  teilen-faengt-mit-einem-link-an: teilen-fngt-mit-einem-link-an
+  zeig-mir-was-beim-empfaenger-ankommt: zeig-mir-was-beim-empfnger-ankommt
+  links-ueberleben-umbenennungen: links-berleben-umbenennungen

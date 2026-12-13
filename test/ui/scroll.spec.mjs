@@ -13,6 +13,20 @@ async function moveTo(example,y){
 test.describe('comparisons follow the reader',()=>{
   test.use({reducedMotion:'no-preference',viewport:{width:1280,height:840}})
 
+  test('backing up after a direct link restores the normal scroll range and example link',async({page})=>{
+    await page.goto(address('index.html#before-edit'))
+    const edit=block(page,'edit')
+    const title=edit.locator('h4 a')
+    await expect(title).toHaveAttribute('href','#before-edit')
+    await moveTo(edit,530)
+    await moveTo(edit,250)
+    await expect(title).toHaveAttribute('href','#after-edit')
+    expect(Number(await edit.getByRole('slider').inputValue())).toBeLessThan(100)
+    await moveTo(edit,530)
+    await expect(title).toHaveAttribute('href','#before-edit')
+    await expect(page).toHaveURL(/#before-edit$/)
+  })
+
   test('scrolling across a picture reveals the fix and reverses without touching the order or URL',async({page})=>{
     const url=address('index.html?qty=7')
     await page.goto(url)

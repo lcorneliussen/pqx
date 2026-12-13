@@ -58,16 +58,16 @@ test.describe('switch languages in the same browser tab',()=>{
     await expect(page.locator('html')).toHaveAttribute('lang','de')
     await expect(page.locator('.return-link')).toHaveText(/So wenig Bewegung/)
     await page.locator('.return-link').click()
-    await expect(page.locator('#so-wenig-bewegung-wie-mglich .advice')).toBeVisible()
-    await expect(page.locator('#so-wenig-bewegung-wie-mglich summary')).toBeInViewport()
+    await expect(page.locator('#so-wenig-bewegung-wie-moeglich .advice')).toBeVisible()
+    await expect(page.locator('#so-wenig-bewegung-wie-moeglich h3')).toBeInViewport()
   })
 
   test('an unavailable session store does not block the language link',async({page})=>{
     await page.addInitScript(()=>Object.defineProperty(window,'sessionStorage',{get(){throw new DOMException('Unavailable','SecurityError')}}))
     await page.goto(site+'#nobody-wants-paging')
     await page.locator('#language').click()
-    await expect(page.locator('#niemand-will-blttern summary')).toBeInViewport()
-    await expect(page.locator('#niemand-will-blttern .advice')).toBeVisible()
+    await expect(page.locator('#niemand-will-blaettern h3')).toBeInViewport()
+    await expect(page.locator('#niemand-will-blaettern .advice')).toBeVisible()
   })
 
   test.describe('touch',()=>{
@@ -81,7 +81,7 @@ test.describe('switch languages in the same browser tab',()=>{
       await expect(page.locator('#nobody-wants-paging .advice')).toBeVisible()
       await expect(page.locator('.status')).toHaveText('In print queue')
       await page.locator('#language').tap()
-      await expect(page.locator('#niemand-will-blttern summary')).toBeInViewport()
+      await expect(page.locator('#niemand-will-blaettern h3')).toBeInViewport()
       await expect(page.locator('.status')).toHaveText('Druck vorgemerkt')
       await expect(page.locator('.fixed-count')).toHaveText('10')
       await expect(page.locator('.entry')).toHaveText(/#1 PrintJobQueued.*10/)

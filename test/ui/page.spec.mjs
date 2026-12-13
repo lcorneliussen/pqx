@@ -37,50 +37,60 @@ test('the catalog keeps the five groups and a link opens the requested principle
     'Get to the work','See what’s possible','Make a change','Follow the result','Work together'
   ])
   const least=page.locator('#the-principle-of-least-movement')
-  await expect(least.locator('summary')).toBeInViewport()
+  await expect(least.locator('h3')).toBeInViewport()
   await expect(least.locator('.advice')).toBeVisible()
-  await expect(page.locator('#principles details[open]')).toHaveCount(21)
+  await expect(page.locator('#principles .advice:visible')).toHaveCount(21)
   await least.locator('.try').click()
   await expect(page.locator('#order')).toBeInViewport()
   await page.locator('.return-link').click()
-  await expect(least.locator('summary')).toBeInViewport()
+  await expect(least.locator('h3')).toBeInViewport()
   await expect(least.locator('.advice')).toBeVisible()
-  await expect(page.locator('#principles details[open]')).toHaveCount(21)
+  await expect(page.locator('#principles .advice:visible')).toHaveCount(21)
 })
 
-for(const [file,collapse,expand] of [
-  ['index.html','Collapse all','Expand all'],['de.html','Alle schließen','Alle öffnen']
+for(const file of ['index.html','de.html']){
+  test(file+' keeps every principle and stage readable, with a direct link on every heading',async({page})=>{
+    await openOrder(page,file+'#principles')
+    await expect(page.locator('details,summary,#expand-all')).toHaveCount(0)
+    await expect(page.locator('#principles').getByRole('slider')).toHaveCount(21)
+    await expect(page.locator('.guide-cycle .advice:visible')).toHaveCount(6)
+    const headings=page.locator('article > h3 a')
+    await expect(headings).toHaveCount(29)
+    expect(await headings.evaluateAll(links=>links.every(a=>a.hash==='#'+a.closest('article').id))).toBe(true)
+    const first=headings.first()
+    const hash=await first.getAttribute('href')
+    await first.focus()
+    await first.press('Enter')
+    await expect(page).toHaveURL(url=>url.hash===hash)
+    await expect(first).toBeInViewport()
+    await expect(page.locator('#principles .advice:visible')).toHaveCount(21)
+  })
+}
+
+for(const [file,old,anchor,translated] of [
+  ['index.html','multiple-languages-and-light-and-dark-modes-by-day-two','languages-and-themes','sprachen-und-farbschemata'],
+  ['de.html','mehrere-sprachen-und-hell-und-dunkelmodus-ab-tag-zwei','sprachen-und-farbschemata','languages-and-themes']
 ]){
-  test(file+' opens the whole catalog with individual and group controls',async({page})=>{
-    await openOrder(page,file)
-    const toggle=page.locator('#expand-all')
-    const open=page.locator('#principles details[open]')
-    const sliders=page.locator('#principles').getByRole('slider')
-    await expect(open).toHaveCount(21)
-    await expect(sliders).toHaveCount(21)
-    await expect(toggle).toHaveText(collapse)
-    await page.locator('#principles summary').nth(1).click()
-    await expect(open).toHaveCount(20)
-    await expect(sliders).toHaveCount(20)
-    await expect(toggle).toHaveText(expand)
-    await toggle.click()
-    await expect(open).toHaveCount(21)
-    await expect(toggle).toHaveText(collapse)
-    await toggle.click()
-    await expect(open).toHaveCount(0)
-    await expect(sliders).toHaveCount(0)
-    await expect(toggle).toHaveText(expand)
-    await toggle.click()
-    await expect(sliders).toHaveCount(21)
+  test(file+' keeps old bookmarks and switches to a readable translated link',async({page})=>{
+    await page.setViewportSize({width:390,height:844})
+    await openOrder(page,file+'#'+old)
+    const title=page.locator('#'+anchor+' h3 a')
+    await expect(title).toBeInViewport()
+    await expect(title).toHaveAttribute('href','#'+anchor)
+    await title.click()
+    await expect(page).toHaveURL(url=>url.hash==='#'+anchor)
+    await page.locator('#language').click()
+    await expect(page).toHaveURL(url=>!url.search&&url.hash==='#'+translated)
+    await expect(page.locator('#'+translated+' h3 a')).toBeInViewport()
   })
 }
 
 test('the German guide opens at the same text when I change languages', async ({page})=>{
   await openOrder(page, 'index.html#nobody-wants-paging')
-  await expect(page.locator('#nobody-wants-paging summary')).toBeInViewport()
+  await expect(page.locator('#nobody-wants-paging h3')).toBeInViewport()
   await page.locator('#language').click()
-  await expect(page.locator('#niemand-will-blttern summary')).toBeInViewport()
-  await expect(page.locator('#niemand-will-blttern .advice')).toBeVisible()
+  await expect(page.locator('#niemand-will-blaettern h3')).toBeInViewport()
+  await expect(page.locator('#niemand-will-blaettern .advice')).toBeVisible()
 })
 
 test.describe('static guide',()=>{
@@ -89,8 +99,17 @@ test.describe('static guide',()=>{
     for(const file of ['index.html','de.html']){
       await page.goto(new URL('../../dist/'+file,import.meta.url).href)
       await expect(page.locator('#hero')).toBeHidden()
-      await expect(page.locator('#principles summary')).toHaveCount(21)
-      await expect(page.locator('.guide-cycle summary')).toHaveCount(6)
+      await expect(page.locator('details,summary,#expand-all')).toHaveCount(0)
+      await expect(page.locator('#principles h3 a')).toHaveCount(21)
+      await expect(page.locator('#principles h4 a')).toHaveCount(21)
+      await expect(page.locator('[data-example=edit] h4 a')).toHaveAttribute('href','#before-edit')
+      const title=page.locator('article:has([data-example=edit]) h3 a')
+      await title.click()
+      await expect(title).toBeInViewport()
+      await page.locator('[data-example=edit] h4 a').click()
+      await expect(page.locator('[data-example=edit] .before-scene')).toBeInViewport({ratio:1})
+      await expect(page.locator('#before-edit')).toBeInViewport()
+      await expect(page.locator('.guide-cycle h3')).toHaveCount(6)
       await expect(page.locator('#principles .advice:visible')).toHaveCount(21)
       await expect(page.locator('.guide-cycle .advice:visible')).toHaveCount(6)
       await expect(page.locator('.try:visible')).toHaveCount(0)

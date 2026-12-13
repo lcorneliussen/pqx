@@ -7,7 +7,7 @@ function prepareComparison(block){
  const notes=block.querySelectorAll('.proof-note')
  const before=notes[0].querySelector('b').textContent
  const after=notes[1].querySelector('b').textContent
- const article=block.closest('details')
+ const link=block.querySelector('.permalink')
  const picture=block.querySelector('.before-scene')
  const interact=prepareInteraction(block)
  let position=0
@@ -20,6 +20,7 @@ function prepareComparison(block){
    interact(value,source)
    const fixed=value>=50
    const note=notes[Number(fixed)]
+   if(link.hash!=='#'+note.id)link.setAttribute('href','#'+note.id)
    slider.value=value
    block.classList.toggle('swiping',source==='button')
    block.classList.toggle('fixed',fixed)
@@ -30,26 +31,39 @@ function prepareComparison(block){
    for(const node of notes)node.setAttribute('aria-hidden',node!==note)
  }
  function keepLink(){
-   const hash='#'+notes[Number(slider.valueAsNumber>=50)].id
+   const hash=link.hash
    if(location.hash!==hash)history.replaceState(history.state,'',hash)
  }
 
+ // Both captions share one grid cell. Align either fragment with the principle,
+ // including a second click on the same address, which fires no hashchange.
+ function alignCaptions(){
+   const entry=block.closest('article')
+   const offset=notes[0].getBoundingClientRect().top-entry.getBoundingClientRect().top
+   const top=offset+parseFloat(getComputedStyle(entry).scrollMarginTop)
+   for(const note of notes)note.style.scrollMarginTop=top+'px'
+ }
+ link.addEventListener('click',alignCaptions)
+
  // Start with the problem even when a link opens the example halfway up the screen.
  function begin(){
-   if(document.readyState!=='complete'||!article.open||manual)return
+   if(document.readyState!=='complete'||manual)return
    if(position)show(0)
    start=picture.getBoundingClientRect().top-12
  }
  function open(value){
    manual=value===100
    show(value)
+   alignCaptions()
    begin()
  }
  function follow(budget){
-   if(!article.open||manual||touch||block.matches(':focus-within'))return
+   if(manual||touch||block.matches(':focus-within'))return
    const box=picture.getBoundingClientRect()
+   // A link may start halfway through the usual scroll range. Once the reader
+   // backs up past that range, the next pass should follow the full distance.
+   if(box.top>=innerHeight*.51)start=undefined
    if(box.top>=innerHeight){
-     start=undefined
      if(position)show(0)
      return
    }
@@ -71,7 +85,6 @@ function prepareComparison(block){
      return true
    }
  }
- article.addEventListener('toggle',begin)
 
  // A native range can jump to the finger on touchstart, even on a vertical scroll.
  // Wait for a horizontal drag or a tap before taking over from scrolling.

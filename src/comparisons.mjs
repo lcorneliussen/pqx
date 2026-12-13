@@ -28,7 +28,7 @@ export function compare({id,title,before,after,recipe},t){
   }
   return `<div class="proof-block" data-example="${id}" role="group" aria-labelledby="compare-${id}">
     <div class="proof-heading">
-      <h4 id="compare-${id}">${escape(title)}</h4>
+      <h4 id="compare-${id}"><a class="permalink" href="#before-${id}">${escape(title)}</a></h4>
       <div class="proof-tools">${plays?`<button type="button" class="replay" title="${replay}" aria-label="${replay}" hidden>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 2.4 8.3"/><path d="m10 8 6 4-6 4Z" fill="currentColor" stroke="none"/></svg>
       </button>`:''}<button type="button" class="flip" hidden>

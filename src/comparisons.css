@@ -15,6 +15,8 @@
   border:1px solid var(--line);pointer-events:none;user-select:none
 }
 .proof-note{margin:12px 0 0;font:normal 16px/1.5 system-ui;color:var(--muted)}
+/* Leave the picture above its caption in view when following a link in the static guide. */
+.proof-block:not(.interactive) .proof-note{scroll-margin-top:min(60vh,24rem)}
 .proof-note b{color:var(--ink);font-weight:600;margin-right:5px}
 .proof-note+.proof-scene{margin-top:18px}
 @media screen{
@@ -49,16 +51,14 @@
 @media print{
  .flip,.wipe,.proof-bar,.next-principle{display:none}
 }
-.principle-links{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:18px}
-.principle-links a{margin:0;padding-block:6px;font-size:14px}
-.next-principle{color:var(--green);font-weight:550;text-decoration:none}
+.next-principle{display:inline-block;margin-top:16px;padding-block:6px;color:var(--green);font-size:14px;font-weight:550;text-decoration:none}
 .next-principle:hover{text-decoration:underline}
 @media(max-width:480px){
  .proof-heading h4{font-size:19px}
  .flip{font-size:13px;padding:7px 10px}
  .proof-note{font-size:15px}
  .proof{--handle:min(28px,9vw)}
- .principle-links a{font-size:13px}
+ .next-principle{font-size:13px}
 }
 @media screen{
   [data-interactive=before] .wipe{clip-path:inset(0 calc(100% - var(--handle)) 0 0)}

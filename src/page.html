@@ -23,24 +23,24 @@ small,.tag,footer{font:12px/1.5 monospace;letter-spacing:.07em;text-transform:up
 .tag{color:var(--green);font-weight:bold}
 #principles,.guide-cycle,.notes{margin-inline:auto;max-width:1010px}
 #principles{scroll-margin:20px}
-.catalog-heading{display:flex;align-items:baseline;justify-content:space-between;padding:18px 0 28px;border-bottom:1px solid var(--edge)}
-.catalog-heading button{padding:10px 0;border:none;background:none;color:var(--green);font-size:15px}
-.catalog-heading button:hover,.permalink:hover{text-decoration:underline;text-underline-offset:4px}
+.catalog-heading{padding:18px 0 28px;border-bottom:1px solid var(--edge)}
 section{padding:30px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:30% minmax(0,1fr);column-gap:5%;scroll-margin-top:12px}
 section h2{font-size:clamp(26px,2.4vw,36px);position:sticky;top:24px;align-self:start;letter-spacing:-.04em;line-height:1.13;text-wrap:balance;padding:9px 0}
-section h2 a,summary{text-decoration:none}
+section h2 a{text-decoration:none}
 article,section>p{grid-column:2;max-width:70ch;scroll-margin-top:18px}
 article+article{border-top:1px solid var(--line)}
 .notes article{padding:16px 0}
-summary{display:flex;gap:15px;align-items:center;justify-content:space-between;cursor:pointer;min-height:54px;padding:12px 0;list-style:none}
-summary::-webkit-details-marker{display:none}
-summary h3{font-size:clamp(17px,1.55vw,20px);font-weight:550;line-height:1.38;letter-spacing:-.02em}
-summary:after{content:'';flex:none;width:16px;height:16px;margin-right:5px;color:var(--green);background:linear-gradient(currentColor 0 0) center / 100% 1.5px no-repeat, linear-gradient(currentColor 0 0) center / 1.5px 100% no-repeat}
-details[open] summary:after{background-size:100% 1.5px,0 0}
-details[open] summary,summary:hover{color:var(--green)}
+.group h3,.guide-cycle h3{font-size:clamp(18px,1.55vw,20px);font-weight:550;line-height:1.35;letter-spacing:-.02em;color:var(--green);padding:18px 0 10px;text-wrap:balance}
 .advice{padding:0 24px 24px 0}
 .advice>:first-child{margin-top:0}
-.permalink{display:inline-block;font-size:14px;color:var(--muted);margin-top:20px}
+.permalink{text-decoration:none}
+.permalink::after{
+  content:"\00a0";margin-inline-start:.3em;padding-inline:.3em;opacity:.7;background-color:currentColor;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M9 15l6-6M12 5l1-1a5 5 0 0 1 7 7l-4 4a5 5 0 0 1-3 1M12 19l-1 1a5 5 0 0 1-7-7l4-4a5 5 0 0 1 3-1'/%3E%3C/svg%3E") center/.8em .8em no-repeat
+}
+.permalink:is(:hover,:focus-visible){text-decoration:underline;text-decoration-thickness:1px}
+.permalink:is(:hover,:focus-visible)::after{opacity:1}
+@media print{.permalink::after{display:none}}
 .guide-cycle>p{padding:12px 0 18px;color:var(--muted)}
 .guide-cycle{counter-reset:phase}
 .guide-cycle h3:before{counter-increment:phase;content:counter(phase);font:500 14px/1 monospace;color:var(--green);margin-right:15px}
@@ -411,7 +411,7 @@ paint();system.addEventListener('change',paint)
 <div id="example"></div>
 </div>
 <div id="principles">
-<div class="catalog-heading"><h2>{{Principles|Prinzipien}}</h2><button id="expand-all" type="button" hidden></button></div>
+<h2 class="catalog-heading">{{Principles|Prinzipien}}</h2>
 @catalog
 </div>
 @cycle
@@ -444,52 +444,40 @@ q('h1').textContent=cycle.querySelector('h2').textContent;
 q('#lead>p').innerHTML=cycle.querySelector('p').innerHTML;
 @proofScript
 const {comparisons}=catalog;
-const all=q('#expand-all'), entries=[...document.querySelectorAll('#principles details')];
-function showExpansion(){
- const open=entries.every(e=>e.open);
- all.textContent=open?'{{Collapse all|Alle schließen}}':'{{Expand all|Alle öffnen}}';
- all.dataset.expanded=open;
-}
-all.hidden=false;
-all.onclick=()=>{
- const expand=all.dataset.expanded!=='true';
- for(const item of entries)item.open=expand;
- showExpansion()
-};
-entries.forEach(item=>item.addEventListener('toggle',showExpansion));
-showExpansion();
 const anchors=[...document.querySelectorAll('#principles,section,article')];
 function followAnchor(){
  const name=location.hash.slice(1);
  const at=new URLSearchParams(location.search).get('at');
  const el=name?document.getElementById(name):at?anchors[Number(at)]:null;
- const entry=el?.closest('article')||el;
+ const entry=el?.closest('article,section,#principles');
  if(!entry||!anchors.includes(entry))return;
- const article=entry.querySelector(':scope > details');
- if(article)article.open=true;
  const pair=name.match(/^(before|after)-([a-z]+)$/);
+ entry.scrollIntoView();
  if(pair&&comparisons.has(pair[2])){
-   // Keep the entire comparison visible when the browser aligns the caption to its fragment.
-   const offset=el.getBoundingClientRect().top-entry.getBoundingClientRect().top;
-   el.style.scrollMarginTop=offset+parseFloat(getComputedStyle(entry).scrollMarginTop)+'px';
-   entry.scrollIntoView();
    comparisons.get(pair[2]).open(pair[1]==='after'?100:0);
  }else{
-   el.scrollIntoView();
    const block=entry.querySelector('[data-example]');
    if(block)comparisons.get(block.dataset.example).begin();
  }
 }
-window.addEventListener('load',followAnchor);
+window.addEventListener('load',()=>{
+ followAnchor();
+ // A quick reload in WebKit can restore a stale scroll position after load.
+ const hash=location.hash;
+ if(hash&&scrollY)requestAnimationFrame(()=>{
+   if(!scrollY&&location.hash===hash)followAnchor();
+ });
+});
 window.addEventListener('hashchange',followAnchor);
 q('#language').onclick=e=>{
  const here=anchors.findLastIndex(a=>a.getBoundingClientRect().top<=50);
- const target=here>=0?here:anchors.indexOf(document.getElementById(location.hash.slice(1)));
+ const fragment=document.getElementById(location.hash.slice(1));
+ const target=anchors[here]||fragment?.closest('article,section,#principles');
  const link=new URL(e.currentTarget.href);
- if(target>=0)link.searchParams.set('at',target);
- if(/^#(before|after)-/.test(location.hash))link.hash=location.hash;
  const scene=location.hash.match(/^#try-(\w+)-([1-6])$/);
- if(target<0&&scene&&q('#phase')?.innerText[0]===scene[2])link.hash=location.hash;
+ if(/^#(before|after)-/.test(location.hash))link.hash=location.hash;
+ else if(target)link.hash=target.dataset.translation||target.id;
+ else if(scene&&q('#phase')?.innerText[0]===scene[2])link.hash=location.hash;
  e.currentTarget.href=link
 };
 </script>

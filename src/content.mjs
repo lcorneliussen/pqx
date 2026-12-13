@@ -10,7 +10,9 @@ function translate(value,lang){
     if(typeof value[lang]!=='string'||!value[lang].trim())throw Error('Missing '+lang+' translation')
     return value[lang].trimEnd()
   }
-  return Object.fromEntries(Object.entries(value).map(([name,item])=>[name,translate(item,lang)]))
+  const result=Object.fromEntries(Object.entries(value).map(([name,item])=>[name,translate(item,lang)]))
+  if(value.anchor)result.translation=value.anchor[lang==='en'?'de':'en']
+  return result
 }
 
 export function editions(source){
@@ -24,8 +26,12 @@ export function editions(source){
     for(const section of [cycle,...groups,notes]){
       for(const entry of [section,...section.items]){
         const {anchor,title,comparison}=entry
-        if(!title||!anchor||!/^[a-z0-9-]+$/.test(anchor)||anchors.has(anchor))throw Error('Invalid guide anchor: '+anchor)
-        anchors.add(anchor)
+        const formerAnchor=edition.formerAnchors?.[anchor]
+        if(formerAnchor)entry.formerAnchor=formerAnchor
+        for(const id of formerAnchor?[anchor,formerAnchor]:[anchor]){
+          if(!title||!id||!/^[a-z0-9-]+$/.test(id)||anchors.has(id))throw Error('Invalid guide anchor: '+id)
+          anchors.add(id)
+        }
         if(section!==entry && groups.includes(section) && !comparison)throw Error('Missing comparison: '+anchor)
         if(comparison){
           if(!/^[a-z]+$/.test(comparison.id)||ids.has(comparison.id))throw Error('Invalid example: '+comparison.id)
@@ -47,15 +53,15 @@ export function markdown({name,tagline,description,cycle,groups,notes,url,t}){
   const parts=['# '+name,tagline,description]
   const link=(label,hash='')=>'['+label+']('+url+hash+')'
   for(const section of [cycle,...groups,notes]){
-    parts.push('## '+section.title)
+    parts.push('## '+link(section.title,'#'+section.anchor))
     if(section.intro)parts.push(section.intro)
     if(section===cycle)parts.push(link(t('Try the print order','Druckauftrag ausprobieren')))
-    for(const {title,text,comparison,try:action} of section.items){
-      parts.push('### '+title,text)
+    for(const {anchor,title,text,comparison,try:action} of section.items){
+      parts.push('### '+link(title,'#'+anchor),text)
       if(comparison){
         const {title,id,before,after}=comparison
         parts.push([
-          '> **'+title+'**',
+          '> **'+link(title,'#before-'+id)+'**',
           '> **'+link(t('Before','Vorher'),'#before-'+id)+'** '+before,
           '> **'+link(t('After','Nachher'),'#after-'+id)+'** '+after
         ].join('\n>\n'))
@@ -69,21 +75,13 @@ export function markdown({name,tagline,description,cycle,groups,notes,url,t}){
   return parts.join('\n\n')+'\n'
 }
 
-// Keep incoming links to groups from the first edition working after regrouping.
-const formerGroup = {
-  'get-to-the-work':'finding-the-work', 'direkt-zur-arbeit':'zur-arbeit-finden',
-  'make-a-change':'shaping-an-action', 'etwas-aendern':'eine-handlung-gestalten',
-  'follow-the-result':'understanding-consequences', 'das-ergebnis-verstehen':'folgen-verstehen',
-  'work-together':'growing-together', 'zusammenarbeiten':'gemeinsam-wachsen'
-}
-
 export function html({name,status,tagline,cycle,groups,notes,t},template){
   const principles=groups.flatMap(group=>group.items)
   const nextId=new Map(principles.map((item,i)=>[item.anchor,principles[i+1]?.comparison.id]))
-  function article({anchor,title,text,comparison,try:action},note){
-    const heading=escape(title)
+  function article({anchor,translation,formerAnchor,title,text,comparison,try:action},note){
+    const alias=formerAnchor?` id="${formerAnchor}"`:''
+    const heading=`<h3${alias}><a class="permalink" href="#${anchor}">${escape(title)}</a></h3>`
     let copy=marked.parse(text)
-    if(note)return `<article id="${anchor}"><h3><a href="#${anchor}">${heading}</a></h3>${copy}</article>`
     const trial=action?`<a class="try" href="${target(action)}">${t('Try it','Ausprobieren')} ↑</a>`:''
     if(comparison)copy=compare(comparison,t)+copy
     if(action){
@@ -92,17 +90,14 @@ export function html({name,status,tagline,cycle,groups,notes,t},template){
     }
     const next=nextId.get(anchor)
     const forward=next?`<a class="next-principle" href="#before-${next}">${t('Next principle','Nächstes Prinzip')} ↓</a>`:''
-    return `<article id="${anchor}">
-        <details open><summary><h3>${heading}</h3></summary>
-        <div class="advice">${copy}
-        <div class="principle-links">
-          <a class="permalink" href="#${anchor}">${t('Link to this section','Link zu diesem Abschnitt')}</a>${forward}
-        </div></div>
-        </details></article>`
+    return `<article id="${anchor}" data-translation="${translation}">
+        ${heading}
+        ${note?copy:`<div class="advice">${copy}${forward}</div>`}
+      </article>`
   }
-  function section({anchor,title,intro,items},kind){
-    const alias=formerGroup[anchor]?` id="${formerGroup[anchor]}"`:''
-    return `<section class="${kind}" id="${anchor}">
+  function section({anchor,translation,formerAnchor,title,intro,items},kind){
+    const alias=formerAnchor?` id="${formerAnchor}"`:''
+    return `<section class="${kind}" id="${anchor}" data-translation="${translation}">
       <h2${alias}><a href="#${anchor}">${escape(title)}</a></h2>
       ${intro?marked.parse(intro):''}${items.map(item=>article(item,kind==='notes')).join('\n')}</section>`
   }
