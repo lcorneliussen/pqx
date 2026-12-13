@@ -95,54 +95,25 @@ Why do I have to click Next to see item 26?
 - Search, sort and filter the whole list. Tell me how many items “Select all” includes.
 - Let me jump to the end by keyboard. When I open an item and come back, keep my place.
 
-> **Where’s print 26?**
+> **Keep scrolling past 25**
 >
 > **[Before](https://pqx.design/#before-paging)** The list stops at 25. I need another page to compare 25 and 26.
 >
-> **[After](https://pqx.design/#after-paging)** Let me scroll until I can see both at once.
+> **[After](https://pqx.design/#after-paging)** I can scroll straight from 25 to 26 and see both at once.
 
 ## See what’s possible
 
 ### Show what belongs together
 
-Does the title belong to the app or the recipe?
-
 - Put the title closer to the recipe than to the toolbar. Often you can just close the gap below the title.
 - Line up the ingredients. Indent a note under the ingredient it belongs to.
 - Make the recipe title stand out. A tall toolbar, a line across the page and a bold Print button all compete for attention. I came here to cook.
 
-**Before**
-
-```text
-Cookbook          Print
-───────────────────────
-Lemon cake
-
-2 lemons
-Zest only
-150 g sugar
-```
-
-**After**
-
-```text
-Cookbook          Print
-
-Lemon cake
-2 lemons
-  Zest only
-150 g sugar
-```
-
-Squint. What do you see first? What looks like it belongs together?
-
-> **Where does the 8 go?**
+> **What does the title belong to?**
 >
-> **[Before](https://pqx.design/#before-align)** We left room for the + to the right of the 8. Once the + disappeared, the 8 sat too far left.
+> **[Before](https://pqx.design/#before-align)** “Lemon cake” sits closer to the app name than to the ingredients. “Print” stands out most.
 >
-> **[After](https://pqx.design/#after-align)** Line up the 8 with €400. Put + above the number and − below it.
-
-[Try it](https://pqx.design/#try-quantity-1)
+> **[After](https://pqx.design/#after-align)** Move the title closer to the ingredients. Give the recipe more space than the toolbar.
 
 ### Read first. Invite experimentation.
 

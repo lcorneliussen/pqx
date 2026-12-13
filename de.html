@@ -56,15 +56,6 @@ blockquote{margin:18px 0 0;padding-left:16px;border-left:3px solid var(--green);
 .return-link{display:inline-block;margin-top:12px}
 #hero[hidden]~* .try{display:none}
 #example{scroll-margin-top:52px}
-.compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:16px;margin:22px 0}
-.recipe{background:var(--card);border:1px solid var(--line);margin-top:7px;padding:0 16px 18px;font-size:15px}
-.tools{display:flex;align-items:center;justify-content:space-between;height:42px;font-size:14px;color:var(--muted)}
-.recipe strong{display:block;font:normal 28px/1.2 Georgia;margin:30px 0 10px}
-.recipe em{display:block;font-size:14px;color:var(--muted);padding-left:22px}
-.before .tools{height:68px;border-bottom:1px solid var(--edge);font-size:19px;font-weight:bold;color:var(--ink)}
-.before .tools span{background:var(--green);color:var(--card);padding:6px 12px;border-radius:20px;font-size:15px}
-.before strong{margin:6px 0 34px;font:normal 18px/1.2 Georgia}
-.before em{padding-left:0}
 [hidden]{display:none!important}
 :root{color-scheme:light;--soft:#e5eee7;--card:#fffef9;--muted:#465953;--edge:#73847d}
 :root[data-tone=dark]{color-scheme:dark;--ink:#f3f5ec;--paper:#121b1a;--green:#87e8cb;--line:#455957;--hot:#ffab83;--soft:#253b36;--card:#192725;--muted:#bdcfc9;--edge:#8fa7a1}
@@ -490,9 +481,6 @@ figcaption{grid-area:caption;display:flex;flex-direction:column;align-items:star
   .ex-plus .ex-pointer g{stroke:currentColor}
 }
 .ex-check,.ex-delta{color:var(--green);font-size:1.12em}
-[data-example=align] .before-scene .ex-quantity{margin-right:clamp(32px,9cqi,50px)}
-[data-example=align] .ex-order{position:relative}
-[data-example=align] .ex-order:after{content:'';position:absolute;inset:55px clamp(8px,5cqi - 13px,17px) 25px auto;border-right:1px dashed var(--edge)}
 [data-example=edit] .ex-plus{color:var(--card);background:var(--green)}
 [data-example=edit] .before-scene .ex-quantity b,.ex-input{box-shadow:0 0 0 2px var(--green);border-radius:4px;padding-right:2px;min-width:42px;text-align:right}
 [data-example=edit] .before-scene .ex-quantity b:after,.ex-input:after{content:'';border-right:1px solid var(--green)}
@@ -612,26 +600,46 @@ figcaption{grid-area:caption;display:flex;flex-direction:column;align-items:star
   content:"";width:6px;height:6px;background:var(--card);border:1px solid var(--green)
 }
 
-/* The list stays still. Print 26 takes the place of the paging controls. */
-.gs-list{--gutter:clamp(12px,5cqi,32px);font-variant-numeric:tabular-nums}
+/* Keep the last item on page one in the same position in both views. */
+.gs-list{--gutter:clamp(12px,4cqi,26px);font-variant-numeric:tabular-nums}
 .gs-item{
-  height:44px;margin-inline:var(--gutter);display:flex;gap:clamp(8px,3cqi,16px);
+  height:44px;padding-inline:var(--gutter);display:flex;gap:clamp(8px,3cqi,16px);
   align-items:center;white-space:nowrap
 }
 .gs-item+.gs-item{border-top:1px solid var(--line)}
 .gs-item svg{width:46px;flex:none;border-radius:2px}
 .gs-item span{color:var(--muted)}
 .gs-item span:last-child{margin-left:auto}
+.gs-neighbours{background:color-mix(in srgb,var(--soft) 70%,var(--card))}
+.gs-neighbours span:first-child{color:var(--green);font-weight:700}
+.gs-pages,.gs-prev,.gs-next,.gs-numbers,.gs-numbers>*{display:flex;align-items:center}
 .gs-pages{
-  display:flex;align-items:center;justify-content:end;gap:clamp(8px,3cqi,20px);padding-inline:var(--gutter);
-  height:calc(100% - 176px);border-top:1px solid var(--line);font-size:clamp(12px,3cqi,14px)
+  justify-content:end;gap:clamp(8px,2.4cqi,16px);padding-inline:var(--gutter);
+  height:calc(100% - 176px);border-top:1px solid var(--edge);
+  background:var(--paper);font-size:clamp(12px,3cqi,14px);white-space:nowrap
 }
-.gs-pages span{display:flex;align-items:center;gap:3px;color:var(--green);white-space:nowrap}
-.gs-pages span:first-child{margin-right:auto;color:var(--muted)}
-.gs-pages span:nth-child(2){color:var(--edge)}
+.gs-pages>span:first-child{margin-right:auto}
+.gs-prev,.gs-next{gap:4px}
+.gs-prev{color:var(--muted)}
+.gs-next{background:var(--green);color:var(--card);border-radius:7px;padding:7px 10px;font-weight:600}
 .gs-pages .gs-icon{width:1em}
-.gs-scroll{position:absolute;right:4px;top:6px;bottom:6px;width:4px;border-radius:3px;background:var(--soft)}
-.gs-scroll:before{content:"";display:block;width:100%;height:34px;background:var(--edge);border-radius:3px}
+.gs-numbers{gap:2px}
+.gs-numbers>*{height:30px;justify-content:center;min-width:28px;padding-inline:3px}
+.gs-numbers b{border-radius:6px;box-shadow:inset 0 0 0 1px var(--green);color:var(--green);background:var(--soft)}
+.after-scene .gs-list{overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--edge) transparent}
+@media screen{
+  /* The browser handles the short scroll and passes it back at either end.
+     The handle and the unrevealed part remain a normal comparison slider. */
+  [data-example=paging] .after-scene .gs-list{pointer-events:auto}
+  [data-example=paging] .wipe{clip-path:inset(0 0 0 max(0%,var(--reveal) - var(--handle)))}
+}
+@container proof (max-width:510px){
+  .gs-prev{display:none}
+}
+@container proof (max-width:400px){
+  .gs-numbers>span:nth-child(3),.gs-numbers>span:last-child,.gs-numbers>span:nth-child(4){display:none}
+  .gs-numbers>*{min-width:25px;height:26px}
+}
 @container proof (max-width:320px){
   .gs-pages{gap:7px}
   .gs-item svg{width:38px}
@@ -640,6 +648,20 @@ figcaption{grid-area:caption;display:flex;flex-direction:column;align-items:star
 @container proof (max-width:305px){
   .gs-setup{width:94%;margin-left:0}
 }
+
+/* The ingredients stay put while the title and toolbar change roles. */
+.recipe{
+  display:grid;grid-template-rows:68px 68px auto;padding:0 clamp(18px,6cqi,36px) 15px;
+  font:500 clamp(15px,3.8cqi,17px)/1.44 system-ui,sans-serif;color:var(--ink)
+}
+.recipe-tools{display:flex;align-items:center;justify-content:space-between}
+.recipe strong{font:normal clamp(26px,6cqi,34px)/1.2 Georgia,serif;letter-spacing:-.03em;align-self:end;margin-bottom:8px}
+.recipe small{display:block;color:var(--muted);font:inherit;font-size:.87em;letter-spacing:normal;text-transform:none;margin-bottom:5px}
+.before-scene .recipe-tools{border-bottom:1px solid var(--edge);font-size:clamp(20px,5cqi,25px)}
+.before-scene .recipe-tools span{background:var(--green);color:var(--card);padding:9px 16px;border-radius:22px;font-size:16px;font-weight:600}
+.before-scene .recipe strong{align-self:start;margin:5px 0 0;font:500 19px/1.3 system-ui,sans-serif;letter-spacing:0}
+.after-scene .recipe-tools{font-size:14px;color:var(--muted);height:50px}
+.after-scene .recipe small{padding-left:22px}
 
 .co-scene{
   width:min(100%,480px);
@@ -827,13 +849,13 @@ paint();system.addEventListener('change',paint)
         <details open><summary><h3>Niemand will blättern</h3></summary>
         <div class="advice"><div class="proof-block" data-example="paging" role="group" aria-labelledby="compare-paging">
     <div class="proof-heading">
-      <h4 id="compare-paging">Wo ist Druck 26?</h4>
+      <h4 id="compare-paging">Nach 25 weiterscrollen</h4>
       <button type="button" class="flip" hidden>
         <span>Lösung zeigen →</span><span>← Vorher zeigen</span>
       </button>
     </div>
     <div class="proof">
-      <div class="proof-scene before-scene" aria-hidden="true"><div class="gs-scene" aria-hidden="true"><div class="gs-list"><div class="gs-item"><span>22</span>
+      <div class="proof-scene before-scene" aria-hidden="true"><div class="gs-scene" aria-hidden="true"><div class="gs-list" tabindex="-1"><div class="gs-item"><span>22</span>
       <svg viewBox="0 0 64 40" fill="var(--soft)">
         <rect width="64" height="40"/>
         <circle cx="32" cy="14" r="9" fill="var(--hot)"/>
@@ -854,24 +876,23 @@ paint();system.addEventListener('change',paint)
         <path d="M0 40L23 6 36 22 47 12 64 34V40Z" fill="var(--green)"/>
       </svg>
       Hohe Gipfel<span>A3</span>
-    </div><div class="gs-item"><span>25</span>
+    </div><div class="gs-item gs-neighbours"><span>25</span>
       <svg viewBox="0 0 64 40" fill="var(--soft)">
         <rect width="64" height="40"/>
         <circle cx="40" cy="14" r="9" fill="var(--hot)"/>
         <path d="M0 11L26 25 64 10V24L36 27 64 39V40H0Z" fill="var(--green)"/>
       </svg>
       Ein Tag am See<span>A2</span>
-    </div>
-    <div class="gs-pages">
+    </div><div class="gs-pages">
       <span>1–25 von 12.480</span>
-      <span><svg class="gs-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      <span class="gs-prev"><svg class="gs-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
   stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Zurück</span>
-      <span>Weiter<svg class="gs-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      <span class="gs-numbers"><b>1</b><span>2</span><span>3</span><span>…</span><span>500</span></span>
+      <span class="gs-next">Weiter<svg class="gs-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
   stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
-    </div>
-  </div></div></div>
+    </div></div></div></div>
       <p class="proof-note" id="before-paging"><b>Vorher</b> Die Liste endet bei 25. Für den Vergleich mit 26 muss ich umblättern.</p>
-      <div class="proof-scene after-scene" aria-hidden="true"><div class="gs-scene" aria-hidden="true"><div class="gs-list"><div class="gs-item"><span>22</span>
+      <div class="proof-scene after-scene" aria-hidden="true"><div class="gs-scene" aria-hidden="true"><div class="gs-list" tabindex="-1"><div class="gs-item"><span>22</span>
       <svg viewBox="0 0 64 40" fill="var(--soft)">
         <rect width="64" height="40"/>
         <circle cx="32" cy="14" r="9" fill="var(--hot)"/>
@@ -892,14 +913,14 @@ paint();system.addEventListener('change',paint)
         <path d="M0 40L23 6 36 22 47 12 64 34V40Z" fill="var(--green)"/>
       </svg>
       Hohe Gipfel<span>A3</span>
-    </div><div class="gs-item"><span>25</span>
+    </div><div class="gs-item gs-neighbours"><span>25</span>
       <svg viewBox="0 0 64 40" fill="var(--soft)">
         <rect width="64" height="40"/>
         <circle cx="40" cy="14" r="9" fill="var(--hot)"/>
         <path d="M0 11L26 25 64 10V24L36 27 64 39V40H0Z" fill="var(--green)"/>
       </svg>
       Ein Tag am See<span>A2</span>
-    </div><div class="gs-item"><span>26</span>
+    </div><div class="gs-item gs-neighbours"><span>26</span>
       <svg viewBox="0 0 64 40" fill="var(--soft)">
         <rect width="64" height="40"/>
         <circle cx="32" cy="20" r="9" fill="var(--hot)"/>
@@ -913,10 +934,15 @@ paint();system.addEventListener('change',paint)
         <path d="M0 19L42 25 64 13V40H0Z" fill="var(--green)"/>
       </svg>
       Morgennebel<span>A3</span>
-    </div>
-    <div class="gs-scroll"></div>
-  </div></div></div>
-      <p class="proof-note" id="after-paging"><b>Nachher</b> Lass mich scrollen, bis ich beide Drucke gleichzeitig sehe.</p>
+    </div><div class="gs-item"><span>28</span>
+      <svg viewBox="0 0 64 40" fill="var(--soft)">
+        <rect width="64" height="40"/>
+        <circle cx="32" cy="14" r="9" fill="var(--hot)"/>
+        <path d="M0 35L12 23 25 35 48 18 64 30V40H0Z" fill="var(--green)"/>
+      </svg>
+      Inseln<span>A2</span>
+    </div></div></div></div>
+      <p class="proof-note" id="after-paging"><b>Nachher</b> Ich scrolle von 25 zu 26 und sehe beide Drucke auf einmal.</p>
       <div class="proof-bar" aria-hidden="true" hidden>
         <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10l-5 5 5 5m6-10 5 5-5 5"/></svg>
       </div>
@@ -941,70 +967,34 @@ paint();system.addEventListener('change',paint)
         <details open><summary><h3>Zeig, was zusammengehört</h3></summary>
         <div class="advice"><div class="proof-block" data-example="align" role="group" aria-labelledby="compare-align">
     <div class="proof-heading">
-      <h4 id="compare-align">Wohin mit der 8?</h4>
+      <h4 id="compare-align">Wozu gehört die Überschrift?</h4>
       <button type="button" class="flip" hidden>
         <span>Lösung zeigen →</span><span>← Vorher zeigen</span>
       </button>
     </div>
     <div class="proof">
-      <div class="proof-scene before-scene" aria-hidden="true"><div class="ex-order">
-    <div class="ex-top"><span>Druckauftrag · 018</span><b>Entwurf</b></div>
-    <div class="ex-product">
-      <div class="ex-stack"><svg class="ex-print" viewBox="0 0 53 66">
-  <rect width="53" height="66" fill="#fed392"/><circle cx="32" cy="21" r="13" fill="#e5542e"/>
-  <path d="M0 37Q19 22 53 32V66H0Z" fill="#eb8850"/><path d="M0 42Q28 44 53 32V66H0Z" fill="#659891"/>
-  <path d="M0 42Q40 50 53 63V66H0Z" fill="#163f40"/><path d="M28 42h14m-19 4h16m-7 4h13" stroke="#ffedc5"/>
-</svg></div>
-      <div class="ex-name">Kunstdrucke<span>50 € pro Stück</span></div>
-      <div class="ex-quantity">
-        <b>8</b>
-      </div>
-    </div>
-    <div class="ex-bottom"><span>Summe</span><b class="ex-total">400 €</b></div>
+      <div class="proof-scene before-scene" aria-hidden="true"><div class="recipe">
+    <div class="recipe-tools"><b>Kochbuch</b><span>Drucken</span></div>
+    <strong>Zitronenkuchen</strong>
+    <div>2 Zitronen<small>Nur die Schale</small>150 g Zucker</div>
   </div></div>
-      <p class="proof-note" id="before-align"><b>Vorher</b> Wir ließen rechts neben der 8 Platz für das +. Ohne das + stand die 8 zu weit links.</p>
-      <div class="proof-scene after-scene" aria-hidden="true"><div class="ex-order">
-    <div class="ex-top"><span>Druckauftrag · 018</span><b>Entwurf</b></div>
-    <div class="ex-product">
-      <div class="ex-stack"><svg class="ex-print" viewBox="0 0 53 66">
-  <rect width="53" height="66" fill="#fed392"/><circle cx="32" cy="21" r="13" fill="#e5542e"/>
-  <path d="M0 37Q19 22 53 32V66H0Z" fill="#eb8850"/><path d="M0 42Q28 44 53 32V66H0Z" fill="#659891"/>
-  <path d="M0 42Q40 50 53 63V66H0Z" fill="#163f40"/><path d="M28 42h14m-19 4h16m-7 4h13" stroke="#ffedc5"/>
-</svg></div>
-      <div class="ex-name">Kunstdrucke<span>50 € pro Stück</span></div>
-      <div class="ex-quantity"><span class="ex-plus">+</span>
-        <b>8</b><span class="ex-minus">−</span>
-      </div>
-    </div>
-    <div class="ex-bottom"><span>Summe</span><b class="ex-total">400 €</b></div>
+      <p class="proof-note" id="before-align"><b>Vorher</b> „Zitronenkuchen“ steht näher am Namen der App als an den Zutaten. „Drucken“ fällt zuerst auf.</p>
+      <div class="proof-scene after-scene" aria-hidden="true"><div class="recipe">
+    <div class="recipe-tools"><b>Kochbuch</b><span>Drucken</span></div>
+    <strong>Zitronenkuchen</strong>
+    <div>2 Zitronen<small>Nur die Schale</small>150 g Zucker</div>
   </div></div>
-      <p class="proof-note" id="after-align"><b>Nachher</b> Richte die 8 rechts an den 400 € aus. Setz das + darüber und das − darunter.</p>
+      <p class="proof-note" id="after-align"><b>Nachher</b> Rück die Überschrift an die Zutaten heran. Gib dem Rezept mehr Platz als der Werkzeugleiste.</p>
       <div class="proof-bar" aria-hidden="true" hidden>
         <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10l-5 5 5 5m6-10 5 5-5 5"/></svg>
       </div>
       <input type="range" class="wipe" min="0" max="100" value="0" aria-label="Vorher und nachher vergleichen" hidden>
     </div>
-  </div><p>Wozu gehört die Überschrift? Zur App oder zum Rezept?</p>
-<ul>
+  </div><ul>
 <li>Rück die Überschrift näher an den Inhalt als an die Leiste darüber. Oft reicht es, den Abstand darunter zu verkleinern.</li>
-<li>Richte gleichrangige Einträge an derselben Kante aus. Rück eine Anmerkung unter der Zutat ein, zu der sie gehört.</li>
+<li>Richte die Zutaten an derselben Kante aus. Rück eine Anmerkung unter der Zutat ein, zu der sie gehört.</li>
 <li>Heb den Titel des Rezepts hervor. Eine hohe Leiste, eine durchgehende Linie und ein auffälliger „Drucken“-Button ziehen den Blick auf sich. Ich will erst mal kochen.</li>
 </ul>
-<div class="compare">
-    <div class="before"><small>Vorher</small><div class="recipe">
-    <div class="tools">Kochbuch<span>Drucken</span></div>
-    <strong>Zitronenkuchen</strong>
-    2 Zitronen<em>Nur die Schale</em>
-    150 g Zucker
-  </div></div>
-    <div><small>Nachher</small><div class="recipe">
-    <div class="tools">Kochbuch<span>Drucken</span></div>
-    <strong>Zitronenkuchen</strong>
-    2 Zitronen<em>Nur die Schale</em>
-    150 g Zucker
-  </div></div>
-  </div><p>Kneif die Augen zusammen. Was fällt zuerst auf? Was gehört zusammen?</p>
-<p><a class="try" href="#try-quantity-1">Ausprobieren ↑</a></p>
 
         <div class="principle-links">
           <a class="permalink" href="#zeig-was-zusammengehrt">Link zu diesem Abschnitt</a><a class="next-principle" href="#before-reach">Nächstes Prinzip ↓</a>
