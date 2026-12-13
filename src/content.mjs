@@ -43,33 +43,6 @@ export function editions(source){
 const target=action=>'#try-'+action.scene+'-'+action.step
 const escape=text=>text.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 
-function recipeHtml(recipe,t){
-  const {app,print,title,lemons,note,sugar,prompt}=recipe
-  const layout=`<div class="recipe">
-    <div class="tools">${escape(app)}<span>${escape(print)}</span></div>
-    <strong>${escape(title)}</strong>
-    ${escape(lemons)}<em>${escape(note)}</em>
-    ${escape(sugar)}
-  </div>`
-  return `<div class="compare">
-    <div class="before"><small>${t('Before','Vorher')}</small>${layout}</div>
-    <div><small>${t('After','Nachher')}</small>${layout}</div>
-  </div>`+marked.parse(prompt)
-}
-
-function recipeMarkdown(recipe,t){
-  const {app,print,title,lemons,note,sugar,prompt}=recipe
-  const bar=app+'          '+print
-  const layout=lines=>['```text',...lines,'```'].join('\n')
-  return [
-    '**'+t('Before','Vorher')+'**',
-    layout([bar,'─'.repeat(bar.length),title,'',lemons,note,sugar]),
-    '**'+t('After','Nachher')+'**',
-    layout([bar,'',title,lemons,'  '+note,sugar]),
-    prompt
-  ].join('\n\n')
-}
-
 export function markdown({name,tagline,description,cycle,groups,notes,url,t}){
   const parts=['# '+name,tagline,description]
   const link=(label,hash='')=>'['+label+']('+url+hash+')'
@@ -77,9 +50,8 @@ export function markdown({name,tagline,description,cycle,groups,notes,url,t}){
     parts.push('## '+section.title)
     if(section.intro)parts.push(section.intro)
     if(section===cycle)parts.push(link(t('Try the print order','Druckauftrag ausprobieren')))
-    for(const {title,text,recipe,comparison,try:action} of section.items){
+    for(const {title,text,comparison,try:action} of section.items){
       parts.push('### '+title,text)
-      if(recipe)parts.push(recipeMarkdown(recipe,t))
       if(comparison){
         const {title,id,before,after}=comparison
         parts.push([
@@ -108,11 +80,10 @@ const formerGroup = {
 export function html({name,status,tagline,cycle,groups,notes,t},template){
   const principles=groups.flatMap(group=>group.items)
   const nextId=new Map(principles.map((item,i)=>[item.anchor,principles[i+1]?.comparison.id]))
-  function article({anchor,title,text,recipe,comparison,try:action},note){
+  function article({anchor,title,text,comparison,try:action},note){
     const heading=escape(title)
     let copy=marked.parse(text)
     if(note)return `<article id="${anchor}"><h3><a href="#${anchor}">${heading}</a></h3>${copy}</article>`
-    if(recipe)copy+=recipeHtml(recipe,t)
     const trial=action?`<a class="try" href="${target(action)}">${t('Try it','Ausprobieren')} ↑</a>`:''
     if(comparison)copy=compare(comparison,t)+copy
     if(action){

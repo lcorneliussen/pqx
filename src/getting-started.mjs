@@ -56,12 +56,13 @@ const prints=[
   ['High peaks','Hohe Gipfel','M0 40L23 6 36 22 47 12 64 34V40Z','A3'],
   ['A day at the lake','Ein Tag am See','M0 11L26 25 64 10V24L36 27 64 39V40H0Z','A2'],
   ['Still waters','Stilles Wasser','M0 30Q17 23 32 30T64 30V40H0Z','A4'],
-  ['Morning mist','Morgennebel','M0 19L42 25 64 13V40H0Z','A3']
+  ['Morning mist','Morgennebel','M0 19L42 25 64 13V40H0Z','A3'],
+  ['Islands','Inseln','M0 35L12 23 25 35 48 18 64 30V40H0Z','A2']
 ]
 
 function paging(fixed,t){
-  const rows=prints.slice(0,fixed?6:4).map(([en,de,path,size],i)=>
-    `<div class="gs-item"><span>${22+i}</span>
+  const rows=prints.slice(0,fixed?prints.length:4).map(([en,de,path,size],i)=>
+    `<div class="gs-item${i===3||i===4?' gs-neighbours':''}"><span>${22+i}</span>
       <svg viewBox="0 0 64 40" fill="var(--soft)">
         <rect width="64" height="40"/>
         <circle cx="${i%2?40:32}" cy="${i===4?20:14}" r="9" fill="var(--hot)"/>
@@ -69,13 +70,13 @@ function paging(fixed,t){
       </svg>
       ${t(en,de)}<span>${size}</span>
     </div>`).join('')
-  return `<div class="gs-list">${rows}
-    ${fixed?'<div class="gs-scroll"></div>':`<div class="gs-pages">
+  const pages=`<div class="gs-pages">
       <span>${t('1–25 of 12,480','1–25 von 12.480')}</span>
-      <span>${icon('prev')}${t('Previous','Zurück')}</span>
-      <span>${t('Next','Weiter')}${icon('next')}</span>
-    </div>`}
-  </div>`
+      <span class="gs-prev">${icon('prev')}${t('Previous','Zurück')}</span>
+      <span class="gs-numbers"><b>1</b><span>2</span><span>3</span><span>…</span><span>500</span></span>
+      <span class="gs-next">${t('Next','Weiter')}${icon('next')}</span>
+    </div>`
+  return `<div class="gs-list" tabindex="-1">${rows}${fixed?'':pages}</div>`
 }
 
 export function gettingStartedScene(id,fixed,t){

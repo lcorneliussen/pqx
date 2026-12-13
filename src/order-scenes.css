@@ -40,9 +40,6 @@
   .ex-plus .ex-pointer g{stroke:currentColor}
 }
 .ex-check,.ex-delta{color:var(--green);font-size:1.12em}
-[data-example=align] .before-scene .ex-quantity{margin-right:clamp(32px,9cqi,50px)}
-[data-example=align] .ex-order{position:relative}
-[data-example=align] .ex-order:after{content:'';position:absolute;inset:55px clamp(8px,5cqi - 13px,17px) 25px auto;border-right:1px dashed var(--edge)}
 [data-example=edit] .ex-plus{color:var(--card);background:var(--green)}
 [data-example=edit] .before-scene .ex-quantity b,.ex-input{box-shadow:0 0 0 2px var(--green);border-radius:4px;padding-right:2px;min-width:42px;text-align:right}
 [data-example=edit] .before-scene .ex-quantity b:after,.ex-input:after{content:'';border-right:1px solid var(--green)}

@@ -4,18 +4,23 @@ import {orderScene} from './order-scenes.mjs'
 
 const escape = text=>text.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 
-function scene(id,fixed,t){
+function scene(id,fixed,t,recipe){
+  if(recipe)return `<div class="recipe">
+    <div class="recipe-tools"><b>${escape(recipe.app)}</b><span>${escape(recipe.print)}</span></div>
+    <strong>${escape(recipe.title)}</strong>
+    <div>${escape(recipe.lemons)}<small>${escape(recipe.note)}</small>${escape(recipe.sugar)}</div>
+  </div>`
   if(['canvas','slides','paging'].includes(id))return gettingStartedScene(id,fixed,t)
   if(['conflict','share','recipient','second','links'].includes(id))return collaborationScene(id,fixed,t)
   return orderScene(id,fixed,t)
 }
 
 // Each illustration and its caption also work as an ordinary pair without JavaScript.
-export function compare({id,title,before,after},t){
+export function compare({id,title,before,after,recipe},t){
   const example = (fixed,copy)=>{
     const side=fixed?'after':'before'
     const label=fixed?t('After','Nachher'):t('Before','Vorher')
-    return `<div class="proof-scene ${side}-scene" aria-hidden="true">${scene(id,fixed,t)}</div>
+    return `<div class="proof-scene ${side}-scene" aria-hidden="true">${scene(id,fixed,t,recipe)}</div>
       <p class="proof-note" id="${side}-${id}"><b>${label}</b> ${escape(copy)}</p>`
   }
   return `<div class="proof-block" data-example="${id}" role="group" aria-labelledby="compare-${id}">

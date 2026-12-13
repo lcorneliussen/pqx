@@ -95,54 +95,25 @@ Warum muss ich für Eintrag 26 auf „Weiter“ klicken?
 - Durchsuche, sortiere und filtere die ganze Liste. Sag mir, wie viele Einträge „Alle auswählen“ erfasst.
 - Lass mich per Tastatur ans Ende springen. Wenn ich einen Eintrag öffne und zurückkehre, will ich genau dort weiterlesen.
 
-> **Wo ist Druck 26?**
+> **Nach 25 weiterscrollen**
 >
 > **[Vorher](https://pqx.design/de.html#before-paging)** Die Liste endet bei 25. Für den Vergleich mit 26 muss ich umblättern.
 >
-> **[Nachher](https://pqx.design/de.html#after-paging)** Lass mich scrollen, bis ich beide Drucke gleichzeitig sehe.
+> **[Nachher](https://pqx.design/de.html#after-paging)** Ich scrolle von 25 zu 26 und sehe beide Drucke auf einmal.
 
 ## Möglichkeiten entdecken
 
 ### Zeig, was zusammengehört
 
-Wozu gehört die Überschrift? Zur App oder zum Rezept?
-
 - Rück die Überschrift näher an den Inhalt als an die Leiste darüber. Oft reicht es, den Abstand darunter zu verkleinern.
-- Richte gleichrangige Einträge an derselben Kante aus. Rück eine Anmerkung unter der Zutat ein, zu der sie gehört.
+- Richte die Zutaten an derselben Kante aus. Rück eine Anmerkung unter der Zutat ein, zu der sie gehört.
 - Heb den Titel des Rezepts hervor. Eine hohe Leiste, eine durchgehende Linie und ein auffälliger „Drucken“-Button ziehen den Blick auf sich. Ich will erst mal kochen.
 
-**Vorher**
-
-```text
-Kochbuch          Drucken
-─────────────────────────
-Zitronenkuchen
-
-2 Zitronen
-Nur die Schale
-150 g Zucker
-```
-
-**Nachher**
-
-```text
-Kochbuch          Drucken
-
-Zitronenkuchen
-2 Zitronen
-  Nur die Schale
-150 g Zucker
-```
-
-Kneif die Augen zusammen. Was fällt zuerst auf? Was gehört zusammen?
-
-> **Wohin mit der 8?**
+> **Wozu gehört die Überschrift?**
 >
-> **[Vorher](https://pqx.design/de.html#before-align)** Wir ließen rechts neben der 8 Platz für das +. Ohne das + stand die 8 zu weit links.
+> **[Vorher](https://pqx.design/de.html#before-align)** „Zitronenkuchen“ steht näher am Namen der App als an den Zutaten. „Drucken“ fällt zuerst auf.
 >
-> **[Nachher](https://pqx.design/de.html#after-align)** Richte die 8 rechts an den 400 € aus. Setz das + darüber und das − darunter.
-
-[Ausprobieren](https://pqx.design/de.html#try-quantity-1)
+> **[Nachher](https://pqx.design/de.html#after-align)** Rück die Überschrift an die Zutaten heran. Gib dem Rezept mehr Platz als der Werkzeugleiste.
 
 ### Erst lesen, dann ausprobieren
 

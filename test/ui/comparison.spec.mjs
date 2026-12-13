@@ -233,6 +233,31 @@ test('a direct caption link lands on the whole example even if the browser reali
     })
     expect(Math.abs(positions[1]-positions[0])).toBeLessThan(1)
     await expect(note.locator('xpath=ancestor::article').locator('summary')).toBeInViewport()
-    await expect(note.locator('xpath=ancestor::article').getByRole('slider')).toBeInViewport({ratio:1})
+    // The invisible range leaves the scrollable list exposed. Check the picture and grip.
+    const picture=note.locator('xpath=ancestor::article')
+    await expect(picture.locator('.before-scene')).toBeInViewport({ratio:1})
+    await expect(picture.locator('.proof-bar svg')).toBeInViewport({ratio:1})
   }
 })
+
+for(const [width,file] of [[1280,'index.html'],[320,'de.html']]){
+  test('the recipe title moves from the toolbar to the ingredients at '+width+'px',async({page})=>{
+    await page.setViewportSize({width,height:820})
+    await page.goto(new URL('../../dist/'+file+'#before-align',import.meta.url).href)
+    const block=example(page,'align')
+    const relation=async side=>block.locator('.'+side+'-scene .recipe').evaluate(el=>{
+      const [tools,title,ingredients]=[...el.children].map(node=>node.getBoundingClientRect())
+      return {above:title.top-tools.bottom,below:ingredients.top-title.bottom,
+        ingredients:ingredients.top,toolbar:tools.height,title:title.height}
+    })
+    const before=await relation('before')
+    expect(before.above).toBeLessThan(before.below)
+    await block.locator('.flip').click()
+    await expect(block.locator('.wipe')).toHaveValue('100')
+    const after=await relation('after')
+    expect(after.above).toBeGreaterThan(after.below)
+    expect(after.toolbar).toBeLessThan(before.toolbar)
+    expect(after.title).toBeGreaterThan(before.title)
+    expect(after.ingredients).toBeCloseTo(before.ingredients,0)
+  })
+}

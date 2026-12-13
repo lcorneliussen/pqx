@@ -56,26 +56,46 @@
   content:"";width:6px;height:6px;background:var(--card);border:1px solid var(--green)
 }
 
-/* The list stays still. Print 26 takes the place of the paging controls. */
-.gs-list{--gutter:clamp(12px,5cqi,32px);font-variant-numeric:tabular-nums}
+/* Keep the last item on page one in the same position in both views. */
+.gs-list{--gutter:clamp(12px,4cqi,26px);font-variant-numeric:tabular-nums}
 .gs-item{
-  height:44px;margin-inline:var(--gutter);display:flex;gap:clamp(8px,3cqi,16px);
+  height:44px;padding-inline:var(--gutter);display:flex;gap:clamp(8px,3cqi,16px);
   align-items:center;white-space:nowrap
 }
 .gs-item+.gs-item{border-top:1px solid var(--line)}
 .gs-item svg{width:46px;flex:none;border-radius:2px}
 .gs-item span{color:var(--muted)}
 .gs-item span:last-child{margin-left:auto}
+.gs-neighbours{background:color-mix(in srgb,var(--soft) 70%,var(--card))}
+.gs-neighbours span:first-child{color:var(--green);font-weight:700}
+.gs-pages,.gs-prev,.gs-next,.gs-numbers,.gs-numbers>*{display:flex;align-items:center}
 .gs-pages{
-  display:flex;align-items:center;justify-content:end;gap:clamp(8px,3cqi,20px);padding-inline:var(--gutter);
-  height:calc(100% - 176px);border-top:1px solid var(--line);font-size:clamp(12px,3cqi,14px)
+  justify-content:end;gap:clamp(8px,2.4cqi,16px);padding-inline:var(--gutter);
+  height:calc(100% - 176px);border-top:1px solid var(--edge);
+  background:var(--paper);font-size:clamp(12px,3cqi,14px);white-space:nowrap
 }
-.gs-pages span{display:flex;align-items:center;gap:3px;color:var(--green);white-space:nowrap}
-.gs-pages span:first-child{margin-right:auto;color:var(--muted)}
-.gs-pages span:nth-child(2){color:var(--edge)}
+.gs-pages>span:first-child{margin-right:auto}
+.gs-prev,.gs-next{gap:4px}
+.gs-prev{color:var(--muted)}
+.gs-next{background:var(--green);color:var(--card);border-radius:7px;padding:7px 10px;font-weight:600}
 .gs-pages .gs-icon{width:1em}
-.gs-scroll{position:absolute;right:4px;top:6px;bottom:6px;width:4px;border-radius:3px;background:var(--soft)}
-.gs-scroll:before{content:"";display:block;width:100%;height:34px;background:var(--edge);border-radius:3px}
+.gs-numbers{gap:2px}
+.gs-numbers>*{height:30px;justify-content:center;min-width:28px;padding-inline:3px}
+.gs-numbers b{border-radius:6px;box-shadow:inset 0 0 0 1px var(--green);color:var(--green);background:var(--soft)}
+.after-scene .gs-list{overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--edge) transparent}
+@media screen{
+  /* The browser handles the short scroll and passes it back at either end.
+     The handle and the unrevealed part remain a normal comparison slider. */
+  [data-example=paging] .after-scene .gs-list{pointer-events:auto}
+  [data-example=paging] .wipe{clip-path:inset(0 0 0 max(0%,var(--reveal) - var(--handle)))}
+}
+@container proof (max-width:510px){
+  .gs-prev{display:none}
+}
+@container proof (max-width:400px){
+  .gs-numbers>span:nth-child(3),.gs-numbers>span:last-child,.gs-numbers>span:nth-child(4){display:none}
+  .gs-numbers>*{min-width:25px;height:26px}
+}
 @container proof (max-width:320px){
   .gs-pages{gap:7px}
   .gs-item svg{width:38px}
@@ -84,3 +104,17 @@
 @container proof (max-width:305px){
   .gs-setup{width:94%;margin-left:0}
 }
+
+/* The ingredients stay put while the title and toolbar change roles. */
+.recipe{
+  display:grid;grid-template-rows:68px 68px auto;padding:0 clamp(18px,6cqi,36px) 15px;
+  font:500 clamp(15px,3.8cqi,17px)/1.44 system-ui,sans-serif;color:var(--ink)
+}
+.recipe-tools{display:flex;align-items:center;justify-content:space-between}
+.recipe strong{font:normal clamp(26px,6cqi,34px)/1.2 Georgia,serif;letter-spacing:-.03em;align-self:end;margin-bottom:8px}
+.recipe small{display:block;color:var(--muted);font:inherit;font-size:.87em;letter-spacing:normal;text-transform:none;margin-bottom:5px}
+.before-scene .recipe-tools{border-bottom:1px solid var(--edge);font-size:clamp(20px,5cqi,25px)}
+.before-scene .recipe-tools span{background:var(--green);color:var(--card);padding:9px 16px;border-radius:22px;font-size:16px;font-weight:600}
+.before-scene .recipe strong{align-self:start;margin:5px 0 0;font:500 19px/1.3 system-ui,sans-serif;letter-spacing:0}
+.after-scene .recipe-tools{font-size:14px;color:var(--muted);height:50px}
+.after-scene .recipe small{padding-left:22px}

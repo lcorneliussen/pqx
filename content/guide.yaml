@@ -227,14 +227,14 @@ groups:
         comparison:
           id: paging
           title:
-            en: Where’s print 26?
-            de: Wo ist Druck 26?
+            en: Keep scrolling past 25
+            de: Nach 25 weiterscrollen
           before:
             en: The list stops at 25. I need another page to compare 25 and 26.
             de: Die Liste endet bei 25. Für den Vergleich mit 26 muss ich umblättern.
           after:
-            en: Let me scroll until I can see both at once.
-            de: Lass mich scrollen, bis ich beide Drucke gleichzeitig sehe.
+            en: I can scroll straight from 25 to 26 and see both at once.
+            de: Ich scrolle von 25 zu 26 und sehe beide Drucke auf einmal.
   - anchor:
       en: see-whats-possible
       de: moeglichkeiten-entdecken
@@ -250,53 +250,43 @@ groups:
           de: Zeig, was zusammengehört
         text:
           en: |-
-            Does the title belong to the app or the recipe?
-
             - Put the title closer to the recipe than to the toolbar. Often you can just close the gap below the title.
             - Line up the ingredients. Indent a note under the ingredient it belongs to.
             - Make the recipe title stand out. A tall toolbar, a line across the page and a bold Print button all compete for attention. I came here to cook.
           de: |-
-            Wozu gehört die Überschrift? Zur App oder zum Rezept?
-
             - Rück die Überschrift näher an den Inhalt als an die Leiste darüber. Oft reicht es, den Abstand darunter zu verkleinern.
-            - Richte gleichrangige Einträge an derselben Kante aus. Rück eine Anmerkung unter der Zutat ein, zu der sie gehört.
+            - Richte die Zutaten an derselben Kante aus. Rück eine Anmerkung unter der Zutat ein, zu der sie gehört.
             - Heb den Titel des Rezepts hervor. Eine hohe Leiste, eine durchgehende Linie und ein auffälliger „Drucken“-Button ziehen den Blick auf sich. Ich will erst mal kochen.
-        recipe:
-          app:
-            en: Cookbook
-            de: Kochbuch
-          print:
-            en: Print
-            de: Drucken
-          title:
-            en: Lemon cake
-            de: Zitronenkuchen
-          lemons:
-            en: 2 lemons
-            de: 2 Zitronen
-          note:
-            en: Zest only
-            de: Nur die Schale
-          sugar:
-            en: 150 g sugar
-            de: 150 g Zucker
-          prompt:
-            en: Squint. What do you see first? What looks like it belongs together?
-            de: Kneif die Augen zusammen. Was fällt zuerst auf? Was gehört zusammen?
         comparison:
           id: align
           title:
-            en: Where does the 8 go?
-            de: Wohin mit der 8?
+            en: What does the title belong to?
+            de: Wozu gehört die Überschrift?
           before:
-            en: We left room for the + to the right of the 8. Once the + disappeared, the 8 sat too far left.
-            de: Wir ließen rechts neben der 8 Platz für das +. Ohne das + stand die 8 zu weit links.
+            en: “Lemon cake” sits closer to the app name than to the ingredients. “Print” stands out most.
+            de: „Zitronenkuchen“ steht näher am Namen der App als an den Zutaten. „Drucken“ fällt zuerst auf.
           after:
-            en: Line up the 8 with €400. Put + above the number and − below it.
-            de: Richte die 8 rechts an den 400 € aus. Setz das + darüber und das − darunter.
-        try:
-          scene: quantity
-          step: 1
+            en: Move the title closer to the ingredients. Give the recipe more space than the toolbar.
+            de: Rück die Überschrift an die Zutaten heran. Gib dem Rezept mehr Platz als der Werkzeugleiste.
+          recipe:
+            app:
+              en: Cookbook
+              de: Kochbuch
+            print:
+              en: Print
+              de: Drucken
+            title:
+              en: Lemon cake
+              de: Zitronenkuchen
+            lemons:
+              en: 2 lemons
+              de: 2 Zitronen
+            note:
+              en: Zest only
+              de: Nur die Schale
+            sugar:
+              en: 150 g sugar
+              de: 150 g Zucker
       - anchor:
           en: read-first-invite-experimentation
           de: erst-lesen-dann-ausprobieren

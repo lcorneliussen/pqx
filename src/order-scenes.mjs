@@ -18,7 +18,7 @@ function printOrder(id,fixed,t){
   const count=quantity(id,fixed)
   const price=t('€'+count*50,count*50+' €')
   const overArt=['reach','actions'].includes(id)
-  const controls=id==='edit'||id==='commit'||(fixed&&['align','reach','actions'].includes(id))
+  const controls=id==='edit'||id==='commit'||(fixed&&['reach','actions'].includes(id))
   const send=t('Send to print','Drucken')
   const draft=t('Draft','Entwurf')
   const heading=`<span>${t('Print order','Druckauftrag')} · 018</span>`
@@ -109,7 +109,7 @@ export function orderScene(id,fixed,t){
   if(id==='decision')return invitation(fixed,t)
   if(id==='theme')return appearance(fixed,t)
   if(id==='toggle')return notes(fixed,t)
-  if(!['align','reach','quiet','actions','edit','commit','saving','scope','undo'].includes(id)){
+  if(!['reach','quiet','actions','edit','commit','saving','scope','undo'].includes(id)){
     throw Error('Missing comparison for '+id)
   }
   return printOrder(id,fixed,t)
