@@ -221,9 +221,9 @@ Zeig erst auf das Bild, dann auf die Summe. Am Handy tippst du beides nacheinand
 
 > **Schon gespeichert?**
 >
-> **[Vorher](https://pqx.design/de.html#before-commit)** „Nur eine Demo“ verriet nichts über das +. Muss ich auf „Drucken“ klicken, damit die Menge bleibt?
+> **[Vorher](https://pqx.design/de.html#before-commit)** Ich drücke zweimal +. Muss ich auf „Drucken“ klicken, damit die Menge bleibt?
 >
-> **[Nachher](https://pqx.design/de.html#after-commit)** Drück zweimal auf +. Die App speichert die Menge einmal. Erst „Drucken“ schickt den Auftrag in die Warteschlange.
+> **[Nachher](https://pqx.design/de.html#after-commit)** Zweimal klicken, einmal speichern. Das Häkchen bestätigt die neue Menge. Erst „Drucken“ schickt den Auftrag in die Warteschlange.
 
 [Ausprobieren](https://pqx.design/de.html#try-quantity-2)
 
@@ -233,11 +233,11 @@ Zeig erst auf das Bild, dann auf die Summe. Am Handy tippst du beides nacheinand
 - Zeig mir, solange du speicherst, dass du noch dran bist. Klappt es nicht, stell die alte Menge und den alten Preis wieder her. Sag mir, was passiert ist, und lass mich es noch einmal versuchen.
 - Wann darf da „Druck vorgemerkt“ stehen? Sobald der Druckauftrag in der Warteschlange steht.
 
-> **Steckt das +1 in der 9?**
+> **Zeig die Änderung schon beim Speichern**
 >
-> **[Vorher](https://pqx.design/de.html#before-saving)** Wir schrieben „+1“ neben die 9. Wie viele Drucke bekommst du? Unten stehen immer noch 450 €.
+> **[Vorher](https://pqx.design/de.html#before-saving)** Ich drücke +. Neben der Menge erscheint „+1“. Menge und Preis bleiben erst mal beim alten Wert.
 >
-> **[Nachher](https://pqx.design/de.html#after-saving)** Zeig sofort 10 und 500 €. Sobald der Server die Änderung bestätigt, wird aus den Punkten ein Häkchen.
+> **[Nachher](https://pqx.design/de.html#after-saving)** Ändere Menge und Preis sofort zusammen. Zeig das Häkchen erst, wenn der Server das Speichern bestätigt.
 
 Was passiert, wenn das Speichern fehlschlägt? Drück auf + und beobachte Menge und Preis. [Ausprobieren](https://pqx.design/de.html#try-failure-2)
 

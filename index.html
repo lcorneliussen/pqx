@@ -580,13 +580,26 @@ figcaption{grid-area:caption;display:flex;flex-direction:column;align-items:star
 .ex-check i{opacity:0;position:absolute;top:50%;left:0;width:4px;height:4px;margin-top:-2px;border-radius:50%;background:currentColor}
 .ex-check i+i{left:8px}
 .ex-check i+i+i{left:16px}
+[data-saving=ready] .ex-check,[data-saving=ready] .ex-delta,[data-saving=saved] .ex-delta{visibility:hidden}
+[data-saving=pending] .ex-check i{opacity:.7}
+[data-saving=pending] .ex-check span{opacity:0}
+[data-saving=saved] .ex-check span{display:inline-block}
+:is([data-example=commit],[data-example=saving]) :is(.ex-quantity button[data-step],.ex-send){visibility:visible;opacity:1}
+[data-example=commit] .ex-send{max-width:48%}
+[data-example=commit] .ex-bottom{min-height:74px}
+[data-example=commit] .ex-order{grid-template-rows:34px 108px 74px}
+[data-example=commit] .ex-status{font-weight:550;color:var(--green)}
+[data-saving=pending] .ex-send{cursor:default}
+[data-example=commit] .after-scene .ex-send[aria-disabled=true]{background:color-mix(in srgb,var(--soft) 55%,transparent);color:var(--muted)}
+[data-cue=press] .ex-quantity button.ex-plus{background:var(--green);color:var(--card)}
 @media(prefers-reduced-motion:no-preference){
-  [data-example=saving]:is(.swiping.fixed,.revealed) .ex-check i{animation:wait-dot .72s .4s ease-in-out}
-  [data-example=saving]:is(.swiping.fixed,.revealed) .ex-check i+i{animation-delay:.48s}
-  [data-example=saving]:is(.swiping.fixed,.revealed) .ex-check i+i+i{animation-delay:.56s}
-  [data-example=saving]:is(.swiping.fixed,.revealed) .ex-check span{display:inline-block;animation:mark-saved 1.48s ease-out}
-  @keyframes wait-dot{10%,85%{opacity:.6}45%{transform:translateY(-3px);opacity:1}}
-  @keyframes mark-saved{0%,83%{opacity:0;transform:scale(.8)}100%{opacity:1;transform:scale(1)}}
+  [data-saving=pending] .ex-check i{animation:wait-dot .72s ease-in-out infinite}
+  [data-saving=pending] .ex-check i+i{animation-delay:.08s}
+  [data-saving=pending] .ex-check i+i+i{animation-delay:.16s}
+  [data-saving=saved] .ex-check span{animation:mark-saved .2s ease-out}
+  [data-cue=press] .ex-quantity button.ex-plus{box-shadow:0 0 0 4px var(--soft)}
+  @keyframes wait-dot{45%{transform:translateY(-3px);opacity:1}}
+  @keyframes mark-saved{0%{opacity:0;transform:scale(.8)}100%{opacity:1;transform:scale(1)}}
 }
 
 /* Each gesture runs over both pictures, even with the divider halfway across. */
@@ -653,6 +666,15 @@ figcaption{grid-area:caption;display:flex;flex-direction:column;align-items:star
 @media print{
   .proof-tools,.ex-pointer{display:none}
   .after-scene :is(button[data-step],.ex-send),[data-example=edit] button[data-step]{visibility:visible;opacity:1}
+}
+
+@media(pointer:fine){
+  :is([data-example=commit],[data-example=saving]) .ex-pointer{height:22px}
+}
+@media(pointer:coarse) and (prefers-reduced-motion:no-preference){
+  [data-playing] :is(.ex-form,.ex-order)>.ex-pointer{transition:opacity .15s}
+  [data-cue=press] .ex-pointer g{transform-origin:center;animation:tap-print .14s ease-out}
+  @keyframes tap-print{from{transform:scale(.62)}}
 }
 
 .gs-scene{
@@ -1474,13 +1496,15 @@ paint();system.addEventListener('change',paint)
         <div class="advice"><div class="proof-block" data-example="commit" role="group" aria-labelledby="compare-commit">
     <div class="proof-heading">
       <h4 id="compare-commit">Did that save?</h4>
-      <div class="proof-tools"><button type="button" class="flip" hidden>
+      <div class="proof-tools"><button type="button" class="replay" title="Replay example" aria-label="Replay example" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 2.4 8.3"/><path d="m10 8 6 4-6 4Z" fill="currentColor" stroke="none"/></svg>
+      </button><button type="button" class="flip" hidden>
         <span>Show the fix →</span><span>← Show before</span>
       </button></div>
     </div>
     <div class="proof">
-      <div class="proof-scene before-scene" aria-hidden="true"><div class="ex-order">
-    <div class="ex-top"><span>Draft</span><b class="ex-total">€500</b></div>
+      <div class="proof-scene before-scene" aria-hidden="true" inert><div class="ex-order">
+    <div class="ex-top"><span class="ex-status">Draft</span><b class="ex-total">€500</b></div>
     <div class="ex-product">
       <div class="ex-stack"><svg class="ex-print" viewBox="0 0 53 66">
   <rect width="53" height="66" fill="#fed392"/><circle cx="32" cy="21" r="13" fill="#e5542e"/>
@@ -1488,15 +1512,15 @@ paint();system.addEventListener('change',paint)
   <path d="M0 42Q40 50 53 63V66H0Z" fill="#163f40"/><path d="M28 42h14m-19 4h16m-7 4h13" stroke="#ffedc5"/>
 </svg></div>
       <div class="ex-name">Art prints<span>€50 each</span></div>
-      <div class="ex-quantity"><span class="ex-plus">+</span>
-        <b>10</b><span class="ex-minus">−</span>
+      <div class="ex-quantity"><button class="ex-plus" data-step="1" aria-label="Add one print">+</button>
+        <b>10</b><button class="ex-minus" data-step="-1" aria-label="Remove one print">−</button>
       </div>
     </div>
-    <div class="ex-bottom"><span>Demo only</span><span class="ex-button">Send to print</span></div>
+    <div class="ex-bottom"><span>Demo only</span><button class="ex-button ex-send" data-send="Send to print" data-cancel="Cancel print job">Send to print</button></div><svg class="ex-pointer" viewBox="0 0 36 44"><path d="M2 2L5 34 13 25 21 41 29 37 21 22 34 21Z" fill="#192523" stroke="white" stroke-width="3" stroke-linejoin="round"/><g><circle cx="18" cy="22" r="11"/><circle cx="18" cy="22" r="17"/></g></svg>
   </div></div>
-      <p class="proof-note" id="before-commit"><b>Before</b> “Demo only” told you nothing about the +. Do you have to press “Send to print” to keep the change?</p>
-      <div class="proof-scene after-scene" aria-hidden="true"><div class="ex-order">
-    <div class="ex-top"><span>Draft</span><b class="ex-total">€500</b></div>
+      <p class="proof-note" id="before-commit"><b>Before</b> I press + twice. Do I have to send the order to print to save the quantity?</p>
+      <div class="proof-scene after-scene" aria-hidden="true" inert><div class="ex-order">
+    <div class="ex-top"><span class="ex-status">Draft</span><b class="ex-total">€500</b></div>
     <div class="ex-product">
       <div class="ex-stack"><svg class="ex-print" viewBox="0 0 53 66">
   <rect width="53" height="66" fill="#fed392"/><circle cx="32" cy="21" r="13" fill="#e5542e"/>
@@ -1504,13 +1528,13 @@ paint();system.addEventListener('change',paint)
   <path d="M0 42Q40 50 53 63V66H0Z" fill="#163f40"/><path d="M28 42h14m-19 4h16m-7 4h13" stroke="#ffedc5"/>
 </svg></div>
       <div class="ex-name">Art prints<span>€50 each</span></div>
-      <div class="ex-quantity"><span class="ex-plus">+</span>
-        <span class="ex-check"><i></i><i></i><i></i><span>✓</span></span><b>10</b><span class="ex-minus">−</span>
+      <div class="ex-quantity"><button class="ex-plus" data-step="1" aria-label="Add one print">+</button>
+        <span class="ex-check" role="img" aria-label="Saved"><i></i><i></i><i></i><span>✓</span></span><b>10</b><button class="ex-minus" data-step="-1" aria-label="Remove one print">−</button>
       </div>
     </div>
-    <div class="ex-bottom"><span>Quantity saves automatically.</span><span class="ex-button">Send to print</span></div>
+    <div class="ex-bottom"><span>Quantity saves automatically.</span><button class="ex-button ex-send" data-send="Send to print" data-cancel="Cancel print job">Send to print</button></div><svg class="ex-pointer" viewBox="0 0 36 44"><path d="M2 2L5 34 13 25 21 41 29 37 21 22 34 21Z" fill="#192523" stroke="white" stroke-width="3" stroke-linejoin="round"/><g><circle cx="18" cy="22" r="11"/><circle cx="18" cy="22" r="17"/></g></svg>
   </div></div>
-      <p class="proof-note" id="after-commit"><b>After</b> Press + twice. The app saves the quantity once. “Send to print” puts the job in the queue.</p>
+      <p class="proof-note" id="after-commit"><b>After</b> Two clicks, one save. The check confirms the new quantity. Only “Send to print” starts the print job.</p>
       <div class="proof-bar" aria-hidden="true" hidden>
         <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10l-5 5 5 5m6-10 5 5-5 5"/></svg>
       </div>
@@ -1531,13 +1555,15 @@ paint();system.addEventListener('change',paint)
         <details open><summary><h3>Fake it until you make it (but be true to what you promise)</h3></summary>
         <div class="advice"><div class="proof-block" data-example="saving" role="group" aria-labelledby="compare-saving">
     <div class="proof-heading">
-      <h4 id="compare-saving">Does 9 include the +1?</h4>
-      <div class="proof-tools"><button type="button" class="flip" hidden>
+      <h4 id="compare-saving">Show the change while it saves</h4>
+      <div class="proof-tools"><button type="button" class="replay" title="Replay example" aria-label="Replay example" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 2.4 8.3"/><path d="m10 8 6 4-6 4Z" fill="currentColor" stroke="none"/></svg>
+      </button><button type="button" class="flip" hidden>
         <span>Show the fix →</span><span>← Show before</span>
       </button></div>
     </div>
     <div class="proof">
-      <div class="proof-scene before-scene" aria-hidden="true"><div class="ex-order">
+      <div class="proof-scene before-scene" aria-hidden="true" inert><div class="ex-order">
     <div class="ex-top"><span>Print order · 018</span><b>Draft</b></div>
     <div class="ex-product">
       <div class="ex-stack"><svg class="ex-print" viewBox="0 0 53 66">
@@ -1546,14 +1572,14 @@ paint();system.addEventListener('change',paint)
   <path d="M0 42Q40 50 53 63V66H0Z" fill="#163f40"/><path d="M28 42h14m-19 4h16m-7 4h13" stroke="#ffedc5"/>
 </svg></div>
       <div class="ex-name">Art prints<span>€50 each</span></div>
-      <div class="ex-quantity">
-        <span class="ex-delta">+1</span><b>9</b>
+      <div class="ex-quantity"><button class="ex-plus" data-step="1" aria-label="Add one print">+</button>
+        <span class="ex-delta">+1</span><b>9</b><button class="ex-minus" data-step="-1" aria-label="Remove one print">−</button>
       </div>
     </div>
-    <div class="ex-bottom"><span>Total</span><b class="ex-total">€450</b></div>
+    <div class="ex-bottom"><span>Total</span><b class="ex-total">€450</b></div><svg class="ex-pointer" viewBox="0 0 36 44"><path d="M2 2L5 34 13 25 21 41 29 37 21 22 34 21Z" fill="#192523" stroke="white" stroke-width="3" stroke-linejoin="round"/><g><circle cx="18" cy="22" r="11"/><circle cx="18" cy="22" r="17"/></g></svg>
   </div></div>
-      <p class="proof-note" id="before-saving"><b>Before</b> We put “+1” beside 9. How many prints will you get? The total still says €450.</p>
-      <div class="proof-scene after-scene" aria-hidden="true"><div class="ex-order">
+      <p class="proof-note" id="before-saving"><b>Before</b> I press +. A separate “+1” appears. The quantity and price still show the old values.</p>
+      <div class="proof-scene after-scene" aria-hidden="true" inert><div class="ex-order">
     <div class="ex-top"><span>Print order · 018</span><b>Draft</b></div>
     <div class="ex-product">
       <div class="ex-stack"><svg class="ex-print" viewBox="0 0 53 66">
@@ -1562,13 +1588,13 @@ paint();system.addEventListener('change',paint)
   <path d="M0 42Q40 50 53 63V66H0Z" fill="#163f40"/><path d="M28 42h14m-19 4h16m-7 4h13" stroke="#ffedc5"/>
 </svg></div>
       <div class="ex-name">Art prints<span>€50 each</span></div>
-      <div class="ex-quantity">
-        <span class="ex-check"><i></i><i></i><i></i><span>✓</span></span><b>10</b>
+      <div class="ex-quantity"><button class="ex-plus" data-step="1" aria-label="Add one print">+</button>
+        <span class="ex-check" role="img" aria-label="Saved"><i></i><i></i><i></i><span>✓</span></span><b>10</b><button class="ex-minus" data-step="-1" aria-label="Remove one print">−</button>
       </div>
     </div>
-    <div class="ex-bottom"><span>Total</span><b class="ex-total">€500</b></div>
+    <div class="ex-bottom"><span>Total</span><b class="ex-total">€500</b></div><svg class="ex-pointer" viewBox="0 0 36 44"><path d="M2 2L5 34 13 25 21 41 29 37 21 22 34 21Z" fill="#192523" stroke="white" stroke-width="3" stroke-linejoin="round"/><g><circle cx="18" cy="22" r="11"/><circle cx="18" cy="22" r="17"/></g></svg>
   </div></div>
-      <p class="proof-note" id="after-saving"><b>After</b> Show 10 and €500 right away. The dots turn into a check when the server confirms the change.</p>
+      <p class="proof-note" id="after-saving"><b>After</b> Update the quantity and price together, right away. Show a check only when the server confirms the save.</p>
       <div class="proof-bar" aria-hidden="true" hidden>
         <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10l-5 5 5 5m6-10 5 5-5 5"/></svg>
       </div>
@@ -2117,7 +2143,7 @@ window.addEventListener('pageshow',e=>{if(e.persisted)syncMode()});
 const cycle=q('.guide-cycle');
 q('h1').textContent=cycle.querySelector('h2').textContent;
 q('#lead>p').innerHTML=cycle.querySelector('p').innerHTML;
-var catalog=(()=>{var T=Object.defineProperty;var B=Object.getOwnPropertyDescriptor;var H=Object.getOwnPropertyNames;var J=Object.prototype.hasOwnProperty;var j=(t,n)=>{for(var p in n)T(t,p,{get:n[p],enumerable:!0})},z=(t,n,p,u)=>{if(n&&typeof n=="object"||typeof n=="function")for(let d of H(n))!J.call(t,d)&&d!==p&&T(t,d,{get:()=>n[d],enumerable:!(u=B(n,d))||u.enumerable});return t};var D=t=>z(T({},"__esModule",{value:!0}),t);var Z={};j(Z,{comparisons:()=>E});var Q=t=>Number.isInteger(t)&&t>=1&&t<=99,F=t=>t*50>500;function O(t){let n=X(t),p=[...t.querySelectorAll(".proof-scene[inert]")],u=t.querySelector(".ex-label[role=checkbox]");if(u){u.onclick=()=>u.setAttribute("aria-checked",u.getAttribute("aria-checked")!=="true");let i=t.querySelector(".ex-alert"),m=i.querySelector("span");i.onclick=()=>{let c=i.getAttribute("aria-checked")!=="true";i.setAttribute("aria-checked",c),m.textContent=c?m.dataset.on:m.dataset.off};let a=t.querySelectorAll(".ex-pair button");for(let c of a)c.onclick=()=>{for(let s of a)s.setAttribute("aria-pressed",s===c)}}let d=t.querySelectorAll("[data-scope]");for(let i of d){let m=()=>{for(let a of d)a.setAttribute("aria-pressed",a===i);t.querySelectorAll(".after-scene .ex-date").forEach((a,c)=>{let s=c===1||i.dataset.scope==="all";a.classList.toggle("ex-selected",s),a.querySelector("b").textContent=s?"11:00":"10:00"})};i.onclick=m,i.onpointerenter=a=>{a.pointerType==="mouse"&&m()}}let g;return(i,m)=>{let a=i===100?"after":i===0?"before":"partial";if(a!==g){g=a,n(a,m),t.removeAttribute("data-interactive");for(let c of p){let s=c.classList.contains(a+"-scene");c.inert=!s,c.setAttribute("aria-hidden",!s),s&&(t.dataset.interactive=a)}}}}var V={quiet:[[0,"overview","overview"],[650,"orders"],[490,null,"orders"],[470,"orders"],[490,"team"],[490,null,"team"],[420,"orders"],[500,null,"orders"],[470,"orders"],[580]],reach:[[0,"start","rest"],[450,"row"],[430,null,"row"],[1250,"number"],[460,null,"number"],[900,"row"],[490,null,"row"],[550]],actions:[[0,"start","rest"],[460,"row"],[390,null,"row"],[1250,"total"],[440,null,"total"],[1400]],edit:[[0,"start","rest"],[680,"row"],[360,null,"row"],[1250,"start"],[420,null,"rest"],[670]]};function X(t){let n=t.querySelector(".replay");if(!n)return()=>{};let p=t.dataset.example,u=V[p],d=[...t.querySelectorAll(".proof-scene")],g=matchMedia("(prefers-reduced-motion: reduce)"),i=!1,m,a=!1,c=t.querySelectorAll(".ex-nav button");function s(e){t.dataset.cue=e;for(let r of c)r.setAttribute("aria-pressed",r.dataset.find===e)}function P(e){for(let r of d){let f=r.querySelector(".ex-pointer"),C={start:".ex-top,.ex-field",row:".ex-stack",number:".ex-quantity b",total:".ex-total"},b=(r.querySelector('[data-target="'+e+'"]')||r.querySelector(C[e]||'[data-find="'+e+'"] span')).getBoundingClientRect(),I=f.parentNode.getBoundingClientRect();f.style.setProperty("--point-x",b.left-I.left+b.width*.55+"px"),f.style.setProperty("--point-y",b.top-I.top+b.height*.65+"px")}}function l(){clearTimeout(m),t.removeAttribute("data-playing")}function h(){l(),s(p==="quiet"?"overview":"row")}function x(){if(l(),a=!1,t.hasAttribute("data-sent")){s("total");return}let e=0;function r(){let[,f,C]=u[e++];if(C&&s(C),f&&P(f),e===u.length){l();return}t.dataset.playing=String(e),m=setTimeout(r,u[e][0])}r()}function q(e){l(),a=!0,s(e)}for(let e of t.querySelectorAll("[data-find]")){let r=()=>q(e.dataset.find);e.onfocus=e.onclick=r,e.onpointerenter=f=>{f.pointerType==="mouse"&&r()}}for(let e of t.querySelectorAll(".ex-product,.ex-bottom"))e.onpointerleave=r=>{a&&r.pointerType==="mouse"&&p!=="quiet"&&!e.querySelector(":focus-visible")&&s("rest")},e.onfocusout=r=>{!e.contains(r.relatedTarget)&&!e.matches(":hover")&&s("rest")};let N=document.documentElement.lang==="de",A=(e,r)=>N?r:e,o=t.querySelector(".ex-send"),y=()=>Number(t.querySelector(".ex-quantity b").textContent),w=t.querySelector("[data-target=row]"),S=t.querySelector("[data-target=total]")?.firstChild;function v(){if(!o)return;let e=F(y()),r=t.hasAttribute("data-sent"),f=e?A("Request approval","Freigabe anfragen"):o.dataset.send,C=e?A("Withdraw request","Zur\xFCckziehen"):o.dataset.cancel,L=e?A("Awaiting approval","Wartet auf Freigabe"):A("In print queue","Druck vorgemerkt"),b=r?L:A("Draft","Entwurf");o.textContent=r?C:f,t.querySelector(".after-scene .ex-top b").textContent=b,S.nodeValue=b}for(let e of t.querySelectorAll("[data-step]"))e.onfocus=()=>q("number"),e.onclick=()=>{q("number");let r=y()+Number(e.dataset.step);if(Q(r)){w&&(w.textContent=r);for(let f of t.querySelectorAll(".ex-quantity b"))f.textContent=r;for(let f of t.querySelectorAll(".ex-total"))f.textContent=A("\u20AC"+r*50,r*50+" \u20AC");for(let f of t.querySelectorAll("[data-step]"))f.setAttribute("aria-disabled",!Q(r+Number(f.dataset.step)));v()}};return o&&(o.onfocus=()=>q("total"),o.onclick=()=>{q("total"),t.toggleAttribute("data-sent"),v()}),h(),n.hidden=!1,n.onclick=()=>{t.hasAttribute("data-sent")&&(t.removeAttribute("data-sent"),v()),x()},g.addEventListener("change",()=>g.matches?h():i&&x()),new IntersectionObserver(([e])=>{e.intersectionRatio>=.6&&!i&&(i=!0,!a&&!g.matches&&x()),!e.isIntersecting&&i&&(i=!1,l())},{threshold:[0,.6]}).observe(d[0]),(e,r)=>{e==="partial"||g.matches||(r==="button"||i)&&!t.querySelector(".proof-scene:focus-within")&&x()}}function Y(t){let n=t.querySelector(".wipe"),p=t.querySelector(".flip"),u=t.querySelectorAll(".proof-note"),d=u[0].querySelector("b").textContent,g=u[1].querySelector("b").textContent,i=t.closest("details"),m=t.querySelector(".before-scene"),a=O(t),c=0,s=!1,P,l;function h(o,y){c=o,a(o,y);let w=o>=50,S=u[Number(w)];n.value=o,t.classList.toggle("swiping",y==="button"),t.classList.toggle("revealed",y==="scroll"&&o===100),t.classList.toggle("fixed",w),n.parentElement.style.setProperty("--reveal",o+"%"),n.setAttribute("aria-valuetext",o===0?d:o===100?g:n.value+"% "+g),n.setAttribute("aria-describedby",S.id),p.setAttribute("aria-describedby",S.id);for(let v of u)v.setAttribute("aria-hidden",v!==S)}function x(){let o="#"+u[+(n.valueAsNumber>=50)].id;location.hash!==o&&history.replaceState(history.state,"",o)}function q(){document.readyState!=="complete"||!i.open||s||(c&&h(0),P=m.getBoundingClientRect().top-12)}function N(o){s=o===100,h(o),q()}function A(o){if(!i.open||s||l||t.matches(":focus-within"))return;let y=m.getBoundingClientRect();if(y.top>=innerHeight){P=void 0,c&&h(0);return}if(y.bottom<=0){c!==100&&h(100);return}let w=Math.min(P??1/0,innerHeight*.51),S=Math.min(w-112,innerHeight*.13),v=Math.max(0,Math.min(1,(w-y.top)/(w-S))),e=100*v*v*(3-2*v),r=e-c;if(r)if(Math.abs(r)<=o)h(e,"scroll");else return h(c+Math.sign(r)*o,"scroll"),!0}return i.addEventListener("toggle",q),n.onpointerdown=o=>{o.pointerType==="touch"?l={x:o.clientX,y:o.clientY,value:c}:s=!0},n.onpointerup=o=>{s&&o.pointerType!=="touch"&&x()},n.onpointermove=o=>{if(!l||l.dragging)return;let y=Math.abs(o.clientX-l.x);y>5&&y>Math.abs(o.clientY-l.y)&&(l.dragging=!0)},n.onpointercancel=n.ontouchcancel=()=>{l&&(h(l.value),l=null)},n.ontouchend=()=>{l&&(s=!0,h(n.valueAsNumber),x(),l=null)},n.oninput=()=>{l&&!l.dragging||(s=!0,h(n.valueAsNumber))},n.onchange=()=>{s&&!l&&x()},p.onclick=()=>{s=!0,h(n.valueAsNumber>=50?0:100,"button"),x()},h(0),t.classList.add("interactive"),p.hidden=n.hidden=t.querySelector(".proof-bar").hidden=!1,{open:N,follow:A,begin:q}}var E=new Map;for(let t of document.querySelectorAll("[data-example]"))E.set(t.dataset.example,Y(t));var G=matchMedia("(prefers-reduced-motion: reduce)"),M,R;function W(t){if(M=null,G.matches||window.visualViewport?.scale>1)return;let p=100*(R?Math.min(t-R,32):1e3/60)/260,u=!1;for(let d of E.values())d.follow(p)&&(u=!0);R=u?t:void 0,u&&(M=requestAnimationFrame(W))}window.addEventListener("scroll",()=>{M||(M=requestAnimationFrame(W))},{passive:!0});return D(Z);})();
+var catalog=(()=>{var N=Object.defineProperty;var J=Object.getOwnPropertyDescriptor;var j=Object.getOwnPropertyNames;var z=Object.prototype.hasOwnProperty;var D=(t,n)=>{for(var p in n)N(t,p,{get:n[p],enumerable:!0})},G=(t,n,p,s)=>{if(n&&typeof n=="object"||typeof n=="function")for(let m of j(n))!z.call(t,m)&&m!==p&&N(t,m,{get:()=>n[m],enumerable:!(s=J(n,m))||s.enumerable});return t};var V=t=>G(N({},"__esModule",{value:!0}),t);var U={};D(U,{comparisons:()=>R});var P=t=>Number.isInteger(t)&&t>=1&&t<=99,L=t=>t*50>500;function O(t,n){if(!t.querySelector("[data-step]"))return;let p=document.documentElement.lang==="de",s=(o,A)=>p?A:o,m=o=>s("\u20AC"+o*50,o*50+" \u20AC"),v=t.dataset.example,a=v==="commit"||v==="saving",h=t.querySelectorAll("[data-step]"),u=t.querySelectorAll(".ex-send"),l=t.querySelectorAll(".ex-status,.after-scene .ex-top b:not(.ex-total)"),i=t.querySelector(".ex-check"),b=t.querySelector(".ex-delta"),c=t.querySelector("[data-target=row]"),y=t.querySelector("[data-target=total]")?.firstChild,w=[...t.querySelectorAll(".proof-scene")].filter(o=>o.querySelector(".ex-quantity")),q,d,r;function e(o){let A=o==="pending";if(o&&(t.dataset.saving=o),i&&i.setAttribute("aria-label",A?s("Saving","Speichern\u2026"):s("Saved","Gespeichert")),b){let g=d-q;b.textContent=g?(g>0?"+":"\u2212")+Math.abs(g):""}for(let g of w){let T=A&&b&&g.classList.contains("before-scene")?q:d;g.querySelector(".ex-quantity b").textContent=T,g.querySelector(".ex-total").textContent=m(T)}for(let g of h)g.setAttribute("aria-disabled",!P(d+Number(g.dataset.step)));if(c&&(c.textContent=d),!u.length)return;let S=L(d),E=t.hasAttribute("data-sent"),B=S?s("Awaiting approval","Wartet auf Freigabe"):s("In print queue","Druck vorgemerkt"),I=E?B:s("Draft","Entwurf");for(let g of l)g.textContent=I;y&&(y.nodeValue=I);for(let g of u){let T=S?s("Request approval","Freigabe anfragen"):g.dataset.send,H=S?s("Withdraw request","Zur\xFCckziehen"):g.dataset.cancel;g.textContent=E?H:T,g.setAttribute("aria-disabled",A)}}function f(){a&&(clearTimeout(r),q=d=v==="commit"?8:9,e("ready"))}function x(o){if(P(d+o)){if(d+=o,!a){e();return}if(clearTimeout(r),d===q){e("ready");return}e("pending"),r=setTimeout(()=>{q=d,e("saved")},1450)}}function C(){t.hasAttribute("data-sent")&&(t.removeAttribute("data-sent"),e())}q=d=Number(w[0].querySelector(".ex-quantity b").textContent);for(let o of h)o.onfocus=()=>n("number"),o.onclick=()=>{n("number"),a&&!t.dataset.saving&&(q=d=Number(o.parentNode.querySelector("b").textContent)),x(Number(o.dataset.step))};for(let o of u)o.onfocus=()=>n("total"),o.onclick=()=>{o.getAttribute("aria-disabled")!=="true"&&(n("total"),t.toggleAttribute("data-sent"),e())};return{start:f,reset:C,change:x}}function F(t){let n=Y(t),p=[...t.querySelectorAll(".proof-scene[inert]")],s=t.querySelector(".ex-label[role=checkbox]");if(s){s.onclick=()=>s.setAttribute("aria-checked",s.getAttribute("aria-checked")!=="true");let a=t.querySelector(".ex-alert"),h=a.querySelector("span");a.onclick=()=>{let l=a.getAttribute("aria-checked")!=="true";a.setAttribute("aria-checked",l),h.textContent=l?h.dataset.on:h.dataset.off};let u=t.querySelectorAll(".ex-pair button");for(let l of u)l.onclick=()=>{for(let i of u)i.setAttribute("aria-pressed",i===l)}}let m=t.querySelectorAll("[data-scope]");for(let a of m){let h=()=>{for(let u of m)u.setAttribute("aria-pressed",u===a);t.querySelectorAll(".after-scene .ex-date").forEach((u,l)=>{let i=l===1||a.dataset.scope==="all";u.classList.toggle("ex-selected",i),u.querySelector("b").textContent=i?"11:00":"10:00"})};a.onclick=h,a.onpointerenter=u=>{u.pointerType==="mouse"&&h()}}let v;return(a,h)=>{let u=a===100?"after":a===0?"before":"partial";if(u!==v){v=u,n(u,h),t.removeAttribute("data-interactive");for(let l of p){let i=l.classList.contains(u+"-scene");l.inert=!i,l.setAttribute("aria-hidden",!i),i&&(t.dataset.interactive=u)}}}}var X={quiet:[[0,"overview","overview"],[650,"orders"],[490,null,"orders"],[470,"orders"],[490,"team"],[490,null,"team"],[420,"orders"],[500,null,"orders"],[470,"orders"],[580]],reach:[[0,"start","rest"],[450,"row"],[430,null,"row"],[1250,"number"],[460,null,"number"],[900,"row"],[490,null,"row"],[550]],actions:[[0,"start","rest"],[460,"row"],[390,null,"row"],[1250,"total"],[440,null,"total"],[1400]],edit:[[0,"start","rest"],[680,"row"],[360,null,"row"],[1250,"start"],[420,null,"rest"],[670]],commit:[[0,"row","rest"],[440,"plus"],[510,null,"press"],[140,null,"release"],[200,null,"press"],[140,null,"release"],[310,"row"],[1740]],saving:[[0,"row","rest"],[440,"plus"],[510,null,"press"],[140,null,"release"],[430,"row"],[1740]]};function Y(t){let n=t.querySelector(".replay");if(!n)return()=>{};let p=t.dataset.example,s=X[p],m=[...t.querySelectorAll(".proof-scene")],v=matchMedia("(prefers-reduced-motion: reduce)"),a=!1,h,u=!1,l=t.querySelectorAll(".ex-nav button");function i(r){t.dataset.cue=r;for(let e of l)e.setAttribute("aria-pressed",e.dataset.find===r)}function b(r){for(let e of m){let f=e.querySelector(".ex-pointer"),x={start:".ex-top,.ex-field",row:".ex-stack",number:".ex-quantity b",total:".ex-total",plus:".ex-plus"},o=(e.querySelector('[data-target="'+r+'"]')||e.querySelector(x[r]||'[data-find="'+r+'"] span')).getBoundingClientRect(),A=f.parentNode.getBoundingClientRect(),S=r==="plus";f.style.setProperty("--point-x",o.left-A.left+o.width*(S?.59:.55)+"px"),f.style.setProperty("--point-y",o.top-A.top+o.height*(S?.36:.65)+"px")}}function c(){clearTimeout(h),t.removeAttribute("data-playing")}function y(){c(),i(p==="quiet"?"overview":"row")}function w(){if(c(),u=!1,t.hasAttribute("data-sent")){i("total");return}d?.start();let r=0;function e(){let[,f,x]=s[r++];if(x&&i(x),x==="press"&&d.change(1),f&&b(f),r===s.length){c();return}t.dataset.playing=String(r),h=setTimeout(e,s[r][0])}e()}function q(r){c(),u=!0,i(r)}for(let r of t.querySelectorAll("[data-find]")){let e=()=>q(r.dataset.find);r.onfocus=r.onclick=e,r.onpointerenter=f=>{f.pointerType==="mouse"&&e()}}for(let r of t.querySelectorAll(".ex-product,.ex-bottom"))r.onpointerleave=e=>{u&&e.pointerType==="mouse"&&p!=="quiet"&&!r.querySelector(":focus-visible")&&i("rest")},r.onfocusout=e=>{!r.contains(e.relatedTarget)&&!r.matches(":hover")&&i("rest")};let d=O(t,q);return y(),n.hidden=!1,n.onclick=()=>{d?.reset(),w()},v.addEventListener("change",()=>v.matches?y():a&&w()),new IntersectionObserver(([r])=>{r.intersectionRatio>=.6&&!a&&(a=!0,!u&&!v.matches&&w()),!r.isIntersecting&&a&&(a=!1,c())},{threshold:[0,.6]}).observe(m[0]),(r,e)=>{r==="partial"||v.matches||(e==="button"||a)&&!t.querySelector(".proof-scene:focus-within")&&w()}}function Z(t){let n=t.querySelector(".wipe"),p=t.querySelector(".flip"),s=t.querySelectorAll(".proof-note"),m=s[0].querySelector("b").textContent,v=s[1].querySelector("b").textContent,a=t.closest("details"),h=t.querySelector(".before-scene"),u=F(t),l=0,i=!1,b,c;function y(e,f){l=e,u(e,f);let x=e>=50,C=s[Number(x)];n.value=e,t.classList.toggle("swiping",f==="button"),t.classList.toggle("fixed",x),n.parentElement.style.setProperty("--reveal",e+"%"),n.setAttribute("aria-valuetext",e===0?m:e===100?v:n.value+"% "+v),n.setAttribute("aria-describedby",C.id),p.setAttribute("aria-describedby",C.id);for(let o of s)o.setAttribute("aria-hidden",o!==C)}function w(){let e="#"+s[+(n.valueAsNumber>=50)].id;location.hash!==e&&history.replaceState(history.state,"",e)}function q(){document.readyState!=="complete"||!a.open||i||(l&&y(0),b=h.getBoundingClientRect().top-12)}function d(e){i=e===100,y(e),q()}function r(e){if(!a.open||i||c||t.matches(":focus-within"))return;let f=h.getBoundingClientRect();if(f.top>=innerHeight){b=void 0,l&&y(0);return}if(f.bottom<=0){l!==100&&y(100);return}let x=Math.min(b??1/0,innerHeight*.51),C=Math.min(x-112,innerHeight*.13),o=Math.max(0,Math.min(1,(x-f.top)/(x-C))),A=100*o*o*(3-2*o),S=A-l;if(S)if(Math.abs(S)<=e)y(A,"scroll");else return y(l+Math.sign(S)*e,"scroll"),!0}return a.addEventListener("toggle",q),n.onpointerdown=e=>{e.pointerType==="touch"?c={x:e.clientX,y:e.clientY,value:l}:i=!0},n.onpointerup=e=>{i&&e.pointerType!=="touch"&&w()},n.onpointermove=e=>{if(!c||c.dragging)return;let f=Math.abs(e.clientX-c.x);f>5&&f>Math.abs(e.clientY-c.y)&&(c.dragging=!0)},n.onpointercancel=n.ontouchcancel=()=>{c&&(y(c.value),c=null)},n.ontouchend=()=>{c&&(i=!0,y(n.valueAsNumber),w(),c=null)},n.oninput=()=>{c&&!c.dragging||(i=!0,y(n.valueAsNumber))},n.onchange=()=>{i&&!c&&w()},p.onclick=()=>{i=!0,y(n.valueAsNumber>=50?0:100,"button"),w()},y(0),t.classList.add("interactive"),p.hidden=n.hidden=t.querySelector(".proof-bar").hidden=!1,{open:d,follow:r,begin:q}}var R=new Map;for(let t of document.querySelectorAll("[data-example]"))R.set(t.dataset.example,Z(t));var K=matchMedia("(prefers-reduced-motion: reduce)"),M,Q;function W(t){if(M=null,K.matches||window.visualViewport?.scale>1)return;let p=100*(Q?Math.min(t-Q,32):1e3/60)/260,s=!1;for(let m of R.values())m.follow(p)&&(s=!0);Q=s?t:void 0,s&&(M=requestAnimationFrame(W))}window.addEventListener("scroll",()=>{M||(M=requestAnimationFrame(W))},{passive:!0});return V(U);})();
 
 const {comparisons}=catalog;
 const all=q('#expand-all'), entries=[...document.querySelectorAll('#principles details')];

@@ -221,9 +221,9 @@ Point at the artwork, then at the total. On a phone, tap each one. With a keyboa
 
 > **Did that save?**
 >
-> **[Before](https://pqx.design/#before-commit)** “Demo only” told you nothing about the +. Do you have to press “Send to print” to keep the change?
+> **[Before](https://pqx.design/#before-commit)** I press + twice. Do I have to send the order to print to save the quantity?
 >
-> **[After](https://pqx.design/#after-commit)** Press + twice. The app saves the quantity once. “Send to print” puts the job in the queue.
+> **[After](https://pqx.design/#after-commit)** Two clicks, one save. The check confirms the new quantity. Only “Send to print” starts the print job.
 
 [Try it](https://pqx.design/#try-quantity-2)
 
@@ -233,11 +233,11 @@ Point at the artwork, then at the total. On a phone, tap each one. With a keyboa
 - While you save, show me you’re working. If the save fails, put the old quantity and price back. Tell me what happened and let me try again.
 - When may you say “In print queue”? Once the queue accepts the job.
 
-> **Does 9 include the +1?**
+> **Show the change while it saves**
 >
-> **[Before](https://pqx.design/#before-saving)** We put “+1” beside 9. How many prints will you get? The total still says €450.
+> **[Before](https://pqx.design/#before-saving)** I press +. A separate “+1” appears. The quantity and price still show the old values.
 >
-> **[After](https://pqx.design/#after-saving)** Show 10 and €500 right away. The dots turn into a check when the server confirms the change.
+> **[After](https://pqx.design/#after-saving)** Update the quantity and price together, right away. Show a check only when the server confirms the save.
 
 What if the save fails? Press + and watch the quantity and price. [Try it](https://pqx.design/#try-failure-2)
 
