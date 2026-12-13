@@ -604,11 +604,11 @@ figcaption{grid-area:caption;display:flex;flex-direction:column;align-items:star
 
 /* Each gesture runs over both pictures, even with the divider halfway across. */
 .ex-order,.ex-product,.ex-bottom,.ex-form{position:relative}
-:is(.ex-form,.ex-order)>.ex-pointer{
+:is(.ex-form,.ex-order,.co-scene)>.ex-pointer{
   left:0;top:0;pointer-events:none;z-index:3;opacity:0;
   transform:translate(var(--point-x,0),var(--point-y,0))
 }
-[data-playing] :is(.ex-form,.ex-order)>.ex-pointer{opacity:1}
+[data-playing] :is(.ex-form,.ex-order,.co-scene)>.ex-pointer{opacity:1}
 .ex-hit{position:absolute;inset:0;width:100%;height:100%;z-index:1;cursor:pointer}
 .ex-hit[data-find=number]{inset:50% -6px auto auto;translate:0 -50%;width:30px;height:34px}
 .ex-hit:focus-visible{outline-offset:0;border-radius:5px}
@@ -648,7 +648,7 @@ figcaption{grid-area:caption;display:flex;flex-direction:column;align-items:star
 [data-example=quiet] .ex-order{grid-template-rows:50px 100px 48px}
 [data-example=quiet] .ex-top{border-bottom:1px solid var(--line)}
 @media(prefers-reduced-motion:no-preference){
-  [data-playing] :is(.ex-form,.ex-order)>.ex-pointer{transition:transform .48s cubic-bezier(.27,.12,.17,1),opacity .15s}
+  [data-playing] :is(.ex-form,.ex-order,.co-scene)>.ex-pointer{transition:transform .48s cubic-bezier(.27,.12,.17,1),opacity .15s}
   [data-playing] .ex-pointer g{transition:opacity .14s}
   .ex-quantity button[data-step],.ex-send{transition:opacity .16s,visibility .16s}
   .after-scene .ex-nav svg{transition:opacity .14s,visibility .14s}
@@ -672,7 +672,7 @@ figcaption{grid-area:caption;display:flex;flex-direction:column;align-items:star
   :is([data-example=commit],[data-example=saving]) .ex-pointer{height:22px}
 }
 @media(pointer:coarse) and (prefers-reduced-motion:no-preference){
-  [data-playing] :is(.ex-form,.ex-order)>.ex-pointer{transition:opacity .15s}
+  [data-playing] :is(.ex-form,.ex-order,.co-scene)>.ex-pointer{transition:opacity .15s}
   [data-cue=press] .ex-pointer g{transform-origin:center;animation:tap-print .14s ease-out}
   @keyframes tap-print{from{transform:scale(.62)}}
 }
@@ -763,8 +763,8 @@ figcaption{grid-area:caption;display:flex;flex-direction:column;align-items:star
 .gs-numbers b{border-radius:6px;box-shadow:inset 0 0 0 1px var(--green);color:var(--green);background:var(--soft)}
 .after-scene .gs-list{overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--edge) transparent}
 @media screen{
-  /* The browser handles the short scroll and passes it back at either end.
-     The handle and the unrevealed part remain a normal comparison slider. */
+  /* Expose the revealed list to wheel and touch input. Keep the handle
+     and the unrevealed part available for dragging the divider. */
   [data-example=paging] .after-scene .gs-list{pointer-events:auto}
   [data-example=paging] .wipe{clip-path:inset(0 0 0 max(0%,var(--reveal) - var(--handle)))}
 }
@@ -846,26 +846,42 @@ figcaption{grid-area:caption;display:flex;flex-direction:column;align-items:star
 .co-print{box-sizing:border-box;height:70px;padding:4px;background:#fffdf3;box-shadow:0 1px 3px #162b233d}
 .co-title .co-badge{font:600 16px system-ui}
 .co-role{color:var(--green);background:var(--soft);padding:4px 11px;border-radius:20px}
-[data-example=links] .co-scene{padding-block:11px}
+[data-example=links] .co-scene{position:relative;padding-block:11px}
 .co-rename{display:flex;align-items:center;justify-content:center;gap:.65em;font:normal clamp(18px,5cqi,25px)/1.1 Georgia,serif;margin-bottom:10px}
 .co-rename .co-print{height:44px;transform:rotate(-5deg)}
 .co-rename s{color:var(--muted);text-decoration-thickness:1px}
 .co-rename strong{font-weight:normal}
 .co-window{border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .co-bookmark,.co-location{padding:7px clamp(8px,3cqi,15px);font-size:clamp(12px,3.8cqi,15px)}
-.co-bookmark{color:var(--ink);background:var(--soft);font-weight:600}
+.co-bookmark{width:100%;text-align:left;color:var(--ink);background:var(--soft);font-weight:600;min-height:42px}
+.co-bookmark:focus-visible{outline-offset:-3px}
+.co-bookmark:is(:hover,:focus-visible),[data-cue=open] .co-bookmark{background:color-mix(in srgb,var(--green) 15%,var(--card));color:var(--ink)}
+[data-cue=open] .co-bookmark .co-icon{transform:scale(.85)}
+[data-cue=original] .co-rename s{text-decoration:none;color:var(--ink)}
+[data-cue=original] .co-rename :is(strong,svg.co-icon){color:var(--muted)}
+.co-window .co-address{width:12ch;flex:none;white-space:nowrap;letter-spacing:0;margin-left:auto;font-weight:400}
+:lang(de) .co-window .co-address{width:14ch}
 .co-bookmark .co-icon{fill:currentColor}
-.co-window .co-address{margin-left:auto;font-weight:400}
 .co-window .co-address b{color:var(--green);font-weight:700}
 .co-location{background:var(--paper);border-bottom:1px solid var(--line)}
 .co-page{justify-content:center;gap:13px;height:89px;padding-inline:12px;font:normal clamp(18px,5cqi,25px)/1.15 Georgia,serif}
+.co-result,.co-missing{display:flex;align-items:center;gap:inherit}
+.co-result>span{width:7ch}
+:lang(de) .co-result>span{width:9ch}
 .co-page .co-error{display:flex;gap:.3em;align-items:center;font:550 1.15em/1 system-ui,sans-serif}
 .co-page .co-icon{color:inherit}
 @container proof (max-width:350px){
   .co-preview .co-icon{display:none}
   .co-page{gap:9px}
   .co-page .co-icon{display:none}
+  .co-bookmark,.co-location{padding-inline:7px}
   .co-bookmark,.co-location{gap:5px}
+}
+
+@media(prefers-reduced-motion:no-preference){
+ .co-bookmark,.co-rename :is(strong,svg.co-icon){transition:background .16s,color .22s}
+ [data-cue=resolved] .after-scene .co-location .co-address>span{animation:heal-link .85s ease-out}
+ @keyframes heal-link{from{background:var(--soft);color:var(--green)}}
 }
 
 </style>
@@ -1809,7 +1825,7 @@ paint();system.addEventListener('change',paint)
       </button></div>
     </div>
     <div class="proof">
-      <div class="proof-scene before-scene" aria-hidden="true"><div class="co-scene" aria-hidden="true"><div class="co-title">Abholzeit</div>
+      <div class="proof-scene before-scene" aria-hidden="true"><div class="co-scene"><div class="co-title">Abholzeit</div>
     <div class="co-row co-edit">
     <span class="co-person"><span class="co-badge">D</span>Du</span>
     <span class="co-time co-lost">10:00</span>
@@ -1820,7 +1836,7 @@ paint();system.addEventListener('change',paint)
     <span class="co-saved">✓ Gespeichert</span>
   </div></div></div>
       <p class="proof-note" id="before-conflict"><b>Vorher</b> Miras Änderung überschreibt meine. Meine Abholzeit verschwindet.</p>
-      <div class="proof-scene after-scene" aria-hidden="true"><div class="co-scene" aria-hidden="true"><div class="co-title">Abholzeit</div>
+      <div class="proof-scene after-scene" aria-hidden="true"><div class="co-scene"><div class="co-title">Abholzeit</div>
     <div class="co-row co-edit">
     <span class="co-person"><span class="co-badge">D</span>Du</span>
     <span class="co-time">10:00</span>
@@ -1858,10 +1874,10 @@ paint();system.addEventListener('change',paint)
       </button></div>
     </div>
     <div class="proof">
-      <div class="proof-scene before-scene" aria-hidden="true"><div class="co-scene" aria-hidden="true"><div class="co-title">Druckauftrag teilen</div>
+      <div class="proof-scene before-scene" aria-hidden="true"><div class="co-scene"><div class="co-title">Druckauftrag teilen</div>
     <div class="co-field">E-Mail-Adresse</div><div class="co-actions"><span class="co-action">Konto erstellen</span></div></div></div>
       <p class="proof-note" id="before-share"><b>Vorher</b> Ich brauche erst ein Konto, um Mira die Bestellung zu zeigen.</p>
-      <div class="proof-scene after-scene" aria-hidden="true"><div class="co-scene" aria-hidden="true"><div class="co-title">Druckauftrag teilen</div>
+      <div class="proof-scene after-scene" aria-hidden="true"><div class="co-scene"><div class="co-title">Druckauftrag teilen</div>
     <div class="co-field"><span class="co-address">/s/8Nk4</span><span class="co-action">Link kopieren</span></div><div class="co-actions"><span class="co-setting">Nur lesen<svg class="co-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
   stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
        <span class="co-error">Sperren</span></div></div></div>
@@ -1890,7 +1906,7 @@ paint();system.addEventListener('change',paint)
       </button></div>
     </div>
     <div class="proof">
-      <div class="proof-scene before-scene" aria-hidden="true"><div class="co-scene" aria-hidden="true"><div class="co-views"><div class="co-view">
+      <div class="proof-scene before-scene" aria-hidden="true"><div class="co-scene"><div class="co-views"><div class="co-view">
     <div>Deine Vorschau</div>
     <div class="co-proof">
       <svg class="co-print" viewBox="0 0 53 66">
@@ -1912,7 +1928,7 @@ paint();system.addEventListener('change',paint)
     </div>
   </div></div></div></div>
       <p class="proof-note" id="before-recipient"><b>Vorher</b> Meine Vorschau zeigt „Bearbeiten“. Mira kann mit demselben Link nur lesen.</p>
-      <div class="proof-scene after-scene" aria-hidden="true"><div class="co-scene" aria-hidden="true"><div class="co-views"><div class="co-view">
+      <div class="proof-scene after-scene" aria-hidden="true"><div class="co-scene"><div class="co-views"><div class="co-view">
     <div>Deine Vorschau</div>
     <div class="co-proof"><div class="co-preview"><svg class="co-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
   stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12q10-16 20 0-10 16-20 0Zm10-3a3 3 0 1 0 .01 6A3 3 0 0 0 12 9"/></svg>Vorschau des Freigabelinks</div>
@@ -1959,7 +1975,7 @@ paint();system.addEventListener('change',paint)
       </button></div>
     </div>
     <div class="proof">
-      <div class="proof-scene before-scene" aria-hidden="true"><div class="co-scene" aria-hidden="true"><div class="co-title co-person"><span class="co-badge">M</span>Mira</div>
+      <div class="proof-scene before-scene" aria-hidden="true"><div class="co-scene"><div class="co-title co-person"><span class="co-badge">M</span>Mira</div>
     <div class="co-row"><span class="co-person"><svg class="co-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
   stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V10l9-7 9 7v11H3Zm6 0v-8h6v8"/></svg>Atelier</span><span class="co-role">Inhaberin</span></div>
     <div class="co-row"><span class="co-person"><svg class="co-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -1967,7 +1983,7 @@ paint();system.addEventListener('change',paint)
       <span class="co-error">Erst Atelier verlassen</span>
     </div></div></div>
       <p class="proof-note" id="before-second"><b>Vorher</b> Um ins Museum zu wechseln, muss Mira das Atelier verlassen.</p>
-      <div class="proof-scene after-scene" aria-hidden="true"><div class="co-scene" aria-hidden="true"><div class="co-title co-person"><span class="co-badge">M</span>Mira</div>
+      <div class="proof-scene after-scene" aria-hidden="true"><div class="co-scene"><div class="co-title co-person"><span class="co-badge">M</span>Mira</div>
     <div class="co-row"><span class="co-person"><svg class="co-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
   stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V10l9-7 9 7v11H3Zm6 0v-8h6v8"/></svg>Atelier</span><span class="co-role">Inhaberin</span></div>
     <div class="co-row"><span class="co-person"><svg class="co-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -1995,43 +2011,53 @@ paint();system.addEventListener('change',paint)
         <div class="advice"><div class="proof-block" data-example="links" role="group" aria-labelledby="compare-links">
     <div class="proof-heading">
       <h4 id="compare-links">Funktioniert mein Lesezeichen noch?</h4>
-      <div class="proof-tools"><button type="button" class="flip" hidden>
+      <div class="proof-tools"><button type="button" class="replay" title="Beispiel wiederholen" aria-label="Beispiel wiederholen" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 2.4 8.3"/><path d="m10 8 6 4-6 4Z" fill="currentColor" stroke="none"/></svg>
+      </button><button type="button" class="flip" hidden>
         <span>Lösung zeigen →</span><span>← Vorher zeigen</span>
       </button></div>
     </div>
     <div class="proof">
-      <div class="proof-scene before-scene" aria-hidden="true"><div class="co-scene" aria-hidden="true"><div class="co-rename"><svg class="co-print" viewBox="0 0 53 66">
+      <div class="proof-scene before-scene" aria-hidden="true" inert><div class="co-scene"><div class="co-rename"><svg class="co-print" viewBox="0 0 53 66">
   <rect width="53" height="66" fill="#fed392"/><circle cx="32" cy="21" r="13" fill="#e5542e"/>
   <path d="M0 37Q19 22 53 32V66H0Z" fill="#eb8850"/><path d="M0 42Q28 44 53 32V66H0Z" fill="#659891"/>
   <path d="M0 42Q40 50 53 63V66H0Z" fill="#163f40"/><path d="M28 42h14m-19 4h16m-7 4h13" stroke="#ffedc5"/>
 </svg><s>Küste</s><svg class="co-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-  stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-6-6 6 6-6 6"/></svg><strong>Abendrot</strong></div>
+  stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-6-6 6 6-6 6"/></svg><strong data-target="rename">Abendrot</strong></div>
     <div class="co-window">
-      <div class="co-bookmark"><svg class="co-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-  stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18l-7-5-7 5V3Z"/></svg>Altes Lesezeichen<span class="co-address">/p/<b>18</b>/kueste</span></div>
+      <button type="button" class="co-bookmark" data-target="bookmark"><svg class="co-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+  stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18l-7-5-7 5V3Z"/></svg>Altes Lesezeichen<span class="co-address">/p/<b>18</b>/<span>kueste</span></span></button>
       <div class="co-location"><svg class="co-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-  stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17m-6-6 6 6 6-6"/></svg><span class="co-address">/p/<b>18</b>/kueste</span></div>
-      <div class="co-page"><span class="co-error"><svg class="co-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-  stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l5 5v13H5V3h1m8 0v5h5m-9 4 4 5m0-5-4 5"/></svg>404</span>Seite nicht gefunden</div>
-    </div></div></div>
+  stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17m-6-6 6 6 6-6"/></svg><span class="co-address">/p/<b>18</b>/<span>kueste</span></span></div>
+      <div class="co-page">
+        <span class="co-result" hidden><svg class="co-print" viewBox="0 0 53 66">
+  <rect width="53" height="66" fill="#fed392"/><circle cx="32" cy="21" r="13" fill="#e5542e"/>
+  <path d="M0 37Q19 22 53 32V66H0Z" fill="#eb8850"/><path d="M0 42Q28 44 53 32V66H0Z" fill="#659891"/>
+  <path d="M0 42Q40 50 53 63V66H0Z" fill="#163f40"/><path d="M28 42h14m-19 4h16m-7 4h13" stroke="#ffedc5"/>
+</svg><span>Abendrot</span></span><span class="co-missing"><span class="co-error"><svg class="co-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+  stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l5 5v13H5V3h1m8 0v5h5m-9 4 4 5m0-5-4 5"/></svg>404</span>Seite nicht gefunden</span>
+      </div>
+    </div><svg class="ex-pointer" viewBox="0 0 36 44"><path d="M2 2L5 34 13 25 21 41 29 37 21 22 34 21Z" fill="#192523" stroke="white" stroke-width="3" stroke-linejoin="round"/><g><circle cx="18" cy="22" r="11"/><circle cx="18" cy="22" r="17"/></g></svg></div></div>
       <p class="proof-note" id="before-links"><b>Vorher</b> Aus „Küste“ wurde „Abendrot“. Mein Lesezeichen führt jetzt ins Leere.</p>
-      <div class="proof-scene after-scene" aria-hidden="true"><div class="co-scene" aria-hidden="true"><div class="co-rename"><svg class="co-print" viewBox="0 0 53 66">
+      <div class="proof-scene after-scene" aria-hidden="true" inert><div class="co-scene"><div class="co-rename"><svg class="co-print" viewBox="0 0 53 66">
   <rect width="53" height="66" fill="#fed392"/><circle cx="32" cy="21" r="13" fill="#e5542e"/>
   <path d="M0 37Q19 22 53 32V66H0Z" fill="#eb8850"/><path d="M0 42Q28 44 53 32V66H0Z" fill="#659891"/>
   <path d="M0 42Q40 50 53 63V66H0Z" fill="#163f40"/><path d="M28 42h14m-19 4h16m-7 4h13" stroke="#ffedc5"/>
 </svg><s>Küste</s><svg class="co-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-  stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-6-6 6 6-6 6"/></svg><strong>Abendrot</strong></div>
+  stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-6-6 6 6-6 6"/></svg><strong data-target="rename">Abendrot</strong></div>
     <div class="co-window">
-      <div class="co-bookmark"><svg class="co-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-  stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18l-7-5-7 5V3Z"/></svg>Altes Lesezeichen<span class="co-address">/p/<b>18</b>/kueste</span></div>
+      <button type="button" class="co-bookmark" data-target="bookmark"><svg class="co-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+  stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18l-7-5-7 5V3Z"/></svg>Altes Lesezeichen<span class="co-address">/p/<b>18</b>/<span>kueste</span></span></button>
       <div class="co-location"><svg class="co-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-  stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17m-6-6 6 6 6-6"/></svg><span class="co-address">/p/<b>18</b>/abendrot</span></div>
-      <div class="co-page"><svg class="co-print" viewBox="0 0 53 66">
+  stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17m-6-6 6 6 6-6"/></svg><span class="co-address">/p/<b>18</b>/<span>abendrot</span></span></div>
+      <div class="co-page">
+        <span class="co-result"><svg class="co-print" viewBox="0 0 53 66">
   <rect width="53" height="66" fill="#fed392"/><circle cx="32" cy="21" r="13" fill="#e5542e"/>
   <path d="M0 37Q19 22 53 32V66H0Z" fill="#eb8850"/><path d="M0 42Q28 44 53 32V66H0Z" fill="#659891"/>
   <path d="M0 42Q40 50 53 63V66H0Z" fill="#163f40"/><path d="M28 42h14m-19 4h16m-7 4h13" stroke="#ffedc5"/>
-</svg>Abendrot</div>
-    </div></div></div>
+</svg><span>Abendrot</span></span>
+      </div>
+    </div><svg class="ex-pointer" viewBox="0 0 36 44"><path d="M2 2L5 34 13 25 21 41 29 37 21 22 34 21Z" fill="#192523" stroke="white" stroke-width="3" stroke-linejoin="round"/><g><circle cx="18" cy="22" r="11"/><circle cx="18" cy="22" r="17"/></g></svg></div></div>
       <p class="proof-note" id="after-links"><b>Nachher</b> Öffne denselben Druck über die ID 18. Aktualisiere die Adresse auf „abendrot“.</p>
       <div class="proof-bar" aria-hidden="true" hidden>
         <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10l-5 5 5 5m6-10 5 5-5 5"/></svg>
@@ -2143,7 +2169,7 @@ window.addEventListener('pageshow',e=>{if(e.persisted)syncMode()});
 const cycle=q('.guide-cycle');
 q('h1').textContent=cycle.querySelector('h2').textContent;
 q('#lead>p').innerHTML=cycle.querySelector('p').innerHTML;
-var catalog=(()=>{var N=Object.defineProperty;var J=Object.getOwnPropertyDescriptor;var j=Object.getOwnPropertyNames;var z=Object.prototype.hasOwnProperty;var D=(t,n)=>{for(var p in n)N(t,p,{get:n[p],enumerable:!0})},G=(t,n,p,s)=>{if(n&&typeof n=="object"||typeof n=="function")for(let m of j(n))!z.call(t,m)&&m!==p&&N(t,m,{get:()=>n[m],enumerable:!(s=J(n,m))||s.enumerable});return t};var V=t=>G(N({},"__esModule",{value:!0}),t);var U={};D(U,{comparisons:()=>R});var P=t=>Number.isInteger(t)&&t>=1&&t<=99,L=t=>t*50>500;function O(t,n){if(!t.querySelector("[data-step]"))return;let p=document.documentElement.lang==="de",s=(o,A)=>p?A:o,m=o=>s("\u20AC"+o*50,o*50+" \u20AC"),v=t.dataset.example,a=v==="commit"||v==="saving",h=t.querySelectorAll("[data-step]"),u=t.querySelectorAll(".ex-send"),l=t.querySelectorAll(".ex-status,.after-scene .ex-top b:not(.ex-total)"),i=t.querySelector(".ex-check"),b=t.querySelector(".ex-delta"),c=t.querySelector("[data-target=row]"),y=t.querySelector("[data-target=total]")?.firstChild,w=[...t.querySelectorAll(".proof-scene")].filter(o=>o.querySelector(".ex-quantity")),q,d,r;function e(o){let A=o==="pending";if(o&&(t.dataset.saving=o),i&&i.setAttribute("aria-label",A?s("Saving","Speichern\u2026"):s("Saved","Gespeichert")),b){let g=d-q;b.textContent=g?(g>0?"+":"\u2212")+Math.abs(g):""}for(let g of w){let T=A&&b&&g.classList.contains("before-scene")?q:d;g.querySelector(".ex-quantity b").textContent=T,g.querySelector(".ex-total").textContent=m(T)}for(let g of h)g.setAttribute("aria-disabled",!P(d+Number(g.dataset.step)));if(c&&(c.textContent=d),!u.length)return;let S=L(d),E=t.hasAttribute("data-sent"),B=S?s("Awaiting approval","Wartet auf Freigabe"):s("In print queue","Druck vorgemerkt"),I=E?B:s("Draft","Entwurf");for(let g of l)g.textContent=I;y&&(y.nodeValue=I);for(let g of u){let T=S?s("Request approval","Freigabe anfragen"):g.dataset.send,H=S?s("Withdraw request","Zur\xFCckziehen"):g.dataset.cancel;g.textContent=E?H:T,g.setAttribute("aria-disabled",A)}}function f(){a&&(clearTimeout(r),q=d=v==="commit"?8:9,e("ready"))}function x(o){if(P(d+o)){if(d+=o,!a){e();return}if(clearTimeout(r),d===q){e("ready");return}e("pending"),r=setTimeout(()=>{q=d,e("saved")},1450)}}function C(){t.hasAttribute("data-sent")&&(t.removeAttribute("data-sent"),e())}q=d=Number(w[0].querySelector(".ex-quantity b").textContent);for(let o of h)o.onfocus=()=>n("number"),o.onclick=()=>{n("number"),a&&!t.dataset.saving&&(q=d=Number(o.parentNode.querySelector("b").textContent)),x(Number(o.dataset.step))};for(let o of u)o.onfocus=()=>n("total"),o.onclick=()=>{o.getAttribute("aria-disabled")!=="true"&&(n("total"),t.toggleAttribute("data-sent"),e())};return{start:f,reset:C,change:x}}function F(t){let n=Y(t),p=[...t.querySelectorAll(".proof-scene[inert]")],s=t.querySelector(".ex-label[role=checkbox]");if(s){s.onclick=()=>s.setAttribute("aria-checked",s.getAttribute("aria-checked")!=="true");let a=t.querySelector(".ex-alert"),h=a.querySelector("span");a.onclick=()=>{let l=a.getAttribute("aria-checked")!=="true";a.setAttribute("aria-checked",l),h.textContent=l?h.dataset.on:h.dataset.off};let u=t.querySelectorAll(".ex-pair button");for(let l of u)l.onclick=()=>{for(let i of u)i.setAttribute("aria-pressed",i===l)}}let m=t.querySelectorAll("[data-scope]");for(let a of m){let h=()=>{for(let u of m)u.setAttribute("aria-pressed",u===a);t.querySelectorAll(".after-scene .ex-date").forEach((u,l)=>{let i=l===1||a.dataset.scope==="all";u.classList.toggle("ex-selected",i),u.querySelector("b").textContent=i?"11:00":"10:00"})};a.onclick=h,a.onpointerenter=u=>{u.pointerType==="mouse"&&h()}}let v;return(a,h)=>{let u=a===100?"after":a===0?"before":"partial";if(u!==v){v=u,n(u,h),t.removeAttribute("data-interactive");for(let l of p){let i=l.classList.contains(u+"-scene");l.inert=!i,l.setAttribute("aria-hidden",!i),i&&(t.dataset.interactive=u)}}}}var X={quiet:[[0,"overview","overview"],[650,"orders"],[490,null,"orders"],[470,"orders"],[490,"team"],[490,null,"team"],[420,"orders"],[500,null,"orders"],[470,"orders"],[580]],reach:[[0,"start","rest"],[450,"row"],[430,null,"row"],[1250,"number"],[460,null,"number"],[900,"row"],[490,null,"row"],[550]],actions:[[0,"start","rest"],[460,"row"],[390,null,"row"],[1250,"total"],[440,null,"total"],[1400]],edit:[[0,"start","rest"],[680,"row"],[360,null,"row"],[1250,"start"],[420,null,"rest"],[670]],commit:[[0,"row","rest"],[440,"plus"],[510,null,"press"],[140,null,"release"],[200,null,"press"],[140,null,"release"],[310,"row"],[1740]],saving:[[0,"row","rest"],[440,"plus"],[510,null,"press"],[140,null,"release"],[430,"row"],[1740]]};function Y(t){let n=t.querySelector(".replay");if(!n)return()=>{};let p=t.dataset.example,s=X[p],m=[...t.querySelectorAll(".proof-scene")],v=matchMedia("(prefers-reduced-motion: reduce)"),a=!1,h,u=!1,l=t.querySelectorAll(".ex-nav button");function i(r){t.dataset.cue=r;for(let e of l)e.setAttribute("aria-pressed",e.dataset.find===r)}function b(r){for(let e of m){let f=e.querySelector(".ex-pointer"),x={start:".ex-top,.ex-field",row:".ex-stack",number:".ex-quantity b",total:".ex-total",plus:".ex-plus"},o=(e.querySelector('[data-target="'+r+'"]')||e.querySelector(x[r]||'[data-find="'+r+'"] span')).getBoundingClientRect(),A=f.parentNode.getBoundingClientRect(),S=r==="plus";f.style.setProperty("--point-x",o.left-A.left+o.width*(S?.59:.55)+"px"),f.style.setProperty("--point-y",o.top-A.top+o.height*(S?.36:.65)+"px")}}function c(){clearTimeout(h),t.removeAttribute("data-playing")}function y(){c(),i(p==="quiet"?"overview":"row")}function w(){if(c(),u=!1,t.hasAttribute("data-sent")){i("total");return}d?.start();let r=0;function e(){let[,f,x]=s[r++];if(x&&i(x),x==="press"&&d.change(1),f&&b(f),r===s.length){c();return}t.dataset.playing=String(r),h=setTimeout(e,s[r][0])}e()}function q(r){c(),u=!0,i(r)}for(let r of t.querySelectorAll("[data-find]")){let e=()=>q(r.dataset.find);r.onfocus=r.onclick=e,r.onpointerenter=f=>{f.pointerType==="mouse"&&e()}}for(let r of t.querySelectorAll(".ex-product,.ex-bottom"))r.onpointerleave=e=>{u&&e.pointerType==="mouse"&&p!=="quiet"&&!r.querySelector(":focus-visible")&&i("rest")},r.onfocusout=e=>{!r.contains(e.relatedTarget)&&!r.matches(":hover")&&i("rest")};let d=O(t,q);return y(),n.hidden=!1,n.onclick=()=>{d?.reset(),w()},v.addEventListener("change",()=>v.matches?y():a&&w()),new IntersectionObserver(([r])=>{r.intersectionRatio>=.6&&!a&&(a=!0,!u&&!v.matches&&w()),!r.isIntersecting&&a&&(a=!1,c())},{threshold:[0,.6]}).observe(m[0]),(r,e)=>{r==="partial"||v.matches||(e==="button"||a)&&!t.querySelector(".proof-scene:focus-within")&&w()}}function Z(t){let n=t.querySelector(".wipe"),p=t.querySelector(".flip"),s=t.querySelectorAll(".proof-note"),m=s[0].querySelector("b").textContent,v=s[1].querySelector("b").textContent,a=t.closest("details"),h=t.querySelector(".before-scene"),u=F(t),l=0,i=!1,b,c;function y(e,f){l=e,u(e,f);let x=e>=50,C=s[Number(x)];n.value=e,t.classList.toggle("swiping",f==="button"),t.classList.toggle("fixed",x),n.parentElement.style.setProperty("--reveal",e+"%"),n.setAttribute("aria-valuetext",e===0?m:e===100?v:n.value+"% "+v),n.setAttribute("aria-describedby",C.id),p.setAttribute("aria-describedby",C.id);for(let o of s)o.setAttribute("aria-hidden",o!==C)}function w(){let e="#"+s[+(n.valueAsNumber>=50)].id;location.hash!==e&&history.replaceState(history.state,"",e)}function q(){document.readyState!=="complete"||!a.open||i||(l&&y(0),b=h.getBoundingClientRect().top-12)}function d(e){i=e===100,y(e),q()}function r(e){if(!a.open||i||c||t.matches(":focus-within"))return;let f=h.getBoundingClientRect();if(f.top>=innerHeight){b=void 0,l&&y(0);return}if(f.bottom<=0){l!==100&&y(100);return}let x=Math.min(b??1/0,innerHeight*.51),C=Math.min(x-112,innerHeight*.13),o=Math.max(0,Math.min(1,(x-f.top)/(x-C))),A=100*o*o*(3-2*o),S=A-l;if(S)if(Math.abs(S)<=e)y(A,"scroll");else return y(l+Math.sign(S)*e,"scroll"),!0}return a.addEventListener("toggle",q),n.onpointerdown=e=>{e.pointerType==="touch"?c={x:e.clientX,y:e.clientY,value:l}:i=!0},n.onpointerup=e=>{i&&e.pointerType!=="touch"&&w()},n.onpointermove=e=>{if(!c||c.dragging)return;let f=Math.abs(e.clientX-c.x);f>5&&f>Math.abs(e.clientY-c.y)&&(c.dragging=!0)},n.onpointercancel=n.ontouchcancel=()=>{c&&(y(c.value),c=null)},n.ontouchend=()=>{c&&(i=!0,y(n.valueAsNumber),w(),c=null)},n.oninput=()=>{c&&!c.dragging||(i=!0,y(n.valueAsNumber))},n.onchange=()=>{i&&!c&&w()},p.onclick=()=>{i=!0,y(n.valueAsNumber>=50?0:100,"button"),w()},y(0),t.classList.add("interactive"),p.hidden=n.hidden=t.querySelector(".proof-bar").hidden=!1,{open:d,follow:r,begin:q}}var R=new Map;for(let t of document.querySelectorAll("[data-example]"))R.set(t.dataset.example,Z(t));var K=matchMedia("(prefers-reduced-motion: reduce)"),M,Q;function W(t){if(M=null,K.matches||window.visualViewport?.scale>1)return;let p=100*(Q?Math.min(t-Q,32):1e3/60)/260,s=!1;for(let m of R.values())m.follow(p)&&(s=!0);Q=s?t:void 0,s&&(M=requestAnimationFrame(W))}window.addEventListener("scroll",()=>{M||(M=requestAnimationFrame(W))},{passive:!0});return V(U);})();
+var catalog=(()=>{var P=Object.defineProperty;var D=Object.getOwnPropertyDescriptor;var J=Object.getOwnPropertyNames;var K=Object.prototype.hasOwnProperty;var X=(e,n)=>{for(var h in n)P(e,h,{get:n[h],enumerable:!0})},Y=(e,n,h,r)=>{if(n&&typeof n=="object"||typeof n=="function")for(let m of J(n))!K.call(e,m)&&m!==h&&P(e,m,{get:()=>n[m],enumerable:!(r=D(n,m))||r.enumerable});return e};var j=e=>Y(P({},"__esModule",{value:!0}),e);var _={};X(_,{comparisons:()=>Q});var E=e=>Number.isInteger(e)&&e>=1&&e<=99,I=e=>e*50>500;function O(e,n){if(!e.querySelector("[data-step]"))return;let h=document.documentElement.lang==="de",r=(c,w)=>h?w:c,m=c=>r("\u20AC"+c*50,c*50+" \u20AC"),q=e.dataset.example,d=q==="commit"||q==="saving",i=e.querySelectorAll("[data-step]"),l=e.querySelectorAll(".ex-send"),o=e.querySelectorAll(".ex-status,.after-scene .ex-top b:not(.ex-total)"),s=e.querySelector(".ex-check"),a=e.querySelector(".ex-delta"),f=e.querySelector("[data-target=row]"),y=e.querySelector("[data-target=total]")?.firstChild,A=[...e.querySelectorAll(".proof-scene")].filter(c=>c.querySelector(".ex-quantity")),v,g,C;function t(c){let w=c==="pending";if(c&&(e.dataset.saving=c),s&&s.setAttribute("aria-label",w?r("Saving","Speichern\u2026"):r("Saved","Gespeichert")),a){let x=g-v;a.textContent=x?(x>0?"+":"\u2212")+Math.abs(x):""}for(let x of A){let M=w&&a&&x.classList.contains("before-scene")?v:g;x.querySelector(".ex-quantity b").textContent=M,x.querySelector(".ex-total").textContent=m(M)}for(let x of i)x.setAttribute("aria-disabled",!E(g+Number(x.dataset.step)));if(f&&(f.textContent=g),!l.length)return;let b=I(g),T=e.hasAttribute("data-sent"),B=b?r("Awaiting approval","Wartet auf Freigabe"):r("In print queue","Druck vorgemerkt"),R=T?B:r("Draft","Entwurf");for(let x of o)x.textContent=R;y&&(y.nodeValue=R);for(let x of l){let M=b?r("Request approval","Freigabe anfragen"):x.dataset.send,W=b?r("Withdraw request","Zur\xFCckziehen"):x.dataset.cancel;x.textContent=T?W:M,x.setAttribute("aria-disabled",w)}}function u(){d&&(clearTimeout(C),v=g=q==="commit"?8:9,t("ready"))}function p(c){if(E(g+c)){if(g+=c,!d){t();return}if(clearTimeout(C),g===v){t("ready");return}t("pending"),C=setTimeout(()=>{v=g,t("saved")},1450)}}function S(){e.hasAttribute("data-sent")&&(e.removeAttribute("data-sent"),t())}v=g=Number(A[0].querySelector(".ex-quantity b").textContent);for(let c of i)c.onfocus=()=>n("number"),c.onclick=()=>{n("number"),d&&!e.dataset.saving&&(v=g=Number(c.parentNode.querySelector("b").textContent)),p(Number(c.dataset.step))};for(let c of l)c.onfocus=()=>n("total"),c.onclick=()=>{c.getAttribute("aria-disabled")!=="true"&&(n("total"),e.toggleAttribute("data-sent"),t())};return{start:u,reset:S,change:p}}function F(e){let n=V(e),h=[...e.querySelectorAll(".proof-scene[inert]")],r=e.querySelector(".after-scene .gs-list");r&&r.addEventListener("wheel",i=>{if(!i.cancelable||i.ctrlKey||i.metaKey||i.shiftKey)return;let{deltaMode:l,deltaY:o,deltaX:s}=i;if(!o||Math.abs(s)>Math.abs(o))return;let a=r.scrollHeight-r.clientHeight;if(o>0?r.scrollTop>=a-.5:r.scrollTop<=0)return;let f=l===1?parseFloat(getComputedStyle(r).lineHeight):l===2?r.clientHeight:1;i.preventDefault(),r.scrollTop+=o*f},{passive:!1});let m=e.querySelector(".ex-label[role=checkbox]");if(m){m.onclick=()=>m.setAttribute("aria-checked",m.getAttribute("aria-checked")!=="true");let i=e.querySelector(".ex-alert"),l=i.querySelector("span");i.onclick=()=>{let s=i.getAttribute("aria-checked")!=="true";i.setAttribute("aria-checked",s),l.textContent=s?l.dataset.on:l.dataset.off};let o=e.querySelectorAll(".ex-pair button");for(let s of o)s.onclick=()=>{for(let a of o)a.setAttribute("aria-pressed",a===s)}}let q=e.querySelectorAll("[data-scope]");for(let i of q){let l=()=>{for(let o of q)o.setAttribute("aria-pressed",o===i);e.querySelectorAll(".after-scene .ex-date").forEach((o,s)=>{let a=s===1||i.dataset.scope==="all";o.classList.toggle("ex-selected",a),o.querySelector("b").textContent=a?"11:00":"10:00"})};i.onclick=l,i.onpointerenter=o=>{o.pointerType==="mouse"&&l()}}let d;return(i,l)=>{let o=i===100?"after":i===0?"before":"partial";if(o!==d){d=o,n(o,l),e.removeAttribute("data-interactive");for(let s of h){let a=s.classList.contains(o+"-scene");s.inert=!a,s.setAttribute("aria-hidden",!a),a&&(e.dataset.interactive=o)}}}}function z(e){if(e.dataset.example!=="links")return;let n=e.querySelector(".co-rename s").textContent,h=e.querySelector(".co-rename strong").textContent,r=e.querySelector(".co-bookmark .co-address>span").textContent,m=e.querySelector(".after-scene .co-location .co-address>span").textContent,q=e.querySelectorAll(".co-window");return d=>{let i=d==="resolved"||d==="rest";for(let l of q){let o=l.querySelector(".co-result"),s=l.querySelector(".co-missing"),a=i&&!!s,f=d==="original";l.querySelector(".co-location .co-address>span").textContent=f||d==="open"||a?r:m,o.querySelector("span").textContent=f?n:h,o.hidden=a,s&&(s.hidden=!a)}}}var G={links:[[0,"rename","original"],[800,null,"rename"],[630,"bookmark"],[560,null,"open"],[640,null,"resolved"],[540]],quiet:[[0,"overview","overview"],[650,"orders"],[490,null,"orders"],[470,"orders"],[490,"team"],[490,null,"team"],[420,"orders"],[500,null,"orders"],[470,"orders"],[580]],reach:[[0,"start","rest"],[450,"row"],[430,null,"row"],[1250,"number"],[460,null,"number"],[900,"row"],[490,null,"row"],[550]],actions:[[0,"start","rest"],[460,"row"],[390,null,"row"],[1250,"total"],[440,null,"total"],[1400]],edit:[[0,"start","rest"],[680,"row"],[360,null,"row"],[1250,"start"],[420,null,"rest"],[670]],commit:[[0,"row","rest"],[440,"plus"],[510,null,"press"],[140,null,"release"],[200,null,"press"],[140,null,"release"],[310,"row"],[1740]],saving:[[0,"row","rest"],[440,"plus"],[510,null,"press"],[140,null,"release"],[430,"row"],[1740]]};function V(e){let n=e.querySelector(".replay");if(!n)return()=>{};let h=e.dataset.example,r=G[h],m=[...e.querySelectorAll(".proof-scene")],q=matchMedia("(prefers-reduced-motion: reduce)"),d=!1,i,l=!1,o=e.querySelectorAll(".ex-nav button"),s=z(e);function a(t){e.dataset.cue=t,s?.(t);for(let u of o)u.setAttribute("aria-pressed",u.dataset.find===t)}function f(t){for(let u of m){let p=u.querySelector(".ex-pointer"),S={start:".ex-top,.ex-field",row:".ex-stack",number:".ex-quantity b",total:".ex-total",plus:".ex-plus"},w=(u.querySelector('[data-target="'+t+'"]')||u.querySelector(S[t]||'[data-find="'+t+'"] span')).getBoundingClientRect(),b=p.parentNode.getBoundingClientRect(),T=t==="plus";p.style.setProperty("--point-x",w.left-b.left+w.width*(T?.59:.55)+"px"),p.style.setProperty("--point-y",w.top-b.top+w.height*(T?.36:.65)+"px")}}function y(){clearTimeout(i),e.removeAttribute("data-playing")}function A(){y(),a(h==="quiet"?"overview":s?"rest":"row")}function v(){if(y(),l=!1,e.hasAttribute("data-sent")){a("total");return}for(let p of e.querySelectorAll(".co-page[aria-live]"))p.removeAttribute("aria-live");C?.start();let t=0;function u(){let[,p,S]=r[t++];if(S&&a(S),S==="press"&&C.change(1),p&&f(p),t===r.length){y();return}e.dataset.playing=String(t),i=setTimeout(u,r[t][0])}u()}function g(t){y(),l=!0,a(t)}for(let t of e.querySelectorAll(".co-bookmark"))t.onclick=()=>{t.closest(".co-window").querySelector(".co-page").setAttribute("aria-live","polite"),g("open"),i=setTimeout(()=>a("resolved"),640)};for(let t of e.querySelectorAll("[data-find]")){let u=()=>g(t.dataset.find);t.onfocus=t.onclick=u,t.onpointerenter=p=>{p.pointerType==="mouse"&&u()}}for(let t of e.querySelectorAll(".ex-product,.ex-bottom")){let u=function(){(t.matches(".ex-product")?["row","number"]:["total"]).includes(e.dataset.cue)&&a("rest")};t.onpointerleave=p=>{l&&p.pointerType==="mouse"&&!t.querySelector(":focus-visible")&&u()},t.onfocusout=p=>{!t.contains(p.relatedTarget)&&!t.matches(":hover")&&u()}}let C=O(e,g);return A(),n.hidden=!1,n.onclick=()=>{C?.reset(),v()},q.addEventListener("change",()=>q.matches?A():d&&v()),new IntersectionObserver(([t])=>{t.intersectionRatio>=.6&&!d&&(d=!0,!l&&!q.matches&&v()),!t.isIntersecting&&d&&(d=!1,y(),s&&a("rest"))},{threshold:[0,.6]}).observe(m[0]),(t,u)=>{t==="partial"||q.matches||(u==="button"||d)&&!e.querySelector(".proof-scene:focus-within")&&v()}}function Z(e){let n=e.querySelector(".wipe"),h=e.querySelector(".flip"),r=e.querySelectorAll(".proof-note"),m=r[0].querySelector("b").textContent,q=r[1].querySelector("b").textContent,d=e.closest("details"),i=e.querySelector(".before-scene"),l=F(e),o=0,s=!1,a,f;function y(t,u){o=t,l(t,u);let p=t>=50,S=r[Number(p)];n.value=t,e.classList.toggle("swiping",u==="button"),e.classList.toggle("fixed",p),n.parentElement.style.setProperty("--reveal",t+"%"),n.setAttribute("aria-valuetext",t===0?m:t===100?q:n.value+"% "+q),n.setAttribute("aria-describedby",S.id),h.setAttribute("aria-describedby",S.id);for(let c of r)c.setAttribute("aria-hidden",c!==S)}function A(){let t="#"+r[+(n.valueAsNumber>=50)].id;location.hash!==t&&history.replaceState(history.state,"",t)}function v(){document.readyState!=="complete"||!d.open||s||(o&&y(0),a=i.getBoundingClientRect().top-12)}function g(t){s=t===100,y(t),v()}function C(t){if(!d.open||s||f||e.matches(":focus-within"))return;let u=i.getBoundingClientRect();if(u.top>=innerHeight){a=void 0,o&&y(0);return}if(u.bottom<=0){o!==100&&y(100);return}let p=Math.min(a??1/0,innerHeight*.51),S=Math.min(p-112,innerHeight*.13),c=Math.max(0,Math.min(1,(p-u.top)/(p-S))),w=100*c*c*(3-2*c),b=w-o;if(b)if(Math.abs(b)<=t)y(w,"scroll");else return y(o+Math.sign(b)*t,"scroll"),!0}return d.addEventListener("toggle",v),n.onpointerdown=t=>{t.pointerType==="touch"?f={x:t.clientX,y:t.clientY,value:o}:s=!0},n.onpointerup=t=>{s&&t.pointerType!=="touch"&&A()},n.onpointermove=t=>{if(!f||f.dragging)return;let u=Math.abs(t.clientX-f.x);u>5&&u>Math.abs(t.clientY-f.y)&&(f.dragging=!0)},n.onpointercancel=n.ontouchcancel=()=>{f&&(y(f.value),f=null)},n.ontouchend=()=>{f&&(s=!0,y(n.valueAsNumber),A(),f=null)},n.oninput=()=>{f&&!f.dragging||(s=!0,y(n.valueAsNumber))},n.onchange=()=>{s&&!f&&A()},h.onclick=()=>{s=!0,y(n.valueAsNumber>=50?0:100,"button"),A()},y(0),e.classList.add("interactive"),h.hidden=n.hidden=e.querySelector(".proof-bar").hidden=!1,{open:g,follow:C,begin:v}}var Q=new Map;for(let e of document.querySelectorAll("[data-example]"))Q.set(e.dataset.example,Z(e));var U=matchMedia("(prefers-reduced-motion: reduce)"),N,L;function H(e){if(N=null,U.matches||window.visualViewport?.scale>1)return;let h=100*(L?Math.min(e-L,32):1e3/60)/260,r=!1;for(let m of Q.values())m.follow(h)&&(r=!0);L=r?e:void 0,r&&(N=requestAnimationFrame(H))}window.addEventListener("scroll",()=>{N||(N=requestAnimationFrame(H))},{passive:!0});return j(_);})();
 
 const {comparisons}=catalog;
 const all=q('#expand-all'), entries=[...document.querySelectorAll('#principles details')];
