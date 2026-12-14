@@ -169,6 +169,11 @@ for(const [file,old,anchor,translated] of [
     await openOrder(page,file+'#'+old)
     const title=page.locator('#'+anchor+' h3 a')
     await expect(title).toBeInViewport()
+    // WebKit can realign a fragment with the old bookmark after the page loads.
+    await page.locator('#'+old).evaluate(alias=>alias.scrollIntoView())
+    const bar=page.locator('.catalog-index')
+    await expect(bar).toBeVisible()
+    expect((await title.boundingBox()).y).toBeGreaterThanOrEqual((await bar.boundingBox()).height)
     await expect(title).toHaveAttribute('href','#'+anchor)
     await title.click()
     await expect(page).toHaveURL(url=>url.hash==='#'+anchor)

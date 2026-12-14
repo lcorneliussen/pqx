@@ -35,7 +35,7 @@ section{padding:30px 0;border-bottom:1px solid var(--line);display:grid;grid-tem
 section h2{font-size:clamp(26px,2.4vw,36px);position:sticky;top:calc(14px + var(--bar,0px));align-self:start;letter-spacing:-.04em;line-height:1.13;text-wrap:balance;padding:9px 0}
 section h2 a{text-decoration:none}
 article,section>p{grid-column:2;max-width:70ch}
-article,section>p,.proof-block{scroll-margin-top:calc(18px + var(--bar,0px))}
+article,section>p,.proof-block,:is(h2,h3)>span[id]{scroll-margin-top:calc(18px + var(--bar,0px))}
 article+article{border-top:1px solid var(--line)}
 .notes article{padding:16px 0}
 .guide-cycle h3{font-size:clamp(18px,1.55vw,20px);font-weight:550;line-height:1.35;letter-spacing:-.02em;color:var(--green);padding:18px 0 10px;text-wrap:balance}
