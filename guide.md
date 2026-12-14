@@ -6,7 +6,7 @@ Draft UX principles
 
 ## [The affordance cycle](https://pqx.design/#the-affordance-cycle)
 
-[Intuitive design makes sense at a glance.](https://pqx.design/#representation) [It sparks curiosity and reveals what’s possible.](https://pqx.design/#affordances) [Users understand what an action will do](https://pqx.design/#action) [and commit with confidence.](https://pqx.design/#command) [Let them follow](https://pqx.design/#transition) [each change](https://pqx.design/#event) [and discover what they can do next.](https://pqx.design/#affordances)
+[Intuitive design makes sense at a glance.](https://pqx.design/#representation) [It sparks curiosity and reveals what’s possible.](https://pqx.design/#affordances) [Users understand what an action will do](https://pqx.design/#action) [and commit with confidence.](https://pqx.design/#command) [Each change](https://pqx.design/#event) [is easy to follow.](https://pqx.design/#transition) [Users see the result](https://pqx.design/#representation) [and discover what they can do next.](https://pqx.design/#affordances)
 
 [Try the print order](https://pqx.design/)
 
