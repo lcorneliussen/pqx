@@ -50,7 +50,7 @@ That puts me back at step one. If I choose Undo, the cycle runs again. The serve
 
 ## [Representation](https://pqx.design/#principles-representation)
 
-### [Don’t start a funeral with logistics](https://pqx.design/#dont-start-a-funeral-with-logistics)
+### [Skip the ceremony](https://pqx.design/#skip-the-ceremony)
 
 If I came for a blank canvas, give me a blank canvas.
 

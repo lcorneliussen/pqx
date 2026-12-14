@@ -142,10 +142,10 @@ groups:
   - step: 1
     items:
       - anchor:
-          en: dont-start-a-funeral-with-logistics
+          en: skip-the-ceremony
           de: direkt-zur-sache
         title:
-          en: Don’t start a funeral with logistics
+          en: Skip the ceremony
           de: Direkt zur Sache
         text:
           en: |-
@@ -881,6 +881,7 @@ notes:
 
 # Keep old bookmarks working. Each current anchor points to its former spelling or spellings.
 formerAnchors:
+  skip-the-ceremony: dont-start-a-funeral-with-logistics
   transition: representation-2
   uebergang: darstellung-2
   principles-representation: [get-to-the-work, finding-the-work]

@@ -160,10 +160,11 @@ for(const file of ['index.html','de.html']){
 }
 
 for(const [file,old,anchor,translated] of [
+  ['index.html','dont-start-a-funeral-with-logistics','skip-the-ceremony','direkt-zur-sache'],
   ['index.html','multiple-languages-and-light-and-dark-modes-by-day-two','languages-and-themes','sprachen-und-farbschemata'],
   ['de.html','mehrere-sprachen-und-hell-und-dunkelmodus-ab-tag-zwei','sprachen-und-farbschemata','languages-and-themes']
 ]){
-  test(file+' keeps old bookmarks and switches to a readable translated link',async({page})=>{
+  test(file+' keeps the bookmark for '+anchor+' and switches to a readable translated link',async({page})=>{
     await page.setViewportSize({width:390,height:844})
     await openOrder(page,file+'#'+old)
     const title=page.locator('#'+anchor+' h3 a')
