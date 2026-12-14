@@ -118,13 +118,14 @@ test.describe('touch discovery',()=>{
   })
 
   // Drive the browser's real pinch recognizer. A resize alone is not a pinch.
-  for(const [target,key] of [['product','quantity'],['sum','send'],['principles',null]]){
+  for(const [target,key] of [['product','quantity'],['sum','send'],['principles',null],['before-canvas',null]]){
     test('zooming in on '+target+' respects the pinch location and native zoom',async({page})=>{
       await openOrder(page,'index.html?qty=8')
-      const area=page.locator('#'+target)
+      const comparison=target==='before-canvas'
+      const area=page.locator(comparison?'[data-example=canvas] .before-scene':'#'+target)
       await area.evaluate(n=>n.scrollIntoView({block:'center'}))
       const box=await area.boundingBox()
-      const y=key?Math.round(box.y+box.height/2):250
+      const y=key||comparison?Math.round(box.y+box.height/2):250
       const input=await page.context().newCDPSession(page)
       const spread=(type,distance)=>input.send('Input.dispatchTouchEvent',{
         type,touchPoints:distance?[{x:195-distance,y,id:0},{x:195+distance,y,id:1}]:[]
@@ -133,6 +134,7 @@ test.describe('touch discovery',()=>{
       for(let d=70;d<=100;d+=6)await spread('touchMove',d)
       await spread('touchEnd')
       await expect.poll(()=>page.evaluate(()=>visualViewport.scale)).toBeGreaterThan(1.03)
+      if(comparison)await expect(page.locator('[data-example=canvas] .wipe')).toHaveValue('0')
       if(key)await revealed(page,key)
       else await expect(page.locator('.choices button')).toHaveCount(0)
       await untouched(page)

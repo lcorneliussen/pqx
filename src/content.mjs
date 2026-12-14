@@ -86,7 +86,7 @@ export function markdown({name,tagline,description,cycle,groups,foundations,note
       if(comparison){
         const {title,id,before,after}=comparison
         parts.push([
-          '> **'+link(title,'#before-'+id)+'**',
+          '> '+link(title,'#before-'+id),
           '> **'+link(t('Before','Vorher'),'#before-'+id)+'** '+before,
           '> **'+link(t('After','Nachher'),'#after-'+id)+'** '+after
         ].join('\n>\n'))
@@ -102,22 +102,20 @@ export function markdown({name,tagline,description,cycle,groups,foundations,note
 
 export function html({name,status,tagline,cycle,groups,foundations,notes,t},template){
   const principles=groups.flatMap(group=>group.items)
-  const nextId=new Map(principles.map((item,i)=>[item.anchor,principles[i+1]?.comparison.id]))
+  const nextId=new Map(principles.map((item,i)=>[item.anchor,principles[i+1]?.anchor]))
   const bookmarks=aliases=>aliases.map(id=>`<span id="${id}"></span>`).join('')
   function article({anchor,translation,aliases,title,text,comparison,try:action},note){
     const heading=`<h3>${bookmarks(aliases)}<a class="permalink" href="#${anchor}">${escape(title)}</a></h3>`
-    let copy=marked.parse(text)
-    const trial=action?`<a class="try" href="${target(action)}">${t('Try it','Ausprobieren')} ↑</a>`:''
-    if(comparison)copy=compare(comparison,t)+copy
-    if(action){
-      const hint=action.hint?marked.parseInline(action.hint)+' ':''
-      copy+=`<p>${hint}${trial}</p>\n`
-    }
+    const copy=marked.parse(text)
+    const hint=action?.hint?marked.parseInline(action.hint)+' ':''
+    const trial=action?`<p class="trial">${hint}<a class="try" href="${target(action)}">${t('Try it','Ausprobieren')} ↑</a></p>`:''
+    const illustration=comparison?`<div class="illustration">${compare(comparison,t)}${trial}</div>`:''
     const next=nextId.get(anchor)
-    const forward=next?`<a class="next-principle" href="#before-${next}">${t('Next principle','Nächstes Prinzip')} ↓</a>`:''
+    const forward=next?`<a class="next-principle" href="#${next}">${t('Next principle','Nächstes Prinzip')} ↓</a>`:''
     return `<article id="${anchor}" data-translation="${translation}">
         ${heading}
-        ${note?copy:`<div class="advice">${copy}${forward}</div>`}
+        ${note?copy:`<div class="advice">${copy}</div>`}
+        ${illustration}${forward}
       </article>`
   }
   function section({anchor,translation,aliases,title,items,step,links},kind){

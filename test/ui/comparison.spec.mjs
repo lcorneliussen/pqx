@@ -3,7 +3,31 @@ import {openOrder} from './order.mjs'
 
 const example=(page,id)=>page.locator('[data-example="'+id+'"]')
 
-test('each principle starts with its own mistake and can show the fix without changing the order',async({page})=>{
+for(const [file,label] of [['index.html','Example'],['de.html','Beispiel']]){
+  test(file+' leads with the principle and keeps its comparison secondary',async({page})=>{
+    await openOrder(page,file+'#principles')
+    for(const width of [320,390,768,880,1280]){
+      await page.setViewportSize({width,height:820})
+      const failures=await page.locator('.group article').evaluateAll((articles,label)=>articles.flatMap(article=>{
+        const title=article.querySelector('h3')
+        const text=article.querySelector('.advice')
+        const sample=article.querySelector('.proof-block')
+        const link=sample.querySelector('h4 a')
+        const body=text.getBoundingClientRect()
+        const box=sample.getBoundingClientRect()
+        const size=el=>parseFloat(getComputedStyle(el).fontSize)
+        const first=title.nextElementSibling===text&&text.nextElementSibling.contains(sample)
+        const secondary=size(title)>size(text)&&size(text)>size(link)&&link.firstChild.textContent===label
+        const layout=innerWidth>=880?box.left>body.right&&body.width>box.width:box.top>body.bottom
+        return first&&secondary&&layout?[]:[article.id]
+      }),label)
+      expect(failures,'viewport '+width).toEqual([])
+    }
+    await expect(example(page,'canvas').locator('h4 a')).toHaveAccessibleName(new RegExp(label+' .+'))
+  })
+}
+
+test('each principle has its own comparison and can show the fix without changing the order',async({page})=>{
   await openOrder(page,'index.html?qty=7#principles')
   await expect(page.locator('#principles .advice:visible')).toHaveCount(21)
   await expect(example(page,'canvas')).toBeInViewport()
@@ -33,7 +57,11 @@ test('each principle starts with its own mistake and can show the fix without ch
     expect(await block.boundingBox()).toEqual(position)
     await expect(order).not.toBeInViewport()
     await expect(page.locator('#qty')).toHaveValue('7')
-    if(i<20)await article.locator('.next-principle').click()
+    if(i<20){
+      await article.locator('.next-principle').click()
+      const next=await entries.nth(i+1).getAttribute('id')
+      await expect(page).toHaveURL(url=>url.hash==='#'+next)
+    }
     else await expect(article.locator('.next-principle')).toHaveCount(0)
   }
   expect(await order.innerText()).toBe(original)
@@ -192,25 +220,33 @@ test('the quantity example separates saving a ten-print draft from sending it to
 
 test.describe('example links on touch screens',()=>{
   test.use({viewport:{width:390,height:844},hasTouch:true,isMobile:true,reducedMotion:'reduce'})
-  test('tapping an example title again keeps the whole comparison visible on either side',async({page})=>{
+  test('a long principle and its example each open at their own heading on either side',async({page})=>{
     await openOrder(page,'index.html#just-edit-it')
     const block=example(page,'edit')
     const heading=block.locator('h4 a')
     const title=page.locator('#just-edit-it h3')
+    await expect(title).toBeInViewport()
+    const bar=await page.locator('.catalog-index').boundingBox()
     const top=(await title.boundingBox()).y
+    expect(top).toBeGreaterThanOrEqual(bar.height)
+    await expect(block.locator('.before-scene')).not.toBeInViewport()
     for(const side of ['after','before']){
       await block.locator('.flip').tap()
       await expect(heading).toHaveAttribute('href','#'+side+'-edit')
       await expect(page).toHaveURL(url=>url.hash==='#'+side+'-edit')
       await heading.tap()
-      await expect(title).toBeInViewport()
-      expect((await title.boundingBox()).y).toBeCloseTo(top,0)
+      const y=(await heading.boundingBox()).y
+      expect(y).toBeGreaterThanOrEqual(bar.height)
+      expect(y).toBeLessThan(bar.height+30)
       await expect(block.locator('.before-scene')).toBeInViewport({ratio:1})
       await expect(page.locator('#'+side+'-edit')).toBeInViewport()
       await page.reload()
       await expect(block.locator('.wipe')).toHaveValue(side==='after'?'100':'0')
-      await expect(title).toBeInViewport()
+      expect((await heading.boundingBox()).y).toBeCloseTo(y,0)
+      await expect(block.locator('.before-scene')).toBeInViewport({ratio:1})
     }
+    await page.goto(new URL('../../dist/index.html#just-edit-it',import.meta.url).href)
+    expect((await title.boundingBox()).y).toBeCloseTo(top,0)
   })
 })
 
@@ -235,7 +271,9 @@ test('a direct caption link lands on the whole example even if the browser reali
       return [start,article.getBoundingClientRect().top]
     })
     expect(Math.abs(positions[1]-positions[0])).toBeLessThan(1)
-    await expect(note.locator('xpath=ancestor::article').locator('h3')).toBeInViewport()
+    const article=note.locator('xpath=ancestor::article')
+    await expect(article.locator('h4')).toBeInViewport()
+    if(width>880)await expect(article.locator('h3')).toBeInViewport()
     // The invisible range leaves the scrollable list exposed. Check the picture and grip.
     const picture=note.locator('xpath=ancestor::article')
     await expect(picture.locator('.before-scene')).toBeInViewport({ratio:1})

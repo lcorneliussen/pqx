@@ -87,7 +87,7 @@
   /* Expose the revealed list to wheel and touch input. Keep the handle
      and the unrevealed part available for dragging the divider. */
   [data-example=paging] .after-scene .gs-list{pointer-events:auto}
-  [data-example=paging] .wipe{clip-path:inset(0 0 0 max(0%,var(--reveal) - var(--handle)))}
+  [data-example=paging] .wipe-surface{clip-path:inset(0 0 0 max(0%,var(--reveal) - var(--handle)))}
 }
 @container proof (max-width:510px){
   .gs-prev{display:none}

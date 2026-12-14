@@ -1,7 +1,8 @@
-.proof-block{margin:8px 0 22px}
-.proof-heading{display:flex;align-items:center;justify-content:space-between;gap:6px 12px;flex-wrap:wrap;margin-bottom:12px}
-.proof-heading h4{margin:0;font:normal clamp(20px,2.1vw,25px)/1.15 Georgia,serif;letter-spacing:-.025em;text-wrap:balance;flex:1 1 124px}
-.flip{display:grid;align-content:center;border-color:var(--line);border-radius:1.6em;background:transparent;min-height:40px;padding:7px 13px;color:var(--green);font:550 14px/1.1 system-ui}
+.proof-heading{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.proof-heading h4{margin:0;font:500 14px/1.4 system-ui;color:var(--muted)}
+.proof-heading .permalink{display:inline-block;padding-block:9px}
+.proof-heading h4 span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.flip{display:grid;align-content:center;border-color:transparent;border-radius:1.6em;background:transparent;min-height:40px;padding:7px 10px;color:var(--green);font:550 14px/1.1 system-ui}
 .flip:is(:hover,:focus-visible){color:var(--green);background:var(--soft);border-color:var(--edge)}
 .flip span{grid-area:1/1}
 .proof-block:not(.fixed) .flip span:last-child,.proof-block.fixed .flip span:first-child{visibility:hidden}
@@ -14,7 +15,7 @@
   display:grid;isolation:isolate;background:var(--card);border-radius:14px;min-height:232px;overflow:hidden;
   border:1px solid var(--line);pointer-events:none;user-select:none
 }
-.proof-note{margin:12px 0 0;font:normal 16px/1.5 system-ui;color:var(--muted)}
+.proof-note{margin:10px 0 0;font:normal 15px/1.5 system-ui;color:var(--muted)}
 /* Leave the picture above its caption in view when following a link in the static guide. */
 .proof-block:not(.interactive) .proof-note{scroll-margin-top:min(60vh,24rem)}
 .proof-note b{color:var(--ink);font-weight:600;margin-right:5px}
@@ -34,15 +35,17 @@
     position:absolute;width:var(--handle);height:var(--handle);border-radius:50%;border:2px solid var(--paper);
     color:var(--card);background:var(--green);box-shadow:0 1px 5px #13282428
   }
-  .wipe{
+  .wipe-surface{
     grid-area:1/1/2/2;appearance:none;display:block;margin:0;padding:0;opacity:0;
     width:calc(100% + var(--handle));height:100%;
     cursor:ew-resize;touch-action:pan-y pinch-zoom;position:absolute;inset:0 auto 0 calc(var(--handle) / -2)
   }
+  .wipe{appearance:none;display:block;margin:0;padding:0;width:100%;height:100%;cursor:inherit}
+  @media(any-pointer:coarse){.wipe{pointer-events:none}}
   .wipe::-webkit-slider-thumb{appearance:none;width:var(--handle)}
   .wipe::-moz-range-thumb{width:var(--handle);border:none}
   .proof:has(.wipe:focus-visible) .proof-bar svg{outline:3px solid var(--hot);outline-offset:3px}
-  .proof:has(.wipe:is(:hover,:active)) .proof-bar svg{box-shadow:0 0 0 4px color-mix(in srgb,var(--green) 15%,transparent)}
+  .proof:has(.wipe-surface:is(:hover,:active)) .proof-bar svg{box-shadow:0 0 0 4px color-mix(in srgb,var(--green) 15%,transparent)}
 }
 @media(prefers-reduced-motion:no-preference){
  .swiping .proof-bar{transition:left .44s cubic-bezier(.35,.07,.17,1)}
@@ -54,27 +57,21 @@
 .next-principle{display:inline-block;margin-top:16px;padding-block:6px;color:var(--green);font-size:14px;font-weight:550;text-decoration:none}
 .next-principle:hover{text-decoration:underline}
 @media(max-width:480px){
- .proof-heading h4{font-size:19px}
- .flip{font-size:13px;padding:7px 10px}
- .proof-note{font-size:15px}
+ .flip{font-size:13px;padding:7px 6px}
  .proof{--handle:min(28px,9vw)}
  .next-principle{font-size:13px}
 }
 @media screen{
-  [data-interactive=before] .wipe{clip-path:inset(0 calc(100% - var(--handle)) 0 0)}
-  [data-interactive=after] .wipe{clip-path:inset(0 0 0 calc(100% - var(--handle)))}
+  [data-interactive=before] .wipe-surface{clip-path:inset(0 calc(100% - var(--handle)) 0 0)}
+  [data-interactive=after] .wipe-surface{clip-path:inset(0 0 0 calc(100% - var(--handle)))}
   [data-interactive] .proof-scene:not([inert]) button{pointer-events:auto}
 }
 :where(.proof-scene) button{background:none;border:0;border-radius:0;padding:0}
 .proof-tools{display:flex;align-items:center;gap:6px}
-.proof-block:not(.interactive) .proof-tools{display:none}
+.proof-block:not(.interactive) :is(.proof-tools,.wipe-surface){display:none}
 .replay{
   display:grid;place-items:center;width:40px;height:40px;color:var(--green);
   padding:0;background:transparent;border-color:transparent
 }
 .replay svg{width:20px;height:20px}
 .replay:is(:hover,:focus-visible){background:var(--soft)}
-@media(max-width:480px){
-  .proof-heading:has(.replay) h4{flex-basis:100%}
-  .proof-heading:has(.replay) .proof-tools{margin-left:auto}
-}

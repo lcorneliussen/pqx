@@ -194,7 +194,9 @@ function prepareGestures(block){
    run()
  }
  reduced.addEventListener('change',()=>reduced.matches?rest():visible&&run())
- new IntersectionObserver(([entry])=>{
+ new IntersectionObserver(entries=>{
+   // Opening a fragment can cross both thresholds before the first callback.
+   const entry=entries.at(-1)
    if(entry.intersectionRatio>=.6&&!visible){
      visible=true
      if(!owned&&!reduced.matches)run()

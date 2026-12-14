@@ -4,6 +4,7 @@ export {trackReading} from './reading.js'
 // The range lives entirely in the article. Only an explicit “Try it” link opens the order.
 function prepareComparison(block){
  const slider=block.querySelector('.wipe')
+ const surface=slider.parentElement
  const button=block.querySelector('.flip')
  const notes=block.querySelectorAll('.proof-note')
  const before=notes[0].querySelector('b').textContent
@@ -25,7 +26,7 @@ function prepareComparison(block){
    slider.value=value
    block.classList.toggle('swiping',source==='button')
    block.classList.toggle('fixed',fixed)
-   slider.parentElement.style.setProperty('--reveal',value+'%')
+   surface.parentElement.style.setProperty('--reveal',value+'%')
    slider.setAttribute('aria-valuetext',value===0?before:value===100?after:slider.value+'% '+after)
    slider.setAttribute('aria-describedby',note.id)
    button.setAttribute('aria-describedby',note.id)
@@ -36,12 +37,16 @@ function prepareComparison(block){
    if(location.hash!==hash)history.replaceState(history.state,'',hash)
  }
 
- // Both captions share one grid cell. Align either fragment with the principle,
- // including a second click on the same address, which fires no hashchange.
+ // Include the principle when it fits. On a phone its text can fill a screen
+ // on its own, so a link to the comparison needs to reach the example itself.
  function alignCaptions(){
    const entry=block.closest('article')
-   const offset=notes[0].getBoundingClientRect().top-entry.getBoundingClientRect().top
-   const top=offset+parseFloat(getComputedStyle(entry).scrollMarginTop)
+   const margin=parseFloat(getComputedStyle(entry).scrollMarginTop)
+   const start=entry.getBoundingClientRect().top
+   const box=block.getBoundingClientRect()
+   const fits=margin+box.bottom-start<=innerHeight-8
+   const offset=fits?start-margin:box.top-parseFloat(getComputedStyle(block).scrollMarginTop)
+   const top=notes[0].getBoundingClientRect().top-offset
    for(const note of notes)note.style.scrollMarginTop=top+'px'
  }
  link.addEventListener('click',alignCaptions)
@@ -56,6 +61,7 @@ function prepareComparison(block){
    manual=value===100
    show(value)
    alignCaptions()
+   notes[Number(value===100)].scrollIntoView()
    begin()
  }
  function follow(budget){
@@ -87,42 +93,46 @@ function prepareComparison(block){
    }
  }
 
- // A native range can jump to the finger on touchstart, even on a vertical scroll.
- // Wait for a horizontal drag or a tap before taking over from scrolling.
- slider.onpointerdown=e=>{
-   if(e.pointerType==='touch')touch={x:e.clientX,y:e.clientY,value:position}
-   else manual=true
+ // Native range inputs can swallow a pinch. On touch screens let the browser
+ // handle zoom and vertical scrolling on the surface around the input.
+ const atPointer=e=>{
+   const box=picture.getBoundingClientRect()
+   return Math.round(100*Math.max(0,Math.min(1,(e.clientX-box.left)/box.width)))
  }
- // A drag can finish at the exact value the moving slider had on press.
- // In that case the range fires no change event, but the reader took over.
- slider.onpointerup=e=>{
-   if(manual&&e.pointerType!=='touch')keepLink()
+ function cancel(){
+   if(touch)show(touch.value)
+   touch=null
  }
- slider.onpointermove=e=>{
-   if(!touch||touch.dragging)return
+ surface.onpointerdown=e=>{
+   if(e.target===slider){
+     manual=true
+     return
+   }
+   if(!e.isPrimary||e.button!==0)return cancel()
+   surface.setPointerCapture(e.pointerId)
+   touch={id:e.pointerId,x:e.clientX,y:e.clientY,value:position}
+ }
+ surface.onpointermove=e=>{
+   if(touch?.id!==e.pointerId)return
    const dx=Math.abs(e.clientX-touch.x)
    if(dx>5&&dx>Math.abs(e.clientY-touch.y))touch.dragging=true
+   if(touch.dragging)show(atPointer(e))
  }
- slider.onpointercancel=slider.ontouchcancel=()=>{
-   if(!touch)return
-   show(touch.value)
-   touch=null
- }
- slider.ontouchend=()=>{
-   if(!touch)return
-   manual=true
-   show(slider.valueAsNumber)
-   keepLink()
-   touch=null
+ surface.onpointercancel=cancel
+ surface.onpointerup=e=>{
+   if(touch?.id===e.pointerId){
+     touch=null
+     manual=true
+     show(atPointer(e))
+     slider.focus({preventScroll:true})
+     keepLink()
+   }else if(e.target===slider&&manual)keepLink()
  }
  slider.oninput=()=>{
-   if(touch&&!touch.dragging)return
    manual=true
    show(slider.valueAsNumber)
  }
- slider.onchange=()=>{
-   if(manual&&!touch)keepLink()
- }
+ slider.onchange=keepLink
  button.onclick=()=>{
    manual=true
    show(slider.valueAsNumber>=50?0:100,'button')

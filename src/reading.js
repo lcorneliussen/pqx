@@ -34,8 +34,9 @@ export function trackReading(readingAnchor){
       }else if(link.hasAttribute('aria-current'))link.removeAttribute('aria-current')
     }
     const stage=active?.querySelector('b')?.textContent
-    const heading=here?.matches('article')?here.querySelector('h3').textContent:''
-    const text=narrow.matches?stage:heading
+    const heading=here?.matches('article')?here.querySelector('h3'):null
+    const pastHeading=heading&&heading.getBoundingClientRect().top<nav.offsetHeight
+    const text=narrow.matches?stage:pastHeading?heading.textContent:''
     if(label.textContent!==(text||''))label.textContent=text||''
   }
   window.addEventListener('scroll',update,{passive:true})
