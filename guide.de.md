@@ -6,7 +6,7 @@ UX-Prinzipien im Entwurf
 
 ## [Der Affordance Cycle](https://pqx.design/de.html#der-affordance-cycle)
 
-Steigt die Summe über 500 €, wird aus „Drucken“ „Freigabe anfragen“.
+Lass Nutzer ihrer Neugier folgen und entdecken, was sie tun können. Gib ihnen die Sicherheit, es auszuprobieren. Lass sie jede Änderung mitverfolgen und erkennen, was sie als Nächstes tun können.
 
 [Druckauftrag ausprobieren](https://pqx.design/de.html)
 
@@ -21,6 +21,8 @@ Eine Affordanz ist die Möglichkeit, hier und jetzt etwas zu tun. Ich kann die M
 Ich zeige auf die Zeile oder gehe mit Tab zur 8. Am Handy tippe ich auf die Zeile oder zoome hinein. Über der 8 erscheint ein +, darunter ein −.
 
 ### [Handlung](https://pqx.design/de.html#handlung)
+
+**Lass Nutzer gefahrlos experimentieren.** Schon vor dem ersten Versuch sollten sie wissen, dass sie eine Änderung rückgängig machen können. Warne sie, bevor sie etwas löschen, überschreiben oder unwiderruflich ändern.
 
 Ich drücke dreimal auf +. Die Menge steigt von 8 auf 11, die Summe auf 550 €. Jetzt brauche ich zum Drucken Miras Freigabe. Eine Anfrage hat sie noch nicht bekommen.
 

@@ -6,7 +6,7 @@ Draft UX principles
 
 ## [The affordance cycle](https://pqx.design/#the-affordance-cycle)
 
-Once the total passes €500, “Send to print” becomes “Request approval”.
+Let users follow their curiosity, discover what they can do and act with confidence. Let them follow each change and discover what they can do next.
 
 [Try the print order](https://pqx.design/)
 
@@ -21,6 +21,8 @@ An affordance is the availability of an action. I can change the quantity or sen
 I point at the row or press Tab to reach the 8. On my phone I tap the row or zoom in. A + appears above the 8 and a − below it.
 
 ### [Action](https://pqx.design/#action)
+
+**Make experimentation safe.** Users should know before they act that they can undo a change. Warn them before they do anything destructive or irreversible.
 
 I press + three times. The quantity goes from 8 to 11 and the total rises to €550. I now need Mira’s approval to print. She hasn’t received a request yet.
 

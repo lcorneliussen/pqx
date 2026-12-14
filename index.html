@@ -145,6 +145,8 @@ h1,h2,h3{hyphens:auto}
 #prints{width:clamp(78px,8vw,106px);flex-shrink:0;filter:drop-shadow(2px 3px 1px #0001)}
 #product strong{display:block;font:normal clamp(25px,2.5vw,36px)/1.15 Georgia;letter-spacing:-.035em;margin-bottom:4px}
 #product div>span{color:var(--muted)}
+#product .item{flex:1;position:relative}
+#product #undo-hint{position:absolute;top:100%;left:0;font-size:13px;line-height:1.25;text-wrap:balance}
 .quantity,.fixed-count{margin-left:auto;flex:none}
 .quantity{position:relative;display:grid;align-items:center;justify-items:end;width:50px;height:110px}
 .quantity-group{display:flex;align-items:center;position:absolute;inset:0;justify-content:end}
@@ -175,7 +177,7 @@ h1,h2,h3{hyphens:auto}
 #order:is([data-lit=send],[data-lit=all]) #send:not([aria-disabled=true]),#order:is([data-lit=undo],[data-lit=all]) #undo,#order:is([data-lit=approve],[data-lit=all]) #approve{background:var(--green);color:var(--paper);box-shadow:0 0 0 4px var(--soft)}
 @media(prefers-reduced-motion:no-preference){
  .quantity button,#qty,#order #send,#order #undo,#approve{transition:opacity .2s,background-color .26s,color .22s,box-shadow .3s}
- #saving,#undo{animation:reveal .2s ease-out}
+ #saving,#undo,#undo-hint:not(:empty){animation:reveal .2s ease-out}
  #saving circle{animation:wave 1.05s ease-in-out infinite}
  #saving circle:nth-child(2){animation-delay:.12s}
  #saving circle:nth-child(3){animation-delay:.24s}
@@ -2007,7 +2009,7 @@ paint();system.addEventListener('change',paint)
 </div>
 <section class="guide-cycle" id="the-affordance-cycle" data-translation="der-affordance-cycle">
       <h2><a href="#the-affordance-cycle">The affordance cycle</a></h2>
-      <p>Once the total passes €500, “Send to print” becomes “Request approval”.</p>
+      <p>Let users follow their curiosity, discover what they can do and act with confidence. Let them follow each change and discover what they can do next.</p>
 <article id="representation" data-translation="darstellung">
         <h3><a class="permalink" href="#representation">Representation</a></h3>
         <div class="advice"><p>My draft order lists eight art prints at €50 each. The total is €400.</p>
@@ -2021,7 +2023,8 @@ paint();system.addEventListener('change',paint)
       </article>
 <article id="action" data-translation="handlung">
         <h3><a class="permalink" href="#action">Action</a></h3>
-        <div class="advice"><p>I press + three times. The quantity goes from 8 to 11 and the total rises to €550. I now need Mira’s approval to print. She hasn’t received a request yet.</p>
+        <div class="advice"><p><strong>Make experimentation safe.</strong> Users should know before they act that they can undo a change. Warn them before they do anything destructive or irreversible.</p>
+<p>I press + three times. The quantity goes from 8 to 11 and the total rises to €550. I now need Mira’s approval to print. She hasn’t received a request yet.</p>
 </div>
       </article>
 <article id="command" data-translation="auftrag">
@@ -2124,6 +2127,6 @@ q('#language').onclick=e=>{
  e.currentTarget.href=link
 };
 </script>
-<script src="./order.js?v=bc59c8698066"></script>
+<script src="./order.js?v=2623f0c519b0"></script>
 
 </html>
