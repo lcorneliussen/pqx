@@ -2108,17 +2108,45 @@ function followAnchor(){
 }
 window.addEventListener('load',()=>{
  followAnchor();
- // A quick reload in WebKit can restore a stale scroll position after load.
+ // Browsers can restore the old pixel offset after following a fragment on reload.
  const hash=location.hash;
- if(hash&&scrollY)requestAnimationFrame(()=>{
-   if(!scrollY&&location.hash===hash)followAnchor();
+ const aligned=scrollY;
+ const reload=performance.getEntriesByType('navigation')[0]?.type==='reload';
+ if(hash||reload)requestAnimationFrame(()=>{
+   if(location.hash!==hash)return;
+   if(!hash&&!new URLSearchParams(location.search).has('at'))scrollTo(0,0);
+   else if(scrollY!==aligned)followAnchor();
  });
 });
 window.addEventListener('hashchange',followAnchor);
+function readingAnchor(){
+ const line=Math.min(innerHeight*.3,220);
+ return anchors.findLast(a=>a.getBoundingClientRect().top<=line);
+}
+function rememberPlace(){
+ const url=new URL(location.href);
+ const linked=url.hash&&document.getElementById(url.hash.slice(1))?.closest('article,section,#principles');
+ const here=readingAnchor();
+ // Keep a deliberate link to a comparison, a group heading or a former address.
+ if(linked){
+   const top=linked.getBoundingClientRect().top;
+   const atEnd=scrollY+innerHeight>=document.documentElement.scrollHeight-1;
+   if(linked===here||top>=0&&(top<=50||atEnd&&top<innerHeight))return;
+ }
+ if(!here&&scrollY&&url.hash.startsWith('#try-'))return;
+ url.hash=here?.id||'';
+ if(url.searchParams.has('at'))url.searchParams.delete('at');
+ // Scrolling must never navigate, reset the comparison or add a Back step.
+ if(url.href!==location.href)history.replaceState(history.state,'',url);
+}
+let readingTimer;
+window.addEventListener('scroll',()=>{
+ clearTimeout(readingTimer);
+ readingTimer=setTimeout(rememberPlace,140);
+},{passive:true});
 q('#language').onclick=e=>{
- const here=anchors.findLastIndex(a=>a.getBoundingClientRect().top<=50);
  const fragment=document.getElementById(location.hash.slice(1));
- const target=anchors[here]||fragment?.closest('article,section,#principles');
+ const target=fragment?.closest('article,section,#principles')||readingAnchor();
  const link=new URL(e.currentTarget.href);
  const scene=location.hash.match(/^#try-(\w+)-([1-6])$/);
  if(/^#(before|after)-/.test(location.hash))link.hash=location.hash;
