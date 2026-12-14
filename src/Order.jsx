@@ -246,7 +246,7 @@ function Quantity({order,lit,update,confirm,cancel}){
        }} onClick={e=>{
          if(!pending&&document.activeElement===e.currentTarget)setTyping(true)
        }} aria-invalid={!valid(target)} aria-busy={saving}
-       aria-label={t('Quantity','Menge')} aria-describedby="rule"/>
+       aria-label={t('Quantity','Menge')} aria-describedby="undo-hint rule"/>
      <NumberInputDecrement id="minus" disabled={target!==null&&target<=1} aria-label={t('One fewer print','Ein Druck weniger')}>−</NumberInputDecrement>
      {(saving||saved)&&<SaveMark saved={saved}/>}
    </NumberInputGroup>
@@ -555,6 +555,7 @@ function Order(){
    status==='approved'?t('Mira approved this order.','Mira hat die Bestellung freigegeben.'):
    t('Printing hasn’t started.','Der Druck hat noch nicht begonnen.')
  const block=pending||changing
+ const revealQuantity=isDraft&&(lit==='quantity'||lit==='all')
  const hint=isDraft&&(lit==='quantity'||changing)?
    t('Quantity saves automatically.','Die App speichert die Menge automatisch.'):''
  return <figure data-step={step+1}>
@@ -565,8 +566,11 @@ function Order(){
        <div className="row"><small>{t('Print order','Druckauftrag')} · 018</small><span className="tag status" key={status} role="status">{statuses[status]}</span></div>
        <div id="product" onClick={exploreRow} {...link('quantity')}>
          <Prints/>
-         <div><strong>{t('Art prints','Kunstdrucke')}</strong><span>{t('€50 each','50 € pro Stück')}</span></div>
-         {isDraft?<Quantity order={order} lit={lit==='quantity'||lit==='all'} update={update} confirm={confirm} cancel={cancel}/>:<span className="fixed-count">{count}</span>}
+         <div className="item">
+           <strong>{t('Art prints','Kunstdrucke')}</strong><span>{t('€50 each','50 € pro Stück')}</span>
+           <span id="undo-hint" role="status">{revealQuantity&&!changing&&!pending&&t('You can undo this change.','Du kannst das rückgängig machen.')}</span>
+         </div>
+         {isDraft?<Quantity order={order} lit={revealQuantity} update={update} confirm={confirm} cancel={cancel}/>:<span className="fixed-count">{count}</span>}
        </div>
        <div id="sum" className="row" onClick={exploreRow} {...link('send')}>
          <span id="rule" key={status} className={invalid||order.failed?'warn':''} role={order.failed?'alert':undefined}>{rule}</span>

@@ -18,8 +18,8 @@ cycle:
     en: The affordance cycle
     de: Der Affordance Cycle
   intro:
-    en: Once the total passes €500, “Send to print” becomes “Request approval”.
-    de: Steigt die Summe über 500 €, wird aus „Drucken“ „Freigabe anfragen“.
+    en: Let users follow their curiosity, discover what they can do and act with confidence. Let them follow each change and discover what they can do next.
+    de: Lass Nutzer ihrer Neugier folgen und entdecken, was sie tun können. Gib ihnen die Sicherheit, es auszuprobieren. Lass sie jede Änderung mitverfolgen und erkennen, was sie als Nächstes tun können.
   items:
     - anchor:
         en: representation
@@ -55,8 +55,12 @@ cycle:
         de: Handlung
       text:
         en: |-
+          **Make experimentation safe.** Users should know before they act that they can undo a change. Warn them before they do anything destructive or irreversible.
+
           I press + three times. The quantity goes from 8 to 11 and the total rises to €550. I now need Mira’s approval to print. She hasn’t received a request yet.
         de: |-
+          **Lass Nutzer gefahrlos experimentieren.** Schon vor dem ersten Versuch sollten sie wissen, dass sie eine Änderung rückgängig machen können. Warne sie, bevor sie etwas löschen, überschreiben oder unwiderruflich ändern.
+
           Ich drücke dreimal auf +. Die Menge steigt von 8 auf 11, die Summe auf 550 €. Jetzt brauche ich zum Drucken Miras Freigabe. Eine Anfrage hat sie noch nicht bekommen.
     - anchor:
         en: command

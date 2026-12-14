@@ -96,6 +96,7 @@ test.describe('automatic playback on a narrow screen', () => {
     }
     await expect(page.locator('.choices button')).toHaveCount(0)
     await next(2000,2,8)
+    await expect(page.locator('#undo-hint')).toContainText('rückgängig')
     await expect(page.locator('.choices button')).toHaveAccessibleName('Zeigen · Menge ändern')
     const tap=page.locator('#stage #cursor[data-gesture="tap"]')
     async function expectTap(selector){

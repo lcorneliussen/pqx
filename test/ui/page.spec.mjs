@@ -2,6 +2,16 @@ import {test, expect} from '@playwright/test'
 import {openOrder} from './order.mjs'
 
 for(const [file, language, draft] of [['index.html','en','draft'], ['de.html','de','Entwurf']]){
+  test(`the ${language} cycle explains discovery and safe action independently of the order`, async ({page})=>{
+    await openOrder(page,file)
+    const intro=page.locator('#lead p')
+    await expect(intro).toHaveText(await page.locator('.guide-cycle > p').innerText())
+    await expect(intro).toContainText(language==='en'?'curiosity':'Neugier')
+    await expect(intro).not.toContainText(/€|print|Druck/)
+    const action=page.locator(language==='en'?'#action':'#handlung')
+    await expect(action.locator('p').first()).toContainText(language==='en'?'undo':'rückgängig')
+  })
+
   test(`the ${language} header has no divider and stays still as the theme changes`, async ({page})=>{
     await openOrder(page, file)
     const wordmark=page.locator('header b')
