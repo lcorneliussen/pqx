@@ -11,18 +11,19 @@ function navigation(t){
   ).join('')}</div>`
 }
 
-function editForm(t){
-  return `<div class="ex-form">
-    <div><span>${t('Product','Artikel')}</span><span class="ex-field">${t('Art prints','Kunstdrucke')}<span>⌄</span></span></div>
-    <div><span>${t('Quantity','Menge')}</span><span class="ex-field" data-target="row">8</span></div>
-    <div><span>${t('Unit price','Stückpreis')}</span><span class="ex-field">${t('€50','50 €')}</span></div>
-    <div><span>${t('Status','Status')}</span><span class="ex-field" data-target="total">${t('Draft','Entwurf')}<span>⌄</span></span></div>
-    <span class="ex-button">${t('Save','Speichern')}</span>${pointer}
-  </div>`
+function details(t){
+  const values=[
+    [t('Order','Auftrag'),'018'],[t('Status','Status'),t('Draft','Entwurf')],
+    [t('Product','Artikel'),t('Art prints','Kunstdrucke')],[t('Quantity','Menge'),'8','row'],
+    [t('Unit price','Stückpreis'),t('€50','50 €')],[t('Total','Summe'),t('€400','400 €'),'total']
+  ]
+  return `<div class="ex-record">${values.map(([label,value,target])=>
+    `<div><span>${label}:</span> <span class="ex-value"${target?` data-target="${target}"`:''}>${value}</span></div>`
+  ).join('')}${pointer}</div>`
 }
 
 function printOrder(id,fixed,t){
-  if(id==='actions'&&!fixed)return editForm(t)
+  if(id==='actions'&&!fixed)return details(t)
   const discover=['reach','edit','actions'].includes(id)
   const saving=id==='saving',commit=id==='commit'
   const count=id==='undo'&&!fixed?11:id==='edit'||commit?10:saving?(fixed?10:9):8
@@ -87,22 +88,17 @@ function invitation(fixed,t){
 }
 
 function settings(fixed,t){
-  const show=t('Show notes','Notizen anzeigen')
-  const alerts=t('Alerts','Hinweise')
-  const on=t('On','An'),off=t('Off','Aus')
-  const list=t('List','Liste'),grid=t('Grid','Raster')
-  const check='<i class="ex-tick" aria-hidden="true">✓</i>'
-  const notes=fixed?`<button class="ex-setting ex-label" role="checkbox" aria-checked="true">${check}${show}</button>`
-    :`<span class="ex-setting">${show}</span>`
-  const notifications=fixed?`<button class="ex-setting ex-alert" aria-label="${alerts}" role="switch" aria-checked="false">
-      <i class="ex-switch"></i><span data-on="${on}" data-off="${off}">${off}</span></button>`
-    :`<span class="ex-setting">${off}</span>`
-  const view=fixed?`<button aria-pressed="true">${check}${list}</button><button aria-pressed="false">${check}${grid}</button>`
-    :`<span>${list}</span><span>${grid}</span>`
+  const values={auto:t('Auto','Automatisch'),light:t('Light','Hell'),dark:t('Dark','Dunkel')}
+  const row=(name,choices)=>{
+    const current=choices[0]
+    const modes=choices.map(key=>`<span data-value="${key}"${key===current?'':' hidden'}>${values[key]}</span>`).join('')
+    const state=fixed?`<span class="ex-mode">${modes}</span>`:`<span class="ex-mode">${values.dark}</span>`
+    const tag=fixed?'button':'div'
+    return `<${tag} class="ex-theme" data-mode="${current}"><span>${name}</span>${state}</${tag}>`
+  }
   return `<div class="ex-settings">
-    <div><span>${t('Notes','Notizen')}</span>${notes}</div>
-    <div><span>${alerts}</span>${notifications}</div>
-    <div><span>${t('View','Ansicht')}</span><span class="ex-setting ex-pair">${view}</span></div>
+    ${row(t('Two choices','Zwei Optionen'),['light','dark'])}
+    ${row(t('Three choices','Drei Optionen'),['auto','light','dark'])}
   </div>`
 }
 
@@ -120,25 +116,9 @@ function series(fixed,t){
   </div>`
 }
 
-function appearance(fixed,t){
-  const modes=[t('Auto','Automatisch'),t('Light','Hell'),t('Dark','Dunkel')]
-  const icons=[
-    '<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/>',
-    '<circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/>',
-    '<path d="M21 15A10 10 0 0 1 9 3a10 10 0 1 0 12 12Z"/>'
-  ]
-  const mode=i=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">${icons[i]}</svg>${modes[i]}`
-  const choices=modes.map((_,i)=>`<span>${mode(i)}</span>`).join('')
-  return `<div class="ex-appearance">
-    <div class="ex-mode">${fixed?mode(2)+pointer:mode(0)+'<span>⌄</span>'}</div>
-    <div class="ex-choices">${choices}${fixed?'':pointer}</div>
-  </div>`
-}
-
 export function orderScene(id,fixed,t){
   if(id==='history')return history(fixed,t)
   if(id==='decision')return invitation(fixed,t)
-  if(id==='theme')return appearance(fixed,t)
   if(id==='toggle')return settings(fixed,t)
   if(id==='scope')return series(fixed,t)
   if(!['reach','quiet','actions','edit','commit','saving','undo'].includes(id)){

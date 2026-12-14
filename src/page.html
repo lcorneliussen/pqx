@@ -21,7 +21,7 @@ h3{font-size:23px;line-height:1.2;letter-spacing:-.03em}
 h3 a{text-decoration:none}
 small,.tag,footer{font:12px/1.5 monospace;letter-spacing:.07em;text-transform:uppercase}
 .tag{color:var(--green);font-weight:bold}
-#principles,.guide-cycle,.foundations,.notes{margin-inline:auto;max-width:1010px}
+#principles,.guide-cycle,.foundations,.notes,.appendix{margin-inline:auto;max-width:1010px}
 #principles{scroll-margin-top:calc(20px + var(--bar,0px))}
 .catalog-heading{padding:18px 0 22px;border-bottom:1px solid var(--edge)}
 .group h2 a:is(:hover,:focus-visible){text-decoration:underline}
@@ -30,6 +30,9 @@ small,.tag,footer{font:12px/1.5 monospace;letter-spacing:.07em;text-transform:up
 .foundations dl div{display:grid;grid-template-columns:1fr 1fr;gap:6%;padding:12px 0}
 .foundations dl div+div{border-top:1px solid var(--line)}
 .foundations dd{margin:0;color:var(--green)}
+.foundations article{margin-top:24px}
+.foundations h3{margin-bottom:10px}
+.foundations .advice{padding:0}
 @media(max-width:600px){.foundations dl div{display:block}}
 section{padding:30px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:30% minmax(0,1fr);column-gap:5%;scroll-margin-top:calc(12px + var(--bar,0px))}
 section h2{font-size:clamp(26px,2.4vw,36px);position:sticky;top:calc(14px + var(--bar,0px));align-self:start;letter-spacing:-.04em;line-height:1.13;text-wrap:balance;padding:9px 0}
@@ -49,6 +52,10 @@ article+article{border-top:1px solid var(--line)}
 .group h3 .permalink::after{font-size:18px;vertical-align:middle;color:var(--muted)}
 .group .advice{padding:20px 0 0}
 .group .advice>:last-child{margin-bottom:0}
+.appendix h2{color:var(--ink);font:normal clamp(32px,3vw,42px)/1.1 Georgia,serif;letter-spacing:-.04em}
+.appendix>p{margin-top:14px}
+.appendix>p:last-of-type{margin-bottom:28px}
+.appendix article{border-top:1px solid var(--line)}
 .illustration{margin-top:20px}
 .trial{font-size:15px;color:var(--muted)}
 @media screen and (min-width:880px){
@@ -438,7 +445,7 @@ figcaption{grid-area:caption;display:flex;flex-direction:column;align-items:star
   #hero:not([hidden])~#principles .stage-links b{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   #hero[hidden]~#principles .stage-links{grid-template-columns:repeat(2,1fr);height:auto;gap:8px}
   #hero[hidden]~#principles .stage-links a{font-size:14px}
-  .topic-links{gap:12px;font-size:13px}
+  .topic-links{gap:clamp(5px,1.8vw,12px);font-size:13px}
   .topic-links a{font-size:12px}
 }
 @media(prefers-reduced-motion:no-preference){.stage-links a::before{transition:background-color .28s ease}}
@@ -487,6 +494,7 @@ paint();system.addEventListener('change',paint)
 </div>
 @foundations
 @cycle
+@closing
 @notes
 </main>
 <footer><a href="./ui-sdk-license.txt">UI SDK · {{License|Lizenz}}</a><a href="./react-license.txt">React · {{License|Lizenz}}</a><a href="#top">{{Back to top|Nach oben}} ↑</a><a href="./{{guide.md|guide.de.md}}">Markdown ↗</a></footer>
@@ -523,8 +531,9 @@ function followAnchor(){
  const entry=el?.closest('article,section,#principles');
  if(!entry||!anchors.includes(entry))return;
  const pair=name.match(/^(before|after)-([a-z]+)$/);
- if(pair&&comparisons.has(pair[2])){
-   comparisons.get(pair[2]).open(pair[1]==='after'?100:0);
+ const illustration=el?.closest('[data-example]');
+ if(pair&&illustration){
+   comparisons.get(illustration.dataset.example).open(pair[1]==='after'?100:0);
  }else{
    entry.scrollIntoView();
    const block=entry.querySelector('[data-example]');

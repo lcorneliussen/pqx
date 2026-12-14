@@ -46,7 +46,7 @@ Damit bin ich wieder bei Schritt eins. Wähle ich „Rückgängig“, läuft der
 
 **[Prinzipien](https://pqx.design/de.html#principles)**
 
-[1 Darstellung](https://pqx.design/de.html#prinzipien-darstellung) · [2 Möglichkeiten](https://pqx.design/de.html#prinzipien-moeglichkeiten) · [3 Handlung](https://pqx.design/de.html#prinzipien-handlung) · [4 Auftrag](https://pqx.design/de.html#prinzipien-auftrag) · [5 Ereignis](https://pqx.design/de.html#prinzipien-ereignis) · [6 Übergang](https://pqx.design/de.html#prinzipien-uebergang) · [Zusammenarbeit](https://pqx.design/de.html#zusammenarbeit) · [Grundlagen](https://pqx.design/de.html#grundlagen)
+[1 Darstellung](https://pqx.design/de.html#prinzipien-darstellung) · [2 Möglichkeiten](https://pqx.design/de.html#prinzipien-moeglichkeiten) · [3 Handlung](https://pqx.design/de.html#prinzipien-handlung) · [4 Auftrag](https://pqx.design/de.html#prinzipien-auftrag) · [5 Ereignis](https://pqx.design/de.html#prinzipien-ereignis) · [6 Übergang](https://pqx.design/de.html#prinzipien-uebergang) · [Zusammenarbeit](https://pqx.design/de.html#zusammenarbeit) · [Grundlagen](https://pqx.design/de.html#grundlagen) · [Ein paar Worte zu CRUD](https://pqx.design/de.html#crud)
 
 ## [Darstellung](https://pqx.design/de.html#prinzipien-darstellung)
 
@@ -60,11 +60,28 @@ Lass die Leute gleich mit dem anfangen, wofür sie gekommen sind. Frag nur nach 
 >
 > **[Nachher](https://pqx.design/de.html#after-canvas)** Gib mir die Zeichenfläche. Frag nach einem Team, wenn ich jemanden einlade.
 
+### [Kein Bearbeitungsmodus](https://pqx.design/de.html#kein-bearbeitungsmodus)
+
+Zeig den Inhalt so, wie man ihn lesen möchte. Lass mich direkt darin arbeiten.
+
+- Gib dem Inhalt seine natürliche Struktur. Lass leere Felder und Platzhalter weg.
+- Biete jede Aktion dort an, wo sie Sinn ergibt. Der Rest bleibt dabei lesbar.
+
+> [Eine Bestellung lesen](https://pqx.design/de.html#before-actions)
+>
+> **[Vorher](https://pqx.design/de.html#before-actions)** Ich muss mir die Bestellung aus Feldnamen und Werten zusammensuchen.
+>
+> **[Nachher](https://pqx.design/de.html#after-actions)** Zeig mir zuerst die Bestellung. In der Zeile entdecke ich die Mengenwahl, bei der Summe „Drucken“.
+
+Zeig erst auf das Bild, dann auf die Summe. Am Handy tippst du beides nacheinander an. Mit Tab kommst du von der Menge zu „Drucken“. [Ausprobieren](https://pqx.design/de.html#try-quantity-1)
+
 ### [Zeig, was zusammengehört](https://pqx.design/de.html#zeig-was-zusammengehoert)
 
-- Rück die Überschrift näher an den Inhalt als an die Leiste darüber. Oft reicht es, den Abstand darunter zu verkleinern.
-- Richte die Zutaten an derselben Kante aus. Rück eine Anmerkung unter der Zutat ein, zu der sie gehört.
-- Heb den Titel des Rezepts hervor. Eine hohe Leiste, eine durchgehende Linie und ein auffälliger „Drucken“-Button ziehen den Blick auf sich. Ich will erst mal kochen.
+Auf einen Blick soll klar sein, was zusammengehört und was am wichtigsten ist.
+
+- Rück zusammen, was zusammengehört. Lass zwischen Gruppen mehr Platz als innerhalb einer Gruppe.
+- Richte Gleichrangiges an derselben Kante aus. Rück Untergeordnetes ein.
+- Gib dem Inhalt mehr Raum und Gewicht als den Bedienelementen drumherum.
 
 > [Der Titel gehört zum Rezept](https://pqx.design/de.html#before-align)
 >
@@ -72,59 +89,18 @@ Lass die Leute gleich mit dem anfangen, wofür sie gekommen sind. Frag nur nach 
 >
 > **[Nachher](https://pqx.design/de.html#after-align)** Rück die Überschrift an die Zutaten heran. Gib dem Rezept mehr Platz als der Werkzeugleiste.
 
-### [Die Navigation ist kein Datenbankeditor](https://pqx.design/de.html#die-navigation-ist-kein-datenbankeditor)
-
-~~Folien · Textfelder · Bilder~~
-
-- Lass mich direkt auf der Folie ein Bild verschieben und den Titel ändern.
-- Gib den Bildern einen eigenen Platz, wenn ich meine Bildersammlung verwalten will.
-- Lass mich die Folie mit einem einzigen API-Aufruf kopieren. Die App weiß schon, welche Textfelder und Bilder dazugehören.
-
-> [Den Folientitel ändern](https://pqx.design/de.html#before-slides)
->
-> **[Vorher](https://pqx.design/de.html#before-slides)** Ich muss die Folie verlassen und ihr Textfeld suchen.
->
-> **[Nachher](https://pqx.design/de.html#after-slides)** Lass mich direkt in den Titel klicken und schreiben. Dabei sehe ich, ob der Text passt.
-
-Ändere die Menge, prüfe den Preis und bitte Mira um Freigabe. Alles in derselben Bestellung. [Ausprobieren](https://pqx.design/de.html#try-approval-2)
-
-### [Niemand will blättern](https://pqx.design/de.html#niemand-will-blaettern)
-
-~~1–25 von 12.480 · Zurück · Weiter~~
-
-- Lass mich scrollen. Lade die nächsten Einträge im Hintergrund.
-- Nutze für lange Listen **virtuelles Scrollen**. Zeig nur die sichtbaren Zeilen und halte ein paar davor und danach bereit.
-- Durchsuche, sortiere und filtere die ganze Liste. Sag mir, wie viele Einträge „Alle auswählen“ erfasst.
-- Lass mich per Tastatur ans Ende springen. Wenn ich einen Eintrag öffne und zurückkehre, will ich genau dort weiterlesen.
-
-> [Nach 25 weiterscrollen](https://pqx.design/de.html#before-paging)
->
-> **[Vorher](https://pqx.design/de.html#before-paging)** Die Liste endet bei 25. Für den Vergleich mit 26 muss ich umblättern.
->
-> **[Nachher](https://pqx.design/de.html#after-paging)** Ich scrolle von 25 zu 26 und sehe beide Drucke auf einmal.
-
-### [Prüfe Übersetzungen und Kontraste früh](https://pqx.design/de.html#sprachen-und-farbschemata)
-
-- Probier schon beim ersten Entwurf eine zweite Sprache aus. Auf dieser Seite wird aus „Auto“ auf Deutsch „Automatisch“. Lass für beides Platz.
-- Behalte beim Sprachwechsel meine Eingaben, meine Auswahl und meine Leseposition bei. Prüfe Mehrzahl, Schreibrichtung, Datums- und Zahlenformate.
-- Prüfe jede Farbe im hellen und im dunklen Modus. Text, Tastaturfokus, Auswahl und Fehler brauchen in beiden genug Kontrast.
-- Mit einem Knopf schalte ich von Automatisch zu Hell, zu Dunkel und zurück. Zeig meine aktuelle Wahl und merk sie dir in diesem Browser. „Automatisch“ folgt dem System.
-
-> [Ein Knopf für Automatisch, Hell und Dunkel](https://pqx.design/de.html#before-theme)
->
-> **[Vorher](https://pqx.design/de.html#before-theme)** Ich muss ein Menü öffnen und einen Modus auswählen.
->
-> **[Nachher](https://pqx.design/de.html#after-theme)** Der Knopf zeigt den aktuellen Modus. Ein Druck schaltet weiter.
-
 ## [Möglichkeiten](https://pqx.design/de.html#prinzipien-moeglichkeiten)
 
 ### [Erst lesen, dann ausprobieren](https://pqx.design/de.html#erst-lesen-dann-ausprobieren)
 
-- Zeig die Bestellung so, wie ich sie lesen möchte. Lass leere Felder und Platzhalter weg.
-- Zeig die Knöpfe, sobald ich auf die Zeile zeige oder mit Tab zur Zahl gehe. Am Handy reicht Antippen oder Hineinzoomen.
-- Beim Umschauen ändere ich nichts. Wenn ich etwas ausprobiere, lass es mich rückgängig machen.
+Weck die Neugier. Zeig mir, was ich tun kann, sobald ich mich für etwas interessiere.
 
-> [Die ganze Zeile reagiert](https://pqx.design/de.html#before-reach)
+- Lass den ganzen Bereich reagieren. Niemand sollte nach einem noch unsichtbaren Knopf suchen müssen.
+- Reagiere auf Mauszeiger und Tastaturfokus, auf dem Touchscreen auf Antippen und Hineinzoomen.
+- Beim Erkunden legt sich niemand fest. Wenn Bedienelemente erscheinen, bleibt alles an seinem Platz.
+- Gib auch in der API mit dem aktuellen Stand die möglichen Aktionen zurück. Sag, was jede Aktion erfordert und bewirkt.
+
+> [Die Mengenwahl entdecken](https://pqx.design/de.html#before-reach)
 >
 > **[Vorher](https://pqx.design/de.html#before-reach)** Zeig auf das Bild oder tipp es an. Nichts passiert. Erst wenn du die 8 triffst, erscheint das +.
 >
@@ -132,49 +108,29 @@ Lass die Leute gleich mit dem anfangen, wofür sie gekommen sind. Frag nur nach 
 
 [Ausprobieren](https://pqx.design/de.html#try-quantity-1)
 
-### [Zeig bei Schaltern eindeutig, was gerade gilt](https://pqx.design/de.html#zeig-was-gerade-gilt)
+### [Zeig, was gerade gilt](https://pqx.design/de.html#zeig-was-gerade-gilt)
 
-~~Dunkel~~ – Ist es jetzt dunkel oder wird es dunkel, wenn ich drücke?
+Zeig mir, was jetzt gilt. Lass mich entdecken, wie ich umschalten kann.
 
-- Markiere die aktuelle Wahl, auch bei nur zwei Möglichkeiten. Ein Häkchen bei „Notizen anzeigen“ heißt, dass ich die Notizen sehe.
-- Eine Schaltfläche für eine Aktion sagt, was sie tut. „Notizen ausblenden“.
-- Wenn ich „Automatisch“ wähle, zeig „Automatisch“, auch wenn es gerade dunkel ist. Gib dieselbe Auswahl an den Screenreader weiter.
+- Bei drei Zuständen ist der Unterschied offensichtlich. Mach ihn bei zweien genauso deutlich.
+- Ein Schalter zeigt die aktuelle Wahl. Ein Befehl benennt die Aktion.
+- Wenn ich genauso leicht zurückschalten kann, reicht ein Klick. Erkläre mir sonst die Folgen, bevor du mich um Bestätigung bittest.
 
-> [Was ist gerade eingeschaltet?](https://pqx.design/de.html#before-toggle)
+> [Gilt das jetzt oder nach dem nächsten Klick?](https://pqx.design/de.html#before-toggle)
 >
-> **[Vorher](https://pqx.design/de.html#before-toggle)** Sind die Hinweise aus oder schalte ich sie mit „Aus“ aus? Welche Ansicht habe ich gewählt?
+> **[Vorher](https://pqx.design/de.html#before-toggle)** Ist es jetzt dunkel oder schalte ich mit „Dunkel“ erst um?
 >
-> **[Nachher](https://pqx.design/de.html#after-toggle)** Nimm ein Kontrollkästchen für die Notizen. Beschrifte den Schalter mit dem aktuellen Zustand. Markiere die gewählte Ansicht.
-
-### [Zeig mir, was ich als Nächstes tun kann](https://pqx.design/de.html#zeig-mir-was-ich-als-naechstes-tun-kann)
-
-- Biete mir die Aktionen dort an, wo ich sie brauche. Die Menge ändere ich in der Artikelzeile. Bei der Summe gebe ich den Druck in Auftrag.
-- Gib mit dem aktuellen Stand die möglichen Aktionen zurück. Sag dazu, wer sie ausführen darf, welche Angaben fehlen und was sich ändert.
-- Zeig mir die Folgen vorab. Prüfe die Rechte erneut, wenn der Auftrag eintrifft.
-
-> [Die Bestellung direkt bearbeiten](https://pqx.design/de.html#before-actions)
->
-> **[Vorher](https://pqx.design/de.html#before-actions)** Um zu sehen, was ich bestellt habe, muss ich ein Formular durchgehen.
->
-> **[Nachher](https://pqx.design/de.html#after-actions)** Zeig mir zuerst die Bestellung. In der Zeile entdecke ich die Mengenwahl, bei der Summe „Drucken“.
-
-Zeig erst auf das Bild, dann auf die Summe. Am Handy tippst du beides nacheinander an. Mit Tab kommst du von der Menge zu „Drucken“. [Ausprobieren](https://pqx.design/de.html#try-quantity-1)
+> **[Nachher](https://pqx.design/de.html#after-toggle)** Wechsle zwischen Automatisch, Hell und Dunkel. Du siehst immer die aktuelle Wahl. Probier es auch mit nur zwei Möglichkeiten.
 
 ## [Handlung](https://pqx.design/de.html#prinzipien-handlung)
 
 ### [Einfach losbearbeiten](https://pqx.design/de.html#einfach-losbearbeiten)
 
-**Fang bei dem Wort oder der Zahl an, die ich ändern will.**
+Lass mich direkt dort etwas ändern, wo ich es lese. Frag erst dann nach mehr, wenn die Aktion es erfordert.
 
-1. Lass mich ein Wort anklicken und losschreiben. Bei Zahlen hilft oft ein Feld mit Einheit. Lass mich + oder − drücken, ohne das Feld zu öffnen. Blende die Knöpfe aus, wenn ich tippe.
-2. Wenn eine Angabe fehlt, frag direkt daneben danach. Erkläre Fehler dort, wo ich sie korrigieren kann.
-3. Braucht eine Freigabe mehr Platz, öffne einen Dialog oder eine Seitenleiste. Lass meine Arbeit sichtbar. Eine eigene Seite brauche ich selten.
-
-**Wie ich bestätige, hängt von den Folgen ab.**
-
-- Eine kleine Korrektur darf die App beim Verlassen des Felds speichern. Wegtippen bedeutet keine Zustimmung.
-- Enter oder „Speichern“ direkt am Feld reicht oft.
-- Ändere ich mit einer Zahl zwölf Einträge, schreib „Auf alle 12 Einträge anwenden“. Das passt noch neben das Feld.
+1. Lass mich direkt in den Text schreiben. Für eine Zahl kann ein Feld mit Einheit sinnvoll sein.
+2. Frag direkt daneben nach fehlenden Angaben. Erkläre Fehler dort, wo ich sie beheben kann.
+3. Braucht die Aktion mehr Platz, öffne eine Seitenleiste oder einen Dialog. Lass meine Arbeit sichtbar. Nimm eine eigene Seite nur dann, wenn die Aufgabe den ganzen Platz braucht.
 
 > [Erst der Inhalt, dann die Knöpfe](https://pqx.design/de.html#before-edit)
 >
@@ -186,9 +142,11 @@ Zeig erst auf das Bild, dann auf die Summe. Am Handy tippst du beides nacheinand
 
 ### [Zeig, wie weit eine Änderung reicht](https://pqx.design/de.html#zeig-wie-weit-eine-aenderung-reicht)
 
-- Zeig mir vor dem Bestätigen, welche Termine ich verschiebe. Lass mich zwischen einem Termin und der ganzen Serie wählen.
-- Mach deutlich, welche Änderungen zusammen gelingen oder scheitern. Ist ein Termin schon belegt, sag mir, ob ich die anderen trotzdem verschieben kann.
-- Prüfe die Buchungen erneut, wenn der Auftrag eintrifft. Mit [dynamischen Konsistenzgrenzen](https://dcb.events/) kannst du bei Event Sourcing genau die Fakten prüfen, die für diese Entscheidung zählen, auch über mehrere Objekte hinweg.
+Zeig vor der Bestätigung, worauf sich die Aktion auswirkt.
+
+- Wo es mehrere Möglichkeiten gibt, lass mich den Umfang wählen.
+- Zeig, welche Teile gemeinsam gelingen oder scheitern und welche unabhängig davon weiterlaufen können.
+- Prüfe beim Eingang des Auftrags die Fakten, auf die es für diese Entscheidung ankommt. Mit [dynamischen Konsistenzgrenzen](https://dcb.events/) kann eine Entscheidung bei Event Sourcing mehrere Objekte betreffen.
 
 > [Ein Termin oder die ganze Serie](https://pqx.design/de.html#before-scope)
 >
@@ -198,11 +156,11 @@ Zeig erst auf das Bild, dann auf die Summe. Am Handy tippst du beides nacheinand
 
 ### [Mach Änderungen rückgängig](https://pqx.design/de.html#mach-aenderungen-rueckgaengig)
 
-~~×~~ – Abbrechen, archivieren oder löschen?
+Wer weiß, wie es zurückgeht, kann etwas ausprobieren. Was sofort wirkt, muss sich leicht rückgängig machen lassen.
 
-- „Abbrechen“ verwirft den Entwurf. „Archivieren“ hält den Eintrag auffindbar. „Löschen“ entfernt ihn.
-- Lass mich meine Änderung zurücknehmen, ohne spätere Beiträge anderer zu überschreiben.
-- Zeig mir vorher, was sich nicht zurückholen lässt. Einen Link kann ich sperren, eine Kopie bleibt.
+- Zeig vorher, wie ich zurückkomme. Warne mich, bevor ich etwas zerstöre oder unwiderruflich auslöse.
+- Unterscheide klar zwischen Abbrechen, Archivieren und Löschen.
+- Nimm nur die betreffende Aktion zurück. Erhalte spätere Beiträge.
 
 > [Die Mengenänderung rückgängig machen](https://pqx.design/de.html#before-undo)
 >
@@ -214,11 +172,13 @@ Zeig erst auf das Bild, dann auf die Summe. Am Handy tippst du beides nacheinand
 
 ## [Auftrag](https://pqx.design/de.html#prinzipien-auftrag)
 
-### [Sag, wann die Änderung gilt](https://pqx.design/de.html#sag-wann-die-aenderung-gilt)
+### [So wenig Bestätigung wie nötig](https://pqx.design/de.html#dezent-bestaetigen)
 
-- Zeig mir, was die App automatisch speichert und was ich bestätigen muss. Beschrifte den Knopf mit der Aktion, die er auslöst.
-- Lehnst du die Änderung ab, behalte meine Eingabe und zeig mir, was ich korrigieren kann.
-- Bricht die Verbindung ab, lass mich vor einem zweiten Versuch prüfen, ob der Auftrag angekommen ist.
+Wie viel Bestätigung du verlangst, hängt von den Folgen ab.
+
+- Was sich leicht rückgängig machen lässt, kann sofort wirken. Mach das vorher deutlich.
+- Enter kann eine Änderung bestätigen. Ein Tipp an eine andere Stelle verschiebt nur den Fokus.
+- Brauchst du eine ausdrückliche Entscheidung, benenne die Aktion und ihre Reichweite.
 
 > [Menge speichern und Druck starten](https://pqx.design/de.html#before-commit)
 >
@@ -228,14 +188,19 @@ Zeig erst auf das Bild, dann auf die Summe. Am Handy tippst du beides nacheinand
 
 [Ausprobieren](https://pqx.design/de.html#try-quantity-2)
 
+### [Benenne die Aktion](https://pqx.design/de.html#benenne-die-aktion)
+
+Benenne mit einem Verb, was der Benutzer tun will. Hat ein anderes System bereits entschieden, kennzeichne die Meldung mit `Observe`.
+
 ## [Ereignis](https://pqx.design/de.html#prinzipien-ereignis)
 
-### [Sag direkt, wer entscheidet](https://pqx.design/de.html#sag-direkt-wer-entscheidet)
+### [Halte die Entscheidung fest](https://pqx.design/de.html#die-entscheidung-festhalten)
 
-~~`RecordAcceptance`~~ → `Accept` → `Accepted`
+Ein Auftrag drückt eine Absicht aus. Der Server prüft ihn und hält seine Entscheidung in einem Ereignis fest.
 
-- Benenne den Auftrag nach dem, was ich tun will, und das Ereignis nach dem, was passiert ist. `AcceptInvitation` → `InvitationAccepted`.
-- Hat ein anderes System bereits entschieden, verwende `ObserveAcceptance` → `AcceptanceObserved`. Prüfe die Meldung, ohne noch einmal zu entscheiden.
+### [Sag, was passiert ist](https://pqx.design/de.html#sag-was-passiert-ist)
+
+Benenne Ereignisse direkt. Beschreibe die Entscheidung in der Sprache der Beteiligten.
 
 > [Eine Einladung annehmen](https://pqx.design/de.html#before-decision)
 >
@@ -249,11 +214,11 @@ Die App schickt den Auftrag `ChangeQuantity`. Der Server hält die Entscheidung 
 
 ### [So wenig Bewegung wie möglich](https://pqx.design/de.html#so-wenig-bewegung-wie-moeglich)
 
-Ich will gerade auf „Bestellungen“ klicken, da springt der Link weg. Jetzt muss ich ihn wieder suchen.
+Lass alles an seinem Platz, was jemand gerade liest oder ansteuert.
 
-- Lass die Links an ihrem Platz, wenn ich die Maus bewege, Tab drücke oder einen Link auswähle. Wenn Fettschrift den aktiven Link verbreitert, plane den Platz ein oder unterstreiche ihn.
-- Ordne den Inhalt so an, wie du ihn lesen möchtest. Beim Ein- und Ausblenden der Bedienelemente darf nichts springen.
-- Wenn sich etwas bewegen muss, lass mich der Bewegung folgen. Halte den Rest ruhig.
+- Ordne zuerst den Inhalt an. Platzier die Bedienelemente so, dass beim Ausblenden keine störenden Lücken bleiben.
+- Halte das Layout ruhig, wenn jemand mit der Maus über etwas fährt, den Fokus wechselt oder etwas auswählt.
+- Muss sich etwas bewegen, lass mich der Bewegung folgen. Halte den Rest ruhig.
 
 > [Lass den Link an Ort und Stelle](https://pqx.design/de.html#before-quiet)
 >
@@ -265,9 +230,11 @@ Die Menge bleibt stehen, wenn + und − erscheinen. [Ausprobieren](https://pqx.d
 
 ### [Fake it until you make it (aber halte, was du versprichst)](https://pqx.design/de.html#fake-it-until-you-make-it-aber-halte-was-du-versprichst)
 
-- Ich drücke auf +. Zeig mir sofort die neue Menge und den neuen Preis.
-- Zeig mir, wenn du speicherst. Schlägt das Speichern fehl, stell die alte Menge und den alten Preis wieder her. Sag mir, was passiert ist, und lass mich es noch einmal versuchen.
-- Zeig „Druck vorgemerkt“ erst, wenn der Auftrag in der Warteschlange steht.
+Zeig das Ergebnis sofort, wenn du es vorhersagen kannst. Mach deutlich, was noch auf Bestätigung wartet.
+
+- Aktualisiere alle betroffenen Werte zusammen. Zeig, dass der Vorgang noch läuft.
+- Bestätige den Erfolg erst, wenn das System die Aktion angenommen hat.
+- Bei einem Fehler stell den letzten bestätigten Stand wieder her. Erkläre, was passiert ist, und lass mich es erneut versuchen.
 
 > [Zeig die Änderung schon beim Speichern](https://pqx.design/de.html#before-saving)
 >
@@ -279,8 +246,10 @@ Drück auf + und schau, was bei einem Fehler passiert. [Ausprobieren](https://pq
 
 ### [Lass mich der Änderung folgen](https://pqx.design/de.html#lass-mich-der-aenderung-folgen)
 
-- Lass die Bestellung an ihrem Platz. Zeig mir direkt daran, was sich geändert hat und wer es war.
-- Wenn Mira die Bestellung freigibt, wechselt der Status zu „Freigegeben“. An derselben Stelle, an der ich die Anfrage zurückziehen konnte, kann ich jetzt drucken.
+Lass mich nachvollziehen, wie aus dem bisherigen Stand der neue wird. Das gilt auch, wenn jemand anders handelt.
+
+- Zeig direkt am betroffenen Inhalt, was sich geändert hat und wer gehandelt hat.
+- Aktualisiere mit dem Ergebnis auch die möglichen Aktionen.
 - Behalte meine Leseposition, meine Eingaben und den Tastaturfokus. Auch ohne Animation muss ich erkennen, was jetzt gilt.
 
 > [Erst drucken, dann abbrechen](https://pqx.design/de.html#before-history)
@@ -306,8 +275,10 @@ Wähle „Als Mira freigeben“. Du siehst ihre Entscheidung direkt in deiner Be
 
 ### [Zeig mir, was beim Empfänger ankommt](https://pqx.design/de.html#zeig-mir-was-beim-empfaenger-ankommt)
 
-- Lass mich den Link mit den Rechten des Empfängers prüfen.
-- Prüfe dieselben Rechte bei Vorschauen, Live-Änderungen, verknüpften Inhalten und Exporten.
+Lass mich vor dem Teilen prüfen, was der Empfänger sehen und tun kann.
+
+- Kennzeichne die Vorschau und verwende die Rechte des Empfängers.
+- Wende diese Rechte auch auf verknüpfte Inhalte, Live-Änderungen und Exporte an.
 
 > [Kann Mira hier etwas ändern?](https://pqx.design/de.html#before-recipient)
 >
@@ -315,10 +286,12 @@ Wähle „Als Mira freigeben“. Du siehst ihre Entscheidung direkt in deiner Be
 >
 > **[Nachher](https://pqx.design/de.html#after-recipient)** Kennzeichne meine Vorschau und zeig mir den Link mit Miras Rechten. Wir sehen beide „Nur lesen“.
 
-### [Gib jeder Mitgliedschaft eine Rolle](https://pqx.design/de.html#mitgliedschaften)
+### [Trenne Benutzer und Mitgliedschaft](https://pqx.design/de.html#mitgliedschaften)
 
-- Sobald es Konten gibt, plane mehrere Menschen pro Organisation und mehrere Organisationen pro Person ein.
-- Die Rolle gehört zur Mitgliedschaft. Ich kann eine Organisation leiten und in einer anderen nur mitlesen.
+Die Identität gilt organisationsübergreifend. Eine Mitgliedschaft verbindet einen Benutzer mit einer Organisation.
+
+- Alle Angaben zur Person, die der Organisation gehören, liegen in der Mitgliedschaft. Dazu gehört auch die Rolle.
+- Plane vom ersten Konto an mehrere Mitglieder pro Organisation und mehrere Mitgliedschaften pro Benutzer ein.
 
 Dazu passt [Andrew Culver über Teams ab dem ersten Tag](https://blog.bullettrain.co/teams-should-be-an-mvp-feature/).
 
@@ -340,10 +313,12 @@ Dazu passt [Andrew Culver über Teams ab dem ersten Tag](https://blog.bullettrai
 >
 > **[Nachher](https://pqx.design/de.html#after-conflict)** Lass beide Zeiten stehen, bis wir uns für eine entscheiden.
 
-### [Links überleben Umbenennungen](https://pqx.design/de.html#links-ueberleben-umbenennungen)
+### [Mach das Ziel im Link erkennbar](https://pqx.design/de.html#erkennbare-links)
 
-- Enthält die Adresse eine feste ID, ruf den Eintrag über diese ID auf. Nach einer Umbenennung aktualisiere den Namen in der Adresse.
-- Wenn der Name selbst den Eintrag identifiziert, reserviere die alten Namen und leite sie weiter. Mein alter Link darf nie bei jemand anderem landen.
+Ein lesbarer Name im Link, der Slug, verrät schon vor dem Öffnen, wohin der Link führt.
+
+- Bei einer stabilen ID zählt die ID. Passe den Slug an, wenn sich der Name ändert. Aktualisiere alte Adressen beim Öffnen.
+- Bestimmt der Slug selbst das Ziel, reserviere die bisherigen Namen und leite sie auf die aktuelle Adresse weiter.
 
 > [Nach dem Umbenennen das alte Lesezeichen öffnen](https://pqx.design/de.html#before-links)
 >
@@ -353,10 +328,50 @@ Dazu passt [Andrew Culver über Teams ab dem ersten Tag](https://blog.bullettrai
 
 ## [Grundlagen](https://pqx.design/de.html#grundlagen)
 
-- Eine wachsende Liste → [Niemand will blättern](https://pqx.design/de.html#niemand-will-blaettern)
-- Eine zweite Sprache oder ein zweites Farbschema → [Prüfe Übersetzungen und Kontraste früh](https://pqx.design/de.html#sprachen-und-farbschemata)
-- Eine Person in mehreren Organisationen → [Gib jeder Mitgliedschaft eine Rolle](https://pqx.design/de.html#mitgliedschaften)
+- Eine Person in mehreren Organisationen → [Trenne Benutzer und Mitgliedschaft](https://pqx.design/de.html#mitgliedschaften)
 - Mehrere Personen bearbeiten gleichzeitig einen Entwurf → [Schütze jeden Beitrag](https://pqx.design/de.html#schuetze-jeden-beitrag)
+- Eine wachsende Liste → [Niemand will blättern](https://pqx.design/de.html#niemand-will-blaettern)
+
+### [Sprachen und Farbschemata](https://pqx.design/de.html#sprachen-und-farbschemata)
+
+Probier früh eine zweite Sprache aus. Plane Platz für längere Texte, Mehrzahl, Datums- und Zahlenformate ein. Behalte beim Sprachwechsel Leseposition und Eingaben bei.
+
+Prüfe von Anfang an die Kontraste im hellen und dunklen Modus, auch für Fokus, Auswahl und Fehler. Merk dir die Auswahl im Browser.
+
+## [Ein paar Worte zu CRUD](https://pqx.design/de.html#crud)
+
+Die Datenbank sagt dir, was du speichern kannst. Was will der Mensch vor dem Bildschirm tun?
+
+Auch wenn ich jedes Feld direkt ändern kann und die App sofort speichert, muss ich selbst herausfinden, welche Felder ich ändern soll. Ein Häkchen kann den aktuellen Wert eindeutig anzeigen und trotzdem offenlassen, ob ich noch speichern muss.
+
+### [Die Navigation ist kein Datenbankeditor](https://pqx.design/de.html#die-navigation-ist-kein-datenbankeditor)
+
+Richte Ansichten und APIs danach aus, was Menschen erledigen wollen.
+
+- Eine Aktion darf mehrere Arten von Daten betreffen. Lass das Ganze im Blick, während jemand an einzelnen Teilen arbeitet.
+- Gib einer Sammlung einen eigenen Platz, wenn Menschen mit der Sammlung als Ganzes arbeiten.
+
+> [An einer Folie arbeiten](https://pqx.design/de.html#before-slides)
+>
+> **[Vorher](https://pqx.design/de.html#before-slides)** Ich muss die Folie verlassen und ihr Textfeld suchen.
+>
+> **[Nachher](https://pqx.design/de.html#after-slides)** Titel und Bild gehören auf die Folie. Lass mich beides dort bearbeiten.
+
+Ändere die Menge, prüfe den Preis und bitte Mira um Freigabe. Alles in derselben Bestellung. [Ausprobieren](https://pqx.design/de.html#try-approval-2)
+
+### [Niemand will blättern](https://pqx.design/de.html#niemand-will-blaettern)
+
+Lass mich durch die ganze Sammlung scrollen. Lade unterwegs weitere Einträge nach.
+
+- Nutze für lange Listen **virtuelles Scrollen**. Zeig die sichtbaren Einträge und halte ein paar davor und danach bereit.
+- Durchsuche, sortiere und filtere die ganze Sammlung. Zeig, wie weit eine Auswahl reicht.
+- Wenn ich einen Eintrag öffne und zurückkehre, will ich an derselben Stelle weiterlesen.
+
+> [Nach 25 weiterscrollen](https://pqx.design/de.html#before-paging)
+>
+> **[Vorher](https://pqx.design/de.html#before-paging)** Die Liste endet bei 25. Für den Vergleich mit 26 muss ich umblättern.
+>
+> **[Nachher](https://pqx.design/de.html#after-paging)** Ich scrolle von 25 zu 26 und sehe beide Drucke auf einmal.
 
 ## [Feldnotizen](https://pqx.design/de.html#feldnotizen)
 

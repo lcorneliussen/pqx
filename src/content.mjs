@@ -47,10 +47,13 @@ export function editions(source){
           if(!title||!id||!/^[a-z0-9-]+$/.test(id)||anchors.has(id))throw Error('Invalid guide anchor: '+id)
           anchors.add(id)
         }
-        if(section!==entry && groups.includes(section) && !comparison)throw Error('Missing comparison: '+anchor)
         if(comparison){
           if(!/^[a-z]+$/.test(comparison.id)||ids.has(comparison.id))throw Error('Invalid example: '+comparison.id)
           ids.add(comparison.id)
+          if(comparison.formerId){
+            if(!/^[a-z]+$/.test(comparison.formerId)||ids.has(comparison.formerId))throw Error('Invalid former example')
+            ids.add(comparison.formerId)
+          }
         }
       }
     }
@@ -67,16 +70,17 @@ const escape=text=>text.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAl
 export function markdown({name,tagline,description,cycle,groups,foundations,notes,url,t}){
   const parts=['# '+name,tagline,description]
   const link=(label,hash='')=>'['+label+']('+url+hash+')'
-  for(const section of [cycle,...groups,foundations,notes]){
+  const sections=[...groups.filter(g=>!g.appendix),foundations,...groups.filter(g=>g.appendix)]
+  for(const section of [cycle,...sections,notes]){
     if(section===groups[0]){
       parts.push('**'+link(t('Principles','Prinzipien'),'#principles')+'**\n\n'+
-        [...groups,foundations].map(({anchor,title,step})=>link((step?step+' ':'')+title,'#'+anchor)).join(' · '))
+        sections.map(({anchor,title,step})=>link((step?step+' ':'')+title,'#'+anchor)).join(' · '))
     }
     parts.push('## '+link(section.title,'#'+section.anchor))
     if(section===foundations){
       parts.push(foundations.links.map(({anchor,title,foundation})=>'- '+foundation+' → '+link(title,'#'+anchor)).join('\n'))
-      continue
     }
+    if(section.appendix)parts.push(section.intro)
     if(section===cycle){
       parts.push(cycle.intro.map(({step,words})=>link(words,'#'+cycle.items[step-1].anchor)).join(' '))
       parts.push(link(t('Try the print order','Druckauftrag ausprobieren')))
@@ -117,20 +121,23 @@ export function html({name,status,tagline,cycle,groups,foundations,notes,t},temp
         ${note?copy:`<div class="advice">${copy}</div>${illustration}${forward}`}
       </article>`
   }
-  function section({anchor,translation,aliases,title,items,step,links},kind){
+  function section({anchor,translation,aliases,title,items,step,links,intro:lead},kind){
     const intro=kind==='guide-cycle'?'<p>'+cycle.intro.map(({step,words})=>
-      `<a data-step="${step}" href="#${items[step-1].anchor}">${escape(words)}</a>`).join(' ')+'</p>':''
-    const body=links?'<dl>'+links.map(({anchor,title,foundation})=>
+      `<a data-step="${step}" href="#${items[step-1].anchor}">${escape(words)}</a>`).join(' ')+'</p>':lead?marked.parse(lead):''
+    const index=links?'<dl>'+links.map(({anchor,title,foundation})=>
       `<div><dt>${escape(foundation)}</dt><dd><a href="#${anchor}">${escape(title)}</a></dd></div>`
-    ).join('\n')+'</dl>':items.map(item=>article(item,kind==='notes')).join('\n')
+    ).join('\n')+'</dl>':''
+    const body=items.map(item=>article(item,kind==='notes')).join('\n')
     return `<section class="${kind}" id="${anchor}" data-translation="${translation}">
       <h2${step?` data-stage="${step}"`:''}>${bookmarks(aliases)}<a href="#${anchor}">${escape(title)}</a></h2>
-      ${intro}${body}</section>`
+      ${intro}${index}${body}</section>`
   }
   const stages=groups.filter(g=>g.step).map(({anchor,title,step})=>
     `<li><a href="#${anchor}" data-stage="${step}"><span>${step}</span> <b>${escape(title)}</b></a></li>`).join('\n')
-  const topics=[...groups,foundations].filter(g=>!g.step).map(({anchor,title})=>
-    `<a href="#${anchor}">${escape(title)}</a>`).join('\n')
+  const main=groups.filter(g=>!g.appendix)
+  const closing=groups.filter(g=>g.appendix)
+  const topics=[...main,foundations,...closing].filter(g=>!g.step).map(({anchor,title,short})=>
+    `<a href="#${anchor}">${escape(short||title)}</a>`).join('\n')
   return template
     .replace(/{{([^|]+)\|([^}]+)}}/g,(_,en,de)=>t(en,de))
     .replaceAll('@name',()=>escape(name))
@@ -138,7 +145,8 @@ export function html({name,status,tagline,cycle,groups,foundations,notes,t},temp
     .replace('@tagline',()=>escape(tagline))
     .replace('@stageLinks',()=>stages)
     .replace('@topicLinks',()=>topics)
-    .replace('@catalog',()=>groups.map(group=>section(group,'group')).join('\n'))
+    .replace('@catalog',()=>main.map(group=>section(group,'group')).join('\n'))
+    .replace('@closing',()=>closing.map(group=>section(group,'group appendix')).join('\n'))
     .replace('@foundations',()=>section(foundations,'foundations'))
     .replace('@cycle',()=>section(cycle,'guide-cycle'))
     .replace('@notes',()=>section(notes,'notes'))

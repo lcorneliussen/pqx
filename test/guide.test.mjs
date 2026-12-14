@@ -30,11 +30,11 @@ test('the first six catalog groups follow the stage names and order in both lang
   for(const guide of guides){
     const groups=guide.groups
     assert.deepEqual(groups.slice(0,6).map(g=>g.title),guide.cycle.items.map(s=>s.title))
-    assert.deepEqual(groups.map(g=>g.step),[1,2,3,4,5,6,undefined])
-    assert.deepEqual(groups.map(g=>g.items.map(i=>i.comparison.id)),[
-      ['canvas','align','slides','paging','theme'],
-      ['reach','toggle','actions'],['edit','scope','undo'],['commit'],['decision'],
-      ['quiet','saving','history'],['share','recipient','second','conflict','links']
+    assert.deepEqual(groups.map(g=>g.step),[1,2,3,4,5,6,undefined,undefined])
+    assert.deepEqual(groups.map(g=>g.items.map(i=>i.comparison?.id)),[
+      ['canvas','actions','align'],
+      ['reach','toggle'],['edit','scope','undo'],['commit',undefined],[undefined,'decision'],
+      ['quiet','saving','history'],['share','recipient','second','conflict','links'],['slides','paging']
     ])
     for(const group of groups){
       assert.ok(markdown(guide).includes(']('+guide.url+'#'+group.anchor+')'))
@@ -51,7 +51,7 @@ test('Foundations points to existing principles without copying their content',(
     const page=html(guide,template)
     const {links,anchor}=guide.foundations
     assert.ok(page.includes('href="#'+anchor+'"'))
-    assert.deepEqual(links.map(entry=>entry.comparison.id),['paging','theme','second','conflict'])
+    assert.deepEqual(links.map(entry=>entry.comparison.id),['second','conflict','paging'])
     for(const entry of links){
       assert.ok(text.includes(entry.foundation+' → ['+entry.title+']('+guide.url+'#'+entry.anchor+')'))
       assert.equal(page.split('id="'+entry.anchor+'"').length,2)
@@ -65,7 +65,7 @@ test('both Markdown downloads come from the same content as the corresponding pa
     const page=html(guide,template)
     assert.equal(text,read(guide.download),'Regenerate the guides with npm run build')
     assert.doesNotMatch(text,/<!--|data-example|@bundle/)
-    const sections=[guide.cycle,...guide.groups,guide.notes]
+    const sections=[guide.cycle,...guide.groups,guide.foundations,guide.notes]
     for(const section of sections){
       assert.ok(text.includes('## ['+section.title+']('+guide.url+'#'+section.anchor+')\n'))
       for(const item of section.items){
@@ -79,7 +79,7 @@ test('both Markdown downloads come from the same content as the corresponding pa
 })
 
 test('headings link to their translations and old bookmarks still reach a heading',()=>{
-  const entries=guide=>[guide.cycle,...guide.groups,guide.notes].flatMap(section=>[section,...section.items])
+  const entries=guide=>[guide.cycle,...guide.groups,guide.foundations,guide.notes].flatMap(section=>[section,...section.items])
   const former=new Set(Object.keys(guides[0].formerAnchors))
   for(const guide of guides){
     const other=entries(guides.find(item=>item.lang!==guide.lang))

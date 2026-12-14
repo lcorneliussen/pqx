@@ -16,15 +16,16 @@ function scene(id,fixed,t,recipe){
 }
 
 // Each illustration and its caption also work as an ordinary pair without JavaScript.
-export function compare({id,title,before,after,recipe},t){
+export function compare({id,formerId,title,before,after,recipe},t){
   const plays=['quiet','reach','actions','edit','commit','saving','links'].includes(id)
   const replay=t('Replay example','Beispiel wiederholen')
   const example = (fixed,copy)=>{
     const side=fixed?'after':'before'
     const label=fixed?t('After','Nachher'):t('Before','Vorher')
     const illustration=scene(id,fixed,t,recipe)
+    const alias=formerId?`<span id="${side}-${formerId}" style="scroll-margin-top:inherit"></span>`:''
     return `<div class="proof-scene ${side}-scene" aria-hidden="true"${illustration.includes('<button')?' inert':''}>${illustration}</div>
-      <p class="proof-note" id="${side}-${id}"><b>${label}</b> ${escape(copy)}</p>`
+      <p class="proof-note" id="${side}-${id}">${alias}<b>${label}</b> ${escape(copy)}</p>`
   }
   return `<div class="proof-block" data-example="${id}" role="group" aria-labelledby="compare-${id}">
     <div class="proof-heading">

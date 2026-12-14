@@ -164,6 +164,40 @@ groups:
             en: Give me the canvas. Ask about a team when I invite someone.
             de: Gib mir die Zeichenfläche. Frag nach einem Team, wenn ich jemanden einlade.
       - anchor:
+          en: no-edit-mode
+          de: kein-bearbeitungsmodus
+        title:
+          en: No edit mode
+          de: Kein Bearbeitungsmodus
+        text:
+          en: |-
+            Show the work as people want to read it. Let them act on it right there.
+
+            - Give the content its natural structure. Leave out empty fields and placeholders.
+            - Offer each action where it makes sense. Keep the rest readable while someone acts.
+          de: |-
+            Zeig den Inhalt so, wie man ihn lesen möchte. Lass mich direkt darin arbeiten.
+
+            - Gib dem Inhalt seine natürliche Struktur. Lass leere Felder und Platzhalter weg.
+            - Biete jede Aktion dort an, wo sie Sinn ergibt. Der Rest bleibt dabei lesbar.
+        try:
+          scene: quantity
+          step: 1
+          hint:
+            en: Point at the artwork, then at the total. On a phone, tap each one. With a keyboard, Tab from the quantity to “Send to print”.
+            de: Zeig erst auf das Bild, dann auf die Summe. Am Handy tippst du beides nacheinander an. Mit Tab kommst du von der Menge zu „Drucken“.
+        comparison:
+          id: actions
+          title:
+            en: Read an order
+            de: Eine Bestellung lesen
+          before:
+            en: I have to piece the order together from a list of labels and values.
+            de: Ich muss mir die Bestellung aus Feldnamen und Werten zusammensuchen.
+          after:
+            en: Show the order first. Let me discover the quantity controls on the row and “Send to print” at the total.
+            de: Zeig mir zuerst die Bestellung. In der Zeile entdecke ich die Mengenwahl, bei der Summe „Drucken“.
+      - anchor:
           en: show-what-belongs-together
           de: zeig-was-zusammengehoert
         title:
@@ -171,13 +205,17 @@ groups:
           de: Zeig, was zusammengehört
         text:
           en: |-
-            - Put the title closer to the recipe than to the toolbar. Often you can just close the gap below the title.
-            - Line up the ingredients. Indent a note under the ingredient it belongs to.
-            - Make the recipe title stand out. A tall toolbar, a line across the page and a bold Print button all compete for attention. I came here to cook.
+            Let people see at a glance what belongs together and what matters most.
+
+            - Put related things close together. Leave more space between groups than within them.
+            - Align items at the same level. Indent what belongs underneath.
+            - Give the work more space and emphasis than the controls around it.
           de: |-
-            - Rück die Überschrift näher an den Inhalt als an die Leiste darüber. Oft reicht es, den Abstand darunter zu verkleinern.
-            - Richte die Zutaten an derselben Kante aus. Rück eine Anmerkung unter der Zutat ein, zu der sie gehört.
-            - Heb den Titel des Rezepts hervor. Eine hohe Leiste, eine durchgehende Linie und ein auffälliger „Drucken“-Button ziehen den Blick auf sich. Ich will erst mal kochen.
+            Auf einen Blick soll klar sein, was zusammengehört und was am wichtigsten ist.
+
+            - Rück zusammen, was zusammengehört. Lass zwischen Gruppen mehr Platz als innerhalb einer Gruppe.
+            - Richte Gleichrangiges an derselben Kante aus. Rück Untergeordnetes ein.
+            - Gib dem Inhalt mehr Raum und Gewicht als den Bedienelementen drumherum.
         comparison:
           id: align
           title:
@@ -208,108 +246,6 @@ groups:
             sugar:
               en: 150 g sugar
               de: 150 g Zucker
-      - anchor:
-          en: your-navigation-shouldnt-read-like-a-list-of-database-tables
-          de: die-navigation-ist-kein-datenbankeditor
-        title:
-          en: Your navigation shouldn’t read like a list of database tables
-          de: Die Navigation ist kein Datenbankeditor
-        text:
-          en: |-
-            ~~Slides · Text Boxes · Images~~
-
-            - Let me move a picture and edit the title on the slide itself.
-            - Give images their own place when I want to manage my image library.
-            - Let me copy a slide with one API call. The app already knows which text boxes and pictures belong to it.
-          de: |-
-            ~~Folien · Textfelder · Bilder~~
-
-            - Lass mich direkt auf der Folie ein Bild verschieben und den Titel ändern.
-            - Gib den Bildern einen eigenen Platz, wenn ich meine Bildersammlung verwalten will.
-            - Lass mich die Folie mit einem einzigen API-Aufruf kopieren. Die App weiß schon, welche Textfelder und Bilder dazugehören.
-        try:
-          scene: approval
-          step: 2
-          hint:
-            en: Change the quantity, check the price and ask for approval on the same order.
-            de: Ändere die Menge, prüfe den Preis und bitte Mira um Freigabe. Alles in derselben Bestellung.
-        comparison:
-          id: slides
-          title:
-            en: Change the slide title
-            de: Den Folientitel ändern
-          before:
-            en: To edit the title I have to leave the slide and find its text box.
-            de: Ich muss die Folie verlassen und ihr Textfeld suchen.
-          after:
-            en: Let me click the title and type. I can see how the words fit.
-            de: Lass mich direkt in den Titel klicken und schreiben. Dabei sehe ich, ob der Text passt.
-      - anchor:
-          en: nobody-wants-paging
-          de: niemand-will-blaettern
-        foundation:
-          en: A growing list
-          de: Eine wachsende Liste
-        title:
-          en: Nobody wants paging
-          de: Niemand will blättern
-        text:
-          en: |-
-            ~~1–25 of 12,480 · Previous · Next~~
-
-            - Let me scroll. Load the next batch in the background.
-            - For long lists, use **virtual scrolling**. Render the visible rows and a few on either side.
-            - Search, sort and filter the whole list. Tell me how many items “Select all” includes.
-            - Let me jump to the end by keyboard. When I open an item and come back, keep my place.
-          de: |-
-            ~~1–25 von 12.480 · Zurück · Weiter~~
-
-            - Lass mich scrollen. Lade die nächsten Einträge im Hintergrund.
-            - Nutze für lange Listen **virtuelles Scrollen**. Zeig nur die sichtbaren Zeilen und halte ein paar davor und danach bereit.
-            - Durchsuche, sortiere und filtere die ganze Liste. Sag mir, wie viele Einträge „Alle auswählen“ erfasst.
-            - Lass mich per Tastatur ans Ende springen. Wenn ich einen Eintrag öffne und zurückkehre, will ich genau dort weiterlesen.
-        comparison:
-          id: paging
-          title:
-            en: Keep scrolling past 25
-            de: Nach 25 weiterscrollen
-          before:
-            en: The list stops at 25. I need another page to compare 25 and 26.
-            de: Die Liste endet bei 25. Für den Vergleich mit 26 muss ich umblättern.
-          after:
-            en: I can scroll straight from 25 to 26 and see both at once.
-            de: Ich scrolle von 25 zu 26 und sehe beide Drucke auf einmal.
-      - anchor:
-          en: languages-and-themes
-          de: sprachen-und-farbschemata
-        foundation:
-          en: A second language or color scheme
-          de: Eine zweite Sprache oder ein zweites Farbschema
-        title:
-          en: Test translations and contrast early
-          de: Prüfe Übersetzungen und Kontraste früh
-        text:
-          en: |-
-            - Try a second language while you’re still working on the first screen. On this page, “Auto” becomes “Automatisch” in German. Leave room for both.
-            - Keep my text, selection and reading position when I switch languages. Check plurals, writing direction, dates and numbers.
-            - Check every color in light and dark mode. Make sure text, keyboard focus, selections and errors stand out in both.
-            - Use one button to cycle through Auto → Light → Dark → Auto. Show my current choice and remember it in this browser. Auto follows the system.
-          de: |-
-            - Probier schon beim ersten Entwurf eine zweite Sprache aus. Auf dieser Seite wird aus „Auto“ auf Deutsch „Automatisch“. Lass für beides Platz.
-            - Behalte beim Sprachwechsel meine Eingaben, meine Auswahl und meine Leseposition bei. Prüfe Mehrzahl, Schreibrichtung, Datums- und Zahlenformate.
-            - Prüfe jede Farbe im hellen und im dunklen Modus. Text, Tastaturfokus, Auswahl und Fehler brauchen in beiden genug Kontrast.
-            - Mit einem Knopf schalte ich von Automatisch zu Hell, zu Dunkel und zurück. Zeig meine aktuelle Wahl und merk sie dir in diesem Browser. „Automatisch“ folgt dem System.
-        comparison:
-          id: theme
-          title:
-            en: One button for Auto, Light and Dark
-            de: Ein Knopf für Automatisch, Hell und Dunkel
-          before:
-            en: I have to open a menu and pick a mode.
-            de: Ich muss ein Menü öffnen und einen Modus auswählen.
-          after:
-            en: The button shows the current mode. I press it to switch to the next one.
-            de: Der Knopf zeigt den aktuellen Modus. Ein Druck schaltet weiter.
   - step: 2
     items:
       - anchor:
@@ -320,18 +256,24 @@ groups:
           de: Erst lesen, dann ausprobieren
         text:
           en: |-
-            - Start with the order as I’d read it. Leave out empty fields and placeholders.
-            - Show the controls when I hover over the row or Tab to the number. On a phone, let me tap the row or zoom in.
-            - I can look around without changing anything. If I try a change, let me undo it.
+            Invite people to explore. Reveal the actions they can take as they show interest.
+
+            - Make the whole area respond. Don’t make people hunt for a control they can’t see yet.
+            - Respond to a pointer or keyboard focus. On touch screens, let people tap or zoom in to discover actions.
+            - Let people look around without committing to anything. Keep the layout still as actions appear.
+            - In an API, return the available actions with the current state. Say what each one requires and what it will do.
           de: |-
-            - Zeig die Bestellung so, wie ich sie lesen möchte. Lass leere Felder und Platzhalter weg.
-            - Zeig die Knöpfe, sobald ich auf die Zeile zeige oder mit Tab zur Zahl gehe. Am Handy reicht Antippen oder Hineinzoomen.
-            - Beim Umschauen ändere ich nichts. Wenn ich etwas ausprobiere, lass es mich rückgängig machen.
+            Weck die Neugier. Zeig mir, was ich tun kann, sobald ich mich für etwas interessiere.
+
+            - Lass den ganzen Bereich reagieren. Niemand sollte nach einem noch unsichtbaren Knopf suchen müssen.
+            - Reagiere auf Mauszeiger und Tastaturfokus, auf dem Touchscreen auf Antippen und Hineinzoomen.
+            - Beim Erkunden legt sich niemand fest. Wenn Bedienelemente erscheinen, bleibt alles an seinem Platz.
+            - Gib auch in der API mit dem aktuellen Stand die möglichen Aktionen zurück. Sag, was jede Aktion erfordert und bewirkt.
         comparison:
           id: reach
           title:
-            en: Reveal the controls anywhere on the row
-            de: Die ganze Zeile reagiert
+            en: Discover the quantity controls
+            de: Die Mengenwahl entdecken
           before:
             en: Point at the artwork or tap it. Nothing happens. You have to aim right at the 8 to find the +.
             de: Zeig auf das Bild oder tipp es an. Nichts passiert. Erst wenn du die 8 triffst, erscheint das +.
@@ -345,64 +287,33 @@ groups:
           en: show-the-current-state
           de: zeig-was-gerade-gilt
         title:
-          en: Make toggles unambiguous
-          de: Zeig bei Schaltern eindeutig, was gerade gilt
+          en: Show the current state
+          de: Zeig, was gerade gilt
         text:
           en: |-
-            ~~Dark~~ — Is it dark now, or will it turn dark when I click?
+            Show which state applies right now. Let people discover how to switch.
 
-            - Mark the current choice even when there are only two. A check beside “Show notes” means I can see the notes.
-            - Name a command after what it does. “Hide notes” tells me what happens next.
-            - If I chose Auto, show Auto even when the screen looks dark. Give screen readers the same answer.
+            - With three states, the difference is obvious. Make it just as clear with two.
+            - A toggle shows the current choice. A command names the action.
+            - Switch in one click when switching back is just as easy. Otherwise, explain the consequences before asking for confirmation.
           de: |-
-            ~~Dunkel~~ – Ist es jetzt dunkel oder wird es dunkel, wenn ich drücke?
+            Zeig mir, was jetzt gilt. Lass mich entdecken, wie ich umschalten kann.
 
-            - Markiere die aktuelle Wahl, auch bei nur zwei Möglichkeiten. Ein Häkchen bei „Notizen anzeigen“ heißt, dass ich die Notizen sehe.
-            - Eine Schaltfläche für eine Aktion sagt, was sie tut. „Notizen ausblenden“.
-            - Wenn ich „Automatisch“ wähle, zeig „Automatisch“, auch wenn es gerade dunkel ist. Gib dieselbe Auswahl an den Screenreader weiter.
+            - Bei drei Zuständen ist der Unterschied offensichtlich. Mach ihn bei zweien genauso deutlich.
+            - Ein Schalter zeigt die aktuelle Wahl. Ein Befehl benennt die Aktion.
+            - Wenn ich genauso leicht zurückschalten kann, reicht ein Klick. Erkläre mir sonst die Folgen, bevor du mich um Bestätigung bittest.
         comparison:
           id: toggle
+          formerId: theme
           title:
-            en: Which settings are on?
-            de: Was ist gerade eingeschaltet?
+            en: Is this the current setting or the next one?
+            de: Gilt das jetzt oder nach dem nächsten Klick?
           before:
-            en: Does “Off” tell me that alerts are off or offer to turn them off? Which view did I pick?
-            de: Sind die Hinweise aus oder schalte ich sie mit „Aus“ aus? Welche Ansicht habe ich gewählt?
+            en: Does “Dark” mean it’s dark now, or will a click switch to dark?
+            de: Ist es jetzt dunkel oder schalte ich mit „Dunkel“ erst um?
           after:
-            en: Use a checkbox for notes. Label the switch with its current state. Mark the selected view.
-            de: Nimm ein Kontrollkästchen für die Notizen. Beschrifte den Schalter mit dem aktuellen Zustand. Markiere die gewählte Ansicht.
-      - anchor:
-          en: show-me-what-i-can-do-next
-          de: zeig-mir-was-ich-als-naechstes-tun-kann
-        title:
-          en: Show me what I can do next
-          de: Zeig mir, was ich als Nächstes tun kann
-        text:
-          en: |-
-            - Offer actions where I need them. I change the quantity on the order line and send the order to print at the total.
-            - Return the available actions with the current state. Say who can take each action, what input it needs and what it will change.
-            - Let me preview the result. Check permissions again when the command arrives.
-          de: |-
-            - Biete mir die Aktionen dort an, wo ich sie brauche. Die Menge ändere ich in der Artikelzeile. Bei der Summe gebe ich den Druck in Auftrag.
-            - Gib mit dem aktuellen Stand die möglichen Aktionen zurück. Sag dazu, wer sie ausführen darf, welche Angaben fehlen und was sich ändert.
-            - Zeig mir die Folgen vorab. Prüfe die Rechte erneut, wenn der Auftrag eintrifft.
-        try:
-          scene: quantity
-          step: 1
-          hint:
-            en: Point at the artwork, then at the total. On a phone, tap each one. With a keyboard, Tab from the quantity to “Send to print”.
-            de: Zeig erst auf das Bild, dann auf die Summe. Am Handy tippst du beides nacheinander an. Mit Tab kommst du von der Menge zu „Drucken“.
-        comparison:
-          id: actions
-          title:
-            en: Edit the order where you read it
-            de: Die Bestellung direkt bearbeiten
-          before:
-            en: I have to read through a form to find out what I ordered.
-            de: Um zu sehen, was ich bestellt habe, muss ich ein Formular durchgehen.
-          after:
-            en: Show the order first. Let me discover the quantity controls on the row and “Send to print” at the total.
-            de: Zeig mir zuerst die Bestellung. In der Zeile entdecke ich die Mengenwahl, bei der Summe „Drucken“.
+            en: Switch between Auto, Light and Dark. The label always shows the current choice. Try it with just two choices, too.
+            de: Wechsle zwischen Automatisch, Hell und Dunkel. Du siehst immer die aktuelle Wahl. Probier es auch mit nur zwei Möglichkeiten.
   - step: 3
     items:
       - anchor:
@@ -413,29 +324,17 @@ groups:
           de: Einfach losbearbeiten
         text:
           en: |-
-            **Start with the text or number I want to change.**
+            Let people start an edit right where they read. Ask for more only as the action requires it.
 
-            1. Let me click a word and type. For a number, a field with a unit can help. Let me press + or − without opening the field. Fade them out when I type.
-            2. If you need another value, ask for it beside the first one. Explain errors where I can fix them.
-            3. If an approval needs more room, open a dialog or side panel. Keep my work in view. I rarely need a separate page.
-
-            **Match the confirmation to the consequences.**
-
-            - A small correction can save when I leave the field. Tapping away doesn’t mean I approve.
-            - Enter or a Save button beside the field often does the job.
-            - If one edit changes twelve entries, say “Apply to all 12 entries”. That still fits beside the field.
+            1. Let people type directly into text. A number may need a field with a unit.
+            2. Ask for missing information beside the edit. Explain errors where people can fix them.
+            3. If the action needs more room, open a panel or dialog and keep the work visible. Use a separate page only when the task needs the whole space.
           de: |-
-            **Fang bei dem Wort oder der Zahl an, die ich ändern will.**
+            Lass mich direkt dort etwas ändern, wo ich es lese. Frag erst dann nach mehr, wenn die Aktion es erfordert.
 
-            1. Lass mich ein Wort anklicken und losschreiben. Bei Zahlen hilft oft ein Feld mit Einheit. Lass mich + oder − drücken, ohne das Feld zu öffnen. Blende die Knöpfe aus, wenn ich tippe.
-            2. Wenn eine Angabe fehlt, frag direkt daneben danach. Erkläre Fehler dort, wo ich sie korrigieren kann.
-            3. Braucht eine Freigabe mehr Platz, öffne einen Dialog oder eine Seitenleiste. Lass meine Arbeit sichtbar. Eine eigene Seite brauche ich selten.
-
-            **Wie ich bestätige, hängt von den Folgen ab.**
-
-            - Eine kleine Korrektur darf die App beim Verlassen des Felds speichern. Wegtippen bedeutet keine Zustimmung.
-            - Enter oder „Speichern“ direkt am Feld reicht oft.
-            - Ändere ich mit einer Zahl zwölf Einträge, schreib „Auf alle 12 Einträge anwenden“. Das passt noch neben das Feld.
+            1. Lass mich direkt in den Text schreiben. Für eine Zahl kann ein Feld mit Einheit sinnvoll sein.
+            2. Frag direkt daneben nach fehlenden Angaben. Erkläre Fehler dort, wo ich sie beheben kann.
+            3. Braucht die Aktion mehr Platz, öffne eine Seitenleiste oder einen Dialog. Lass meine Arbeit sichtbar. Nimm eine eigene Seite nur dann, wenn die Aufgabe den ganzen Platz braucht.
         comparison:
           id: edit
           title:
@@ -458,13 +357,17 @@ groups:
           de: Zeig, wie weit eine Änderung reicht
         text:
           en: |-
-            - Before I confirm, show every appointment that will move. Let me change just one or the whole series.
-            - Make it clear which changes succeed or fail together. If one appointment conflicts with another booking, tell me whether the others can still move.
-            - Check the bookings again when the command arrives. With event sourcing, [dynamic consistency boundaries](https://dcb.events/) let you check the facts this decision depends on across several entities.
+            Before people commit, show what their action affects.
+
+            - If the action can affect a whole group, let people narrow its scope.
+            - Show which parts succeed or fail together and which can proceed independently.
+            - Check the facts the decision depends on when the command arrives. In event sourcing, [dynamic consistency boundaries](https://dcb.events/) let a decision span several entities.
           de: |-
-            - Zeig mir vor dem Bestätigen, welche Termine ich verschiebe. Lass mich zwischen einem Termin und der ganzen Serie wählen.
-            - Mach deutlich, welche Änderungen zusammen gelingen oder scheitern. Ist ein Termin schon belegt, sag mir, ob ich die anderen trotzdem verschieben kann.
-            - Prüfe die Buchungen erneut, wenn der Auftrag eintrifft. Mit [dynamischen Konsistenzgrenzen](https://dcb.events/) kannst du bei Event Sourcing genau die Fakten prüfen, die für diese Entscheidung zählen, auch über mehrere Objekte hinweg.
+            Zeig vor der Bestätigung, worauf sich die Aktion auswirkt.
+
+            - Wo es mehrere Möglichkeiten gibt, lass mich den Umfang wählen.
+            - Zeig, welche Teile gemeinsam gelingen oder scheitern und welche unabhängig davon weiterlaufen können.
+            - Prüfe beim Eingang des Auftrags die Fakten, auf die es für diese Entscheidung ankommt. Mit [dynamischen Konsistenzgrenzen](https://dcb.events/) kann eine Entscheidung bei Event Sourcing mehrere Objekte betreffen.
         comparison:
           id: scope
           title:
@@ -484,17 +387,17 @@ groups:
           de: Mach Änderungen rückgängig
         text:
           en: |-
-            ~~×~~ — Cancel, archive or delete?
+            Let people experiment with confidence. If an action takes effect immediately, make it easy to undo.
 
-            - Cancel drops my draft. Archive keeps the item around. Delete removes it.
-            - Let me undo my edit without overwriting someone else’s later work.
-            - Warn me about effects I can’t undo. I can revoke a link. I can’t take back a copy.
+            - Make it clear up front how to go back. Warn people before they do something destructive or irreversible.
+            - Distinguish cancelling an action, archiving something and deleting it.
+            - Undo only the intended action. Preserve later contributions.
           de: |-
-            ~~×~~ – Abbrechen, archivieren oder löschen?
+            Wer weiß, wie es zurückgeht, kann etwas ausprobieren. Was sofort wirkt, muss sich leicht rückgängig machen lassen.
 
-            - „Abbrechen“ verwirft den Entwurf. „Archivieren“ hält den Eintrag auffindbar. „Löschen“ entfernt ihn.
-            - Lass mich meine Änderung zurücknehmen, ohne spätere Beiträge anderer zu überschreiben.
-            - Zeig mir vorher, was sich nicht zurückholen lässt. Einen Link kann ich sperren, eine Kopie bleibt.
+            - Zeig vorher, wie ich zurückkomme. Warne mich, bevor ich etwas zerstöre oder unwiderruflich auslöse.
+            - Unterscheide klar zwischen Abbrechen, Archivieren und Löschen.
+            - Nimm nur die betreffende Aktion zurück. Erhalte spätere Beiträge.
         comparison:
           id: undo
           title:
@@ -512,20 +415,24 @@ groups:
   - step: 4
     items:
       - anchor:
-          en: show-when-the-change-takes-effect
-          de: sag-wann-die-aenderung-gilt
+          en: subtle-confirmations
+          de: dezent-bestaetigen
         title:
-          en: Show when the change takes effect
-          de: Sag, wann die Änderung gilt
+          en: Keep confirmations subtle
+          de: So wenig Bestätigung wie nötig
         text:
           en: |-
-            - Show which edits save automatically and which need confirmation. Make it clear what the next button will do.
-            - If you reject my change, keep my input and show me what I can fix.
-            - If the connection drops, let me check whether the command went through before I try again.
+            Ask for as little confirmation as the consequences allow.
+
+            - A reversible action can take effect immediately. Make that clear before people act.
+            - Pressing Enter can be enough to confirm an edit. Tapping elsewhere only moves focus.
+            - If the consequences call for an explicit decision, name the action and what it affects.
           de: |-
-            - Zeig mir, was die App automatisch speichert und was ich bestätigen muss. Beschrifte den Knopf mit der Aktion, die er auslöst.
-            - Lehnst du die Änderung ab, behalte meine Eingabe und zeig mir, was ich korrigieren kann.
-            - Bricht die Verbindung ab, lass mich vor einem zweiten Versuch prüfen, ob der Auftrag angekommen ist.
+            Wie viel Bestätigung du verlangst, hängt von den Folgen ab.
+
+            - Was sich leicht rückgängig machen lässt, kann sofort wirken. Mach das vorher deutlich.
+            - Enter kann eine Änderung bestätigen. Ein Tipp an eine andere Stelle verschiebt nur den Fokus.
+            - Brauchst du eine ausdrückliche Entscheidung, benenne die Aktion und ihre Reichweite.
         comparison:
           id: commit
           title:
@@ -540,25 +447,41 @@ groups:
         try:
           scene: quantity
           step: 2
+      - anchor:
+          en: name-the-action
+          de: benenne-die-aktion
+        title:
+          en: Name the action
+          de: Benenne die Aktion
+        text:
+          en: |-
+            Use a direct verb for what the user wants to do. When another system already made the decision, use `Observe` to report it.
+          de: |-
+            Benenne mit einem Verb, was der Benutzer tun will. Hat ein anderes System bereits entschieden, kennzeichne die Meldung mit `Observe`.
   - step: 5
     items:
       - anchor:
-          en: say-who-decides
-          de: sag-direkt-wer-entscheidet
+          en: record-the-decision
+          de: die-entscheidung-festhalten
         title:
-          en: Say who decides
-          de: Sag direkt, wer entscheidet
+          en: Record the decision
+          de: Halte die Entscheidung fest
         text:
           en: |-
-            ~~`RecordAcceptance`~~ → `Accept` → `Accepted`
-
-            - Name the command after the action I want to take. Name the event after what happened. `AcceptInvitation` → `InvitationAccepted`.
-            - If another system already made the decision, use `ObserveAcceptance` → `AcceptanceObserved`. Check the report without deciding again.
+            A command expresses intent. The server validates it and records its decision in an event.
           de: |-
-            ~~`RecordAcceptance`~~ → `Accept` → `Accepted`
-
-            - Benenne den Auftrag nach dem, was ich tun will, und das Ereignis nach dem, was passiert ist. `AcceptInvitation` → `InvitationAccepted`.
-            - Hat ein anderes System bereits entschieden, verwende `ObserveAcceptance` → `AcceptanceObserved`. Prüfe die Meldung, ohne noch einmal zu entscheiden.
+            Ein Auftrag drückt eine Absicht aus. Der Server prüft ihn und hält seine Entscheidung in einem Ereignis fest.
+      - anchor:
+          en: name-what-happened
+          de: sag-was-passiert-ist
+        title:
+          en: Name what happened
+          de: Sag, was passiert ist
+        text:
+          en: |-
+            Use direct language for events. Name the decision the system made in terms the people involved would use.
+          de: |-
+            Benenne Ereignisse direkt. Beschreibe die Entscheidung in der Sprache der Beteiligten.
         try:
           scene: quantity
           step: 4
@@ -586,17 +509,17 @@ groups:
           de: So wenig Bewegung wie möglich
         text:
           en: |-
-            I’m about to click “Orders” and it moves. Now I have to find it again.
+            Keep things in place while people read or reach for them.
 
-            - Keep links in place when I move the pointer, press Tab or choose a link. If bold text makes the active link wider, leave room for it or underline it.
-            - Place the content where it belongs when you’re reading. Fit the controls around it so nothing jumps when they appear or disappear.
-            - When something has to move, let me follow it. Keep the rest still.
+            - Position the content first. Fit controls around it so they can appear and disappear without leaving awkward gaps.
+            - Keep the layout steady on hover, focus and selection.
+            - When something has to move, let people follow it. Keep the rest still.
           de: |-
-            Ich will gerade auf „Bestellungen“ klicken, da springt der Link weg. Jetzt muss ich ihn wieder suchen.
+            Lass alles an seinem Platz, was jemand gerade liest oder ansteuert.
 
-            - Lass die Links an ihrem Platz, wenn ich die Maus bewege, Tab drücke oder einen Link auswähle. Wenn Fettschrift den aktiven Link verbreitert, plane den Platz ein oder unterstreiche ihn.
-            - Ordne den Inhalt so an, wie du ihn lesen möchtest. Beim Ein- und Ausblenden der Bedienelemente darf nichts springen.
-            - Wenn sich etwas bewegen muss, lass mich der Bewegung folgen. Halte den Rest ruhig.
+            - Ordne zuerst den Inhalt an. Platzier die Bedienelemente so, dass beim Ausblenden keine störenden Lücken bleiben.
+            - Halte das Layout ruhig, wenn jemand mit der Maus über etwas fährt, den Fokus wechselt oder etwas auswählt.
+            - Muss sich etwas bewegen, lass mich der Bewegung folgen. Halte den Rest ruhig.
         comparison:
           id: quiet
           title:
@@ -622,13 +545,17 @@ groups:
           de: Fake it until you make it (aber halte, was du versprichst)
         text:
           en: |-
-            - I press +. Show me the new quantity and price right away.
-            - Show me when you’re saving. If the save fails, restore the previous quantity and price. Tell me what happened and let me try again.
-            - Show “In print queue” only once the queue accepts the job.
+            Show the expected result right away when you can predict it. Make clear what still awaits confirmation.
+
+            - Update all affected values together. Show that the work is still in progress.
+            - Confirm success only when the system has accepted the action.
+            - If it fails, restore the last confirmed state. Explain what happened and let people try again.
           de: |-
-            - Ich drücke auf +. Zeig mir sofort die neue Menge und den neuen Preis.
-            - Zeig mir, wenn du speicherst. Schlägt das Speichern fehl, stell die alte Menge und den alten Preis wieder her. Sag mir, was passiert ist, und lass mich es noch einmal versuchen.
-            - Zeig „Druck vorgemerkt“ erst, wenn der Auftrag in der Warteschlange steht.
+            Zeig das Ergebnis sofort, wenn du es vorhersagen kannst. Mach deutlich, was noch auf Bestätigung wartet.
+
+            - Aktualisiere alle betroffenen Werte zusammen. Zeig, dass der Vorgang noch läuft.
+            - Bestätige den Erfolg erst, wenn das System die Aktion angenommen hat.
+            - Bei einem Fehler stell den letzten bestätigten Stand wieder her. Erkläre, was passiert ist, und lass mich es erneut versuchen.
         comparison:
           id: saving
           title:
@@ -654,12 +581,16 @@ groups:
           de: Lass mich der Änderung folgen
         text:
           en: |-
-            - Keep the order in place. Show what changed and who changed it right on the order.
-            - When Mira approves it, “Awaiting approval” becomes “Approved.” Where I could withdraw the request, I can now send it to print.
-            - Keep my place, my input and my keyboard focus. Make the result clear even if I turn off motion.
+            Let people follow the transition from what they saw to what’s true now, even when someone else acted.
+
+            - Show what changed and who acted, right where the effect appears.
+            - Update the available actions along with the result.
+            - Keep the reader’s place, input and keyboard focus. Make the result clear even without motion.
           de: |-
-            - Lass die Bestellung an ihrem Platz. Zeig mir direkt daran, was sich geändert hat und wer es war.
-            - Wenn Mira die Bestellung freigibt, wechselt der Status zu „Freigegeben“. An derselben Stelle, an der ich die Anfrage zurückziehen konnte, kann ich jetzt drucken.
+            Lass mich nachvollziehen, wie aus dem bisherigen Stand der neue wird. Das gilt auch, wenn jemand anders handelt.
+
+            - Zeig direkt am betroffenen Inhalt, was sich geändert hat und wer gehandelt hat.
+            - Aktualisiere mit dem Ergebnis auch die möglichen Aktionen.
             - Behalte meine Leseposition, meine Eingaben und den Tastaturfokus. Auch ohne Animation muss ich erkennen, was jetzt gilt.
         comparison:
           id: history
@@ -717,11 +648,15 @@ groups:
           de: Zeig mir, was beim Empfänger ankommt
         text:
           en: |-
-            - Let me check a link with the recipient’s permissions.
-            - Apply those same permissions to previews, live updates, related content and exports.
+            Let people check what recipients can see and do before they share.
+
+            - Label the preview and use the recipient’s permissions.
+            - Apply those permissions to related content, live updates and exports too.
           de: |-
-            - Lass mich den Link mit den Rechten des Empfängers prüfen.
-            - Prüfe dieselben Rechte bei Vorschauen, Live-Änderungen, verknüpften Inhalten und Exporten.
+            Lass mich vor dem Teilen prüfen, was der Empfänger sehen und tun kann.
+
+            - Kennzeichne die Vorschau und verwende die Rechte des Empfängers.
+            - Wende diese Rechte auch auf verknüpfte Inhalte, Live-Änderungen und Exporte an.
         comparison:
           id: recipient
           title:
@@ -740,17 +675,21 @@ groups:
           en: One person in several organizations
           de: Eine Person in mehreren Organisationen
         title:
-          en: Give each membership a role
-          de: Gib jeder Mitgliedschaft eine Rolle
+          en: Separate users from memberships
+          de: Trenne Benutzer und Mitgliedschaft
         text:
           en: |-
-            - As soon as you introduce accounts, let several people join one organization and one person join several organizations.
-            - Keep the role on the membership. I can run one organization and just read along in another.
+            A user has one identity across organizations. A membership connects that user to one organization.
+
+            - Keep everything the organization owns about that person on the membership, including their role. Keep their global identity on the user.
+            - From the first account, allow several members per organization and several memberships per user.
 
             See [Andrew Culver, *Teams should be an MVP feature!*](https://blog.bullettrain.co/teams-should-be-an-mvp-feature/).
           de: |-
-            - Sobald es Konten gibt, plane mehrere Menschen pro Organisation und mehrere Organisationen pro Person ein.
-            - Die Rolle gehört zur Mitgliedschaft. Ich kann eine Organisation leiten und in einer anderen nur mitlesen.
+            Die Identität gilt organisationsübergreifend. Eine Mitgliedschaft verbindet einen Benutzer mit einer Organisation.
+
+            - Alle Angaben zur Person, die der Organisation gehören, liegen in der Mitgliedschaft. Dazu gehört auch die Rolle.
+            - Plane vom ersten Konto an mehrere Mitglieder pro Organisation und mehrere Mitgliedschaften pro Benutzer ein.
 
             Dazu passt [Andrew Culver über Teams ab dem ersten Tag](https://blog.bullettrain.co/teams-should-be-an-mvp-feature/).
         comparison:
@@ -794,18 +733,22 @@ groups:
             en: Keep both times and let us choose which one to use.
             de: Lass beide Zeiten stehen, bis wir uns für eine entscheiden.
       - anchor:
-          en: keep-links-working-through-renames
-          de: links-ueberleben-umbenennungen
+          en: recognizable-links
+          de: erkennbare-links
         title:
-          en: Keep links working through renames
-          de: Links überleben Umbenennungen
+          en: Make links recognizable
+          de: Mach das Ziel im Link erkennbar
         text:
           en: |-
-            - If the address includes a stable ID, use it to find the item. Update the name in the address when someone renames it.
-            - If the name itself identifies the item, reserve its old names and redirect them. My old link should never open someone else’s work.
+            Give each link a readable slug so people can recognize its destination before they open it.
+
+            - With a stable ID, use the ID to find the item. Update the slug when the name changes. Correct old addresses as people open them.
+            - If the slug itself identifies the item, reserve its former names and redirect them to the current address.
           de: |-
-            - Enthält die Adresse eine feste ID, ruf den Eintrag über diese ID auf. Nach einer Umbenennung aktualisiere den Namen in der Adresse.
-            - Wenn der Name selbst den Eintrag identifiziert, reserviere die alten Namen und leite sie weiter. Mein alter Link darf nie bei jemand anderem landen.
+            Ein lesbarer Name im Link, der Slug, verrät schon vor dem Öffnen, wohin der Link führt.
+
+            - Bei einer stabilen ID zählt die ID. Passe den Slug an, wenn sich der Name ändert. Aktualisiere alte Adressen beim Öffnen.
+            - Bestimmt der Slug selbst das Ziel, reserviere die bisherigen Namen und leite sie auf die aktuelle Adresse weiter.
         comparison:
           id: links
           title:
@@ -817,6 +760,91 @@ groups:
           after:
             en: Open the same print by its ID, 18. Update the address to “sunset”.
             de: Öffne denselben Druck über die ID 18. Aktualisiere die Adresse auf „abendrot“.
+  - anchor:
+      en: crud
+      de: crud
+    appendix: true
+    short: CRUD
+    intro:
+      en: |-
+        A database tells you what you can store. What did the user come to do?
+
+        Making every field editable and saving it automatically still leaves people to figure out which fields to change. A checkbox can show the current value and still leave me wondering whether I need to save.
+      de: |-
+        Die Datenbank sagt dir, was du speichern kannst. Was will der Mensch vor dem Bildschirm tun?
+
+        Auch wenn ich jedes Feld direkt ändern kann und die App sofort speichert, muss ich selbst herausfinden, welche Felder ich ändern soll. Ein Häkchen kann den aktuellen Wert eindeutig anzeigen und trotzdem offenlassen, ob ich noch speichern muss.
+    title:
+      en: Some words on CRUD
+      de: Ein paar Worte zu CRUD
+    items:
+      - anchor:
+          en: your-navigation-shouldnt-read-like-a-list-of-database-tables
+          de: die-navigation-ist-kein-datenbankeditor
+        title:
+          en: Your navigation shouldn’t read like a list of database tables
+          de: Die Navigation ist kein Datenbankeditor
+        text:
+          en: |-
+            Organize screens and APIs around what people want to accomplish.
+
+            - Let one action span several kinds of data. Keep the work in view as people move between its parts.
+            - Give a collection its own place when people need to work with it as a whole.
+          de: |-
+            Richte Ansichten und APIs danach aus, was Menschen erledigen wollen.
+
+            - Eine Aktion darf mehrere Arten von Daten betreffen. Lass das Ganze im Blick, während jemand an einzelnen Teilen arbeitet.
+            - Gib einer Sammlung einen eigenen Platz, wenn Menschen mit der Sammlung als Ganzes arbeiten.
+        try:
+          scene: approval
+          step: 2
+          hint:
+            en: Change the quantity, check the price and ask for approval on the same order.
+            de: Ändere die Menge, prüfe den Preis und bitte Mira um Freigabe. Alles in derselben Bestellung.
+        comparison:
+          id: slides
+          title:
+            en: Work on a slide
+            de: An einer Folie arbeiten
+          before:
+            en: To edit the title I have to leave the slide and find its text box.
+            de: Ich muss die Folie verlassen und ihr Textfeld suchen.
+          after:
+            en: The title and image belong on the slide. Let me work on both there.
+            de: Titel und Bild gehören auf die Folie. Lass mich beides dort bearbeiten.
+      - anchor:
+          en: nobody-wants-paging
+          de: niemand-will-blaettern
+        foundation:
+          en: A growing list
+          de: Eine wachsende Liste
+        title:
+          en: Nobody wants paging
+          de: Niemand will blättern
+        text:
+          en: |-
+            Let people scroll through the whole collection. Load more as they go.
+
+            - For long lists, use **virtual scrolling**. Render the visible items and a few on either side.
+            - Search, sort and filter the entire collection. Make the scope of a selection clear.
+            - Keep the reader’s place when they open an item and come back.
+          de: |-
+            Lass mich durch die ganze Sammlung scrollen. Lade unterwegs weitere Einträge nach.
+
+            - Nutze für lange Listen **virtuelles Scrollen**. Zeig die sichtbaren Einträge und halte ein paar davor und danach bereit.
+            - Durchsuche, sortiere und filtere die ganze Sammlung. Zeig, wie weit eine Auswahl reicht.
+            - Wenn ich einen Eintrag öffne und zurückkehre, will ich an derselben Stelle weiterlesen.
+        comparison:
+          id: paging
+          title:
+            en: Keep scrolling past 25
+            de: Nach 25 weiterscrollen
+          before:
+            en: I have to switch pages to compare prints 25 and 26.
+            de: Die Liste endet bei 25. Für den Vergleich mit 26 muss ich umblättern.
+          after:
+            en: I can scroll straight from 25 to 26 and see both at once.
+            de: Ich scrolle von 25 zu 26 und sehe beide Drucke auf einmal.
 foundations:
   anchor:
     en: foundations
@@ -824,6 +852,22 @@ foundations:
   title:
     en: Foundations
     de: Grundlagen
+  items:
+    - anchor:
+        en: languages-and-themes
+        de: sprachen-und-farbschemata
+      title:
+        en: Languages and color schemes
+        de: Sprachen und Farbschemata
+      text:
+        en: |-
+          Try a second language early. Allow for longer labels, plurals, dates and numbers. Keep the reader’s place and input when they switch languages.
+
+          Check contrast in light and dark modes from the start, including focus, selection and errors. Remember the user’s choice in this browser.
+        de: |-
+          Probier früh eine zweite Sprache aus. Plane Platz für längere Texte, Mehrzahl, Datums- und Zahlenformate ein. Behalte beim Sprachwechsel Leseposition und Eingaben bei.
+
+          Prüfe von Anfang an die Kontraste im hellen und dunklen Modus, auch für Fokus, Auswahl und Fehler. Merk dir die Auswahl im Browser.
 notes:
   anchor:
     en: field-notes
@@ -867,6 +911,12 @@ notes:
 
 # Keep old bookmarks working. Each current anchor points to its former spelling or spellings.
 formerAnchors:
+  subtle-confirmations: show-when-the-change-takes-effect
+  name-what-happened: say-who-decides
+  sag-was-passiert-ist: sag-direkt-wer-entscheidet
+  recognizable-links: keep-links-working-through-renames
+  no-edit-mode: show-me-what-i-can-do-next
+  kein-bearbeitungsmodus: [zeig-mir-was-ich-als-naechstes-tun-kann, zeig-mir-was-ich-als-nchstes-tun-kann]
   skip-the-ceremony: dont-start-a-funeral-with-logistics
   transition: representation-2
   uebergang: darstellung-2
@@ -888,12 +938,11 @@ formerAnchors:
   niemand-will-blaettern: niemand-will-blttern
   zeig-was-zusammengehoert: zeig-was-zusammengehrt
   so-wenig-bewegung-wie-moeglich: so-wenig-bewegung-wie-mglich
-  zeig-mir-was-ich-als-naechstes-tun-kann: zeig-mir-was-ich-als-nchstes-tun-kann
-  sag-wann-die-aenderung-gilt: sag-wann-die-nderung-gilt
+  dezent-bestaetigen: [sag-wann-die-aenderung-gilt, sag-wann-die-nderung-gilt]
   zeig-wie-weit-eine-aenderung-reicht: zeig-wie-weit-eine-nderung-reicht
   lass-mich-der-aenderung-folgen: lass-mich-der-nderung-folgen
   mach-aenderungen-rueckgaengig: mach-nderungen-rckgngig
   schuetze-jeden-beitrag: schtze-jeden-beitrag
   teilen-faengt-mit-einem-link-an: teilen-fngt-mit-einem-link-an
   zeig-mir-was-beim-empfaenger-ankommt: zeig-mir-was-beim-empfnger-ankommt
-  links-ueberleben-umbenennungen: links-berleben-umbenennungen
+  erkennbare-links: [links-ueberleben-umbenennungen, links-berleben-umbenennungen]

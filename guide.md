@@ -46,7 +46,7 @@ That puts me back at step one. If I choose Undo, the cycle runs again. The serve
 
 **[Principles](https://pqx.design/#principles)**
 
-[1 Representation](https://pqx.design/#principles-representation) · [2 Affordances](https://pqx.design/#principles-affordances) · [3 Action](https://pqx.design/#principles-action) · [4 Command](https://pqx.design/#principles-command) · [5 Event](https://pqx.design/#principles-event) · [6 Transition](https://pqx.design/#principles-transition) · [Collaboration](https://pqx.design/#collaboration) · [Foundations](https://pqx.design/#foundations)
+[1 Representation](https://pqx.design/#principles-representation) · [2 Affordances](https://pqx.design/#principles-affordances) · [3 Action](https://pqx.design/#principles-action) · [4 Command](https://pqx.design/#principles-command) · [5 Event](https://pqx.design/#principles-event) · [6 Transition](https://pqx.design/#principles-transition) · [Collaboration](https://pqx.design/#collaboration) · [Foundations](https://pqx.design/#foundations) · [Some words on CRUD](https://pqx.design/#crud)
 
 ## [Representation](https://pqx.design/#principles-representation)
 
@@ -60,11 +60,28 @@ Let people get straight to what they came to do. Ask only for what they need to 
 >
 > **[After](https://pqx.design/#after-canvas)** Give me the canvas. Ask about a team when I invite someone.
 
+### [No edit mode](https://pqx.design/#no-edit-mode)
+
+Show the work as people want to read it. Let them act on it right there.
+
+- Give the content its natural structure. Leave out empty fields and placeholders.
+- Offer each action where it makes sense. Keep the rest readable while someone acts.
+
+> [Read an order](https://pqx.design/#before-actions)
+>
+> **[Before](https://pqx.design/#before-actions)** I have to piece the order together from a list of labels and values.
+>
+> **[After](https://pqx.design/#after-actions)** Show the order first. Let me discover the quantity controls on the row and “Send to print” at the total.
+
+Point at the artwork, then at the total. On a phone, tap each one. With a keyboard, Tab from the quantity to “Send to print”. [Try it](https://pqx.design/#try-quantity-1)
+
 ### [Show what belongs together](https://pqx.design/#show-what-belongs-together)
 
-- Put the title closer to the recipe than to the toolbar. Often you can just close the gap below the title.
-- Line up the ingredients. Indent a note under the ingredient it belongs to.
-- Make the recipe title stand out. A tall toolbar, a line across the page and a bold Print button all compete for attention. I came here to cook.
+Let people see at a glance what belongs together and what matters most.
+
+- Put related things close together. Leave more space between groups than within them.
+- Align items at the same level. Indent what belongs underneath.
+- Give the work more space and emphasis than the controls around it.
 
 > [The recipe title belongs with the ingredients](https://pqx.design/#before-align)
 >
@@ -72,59 +89,18 @@ Let people get straight to what they came to do. Ask only for what they need to 
 >
 > **[After](https://pqx.design/#after-align)** Move the title closer to the ingredients. Give the recipe more space than the toolbar.
 
-### [Your navigation shouldn’t read like a list of database tables](https://pqx.design/#your-navigation-shouldnt-read-like-a-list-of-database-tables)
-
-~~Slides · Text Boxes · Images~~
-
-- Let me move a picture and edit the title on the slide itself.
-- Give images their own place when I want to manage my image library.
-- Let me copy a slide with one API call. The app already knows which text boxes and pictures belong to it.
-
-> [Change the slide title](https://pqx.design/#before-slides)
->
-> **[Before](https://pqx.design/#before-slides)** To edit the title I have to leave the slide and find its text box.
->
-> **[After](https://pqx.design/#after-slides)** Let me click the title and type. I can see how the words fit.
-
-Change the quantity, check the price and ask for approval on the same order. [Try it](https://pqx.design/#try-approval-2)
-
-### [Nobody wants paging](https://pqx.design/#nobody-wants-paging)
-
-~~1–25 of 12,480 · Previous · Next~~
-
-- Let me scroll. Load the next batch in the background.
-- For long lists, use **virtual scrolling**. Render the visible rows and a few on either side.
-- Search, sort and filter the whole list. Tell me how many items “Select all” includes.
-- Let me jump to the end by keyboard. When I open an item and come back, keep my place.
-
-> [Keep scrolling past 25](https://pqx.design/#before-paging)
->
-> **[Before](https://pqx.design/#before-paging)** The list stops at 25. I need another page to compare 25 and 26.
->
-> **[After](https://pqx.design/#after-paging)** I can scroll straight from 25 to 26 and see both at once.
-
-### [Test translations and contrast early](https://pqx.design/#languages-and-themes)
-
-- Try a second language while you’re still working on the first screen. On this page, “Auto” becomes “Automatisch” in German. Leave room for both.
-- Keep my text, selection and reading position when I switch languages. Check plurals, writing direction, dates and numbers.
-- Check every color in light and dark mode. Make sure text, keyboard focus, selections and errors stand out in both.
-- Use one button to cycle through Auto → Light → Dark → Auto. Show my current choice and remember it in this browser. Auto follows the system.
-
-> [One button for Auto, Light and Dark](https://pqx.design/#before-theme)
->
-> **[Before](https://pqx.design/#before-theme)** I have to open a menu and pick a mode.
->
-> **[After](https://pqx.design/#after-theme)** The button shows the current mode. I press it to switch to the next one.
-
 ## [Affordances](https://pqx.design/#principles-affordances)
 
 ### [Read first. Invite experimentation.](https://pqx.design/#read-first-invite-experimentation)
 
-- Start with the order as I’d read it. Leave out empty fields and placeholders.
-- Show the controls when I hover over the row or Tab to the number. On a phone, let me tap the row or zoom in.
-- I can look around without changing anything. If I try a change, let me undo it.
+Invite people to explore. Reveal the actions they can take as they show interest.
 
-> [Reveal the controls anywhere on the row](https://pqx.design/#before-reach)
+- Make the whole area respond. Don’t make people hunt for a control they can’t see yet.
+- Respond to a pointer or keyboard focus. On touch screens, let people tap or zoom in to discover actions.
+- Let people look around without committing to anything. Keep the layout still as actions appear.
+- In an API, return the available actions with the current state. Say what each one requires and what it will do.
+
+> [Discover the quantity controls](https://pqx.design/#before-reach)
 >
 > **[Before](https://pqx.design/#before-reach)** Point at the artwork or tap it. Nothing happens. You have to aim right at the 8 to find the +.
 >
@@ -132,49 +108,29 @@ Change the quantity, check the price and ask for approval on the same order. [Tr
 
 [Try it](https://pqx.design/#try-quantity-1)
 
-### [Make toggles unambiguous](https://pqx.design/#show-the-current-state)
+### [Show the current state](https://pqx.design/#show-the-current-state)
 
-~~Dark~~ — Is it dark now, or will it turn dark when I click?
+Show which state applies right now. Let people discover how to switch.
 
-- Mark the current choice even when there are only two. A check beside “Show notes” means I can see the notes.
-- Name a command after what it does. “Hide notes” tells me what happens next.
-- If I chose Auto, show Auto even when the screen looks dark. Give screen readers the same answer.
+- With three states, the difference is obvious. Make it just as clear with two.
+- A toggle shows the current choice. A command names the action.
+- Switch in one click when switching back is just as easy. Otherwise, explain the consequences before asking for confirmation.
 
-> [Which settings are on?](https://pqx.design/#before-toggle)
+> [Is this the current setting or the next one?](https://pqx.design/#before-toggle)
 >
-> **[Before](https://pqx.design/#before-toggle)** Does “Off” tell me that alerts are off or offer to turn them off? Which view did I pick?
+> **[Before](https://pqx.design/#before-toggle)** Does “Dark” mean it’s dark now, or will a click switch to dark?
 >
-> **[After](https://pqx.design/#after-toggle)** Use a checkbox for notes. Label the switch with its current state. Mark the selected view.
-
-### [Show me what I can do next](https://pqx.design/#show-me-what-i-can-do-next)
-
-- Offer actions where I need them. I change the quantity on the order line and send the order to print at the total.
-- Return the available actions with the current state. Say who can take each action, what input it needs and what it will change.
-- Let me preview the result. Check permissions again when the command arrives.
-
-> [Edit the order where you read it](https://pqx.design/#before-actions)
->
-> **[Before](https://pqx.design/#before-actions)** I have to read through a form to find out what I ordered.
->
-> **[After](https://pqx.design/#after-actions)** Show the order first. Let me discover the quantity controls on the row and “Send to print” at the total.
-
-Point at the artwork, then at the total. On a phone, tap each one. With a keyboard, Tab from the quantity to “Send to print”. [Try it](https://pqx.design/#try-quantity-1)
+> **[After](https://pqx.design/#after-toggle)** Switch between Auto, Light and Dark. The label always shows the current choice. Try it with just two choices, too.
 
 ## [Action](https://pqx.design/#principles-action)
 
 ### [Just edit it](https://pqx.design/#just-edit-it)
 
-**Start with the text or number I want to change.**
+Let people start an edit right where they read. Ask for more only as the action requires it.
 
-1. Let me click a word and type. For a number, a field with a unit can help. Let me press + or − without opening the field. Fade them out when I type.
-2. If you need another value, ask for it beside the first one. Explain errors where I can fix them.
-3. If an approval needs more room, open a dialog or side panel. Keep my work in view. I rarely need a separate page.
-
-**Match the confirmation to the consequences.**
-
-- A small correction can save when I leave the field. Tapping away doesn’t mean I approve.
-- Enter or a Save button beside the field often does the job.
-- If one edit changes twelve entries, say “Apply to all 12 entries”. That still fits beside the field.
+1. Let people type directly into text. A number may need a field with a unit.
+2. Ask for missing information beside the edit. Explain errors where people can fix them.
+3. If the action needs more room, open a panel or dialog and keep the work visible. Use a separate page only when the task needs the whole space.
 
 > [Fit the controls around the content](https://pqx.design/#before-edit)
 >
@@ -186,9 +142,11 @@ Point at the artwork, then at the total. On a phone, tap each one. With a keyboa
 
 ### [Show how far a change reaches](https://pqx.design/#show-how-far-a-change-reaches)
 
-- Before I confirm, show every appointment that will move. Let me change just one or the whole series.
-- Make it clear which changes succeed or fail together. If one appointment conflicts with another booking, tell me whether the others can still move.
-- Check the bookings again when the command arrives. With event sourcing, [dynamic consistency boundaries](https://dcb.events/) let you check the facts this decision depends on across several entities.
+Before people commit, show what their action affects.
+
+- If the action can affect a whole group, let people narrow its scope.
+- Show which parts succeed or fail together and which can proceed independently.
+- Check the facts the decision depends on when the command arrives. In event sourcing, [dynamic consistency boundaries](https://dcb.events/) let a decision span several entities.
 
 > [One meeting or the whole series](https://pqx.design/#before-scope)
 >
@@ -198,11 +156,11 @@ Point at the artwork, then at the total. On a phone, tap each one. With a keyboa
 
 ### [Make actions reversible](https://pqx.design/#make-actions-reversible)
 
-~~×~~ — Cancel, archive or delete?
+Let people experiment with confidence. If an action takes effect immediately, make it easy to undo.
 
-- Cancel drops my draft. Archive keeps the item around. Delete removes it.
-- Let me undo my edit without overwriting someone else’s later work.
-- Warn me about effects I can’t undo. I can revoke a link. I can’t take back a copy.
+- Make it clear up front how to go back. Warn people before they do something destructive or irreversible.
+- Distinguish cancelling an action, archiving something and deleting it.
+- Undo only the intended action. Preserve later contributions.
 
 > [Undo a quantity change](https://pqx.design/#before-undo)
 >
@@ -214,11 +172,13 @@ Point at the artwork, then at the total. On a phone, tap each one. With a keyboa
 
 ## [Command](https://pqx.design/#principles-command)
 
-### [Show when the change takes effect](https://pqx.design/#show-when-the-change-takes-effect)
+### [Keep confirmations subtle](https://pqx.design/#subtle-confirmations)
 
-- Show which edits save automatically and which need confirmation. Make it clear what the next button will do.
-- If you reject my change, keep my input and show me what I can fix.
-- If the connection drops, let me check whether the command went through before I try again.
+Ask for as little confirmation as the consequences allow.
+
+- A reversible action can take effect immediately. Make that clear before people act.
+- Pressing Enter can be enough to confirm an edit. Tapping elsewhere only moves focus.
+- If the consequences call for an explicit decision, name the action and what it affects.
 
 > [Saving the quantity and sending the order](https://pqx.design/#before-commit)
 >
@@ -228,14 +188,19 @@ Point at the artwork, then at the total. On a phone, tap each one. With a keyboa
 
 [Try it](https://pqx.design/#try-quantity-2)
 
+### [Name the action](https://pqx.design/#name-the-action)
+
+Use a direct verb for what the user wants to do. When another system already made the decision, use `Observe` to report it.
+
 ## [Event](https://pqx.design/#principles-event)
 
-### [Say who decides](https://pqx.design/#say-who-decides)
+### [Record the decision](https://pqx.design/#record-the-decision)
 
-~~`RecordAcceptance`~~ → `Accept` → `Accepted`
+A command expresses intent. The server validates it and records its decision in an event.
 
-- Name the command after the action I want to take. Name the event after what happened. `AcceptInvitation` → `InvitationAccepted`.
-- If another system already made the decision, use `ObserveAcceptance` → `AcceptanceObserved`. Check the report without deciding again.
+### [Name what happened](https://pqx.design/#name-what-happened)
+
+Use direct language for events. Name the decision the system made in terms the people involved would use.
 
 > [Accept an invitation](https://pqx.design/#before-decision)
 >
@@ -249,11 +214,11 @@ The app asks the server to `ChangeQuantity`. The server records `QuantityChanged
 
 ### [The principle of least movement](https://pqx.design/#the-principle-of-least-movement)
 
-I’m about to click “Orders” and it moves. Now I have to find it again.
+Keep things in place while people read or reach for them.
 
-- Keep links in place when I move the pointer, press Tab or choose a link. If bold text makes the active link wider, leave room for it or underline it.
-- Place the content where it belongs when you’re reading. Fit the controls around it so nothing jumps when they appear or disappear.
-- When something has to move, let me follow it. Keep the rest still.
+- Position the content first. Fit controls around it so they can appear and disappear without leaving awkward gaps.
+- Keep the layout steady on hover, focus and selection.
+- When something has to move, let people follow it. Keep the rest still.
 
 > [Keep the link under my pointer](https://pqx.design/#before-quiet)
 >
@@ -265,9 +230,11 @@ The quantity stays put as + and − appear. [Try it](https://pqx.design/#try-qua
 
 ### [Fake it until you make it (but be true to what you promise)](https://pqx.design/#fake-it-until-you-make-it-but-be-true-to-what-you-promise)
 
-- I press +. Show me the new quantity and price right away.
-- Show me when you’re saving. If the save fails, restore the previous quantity and price. Tell me what happened and let me try again.
-- Show “In print queue” only once the queue accepts the job.
+Show the expected result right away when you can predict it. Make clear what still awaits confirmation.
+
+- Update all affected values together. Show that the work is still in progress.
+- Confirm success only when the system has accepted the action.
+- If it fails, restore the last confirmed state. Explain what happened and let people try again.
 
 > [Show the change while it saves](https://pqx.design/#before-saving)
 >
@@ -279,9 +246,11 @@ Press + to see what happens when the save fails. [Try it](https://pqx.design/#tr
 
 ### [Let me follow the change](https://pqx.design/#let-me-follow-the-change)
 
-- Keep the order in place. Show what changed and who changed it right on the order.
-- When Mira approves it, “Awaiting approval” becomes “Approved.” Where I could withdraw the request, I can now send it to print.
-- Keep my place, my input and my keyboard focus. Make the result clear even if I turn off motion.
+Let people follow the transition from what they saw to what’s true now, even when someone else acted.
+
+- Show what changed and who acted, right where the effect appears.
+- Update the available actions along with the result.
+- Keep the reader’s place, input and keyboard focus. Make the result clear even without motion.
 
 > [Print, then cancel](https://pqx.design/#before-history)
 >
@@ -306,8 +275,10 @@ Choose “Approve as Mira” to see her decision on your order. [Try it](https:/
 
 ### [Let me see what the recipient sees](https://pqx.design/#let-me-see-what-the-recipient-sees)
 
-- Let me check a link with the recipient’s permissions.
-- Apply those same permissions to previews, live updates, related content and exports.
+Let people check what recipients can see and do before they share.
+
+- Label the preview and use the recipient’s permissions.
+- Apply those permissions to related content, live updates and exports too.
 
 > [Can Mira edit this?](https://pqx.design/#before-recipient)
 >
@@ -315,10 +286,12 @@ Choose “Approve as Mira” to see her decision on your order. [Try it](https:/
 >
 > **[After](https://pqx.design/#after-recipient)** Mark my preview and show me the link with Mira’s permissions. We both see “View only”.
 
-### [Give each membership a role](https://pqx.design/#memberships)
+### [Separate users from memberships](https://pqx.design/#memberships)
 
-- As soon as you introduce accounts, let several people join one organization and one person join several organizations.
-- Keep the role on the membership. I can run one organization and just read along in another.
+A user has one identity across organizations. A membership connects that user to one organization.
+
+- Keep everything the organization owns about that person on the membership, including their role. Keep their global identity on the user.
+- From the first account, allow several members per organization and several memberships per user.
 
 See [Andrew Culver, *Teams should be an MVP feature!*](https://blog.bullettrain.co/teams-should-be-an-mvp-feature/).
 
@@ -340,10 +313,12 @@ See [Andrew Culver, *Teams should be an MVP feature!*](https://blog.bullettrain.
 >
 > **[After](https://pqx.design/#after-conflict)** Keep both times and let us choose which one to use.
 
-### [Keep links working through renames](https://pqx.design/#keep-links-working-through-renames)
+### [Make links recognizable](https://pqx.design/#recognizable-links)
 
-- If the address includes a stable ID, use it to find the item. Update the name in the address when someone renames it.
-- If the name itself identifies the item, reserve its old names and redirect them. My old link should never open someone else’s work.
+Give each link a readable slug so people can recognize its destination before they open it.
+
+- With a stable ID, use the ID to find the item. Update the slug when the name changes. Correct old addresses as people open them.
+- If the slug itself identifies the item, reserve its former names and redirect them to the current address.
 
 > [Open a bookmark after a rename](https://pqx.design/#before-links)
 >
@@ -353,10 +328,50 @@ See [Andrew Culver, *Teams should be an MVP feature!*](https://blog.bullettrain.
 
 ## [Foundations](https://pqx.design/#foundations)
 
-- A growing list → [Nobody wants paging](https://pqx.design/#nobody-wants-paging)
-- A second language or color scheme → [Test translations and contrast early](https://pqx.design/#languages-and-themes)
-- One person in several organizations → [Give each membership a role](https://pqx.design/#memberships)
+- One person in several organizations → [Separate users from memberships](https://pqx.design/#memberships)
 - Several people editing at once → [Protect each contribution](https://pqx.design/#protect-each-contribution)
+- A growing list → [Nobody wants paging](https://pqx.design/#nobody-wants-paging)
+
+### [Languages and color schemes](https://pqx.design/#languages-and-themes)
+
+Try a second language early. Allow for longer labels, plurals, dates and numbers. Keep the reader’s place and input when they switch languages.
+
+Check contrast in light and dark modes from the start, including focus, selection and errors. Remember the user’s choice in this browser.
+
+## [Some words on CRUD](https://pqx.design/#crud)
+
+A database tells you what you can store. What did the user come to do?
+
+Making every field editable and saving it automatically still leaves people to figure out which fields to change. A checkbox can show the current value and still leave me wondering whether I need to save.
+
+### [Your navigation shouldn’t read like a list of database tables](https://pqx.design/#your-navigation-shouldnt-read-like-a-list-of-database-tables)
+
+Organize screens and APIs around what people want to accomplish.
+
+- Let one action span several kinds of data. Keep the work in view as people move between its parts.
+- Give a collection its own place when people need to work with it as a whole.
+
+> [Work on a slide](https://pqx.design/#before-slides)
+>
+> **[Before](https://pqx.design/#before-slides)** To edit the title I have to leave the slide and find its text box.
+>
+> **[After](https://pqx.design/#after-slides)** The title and image belong on the slide. Let me work on both there.
+
+Change the quantity, check the price and ask for approval on the same order. [Try it](https://pqx.design/#try-approval-2)
+
+### [Nobody wants paging](https://pqx.design/#nobody-wants-paging)
+
+Let people scroll through the whole collection. Load more as they go.
+
+- For long lists, use **virtual scrolling**. Render the visible items and a few on either side.
+- Search, sort and filter the entire collection. Make the scope of a selection clear.
+- Keep the reader’s place when they open an item and come back.
+
+> [Keep scrolling past 25](https://pqx.design/#before-paging)
+>
+> **[Before](https://pqx.design/#before-paging)** I have to switch pages to compare prints 25 and 26.
+>
+> **[After](https://pqx.design/#after-paging)** I can scroll straight from 25 to 26 and see both at once.
 
 ## [Field notes](https://pqx.design/#field-notes)
 

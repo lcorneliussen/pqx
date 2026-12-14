@@ -19,19 +19,14 @@ export function prepareInteraction(block){
    list.scrollTop+=deltaY*unit
  },{passive:false})
 
- const notes=block.querySelector('.ex-label[role=checkbox]')
- if(notes){
-   notes.onclick=()=>notes.setAttribute('aria-checked',notes.getAttribute('aria-checked')!=='true')
-   const alerts=block.querySelector('.ex-alert')
-   const label=alerts.querySelector('span')
-   alerts.onclick=()=>{
-     const on=alerts.getAttribute('aria-checked')!=='true'
-     alerts.setAttribute('aria-checked',on)
-     label.textContent=on?label.dataset.on:label.dataset.off
-   }
-   const views=block.querySelectorAll('.ex-pair button')
-   for(const button of views)button.onclick=()=>{
-     for(const view of views)view.setAttribute('aria-pressed',view===button)
+ for(const choice of block.querySelectorAll('button.ex-theme')){
+   const current=()=>choice.querySelector('[data-value]:not([hidden])')
+   choice.onclick=()=>{
+     const from=current()
+     const to=from.nextElementSibling||from.parentElement.firstElementChild
+     from.hidden=true
+     to.hidden=false
+     choice.dataset.mode=to.dataset.value
    }
  }
 
@@ -120,7 +115,7 @@ function prepareGestures(block){
  function point(target){
    for(const scene of scenes){
      const pointer=scene.querySelector('.ex-pointer')
-     const items={start:'.ex-top,.ex-field',row:'.ex-stack',number:'.ex-quantity b',total:'.ex-total',plus:'.ex-plus'}
+     const items={start:'.ex-top,.ex-value',row:'.ex-stack',number:'.ex-quantity b',total:'.ex-total',plus:'.ex-plus'}
      const hit=scene.querySelector('[data-target="'+target+'"]')||scene.querySelector(items[target]||'[data-find="'+target+'"] span')
      const box=hit.getBoundingClientRect(),host=pointer.parentNode.getBoundingClientRect()
      const press=target==='plus'
