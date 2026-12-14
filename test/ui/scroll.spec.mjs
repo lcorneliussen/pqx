@@ -10,6 +10,29 @@ async function moveTo(example,y){
   },y)
 }
 
+for(const [file,width,principle] of [
+  ['index.html',1280,'nobody-wants-paging'],['de.html',390,'niemand-will-blaettern']
+]){
+  test(file+' keeps the current principle on refresh and clears the address back at the top',async({page})=>{
+    await page.setViewportSize({width,height:840})
+    const url=address(file+'?qty=7')
+    await page.goto(url+'#after-canvas')
+    const length=await page.evaluate(()=>history.length)
+    const title=page.locator('#'+principle+' h3')
+    await title.evaluate(el=>scrollBy(0,el.getBoundingClientRect().top+130))
+    const y=await page.evaluate(()=>scrollY)
+    await expect(page).toHaveURL(url+'#'+principle)
+    expect(await page.evaluate(()=>[scrollY,history.length])).toEqual([y,length])
+    await page.reload()
+    await expect(title).toBeInViewport()
+    await expect(page.locator('#qty')).toHaveValue('7')
+    await page.evaluate(()=>scrollTo(0,0))
+    await expect(page).toHaveURL(url)
+    await page.reload()
+    await expect(page.locator('h1')).toBeInViewport()
+  })
+}
+
 test.describe('comparisons follow the reader',()=>{
   test.use({reducedMotion:'no-preference',viewport:{width:1280,height:840}})
 
@@ -18,16 +41,16 @@ test.describe('comparisons follow the reader',()=>{
     const edit=block(page,'edit')
     const title=edit.locator('h4 a')
     await expect(title).toHaveAttribute('href','#before-edit')
+    await expect(page).toHaveURL(/#before-edit$/)
     await moveTo(edit,530)
     await moveTo(edit,250)
     await expect(title).toHaveAttribute('href','#after-edit')
     expect(Number(await edit.getByRole('slider').inputValue())).toBeLessThan(100)
     await moveTo(edit,530)
     await expect(title).toHaveAttribute('href','#before-edit')
-    await expect(page).toHaveURL(/#before-edit$/)
   })
 
-  test('scrolling across a picture reveals the fix and reverses without touching the order or URL',async({page})=>{
+  test('scrolling across a picture reveals the fix and reverses without touching the order',async({page})=>{
     const url=address('index.html?qty=7')
     await page.goto(url)
     const canvas=block(page)
@@ -40,10 +63,10 @@ test.describe('comparisons follow the reader',()=>{
     expect(part).toBeLessThan(100)
     await moveTo(canvas,100)
     await expect(range).toHaveValue('100')
+    await expect(page).toHaveURL(url+'#dont-start-a-funeral-with-logistics')
     await expect(canvas.locator('#after-canvas')).toBeVisible()
     await moveTo(canvas,530)
     await expect(range).toHaveValue('0')
-    await expect(page).toHaveURL(url)
     await expect(page.locator('#qty')).toHaveValue('7')
     await expect(page.locator('.entry')).toHaveText('No command yet.')
   })
@@ -64,11 +87,12 @@ test.describe('comparisons follow the reader',()=>{
     await expect(page.locator('#principles .wipe:visible')).toHaveCount(21)
     await moveTo(block(page,'paging'),80)
     await expect(block(page,'paging').getByRole('slider')).toHaveValue('100')
+    await expect(page).toHaveURL(/#nobody-wants-paging$/)
     await moveTo(canvas,80)
     await expect(slider).toHaveValue('32')
+    await expect(page).toHaveURL(/#dont-start-a-funeral-with-logistics$/)
     await moveTo(canvas,480)
     await expect(slider).toHaveValue('32')
-    await expect(page).toHaveURL(/#before-canvas$/)
   })
 
   test('release at the starting value still takes over and updates the link',async({page})=>{
@@ -117,7 +141,7 @@ test.describe('comparisons follow the reader',()=>{
       for(let i=1;i<=12;i++)await touch('touchMove',105+i,215-18*i)
       await touch('touchEnd')
       await expect(slider).toHaveValue('100')
-      await expect(page).toHaveURL(/#principles$/)
+      await expect(page).toHaveURL(/#direkt-zur-sache$/)
       await moveTo(canvas,470)
       await expect(slider).toHaveValue('0')
       const spot=await canvas.locator('.before-scene').boundingBox()
