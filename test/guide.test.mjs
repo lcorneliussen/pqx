@@ -26,6 +26,25 @@ test('the opening maps its phrases to the same stages on the page and in Markdow
   assert.throws(()=>editions(source.replace('step: 6','step: 7')),/Invalid cycle phrase/)
 })
 
+test('the first six catalog groups follow the stage names and order in both languages',()=>{
+  for(const guide of guides){
+    const groups=guide.groups
+    assert.deepEqual(groups.slice(0,6).map(g=>g.title),guide.cycle.items.map(s=>s.title))
+    assert.deepEqual(groups.map(g=>g.step),[1,2,3,4,5,6,undefined])
+    assert.deepEqual(groups.map(g=>g.items.map(i=>i.comparison.id)),[
+      ['canvas','align','slides','paging','toggle','theme'],
+      ['reach','actions'],['edit','scope','undo'],['commit'],['decision'],
+      ['quiet','saving','history'],['share','recipient','second','conflict','links']
+    ])
+    for(const group of groups){
+      assert.ok(markdown(guide).includes(']('+guide.url+'#'+group.anchor+')'))
+    }
+  }
+  const updated=editions(source.replace('en: Representation','en: Reading'))[0]
+  assert.equal(updated.groups[0].title,'Reading')
+  assert.throws(()=>editions(source.replace('groups:\n  - step: 1','groups:\n  - step: 3')),/Missing principles/)
+})
+
 test('both Markdown downloads come from the same content as the corresponding page',()=>{
   for(const guide of guides){
     const text=markdown(guide)
@@ -40,7 +59,6 @@ test('both Markdown downloads come from the same content as the corresponding pa
         assert.ok(text.includes(item.text))
         assert.ok(page.includes('id="'+item.anchor+'"'))
         assert.ok(page.includes('href="#'+item.anchor+'"'))
-        if(item.formerAnchor)assert.ok(page.includes('id="'+item.formerAnchor+'"'))
       }
     }
   }
@@ -54,8 +72,8 @@ test('headings link to their translations and old bookmarks still reach a headin
     const page=html(guide,template)
     for(const entry of entries(guide)){
       assert.equal(other.find(item=>item.anchor===entry.translation)?.translation,entry.anchor)
-      if(entry.formerAnchor){
-        assert.ok(page.includes('id="'+entry.formerAnchor+'"'))
+      if(entry.aliases.length){
+        for(const id of entry.aliases)assert.ok(page.includes('id="'+id+'"'))
         former.delete(entry.anchor)
       }
     }

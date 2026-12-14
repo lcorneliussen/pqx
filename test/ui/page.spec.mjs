@@ -41,10 +41,10 @@ for(const [file, language, draft] of [['index.html','en','draft'], ['de.html','d
   })
 }
 
-test('the catalog keeps the five groups and a link opens the requested principle', async ({page})=>{
+test('the catalog follows the cycle and a link opens the requested principle', async ({page})=>{
   await openOrder(page, 'index.html#the-principle-of-least-movement')
   await expect(page.locator('#principles section h2')).toHaveText([
-    'Get to the work','See what’s possible','Make a change','Follow the result','Work together'
+    'Representation','Affordances','Action','Command','Event','Transition','Collaboration'
   ])
   const least=page.locator('#the-principle-of-least-movement')
   await expect(least.locator('h3')).toBeInViewport()
@@ -56,6 +56,44 @@ test('the catalog keeps the five groups and a link opens the requested principle
   await expect(least.locator('h3')).toBeInViewport()
   await expect(least.locator('.advice')).toBeVisible()
   await expect(page.locator('#principles .advice:visible')).toHaveCount(21)
+})
+
+for(const [file,collaboration] of [['index.html','Collaboration'],['de.html','Zusammenarbeit']]){
+  test(file+' lets readers jump to each stage and to collaboration without changing the order',async({page})=>{
+    await page.setViewportSize({width:360,height:800})
+    await openOrder(page,file+'?qty=7#principles')
+    const links=page.locator('.catalog-index a')
+    const stages=await page.locator('#cycle .phase-button b').allTextContents()
+    expect(stages).toHaveLength(6)
+    await expect(links).toHaveText([...stages,collaboration])
+    await expect(page.locator('.catalog-index [data-stage]')).toHaveCount(6)
+    await expect(page.locator('#principles h2[data-stage]')).toHaveCount(6)
+    for(const link of await links.all()){
+      const hash=await link.getAttribute('href')
+      await link.click()
+      await expect(page).toHaveURL(url=>url.hash===hash)
+      const heading=page.locator(hash+' h2')
+      await expect(heading).toBeInViewport()
+      await expect(heading).toHaveText(await link.textContent())
+      await expect(page.locator('#qty')).toHaveValue('7')
+    }
+  })
+}
+
+test('old group names reach the new group and translate to its current address',async({page})=>{
+  for(const [old,current] of [
+    ['finding-the-work','principles-representation'],['get-to-the-work','principles-representation'],
+    ['see-whats-possible','principles-affordances'],['make-a-change','principles-action'],
+    ['follow-the-result','principles-transition'],['work-together','collaboration']
+  ]){
+    await openOrder(page,'index.html#'+old)
+    const group=page.locator('#'+current)
+    await expect(group.locator('h2')).toBeInViewport()
+    const translated=await group.getAttribute('data-translation')
+    await page.locator('#language').click()
+    await expect(page).toHaveURL(url=>url.hash==='#'+translated)
+    await expect(page.locator('#'+translated+' h2')).toBeInViewport()
+  }
 })
 
 for(const file of ['index.html','de.html']){

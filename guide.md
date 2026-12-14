@@ -44,7 +44,11 @@ The dots turn into a checkmark. My draft now shows eleven prints for €550. I c
 
 That puts me back at step one. If I choose Undo, the cycle runs again. The server records a second change, from eleven prints back to eight. Both events stay in the history.
 
-## [Get to the work](https://pqx.design/#get-to-the-work)
+**[Principles](https://pqx.design/#principles)**
+
+[1 Representation](https://pqx.design/#principles-representation) · [2 Affordances](https://pqx.design/#principles-affordances) · [3 Action](https://pqx.design/#principles-action) · [4 Command](https://pqx.design/#principles-command) · [5 Event](https://pqx.design/#principles-event) · [6 Transition](https://pqx.design/#principles-transition) · [Collaboration](https://pqx.design/#collaboration)
+
+## [Representation](https://pqx.design/#principles-representation)
 
 ### [Don’t start a funeral with logistics](https://pqx.design/#dont-start-a-funeral-with-logistics)
 
@@ -61,6 +65,18 @@ If I came for a blank canvas, give me a blank canvas.
 > **[After](https://pqx.design/#after-canvas)** Give me the canvas. Ask about a team when I invite someone.
 
 Open the order. You can already change the quantity. [Try it](https://pqx.design/#try-quantity-1)
+
+### [Show what belongs together](https://pqx.design/#show-what-belongs-together)
+
+- Put the title closer to the recipe than to the toolbar. Often you can just close the gap below the title.
+- Line up the ingredients. Indent a note under the ingredient it belongs to.
+- Make the recipe title stand out. A tall toolbar, a line across the page and a bold Print button all compete for attention. I came here to cook.
+
+> **[The recipe title belongs with the ingredients](https://pqx.design/#before-align)**
+>
+> **[Before](https://pqx.design/#before-align)** “Lemon cake” sits closer to the app name than to the ingredients. “Print” stands out most.
+>
+> **[After](https://pqx.design/#after-align)** Move the title closer to the ingredients. Give the recipe more space than the toolbar.
 
 ### [Your navigation shouldn’t read like a list of database tables](https://pqx.design/#your-navigation-shouldnt-read-like-a-list-of-database-tables)
 
@@ -93,64 +109,6 @@ Change the quantity, check the price and ask for approval on the same order. [Tr
 >
 > **[After](https://pqx.design/#after-paging)** I can scroll straight from 25 to 26 and see both at once.
 
-## [See what’s possible](https://pqx.design/#see-whats-possible)
-
-### [Show what belongs together](https://pqx.design/#show-what-belongs-together)
-
-- Put the title closer to the recipe than to the toolbar. Often you can just close the gap below the title.
-- Line up the ingredients. Indent a note under the ingredient it belongs to.
-- Make the recipe title stand out. A tall toolbar, a line across the page and a bold Print button all compete for attention. I came here to cook.
-
-> **[The recipe title belongs with the ingredients](https://pqx.design/#before-align)**
->
-> **[Before](https://pqx.design/#before-align)** “Lemon cake” sits closer to the app name than to the ingredients. “Print” stands out most.
->
-> **[After](https://pqx.design/#after-align)** Move the title closer to the ingredients. Give the recipe more space than the toolbar.
-
-### [Read first. Invite experimentation.](https://pqx.design/#read-first-invite-experimentation)
-
-- Start with the order as I’d read it. Leave out empty fields and placeholders.
-- Show the controls when I hover over the row or Tab to the number. On a phone, let me tap the row or zoom in.
-- I can look around without changing anything. If I try a change, let me undo it.
-
-> **[Reveal the controls anywhere on the row](https://pqx.design/#before-reach)**
->
-> **[Before](https://pqx.design/#before-reach)** Point at the artwork or tap it. Nothing happens. You have to aim right at the 8 to find the +.
->
-> **[After](https://pqx.design/#after-reach)** Point anywhere in the row or tap it. The + and − appear without moving the 8.
-
-[Try it](https://pqx.design/#try-quantity-1)
-
-### [The principle of least movement](https://pqx.design/#the-principle-of-least-movement)
-
-I’m about to click “Orders” and it moves. Now I have to find it again.
-
-- Keep links in place when I move the pointer, press Tab or choose a link. If bold text makes the active link wider, leave room for it or underline it.
-- Place the content where it belongs when you’re reading. Fit the controls around it so nothing jumps when they appear or disappear.
-- When something has to move, let me follow it. Keep the rest still.
-
-> **[Keep the link under my pointer](https://pqx.design/#before-quiet)**
->
-> **[Before](https://pqx.design/#before-quiet)** Move from Overview to Orders. Each arrow pushes the next link aside. When it disappears, the link jumps back.
->
-> **[After](https://pqx.design/#after-quiet)** Leave room for the arrow between the links. I can move across the menu without chasing a link.
-
-The quantity stays put as + and − appear. [Try it](https://pqx.design/#try-quantity-1)
-
-### [Show me what I can do next](https://pqx.design/#show-me-what-i-can-do-next)
-
-- Offer actions where I need them. I change the quantity on the order line and send the order to print at the total.
-- Return the available actions with the current state. Say who can take each action, what input it needs and what it will change.
-- Let me preview the result. Check permissions again when the command arrives.
-
-> **[Edit the order where you read it](https://pqx.design/#before-actions)**
->
-> **[Before](https://pqx.design/#before-actions)** I have to read through a form to find out what I ordered.
->
-> **[After](https://pqx.design/#after-actions)** Show the order first. Let me discover the quantity controls on the row and “Send to print” at the total.
-
-Point at the artwork, then at the total. On a phone, tap each one. With a keyboard, Tab from the quantity to “Send to print”. [Try it](https://pqx.design/#try-quantity-1)
-
 ### [Make toggles unambiguous](https://pqx.design/#show-the-current-state)
 
 ~~Dark~~ — Is it dark now, or will it turn dark when I click?
@@ -178,7 +136,37 @@ Point at the artwork, then at the total. On a phone, tap each one. With a keyboa
 >
 > **[After](https://pqx.design/#after-theme)** The button shows the current mode. I press it to switch to the next one.
 
-## [Make a change](https://pqx.design/#make-a-change)
+## [Affordances](https://pqx.design/#principles-affordances)
+
+### [Read first. Invite experimentation.](https://pqx.design/#read-first-invite-experimentation)
+
+- Start with the order as I’d read it. Leave out empty fields and placeholders.
+- Show the controls when I hover over the row or Tab to the number. On a phone, let me tap the row or zoom in.
+- I can look around without changing anything. If I try a change, let me undo it.
+
+> **[Reveal the controls anywhere on the row](https://pqx.design/#before-reach)**
+>
+> **[Before](https://pqx.design/#before-reach)** Point at the artwork or tap it. Nothing happens. You have to aim right at the 8 to find the +.
+>
+> **[After](https://pqx.design/#after-reach)** Point anywhere in the row or tap it. The + and − appear without moving the 8.
+
+[Try it](https://pqx.design/#try-quantity-1)
+
+### [Show me what I can do next](https://pqx.design/#show-me-what-i-can-do-next)
+
+- Offer actions where I need them. I change the quantity on the order line and send the order to print at the total.
+- Return the available actions with the current state. Say who can take each action, what input it needs and what it will change.
+- Let me preview the result. Check permissions again when the command arrives.
+
+> **[Edit the order where you read it](https://pqx.design/#before-actions)**
+>
+> **[Before](https://pqx.design/#before-actions)** I have to read through a form to find out what I ordered.
+>
+> **[After](https://pqx.design/#after-actions)** Show the order first. Let me discover the quantity controls on the row and “Send to print” at the total.
+
+Point at the artwork, then at the total. On a phone, tap each one. With a keyboard, Tab from the quantity to “Send to print”. [Try it](https://pqx.design/#try-quantity-1)
+
+## [Action](https://pqx.design/#principles-action)
 
 ### [Just edit it](https://pqx.design/#just-edit-it)
 
@@ -202,34 +190,6 @@ Point at the artwork, then at the total. On a phone, tap each one. With a keyboa
 
 [Try it](https://pqx.design/#try-quantity-2)
 
-### [Show when the change takes effect](https://pqx.design/#show-when-the-change-takes-effect)
-
-- Show which edits save automatically and which need confirmation. Make it clear what the next button will do.
-- If you reject my change, keep my input and show me what I can fix.
-- If the connection drops, let me check whether the command went through before I try again.
-
-> **[Saving the quantity and sending the order](https://pqx.design/#before-commit)**
->
-> **[Before](https://pqx.design/#before-commit)** I press + twice. Do I have to send the order to print to save the quantity?
->
-> **[After](https://pqx.design/#after-commit)** The app saves the quantity once, after the second click. The check confirms the new quantity. “Send to print” starts the print job.
-
-[Try it](https://pqx.design/#try-quantity-2)
-
-### [Fake it until you make it (but be true to what you promise)](https://pqx.design/#fake-it-until-you-make-it-but-be-true-to-what-you-promise)
-
-- I press +. Show me the new quantity and price right away.
-- Show me when you’re saving. If the save fails, restore the previous quantity and price. Tell me what happened and let me try again.
-- Show “In print queue” only once the queue accepts the job.
-
-> **[Show the change while it saves](https://pqx.design/#before-saving)**
->
-> **[Before](https://pqx.design/#before-saving)** I press +. A separate “+1” appears. The quantity and price still show the old values.
->
-> **[After](https://pqx.design/#after-saving)** Update the quantity and price together, right away. Show a check only when the server confirms the save.
-
-Press + to see what happens when the save fails. [Try it](https://pqx.design/#try-failure-2)
-
 ### [Show how far a change reaches](https://pqx.design/#show-how-far-a-change-reaches)
 
 - Before I confirm, show every appointment that will move. Let me change just one or the whole series.
@@ -241,37 +201,6 @@ Press + to see what happens when the save fails. [Try it](https://pqx.design/#tr
 > **[Before](https://pqx.design/#before-scope)** I moved the meeting on 14 May to 11:00. Will “Save” move the other two as well?
 >
 > **[After](https://pqx.design/#after-scope)** Let me choose between 14 May and all three meetings. Show me which times will change before I confirm.
-
-## [Follow the result](https://pqx.design/#follow-the-result)
-
-### [Say who decides](https://pqx.design/#say-who-decides)
-
-~~`RecordAcceptance`~~ → `Accept` → `Accepted`
-
-- Name the command after the action I want to take. Name the event after what happened. `AcceptInvitation` → `InvitationAccepted`.
-- If another system already made the decision, use `ObserveAcceptance` → `AcceptanceObserved`. Check the report without deciding again.
-
-> **[Accept an invitation](https://pqx.design/#before-decision)**
->
-> **[Before](https://pqx.design/#before-decision)** “RecordAcceptance” sounds like someone has already decided.
->
-> **[After](https://pqx.design/#after-decision)** I ask the system to accept. When it agrees, it records “Accepted”.
-
-The app asks the server to `ChangeQuantity`. The server records `QuantityChanged`. [Try it](https://pqx.design/#try-quantity-4)
-
-### [Let me follow the change](https://pqx.design/#let-me-follow-the-change)
-
-- Keep the order in place. Show what changed and who changed it right on the order.
-- When Mira approves it, “Awaiting approval” becomes “Approved.” Where I could withdraw the request, I can now send it to print.
-- Keep my place, my input and my keyboard focus. Make the result clear even if I turn off motion.
-
-> **[Print, then cancel](https://pqx.design/#before-history)**
->
-> **[Before](https://pqx.design/#before-history)** The label changes to “Cancel print job” while the event beside it still says “PrintJobQueued”.
->
-> **[After](https://pqx.design/#after-history)** Give cancellation its own line. Keep the print job visible until the server confirms the cancellation.
-
-Choose “Approve as Mira” to see her decision on your order. [Try it](https://pqx.design/#try-approval-6)
 
 ### [Make actions reversible](https://pqx.design/#make-actions-reversible)
 
@@ -289,19 +218,86 @@ Choose “Approve as Mira” to see her decision on your order. [Try it](https:/
 
 [Try it](https://pqx.design/#try-undo-2)
 
-### [Protect each contribution](https://pqx.design/#protect-each-contribution)
+## [Command](https://pqx.design/#principles-command)
 
-- Keep my draft and focus when someone else makes a change.
-- Merge independent edits. If two edits conflict, keep both versions.
-- Try it with two people. Let one go offline for a while.
+### [Show when the change takes effect](https://pqx.design/#show-when-the-change-takes-effect)
 
-> **[We both changed the time](https://pqx.design/#before-conflict)**
+- Show which edits save automatically and which need confirmation. Make it clear what the next button will do.
+- If you reject my change, keep my input and show me what I can fix.
+- If the connection drops, let me check whether the command went through before I try again.
+
+> **[Saving the quantity and sending the order](https://pqx.design/#before-commit)**
 >
-> **[Before](https://pqx.design/#before-conflict)** Mira’s edit replaces mine. My pickup time disappears.
+> **[Before](https://pqx.design/#before-commit)** I press + twice. Do I have to send the order to print to save the quantity?
 >
-> **[After](https://pqx.design/#after-conflict)** Keep both times and let us choose which one to use.
+> **[After](https://pqx.design/#after-commit)** The app saves the quantity once, after the second click. The check confirms the new quantity. “Send to print” starts the print job.
 
-## [Work together](https://pqx.design/#work-together)
+[Try it](https://pqx.design/#try-quantity-2)
+
+## [Event](https://pqx.design/#principles-event)
+
+### [Say who decides](https://pqx.design/#say-who-decides)
+
+~~`RecordAcceptance`~~ → `Accept` → `Accepted`
+
+- Name the command after the action I want to take. Name the event after what happened. `AcceptInvitation` → `InvitationAccepted`.
+- If another system already made the decision, use `ObserveAcceptance` → `AcceptanceObserved`. Check the report without deciding again.
+
+> **[Accept an invitation](https://pqx.design/#before-decision)**
+>
+> **[Before](https://pqx.design/#before-decision)** “RecordAcceptance” sounds like someone has already decided.
+>
+> **[After](https://pqx.design/#after-decision)** I ask the system to accept. When it agrees, it records “Accepted”.
+
+The app asks the server to `ChangeQuantity`. The server records `QuantityChanged`. [Try it](https://pqx.design/#try-quantity-4)
+
+## [Transition](https://pqx.design/#principles-transition)
+
+### [The principle of least movement](https://pqx.design/#the-principle-of-least-movement)
+
+I’m about to click “Orders” and it moves. Now I have to find it again.
+
+- Keep links in place when I move the pointer, press Tab or choose a link. If bold text makes the active link wider, leave room for it or underline it.
+- Place the content where it belongs when you’re reading. Fit the controls around it so nothing jumps when they appear or disappear.
+- When something has to move, let me follow it. Keep the rest still.
+
+> **[Keep the link under my pointer](https://pqx.design/#before-quiet)**
+>
+> **[Before](https://pqx.design/#before-quiet)** Move from Overview to Orders. Each arrow pushes the next link aside. When it disappears, the link jumps back.
+>
+> **[After](https://pqx.design/#after-quiet)** Leave room for the arrow between the links. I can move across the menu without chasing a link.
+
+The quantity stays put as + and − appear. [Try it](https://pqx.design/#try-quantity-1)
+
+### [Fake it until you make it (but be true to what you promise)](https://pqx.design/#fake-it-until-you-make-it-but-be-true-to-what-you-promise)
+
+- I press +. Show me the new quantity and price right away.
+- Show me when you’re saving. If the save fails, restore the previous quantity and price. Tell me what happened and let me try again.
+- Show “In print queue” only once the queue accepts the job.
+
+> **[Show the change while it saves](https://pqx.design/#before-saving)**
+>
+> **[Before](https://pqx.design/#before-saving)** I press +. A separate “+1” appears. The quantity and price still show the old values.
+>
+> **[After](https://pqx.design/#after-saving)** Update the quantity and price together, right away. Show a check only when the server confirms the save.
+
+Press + to see what happens when the save fails. [Try it](https://pqx.design/#try-failure-2)
+
+### [Let me follow the change](https://pqx.design/#let-me-follow-the-change)
+
+- Keep the order in place. Show what changed and who changed it right on the order.
+- When Mira approves it, “Awaiting approval” becomes “Approved.” Where I could withdraw the request, I can now send it to print.
+- Keep my place, my input and my keyboard focus. Make the result clear even if I turn off motion.
+
+> **[Print, then cancel](https://pqx.design/#before-history)**
+>
+> **[Before](https://pqx.design/#before-history)** The label changes to “Cancel print job” while the event beside it still says “PrintJobQueued”.
+>
+> **[After](https://pqx.design/#after-history)** Give cancellation its own line. Keep the print job visible until the server confirms the cancellation.
+
+Choose “Approve as Mira” to see her decision on your order. [Try it](https://pqx.design/#try-approval-6)
+
+## [Collaboration](https://pqx.design/#collaboration)
 
 ### [Start sharing with a link](https://pqx.design/#start-sharing-with-a-link)
 
@@ -337,6 +333,18 @@ See [Andrew Culver, *Teams should be an MVP feature!*](https://blog.bullettrain.
 > **[Before](https://pqx.design/#before-second)** To join the museum, Mira has to leave the studio.
 >
 > **[After](https://pqx.design/#after-second)** Mira owns the studio and can read the museum’s orders. Each membership has its own role.
+
+### [Protect each contribution](https://pqx.design/#protect-each-contribution)
+
+- Keep my draft and focus when someone else makes a change.
+- Merge independent edits. If two edits conflict, keep both versions.
+- Try it with two people. Let one go offline for a while.
+
+> **[We both changed the time](https://pqx.design/#before-conflict)**
+>
+> **[Before](https://pqx.design/#before-conflict)** Mira’s edit replaces mine. My pickup time disappears.
+>
+> **[After](https://pqx.design/#after-conflict)** Keep both times and let us choose which one to use.
 
 ### [Keep links working through renames](https://pqx.design/#keep-links-working-through-renames)
 

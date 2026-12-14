@@ -30,6 +30,8 @@ Run `npm run film`. The first run downloads speech models and can compile whispe
 
 Edit [content/guide.yaml](content/guide.yaml). It holds the cycle, groups, principles, examples and reading links. Each entry has one place in the sequence and a pair of translations. Use Markdown for lists, emphasis and links inside the text. Keep existing anchors when you reword a title.
 
+The first six groups use `step` to take their names from the corresponding stages of the cycle. Collaboration follows them as a separate group. Keep a principle with the decision it helps someone make. Move its whole entry, including the comparison and links, when you change its place. Keep previous addresses in `formerAnchors`, using a list for headings with more than one earlier address.
+
 Use `try.scene` and `try.step` to open an order at a particular step. The scene names come from `scene` in `src/order.mjs`. An optional `hint` introduces the interaction.
 
 The whole catalog stays visible. Link to a principle by its heading. If an address has to change, add the old anchor under the new one in `formerAnchors` so bookmarks still work.
