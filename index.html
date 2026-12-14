@@ -42,6 +42,7 @@ article+article{border-top:1px solid var(--line)}
 .permalink:is(:hover,:focus-visible)::after{opacity:1}
 @media print{.permalink::after{display:none}}
 .guide-cycle>p{padding:12px 0 18px;color:var(--muted)}
+.guide-cycle>p a{text-decoration-color:var(--edge);text-underline-offset:3px}
 .guide-cycle{counter-reset:phase}
 .guide-cycle h3:before{counter-increment:phase;content:counter(phase);font:500 14px/1 monospace;color:var(--green);margin-right:15px}
 article p,li+li{margin-top:12px}
@@ -75,7 +76,10 @@ header a:hover{text-decoration:underline}
 #theme{border:none;background:none;padding:0}
 #hero{padding:clamp(12px,2.4vw,36px) 0 clamp(28px,4vw,62px)}
 #lead{max-width:760px;margin:0 auto 30px;text-align:center}
-#lead p{margin:12px auto 0;color:var(--muted);max-width:54ch;text-wrap:balance}
+#lead p{margin:12px auto 0;color:var(--muted);max-width:76ch;text-wrap:balance}
+#lead p [data-paired]{border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+@media(min-width:760px){#lead .sentence{display:inline-block;max-width:100%}}
+#lead p [data-paired=true]{color:var(--ink);background:var(--pair);box-shadow:0 0 0 2px var(--pair);text-decoration:underline var(--green);text-underline-offset:3px}
 h1{font-size:clamp(36px,5.3vw,72px);letter-spacing:-.055em}
 h1,h2,h3{hyphens:auto}
 #example figure{display:grid;grid-template-columns:30% minmax(0,1fr);grid-template-areas:"flow flow" "caption stage";column-gap:5%;max-width:1010px;margin:auto}
@@ -104,6 +108,7 @@ h1,h2,h3{hyphens:auto}
 .fact{font-size:14px;line-height:24px;text-align:center;min-width:0;overflow-wrap:anywhere;opacity:0;font-variant-numeric:tabular-nums}
 .fact[data-shown=true]{opacity:1}
 /* Playback stays quiet. A reader pointing at a control gets stronger feedback. */
+#hero{--pair:color-mix(in srgb,var(--green) 20%,var(--soft))}
 #cycle{--here:color-mix(in srgb,var(--green) 4%,var(--soft));--pointed:color-mix(in srgb,var(--green) 27%,var(--soft))}
 #cycle [aria-current]{color:var(--green)}
 #cycle .phase-button[aria-current]:before{background:var(--here)}
@@ -112,13 +117,16 @@ h1,h2,h3{hyphens:auto}
 #cycle .phase-button span:after,.choices span:after{content:"";position:absolute;left:50%;bottom:-5px;width:10px;height:2px;background:currentColor;border-radius:1px;transform:translateX(-50%);opacity:0}
 #cycle [aria-current] span:after,.choices[data-active=true] [data-lit=true] span:after{opacity:.75}
 #cycle button:is(:hover,:focus-visible){color:var(--ink)}
-#cycle .phase-button:is(:hover,:focus-visible):before,#cycle .choices button:is(:hover,:focus-visible){background:var(--pointed)}
+#cycle .phase-button[data-paired=true]{color:var(--ink)}
+#cycle .phase-button[data-paired=true]:before{background:var(--pair)}
+#cycle .choices button:is(:hover,:focus-visible){background:var(--pointed)}
 #cycle .choices span:after{bottom:-3px}
 #example :focus-visible{outline-color:var(--green)}
 #cycle button:focus-visible{outline:2px solid var(--green);outline-offset:-3px}
 .back{height:16px;margin:0 8.4% 3px;border:1px solid var(--edge);border-bottom:0;border-radius:12px 12px 0 0;position:relative;color:var(--edge)}
 .back:before{content:"";position:absolute;width:7px;height:7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;left:-.5px;bottom:2px;transform:translateX(-50%) rotate(45deg)}
 @media(prefers-reduced-motion:no-preference){
+ #lead p [data-paired]{transition:background-color .2s,box-shadow .2s,color .2s}
  #cycle button,#cycle button:before,#cycle span:after{transition:background-color .42s ease,color .35s ease,opacity .38s ease}
  #cycle button:is(:hover,:focus-visible),#cycle button:is(:hover,:focus-visible):before{transition-duration:.25s}
  .fact{transition:opacity .32s ease}
@@ -307,6 +315,7 @@ figcaption{grid-area:caption;display:flex;flex-direction:column;align-items:star
  .history-line .fact:nth-child(4),.history-line .fact:nth-child(5){grid-row:2;grid-column:span 3;color:var(--muted)}
  .history-line .fact:not(:first-child,:nth-child(4)):before{content:'→';position:absolute;left:0;transform:translateX(-50%);color:var(--edge)}
  .back{height:10px}
+ .back[data-label]:after{content:attr(data-label);position:absolute;top:-1px;left:50%;transform:translate(-50%,-50%);background:var(--paper);padding:0 8px;font-size:12px;line-height:1.2;color:var(--green)}
 }
 @media(max-width:540px){
  header a.grow+a{display:none}
@@ -345,7 +354,7 @@ figcaption{grid-area:caption;display:flex;flex-direction:column;align-items:star
  #hero{padding-top:6px}
  h1{font-size:clamp(36px,6.6vh,54px)}
  #lead{margin-bottom:20px}
- #lead p{margin-top:8px;max-width:66ch;font-size:16px}
+ #lead p{margin-top:8px;font-size:16px}
  #flow{--track:44px}
  #product{padding-block:12px}
  #prints{width:clamp(65px,10.5vh,88px)}
@@ -2009,8 +2018,7 @@ paint();system.addEventListener('change',paint)
 </div>
 <section class="guide-cycle" id="the-affordance-cycle" data-translation="der-affordance-cycle">
       <h2><a href="#the-affordance-cycle">The affordance cycle</a></h2>
-      <p>Let users follow their curiosity, discover what they can do and act with confidence. Let them follow each change and discover what they can do next.</p>
-<article id="representation" data-translation="darstellung">
+      <p><a data-step="1" href="#representation">Intuitive design makes sense at a glance.</a> <a data-step="2" href="#affordances">It sparks curiosity and reveals what’s possible.</a> <a data-step="3" href="#action">Users understand what an action will do</a> <a data-step="4" href="#command">and commit with confidence.</a> <a data-step="6" href="#transition">Let them follow</a> <a data-step="5" href="#event">each change</a> <a data-step="2" href="#affordances">and discover what they can do next.</a></p><article id="representation" data-translation="darstellung">
         <h3><a class="permalink" href="#representation">Representation</a></h3>
         <div class="advice"><p>My draft order lists eight art prints at €50 each. The total is €400.</p>
 </div>
@@ -2038,9 +2046,10 @@ paint();system.addEventListener('change',paint)
         <div class="advice"><p>The server checks the command and accepts the change. The <code>QuantityChanged</code> event is the primary record of that decision.</p>
 </div>
       </article>
-<article id="representation-2" data-translation="darstellung-2">
-        <h3><a class="permalink" href="#representation-2">Representation</a></h3>
-        <div class="advice"><p>The dots turn into a checkmark. My draft now shows eleven prints for €550. I can ask Mira for approval, change the quantity again or undo my edit.</p>
+<article id="transition" data-translation="uebergang">
+        <h3 id="representation-2"><a class="permalink" href="#transition">Transition</a></h3>
+        <div class="advice"><p>Keep everything else in place so users can follow what happened, even when someone else acted.</p>
+<p>The dots turn into a checkmark. My draft now shows eleven prints for €550. I can ask Mira for approval, change the quantity again or undo my edit.</p>
 <p>That puts me back at step one. If I choose Undo, the cycle runs again. The server records a second change, from eleven prints back to eight. Both events stay in the history.</p>
 </div>
       </article></section>
@@ -2086,7 +2095,6 @@ window.addEventListener('storage',e=>{if(e.key===toneKey||e.key===null)syncMode(
 window.addEventListener('pageshow',e=>{if(e.persisted)syncMode()});
 const cycle=q('.guide-cycle');
 q('h1').textContent=cycle.querySelector('h2').textContent;
-q('#lead>p').innerHTML=cycle.querySelector('p').innerHTML;
 var catalog=(()=>{var P=Object.defineProperty;var D=Object.getOwnPropertyDescriptor;var J=Object.getOwnPropertyNames;var K=Object.prototype.hasOwnProperty;var X=(t,r)=>{for(var g in r)P(t,g,{get:r[g],enumerable:!0})},Y=(t,r,g,o)=>{if(r&&typeof r=="object"||typeof r=="function")for(let m of J(r))!K.call(t,m)&&m!==g&&P(t,m,{get:()=>r[m],enumerable:!(o=D(r,m))||o.enumerable});return t};var j=t=>Y(P({},"__esModule",{value:!0}),t);var _={};X(_,{comparisons:()=>L});var R=t=>Number.isInteger(t)&&t>=1&&t<=99,I=t=>t*50>500;function F(t,r){if(!t.querySelector("[data-step]"))return;let g=document.documentElement.lang==="de",o=(a,x)=>g?x:a,m=a=>o("\u20AC"+a*50,a*50+" \u20AC"),v=t.dataset.example,d=v==="commit"||v==="saving",c=t.querySelectorAll("[data-step]"),f=t.querySelectorAll(".ex-send"),s=t.querySelectorAll(".ex-status,.after-scene .ex-top b:not(.ex-total)"),i=t.querySelector(".ex-check"),u=t.querySelector(".ex-delta"),p=t.querySelector("[data-target=row]"),y=t.querySelector("[data-target=total]")?.firstChild,A=[...t.querySelectorAll(".proof-scene")].filter(a=>a.querySelector(".ex-quantity")),w,h,C;function n(a){let x=a==="pending";if(a&&(t.dataset.saving=a),i&&i.setAttribute("aria-label",x?o("Saving","Speichern\u2026"):o("Saved","Gespeichert")),u){let q=h-w;u.textContent=q?(q>0?"+":"\u2212")+Math.abs(q):""}for(let q of A){let M=x&&u&&q.classList.contains("before-scene")?w:h;q.querySelector(".ex-quantity b").textContent=M,q.querySelector(".ex-total").textContent=m(M)}for(let q of c)q.setAttribute("aria-disabled",!R(h+Number(q.dataset.step)));if(p&&(p.textContent=h),!f.length)return;let b=I(h),T=t.hasAttribute("data-sent"),B=b?o("Awaiting approval","Wartet auf Freigabe"):o("In print queue","Druck vorgemerkt"),Q=T?B:o("Draft","Entwurf");for(let q of s)q.textContent=Q;y&&(y.nodeValue=Q);for(let q of f){let M=b?o("Request approval","Freigabe anfragen"):q.dataset.send,W=b?o("Withdraw request","Zur\xFCckziehen"):q.dataset.cancel;q.textContent=T?W:M,q.setAttribute("aria-disabled",x)}}function e(){d&&(clearTimeout(C),w=h=v==="commit"?8:9,n("ready"))}function l(a){if(R(h+a)){if(h+=a,!d){n();return}if(clearTimeout(C),h===w){n("ready");return}n("pending"),C=setTimeout(()=>{w=h,n("saved")},1450)}}function S(){t.hasAttribute("data-sent")&&(t.removeAttribute("data-sent"),n())}w=h=Number(A[0].querySelector(".ex-quantity b").textContent);for(let a of c)a.onfocus=()=>r("number"),a.onclick=()=>{r("number"),d&&!t.dataset.saving&&(w=h=Number(a.parentNode.querySelector("b").textContent)),l(Number(a.dataset.step))};for(let a of f)a.onfocus=()=>r("total"),a.onclick=()=>{a.getAttribute("aria-disabled")!=="true"&&(r("total"),t.toggleAttribute("data-sent"),n())};return{start:e,reset:S,change:l}}function H(t){let r=V(t),g=[...t.querySelectorAll(".proof-scene[inert]")],o=t.querySelector(".after-scene .gs-list");o&&o.addEventListener("wheel",c=>{if(!c.cancelable||c.ctrlKey||c.metaKey||c.shiftKey)return;let{deltaMode:f,deltaY:s,deltaX:i}=c;if(!s||Math.abs(i)>Math.abs(s))return;let u=o.scrollHeight-o.clientHeight;if(s>0?o.scrollTop>=u-.5:o.scrollTop<=0)return;let p=f===1?parseFloat(getComputedStyle(o).lineHeight):f===2?o.clientHeight:1;c.preventDefault(),o.scrollTop+=s*p},{passive:!1});let m=t.querySelector(".ex-label[role=checkbox]");if(m){m.onclick=()=>m.setAttribute("aria-checked",m.getAttribute("aria-checked")!=="true");let c=t.querySelector(".ex-alert"),f=c.querySelector("span");c.onclick=()=>{let i=c.getAttribute("aria-checked")!=="true";c.setAttribute("aria-checked",i),f.textContent=i?f.dataset.on:f.dataset.off};let s=t.querySelectorAll(".ex-pair button");for(let i of s)i.onclick=()=>{for(let u of s)u.setAttribute("aria-pressed",u===i)}}let v=t.querySelectorAll("[data-scope]");for(let c of v){let f=()=>{for(let s of v)s.setAttribute("aria-pressed",s===c);t.querySelectorAll(".after-scene .ex-date").forEach((s,i)=>{let u=i===1||c.dataset.scope==="all";s.classList.toggle("ex-selected",u),s.querySelector("b").textContent=u?"11:00":"10:00"})};c.onclick=f,c.onpointerenter=s=>{s.pointerType==="mouse"&&f()}}let d;return(c,f)=>{let s=c===100?"after":c===0?"before":"partial";if(s!==d){d=s,r(s,f),t.removeAttribute("data-interactive");for(let i of g){let u=i.classList.contains(s+"-scene");i.inert=!u,i.setAttribute("aria-hidden",!u),u&&(t.dataset.interactive=s)}}}}function z(t){if(t.dataset.example!=="links")return;let r=t.querySelector(".co-rename s").textContent,g=t.querySelector(".co-rename strong").textContent,o=t.querySelector(".co-bookmark .co-address>span").textContent,m=t.querySelector(".after-scene .co-location .co-address>span").textContent,v=t.querySelectorAll(".co-window");return d=>{let c=d==="resolved"||d==="rest";for(let f of v){let s=f.querySelector(".co-result"),i=f.querySelector(".co-missing"),u=c&&!!i,p=d==="original";f.querySelector(".co-location .co-address>span").textContent=p||d==="open"||u?o:m,s.querySelector("span").textContent=p?r:g,s.hidden=u,i&&(i.hidden=!u)}}}var G={links:[[0,"rename","original"],[800,null,"rename"],[630,"bookmark"],[560,null,"open"],[640,null,"resolved"],[540]],quiet:[[0,"overview","overview"],[650,"orders"],[490,null,"orders"],[470,"orders"],[490,"team"],[490,null,"team"],[420,"orders"],[500,null,"orders"],[470,"orders"],[580]],reach:[[0,"start","rest"],[450,"row"],[430,null,"row"],[1250,"number"],[460,null,"number"],[900,"row"],[490,null,"row"],[550]],actions:[[0,"start","rest"],[460,"row"],[390,null,"row"],[1250,"total"],[440,null,"total"],[1400]],edit:[[0,"start","rest"],[680,"row"],[360,null,"row"],[1250,"start"],[420,null,"rest"],[670]],commit:[[0,"row","rest"],[440,"plus"],[510,null,"press"],[140,null,"release"],[200,null,"press"],[140,null,"release"],[310,"row"],[1740]],saving:[[0,"row","rest"],[440,"plus"],[510,null,"press"],[140,null,"release"],[430,"row"],[1740]]};function V(t){let r=t.querySelector(".replay");if(!r)return()=>{};let g=t.dataset.example,o=G[g],m=[...t.querySelectorAll(".proof-scene")],v=matchMedia("(prefers-reduced-motion: reduce)"),d=!1,c,f=!1,s=t.querySelectorAll(".ex-nav button"),i=z(t);function u(n){t.dataset.cue=n,i?.(n);for(let e of s)e.setAttribute("aria-pressed",e.dataset.find===n)}function p(n){for(let e of m){let l=e.querySelector(".ex-pointer"),S={start:".ex-top,.ex-field",row:".ex-stack",number:".ex-quantity b",total:".ex-total",plus:".ex-plus"},x=(e.querySelector('[data-target="'+n+'"]')||e.querySelector(S[n]||'[data-find="'+n+'"] span')).getBoundingClientRect(),b=l.parentNode.getBoundingClientRect(),T=n==="plus";l.style.setProperty("--point-x",x.left-b.left+x.width*(T?.59:.55)+"px"),l.style.setProperty("--point-y",x.top-b.top+x.height*(T?.36:.65)+"px")}}function y(){clearTimeout(c),t.removeAttribute("data-playing")}function A(){y(),u(g==="quiet"?"overview":i?"rest":"row")}function w(){if(y(),f=!1,t.hasAttribute("data-sent")){u("total");return}for(let l of t.querySelectorAll(".co-page[aria-live]"))l.removeAttribute("aria-live");C?.start();let n=0;function e(){let[,l,S]=o[n++];if(S&&u(S),S==="press"&&C.change(1),l&&p(l),n===o.length){y();return}t.dataset.playing=String(n),c=setTimeout(e,o[n][0])}e()}function h(n){y(),f=!0,u(n)}for(let n of t.querySelectorAll(".co-bookmark"))n.onclick=()=>{n.closest(".co-window").querySelector(".co-page").setAttribute("aria-live","polite"),h("open"),c=setTimeout(()=>u("resolved"),640)};for(let n of t.querySelectorAll("[data-find]")){let e=()=>h(n.dataset.find);n.onfocus=n.onclick=e,n.onpointerenter=l=>{l.pointerType==="mouse"&&e()}}for(let n of t.querySelectorAll(".ex-product,.ex-bottom")){let e=function(){(n.matches(".ex-product")?["row","number"]:["total"]).includes(t.dataset.cue)&&u("rest")};n.onpointerleave=l=>{f&&l.pointerType==="mouse"&&!n.querySelector(":focus-visible")&&e()},n.onfocusout=l=>{!n.contains(l.relatedTarget)&&!n.matches(":hover")&&e()}}let C=F(t,h);return A(),r.hidden=!1,r.onclick=()=>{C?.reset(),w()},v.addEventListener("change",()=>v.matches?A():d&&w()),new IntersectionObserver(([n])=>{n.intersectionRatio>=.6&&!d&&(d=!0,!f&&!v.matches&&w()),!n.isIntersecting&&d&&(d=!1,y(),i&&u("rest"))},{threshold:[0,.6]}).observe(m[0]),(n,e)=>{n==="partial"||v.matches||(e==="button"||d)&&!t.querySelector(".proof-scene:focus-within")&&w()}}function Z(t){let r=t.querySelector(".wipe"),g=t.querySelector(".flip"),o=t.querySelectorAll(".proof-note"),m=o[0].querySelector("b").textContent,v=o[1].querySelector("b").textContent,d=t.querySelector(".permalink"),c=t.querySelector(".before-scene"),f=H(t),s=0,i=!1,u,p;function y(e,l){s=e,f(e,l);let S=e>=50,a=o[Number(S)];d.hash!=="#"+a.id&&d.setAttribute("href","#"+a.id),r.value=e,t.classList.toggle("swiping",l==="button"),t.classList.toggle("fixed",S),r.parentElement.style.setProperty("--reveal",e+"%"),r.setAttribute("aria-valuetext",e===0?m:e===100?v:r.value+"% "+v),r.setAttribute("aria-describedby",a.id),g.setAttribute("aria-describedby",a.id);for(let x of o)x.setAttribute("aria-hidden",x!==a)}function A(){let e=d.hash;location.hash!==e&&history.replaceState(history.state,"",e)}function w(){let e=t.closest("article"),S=o[0].getBoundingClientRect().top-e.getBoundingClientRect().top+parseFloat(getComputedStyle(e).scrollMarginTop);for(let a of o)a.style.scrollMarginTop=S+"px"}d.addEventListener("click",w);function h(){document.readyState!=="complete"||i||(s&&y(0),u=c.getBoundingClientRect().top-12)}function C(e){i=e===100,y(e),w(),h()}function n(e){if(i||p||t.matches(":focus-within"))return;let l=c.getBoundingClientRect();if(l.top>=innerHeight*.51&&(u=void 0),l.top>=innerHeight){s&&y(0);return}if(l.bottom<=0){s!==100&&y(100);return}let S=Math.min(u??1/0,innerHeight*.51),a=Math.min(S-112,innerHeight*.13),x=Math.max(0,Math.min(1,(S-l.top)/(S-a))),b=100*x*x*(3-2*x),T=b-s;if(T)if(Math.abs(T)<=e)y(b,"scroll");else return y(s+Math.sign(T)*e,"scroll"),!0}return r.onpointerdown=e=>{e.pointerType==="touch"?p={x:e.clientX,y:e.clientY,value:s}:i=!0},r.onpointerup=e=>{i&&e.pointerType!=="touch"&&A()},r.onpointermove=e=>{if(!p||p.dragging)return;let l=Math.abs(e.clientX-p.x);l>5&&l>Math.abs(e.clientY-p.y)&&(p.dragging=!0)},r.onpointercancel=r.ontouchcancel=()=>{p&&(y(p.value),p=null)},r.ontouchend=()=>{p&&(i=!0,y(r.valueAsNumber),A(),p=null)},r.oninput=()=>{p&&!p.dragging||(i=!0,y(r.valueAsNumber))},r.onchange=()=>{i&&!p&&A()},g.onclick=()=>{i=!0,y(r.valueAsNumber>=50?0:100,"button"),A()},y(0),t.classList.add("interactive"),g.hidden=r.hidden=t.querySelector(".proof-bar").hidden=!1,{open:C,follow:n,begin:h}}var L=new Map;for(let t of document.querySelectorAll("[data-example]"))L.set(t.dataset.example,Z(t));var U=matchMedia("(prefers-reduced-motion: reduce)"),N,E;function O(t){if(N=null,U.matches||window.visualViewport?.scale>1)return;let g=100*(E?Math.min(t-E,32):1e3/60)/260,o=!1;for(let m of L.values())m.follow(g)&&(o=!0);E=o?t:void 0,o&&(N=requestAnimationFrame(O))}window.addEventListener("scroll",()=>{N||(N=requestAnimationFrame(O))},{passive:!0});return j(_);})();
 
 const {comparisons}=catalog;
@@ -2155,6 +2163,6 @@ q('#language').onclick=e=>{
  e.currentTarget.href=link
 };
 </script>
-<script src="./order.js?v=2623f0c519b0"></script>
+<script src="./order.js?v=6dd790dd768e"></script>
 
 </html>

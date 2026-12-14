@@ -6,7 +6,7 @@ UX-Prinzipien im Entwurf
 
 ## [Der Affordance Cycle](https://pqx.design/de.html#der-affordance-cycle)
 
-Lass Nutzer ihrer Neugier folgen und entdecken, was sie tun können. Gib ihnen die Sicherheit, es auszuprobieren. Lass sie jede Änderung mitverfolgen und erkennen, was sie als Nächstes tun können.
+[Intuitives Design versteht man auf Anhieb.](https://pqx.design/de.html#darstellung) [Es weckt Neugier und zeigt, was möglich ist.](https://pqx.design/de.html#moeglichkeiten) [Wer weiß, was eine Handlung bewirkt,](https://pqx.design/de.html#handlung) [kann sich bewusst dafür entscheiden.](https://pqx.design/de.html#auftrag) [Lass Nutzer mitverfolgen,](https://pqx.design/de.html#uebergang) [was sich ändert,](https://pqx.design/de.html#ereignis) [und entdecken, was sie als Nächstes tun können.](https://pqx.design/de.html#moeglichkeiten)
 
 [Druckauftrag ausprobieren](https://pqx.design/de.html)
 
@@ -36,7 +36,9 @@ Mit „Freigabe anfragen“ schicke ich Mira die Anfrage. Das ist ein eigener Au
 
 Der Server prüft den Auftrag und nimmt die Änderung an. Er hält seine Entscheidung im Ereignis `QuantityChanged` fest.
 
-### [Darstellung](https://pqx.design/de.html#darstellung-2)
+### [Übergang](https://pqx.design/de.html#uebergang)
+
+Lass alles andere an seinem Platz. So können Nutzer nachvollziehen, was passiert ist, auch wenn jemand anders gehandelt hat.
 
 Aus den Punkten wird ein Häkchen. Im Entwurf stehen jetzt elf Drucke für 550 €. Ich kann Mira um Freigabe bitten, die Menge erneut ändern oder die Änderung zurücknehmen.
 

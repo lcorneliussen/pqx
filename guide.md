@@ -6,7 +6,7 @@ Draft UX principles
 
 ## [The affordance cycle](https://pqx.design/#the-affordance-cycle)
 
-Let users follow their curiosity, discover what they can do and act with confidence. Let them follow each change and discover what they can do next.
+[Intuitive design makes sense at a glance.](https://pqx.design/#representation) [It sparks curiosity and reveals what’s possible.](https://pqx.design/#affordances) [Users understand what an action will do](https://pqx.design/#action) [and commit with confidence.](https://pqx.design/#command) [Let them follow](https://pqx.design/#transition) [each change](https://pqx.design/#event) [and discover what they can do next.](https://pqx.design/#affordances)
 
 [Try the print order](https://pqx.design/)
 
@@ -36,7 +36,9 @@ To ask Mira, I have to choose “Request approval”. That sends a separate comm
 
 The server checks the command and accepts the change. The `QuantityChanged` event is the primary record of that decision.
 
-### [Representation](https://pqx.design/#representation-2)
+### [Transition](https://pqx.design/#transition)
+
+Keep everything else in place so users can follow what happened, even when someone else acted.
 
 The dots turn into a checkmark. My draft now shows eleven prints for €550. I can ask Mira for approval, change the quantity again or undo my edit.
 
