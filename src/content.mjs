@@ -114,8 +114,7 @@ export function html({name,status,tagline,cycle,groups,foundations,notes,t},temp
     const forward=next?`<a class="next-principle" href="#${next}">${t('Next principle','Nächstes Prinzip')} ↓</a>`:''
     return `<article id="${anchor}" data-translation="${translation}">
         ${heading}
-        ${note?copy:`<div class="advice">${copy}</div>`}
-        ${illustration}${forward}
+        ${note?copy:`<div class="advice">${copy}</div>${illustration}${forward}`}
       </article>`
   }
   function section({anchor,translation,aliases,title,items,step,links},kind){
