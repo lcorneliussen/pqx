@@ -2,6 +2,7 @@
   "private": true,
   "scripts": {
     "build": "node build.mjs",
+    "export:cycle": "npm run build && node tools/export-cycle.mjs",
     "test": "npm run test:unit && npm run test:ui",
     "test:unit": "node --test test/*.test.mjs",
     "test:ui": "npm run build && playwright test",

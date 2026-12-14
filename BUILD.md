@@ -6,6 +6,12 @@ Run `npm ci` once. Use `npm run preview` or the Dekit task `preview/server` to w
 
 Run `npm run build` to generate `dist/`. The guide works without JavaScript. React and UI SDK run the interactive example in the browser. The demo simulates the server decision locally. It never submits an order. Try ten and eleven prints to see both paths.
 
+## Export the affordance cycle
+
+Install Chromium with `npx playwright install chromium --only-shell` and make sure FFmpeg with libx264 is on your path. Run `npm run export:cycle` for English or `npm run export:cycle -- de` for German. Find the looping GIF and silent MP4 in `exports/`.
+
+The [exporter](tools/export-cycle.mjs) builds the guide and hovers each phrase on the page. Edit the words and their stage numbers once in `cycle.intro` in [content/guide.yaml](content/guide.yaml). The site and the animation use the same pairings. [The framing styles](tools/cycle.css) only apply during capture.
+
 ## Edit the catalog
 
 Edit [content/guide.yaml](content/guide.yaml). It holds the cycle, groups, principles, examples and reading links. Each entry has one place in the sequence and a pair of translations. Use Markdown for lists, emphasis and links inside the text. Keep existing anchors when you reword a title.
