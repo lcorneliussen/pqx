@@ -55,7 +55,7 @@ test.describe('server communication',()=>{
   test.use({reducedMotion:'no-preference'})
 
   for(const [width,height,file] of [[1280,860,'index.html'],[390,844,'de.html']]){
-    test(`printing goes up to Command, through Event and Representation, then back to the card at ${width}px`,async({page})=>{
+    test(`printing goes up to Command, through Event and Transition, then back to the card at ${width}px`,async({page})=>{
       await page.setViewportSize({width,height})
       await openOrder(page,file+'?qty=9')
       const order=page.locator('#order')

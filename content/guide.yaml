@@ -17,9 +17,36 @@ cycle:
   title:
     en: The affordance cycle
     de: Der Affordance Cycle
+  # Sentence order can differ from the order of the stages.
   intro:
-    en: Let users follow their curiosity, discover what they can do and act with confidence. Let them follow each change and discover what they can do next.
-    de: Lass Nutzer ihrer Neugier folgen und entdecken, was sie tun können. Gib ihnen die Sicherheit, es auszuprobieren. Lass sie jede Änderung mitverfolgen und erkennen, was sie als Nächstes tun können.
+    - step: 1
+      words:
+        en: Intuitive design makes sense at a glance.
+        de: Intuitives Design versteht man auf Anhieb.
+    - step: 2
+      words:
+        en: It sparks curiosity and reveals what’s possible.
+        de: Es weckt Neugier und zeigt, was möglich ist.
+    - step: 3
+      words:
+        en: Users understand what an action will do
+        de: Wer weiß, was eine Handlung bewirkt,
+    - step: 4
+      words:
+        en: and commit with confidence.
+        de: kann sich bewusst dafür entscheiden.
+    - step: 6
+      words:
+        en: Let them follow
+        de: Lass Nutzer mitverfolgen,
+    - step: 5
+      words:
+        en: each change
+        de: was sich ändert,
+    - step: 2
+      words:
+        en: and discover what they can do next.
+        de: und entdecken, was sie als Nächstes tun können.
   items:
     - anchor:
         en: representation
@@ -89,17 +116,21 @@ cycle:
         de: |-
           Der Server prüft den Auftrag und nimmt die Änderung an. Er hält seine Entscheidung im Ereignis `QuantityChanged` fest.
     - anchor:
-        en: representation-2
-        de: darstellung-2
+        en: transition
+        de: uebergang
       title:
-        en: Representation
-        de: Darstellung
+        en: Transition
+        de: Übergang
       text:
         en: |-
+          Keep everything else in place so users can follow what happened, even when someone else acted.
+
           The dots turn into a checkmark. My draft now shows eleven prints for €550. I can ask Mira for approval, change the quantity again or undo my edit.
 
           That puts me back at step one. If I choose Undo, the cycle runs again. The server records a second change, from eleven prints back to eight. Both events stay in the history.
         de: |-
+          Lass alles andere an seinem Platz. So können Nutzer nachvollziehen, was passiert ist, auch wenn jemand anders gehandelt hat.
+
           Aus den Punkten wird ein Häkchen. Im Entwurf stehen jetzt elf Drucke für 550 €. Ich kann Mira um Freigabe bitten, die Menge erneut ändern oder die Änderung zurücknehmen.
 
           Damit bin ich wieder bei Schritt eins. Wähle ich „Rückgängig“, läuft der Zyklus erneut. Der Server hält die zweite Änderung fest, von elf Drucken zurück auf acht. Beide Ereignisse bleiben im Verlauf.
@@ -843,6 +874,8 @@ notes:
 
 # Keep old bookmarks working. Each current anchor points to its former spelling.
 formerAnchors:
+  transition: representation-2
+  uebergang: darstellung-2
   get-to-the-work: finding-the-work
   direkt-zur-arbeit: zur-arbeit-finden
   make-a-change: shaping-an-action

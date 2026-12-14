@@ -9,6 +9,21 @@ const source=read('content/guide.yaml')
 const template=read('src/page.html')
 const guides=editions(source)
 
+test('the opening maps its phrases to the same stages on the page and in Markdown',()=>{
+  for(const guide of guides){
+    const text=markdown(guide)
+    const page=html(guide,template)
+    const {items,intro}=guide.cycle
+    for(const {step,words} of intro){
+      const {anchor}=items[step-1]
+      assert.ok(text.includes('['+words+']('+guide.url+'#'+anchor+')'))
+      assert.ok(page.includes('data-step="'+step+'" href="#'+anchor+'">'+words+'</a>'))
+    }
+  }
+  assert.throws(()=>editions(source.replace('step: 6','step: 2')),/Explain every stage/)
+  assert.throws(()=>editions(source.replace('step: 6','step: 7')),/Invalid cycle phrase/)
+})
+
 test('both Markdown downloads come from the same content as the corresponding page',()=>{
   for(const guide of guides){
     const text=markdown(guide)

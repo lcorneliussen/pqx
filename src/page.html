@@ -42,6 +42,7 @@ article+article{border-top:1px solid var(--line)}
 .permalink:is(:hover,:focus-visible)::after{opacity:1}
 @media print{.permalink::after{display:none}}
 .guide-cycle>p{padding:12px 0 18px;color:var(--muted)}
+.guide-cycle>p a{text-decoration-color:var(--edge);text-underline-offset:3px}
 .guide-cycle{counter-reset:phase}
 .guide-cycle h3:before{counter-increment:phase;content:counter(phase);font:500 14px/1 monospace;color:var(--green);margin-right:15px}
 article p,li+li{margin-top:12px}
@@ -75,7 +76,10 @@ header a:hover{text-decoration:underline}
 #theme{border:none;background:none;padding:0}
 #hero{padding:clamp(12px,2.4vw,36px) 0 clamp(28px,4vw,62px)}
 #lead{max-width:760px;margin:0 auto 30px;text-align:center}
-#lead p{margin:12px auto 0;color:var(--muted);max-width:54ch;text-wrap:balance}
+#lead p{margin:12px auto 0;color:var(--muted);max-width:76ch;text-wrap:balance}
+#lead p [data-paired]{border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+@media(min-width:760px){#lead .sentence{display:inline-block;max-width:100%}}
+#lead p [data-paired=true]{color:var(--ink);background:var(--pair);box-shadow:0 0 0 2px var(--pair);text-decoration:underline var(--green);text-underline-offset:3px}
 h1{font-size:clamp(36px,5.3vw,72px);letter-spacing:-.055em}
 h1,h2,h3{hyphens:auto}
 #example figure{display:grid;grid-template-columns:30% minmax(0,1fr);grid-template-areas:"flow flow" "caption stage";column-gap:5%;max-width:1010px;margin:auto}
@@ -104,6 +108,7 @@ h1,h2,h3{hyphens:auto}
 .fact{font-size:14px;line-height:24px;text-align:center;min-width:0;overflow-wrap:anywhere;opacity:0;font-variant-numeric:tabular-nums}
 .fact[data-shown=true]{opacity:1}
 /* Playback stays quiet. A reader pointing at a control gets stronger feedback. */
+#hero{--pair:color-mix(in srgb,var(--green) 20%,var(--soft))}
 #cycle{--here:color-mix(in srgb,var(--green) 4%,var(--soft));--pointed:color-mix(in srgb,var(--green) 27%,var(--soft))}
 #cycle [aria-current]{color:var(--green)}
 #cycle .phase-button[aria-current]:before{background:var(--here)}
@@ -112,13 +117,16 @@ h1,h2,h3{hyphens:auto}
 #cycle .phase-button span:after,.choices span:after{content:"";position:absolute;left:50%;bottom:-5px;width:10px;height:2px;background:currentColor;border-radius:1px;transform:translateX(-50%);opacity:0}
 #cycle [aria-current] span:after,.choices[data-active=true] [data-lit=true] span:after{opacity:.75}
 #cycle button:is(:hover,:focus-visible){color:var(--ink)}
-#cycle .phase-button:is(:hover,:focus-visible):before,#cycle .choices button:is(:hover,:focus-visible){background:var(--pointed)}
+#cycle .phase-button[data-paired=true]{color:var(--ink)}
+#cycle .phase-button[data-paired=true]:before{background:var(--pair)}
+#cycle .choices button:is(:hover,:focus-visible){background:var(--pointed)}
 #cycle .choices span:after{bottom:-3px}
 #example :focus-visible{outline-color:var(--green)}
 #cycle button:focus-visible{outline:2px solid var(--green);outline-offset:-3px}
 .back{height:16px;margin:0 8.4% 3px;border:1px solid var(--edge);border-bottom:0;border-radius:12px 12px 0 0;position:relative;color:var(--edge)}
 .back:before{content:"";position:absolute;width:7px;height:7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;left:-.5px;bottom:2px;transform:translateX(-50%) rotate(45deg)}
 @media(prefers-reduced-motion:no-preference){
+ #lead p [data-paired]{transition:background-color .2s,box-shadow .2s,color .2s}
  #cycle button,#cycle button:before,#cycle span:after{transition:background-color .42s ease,color .35s ease,opacity .38s ease}
  #cycle button:is(:hover,:focus-visible),#cycle button:is(:hover,:focus-visible):before{transition-duration:.25s}
  .fact{transition:opacity .32s ease}
@@ -307,6 +315,7 @@ figcaption{grid-area:caption;display:flex;flex-direction:column;align-items:star
  .history-line .fact:nth-child(4),.history-line .fact:nth-child(5){grid-row:2;grid-column:span 3;color:var(--muted)}
  .history-line .fact:not(:first-child,:nth-child(4)):before{content:'→';position:absolute;left:0;transform:translateX(-50%);color:var(--edge)}
  .back{height:10px}
+ .back[data-label]:after{content:attr(data-label);position:absolute;top:-1px;left:50%;transform:translate(-50%,-50%);background:var(--paper);padding:0 8px;font-size:12px;line-height:1.2;color:var(--green)}
 }
 @media(max-width:540px){
  header a.grow+a{display:none}
@@ -345,7 +354,7 @@ figcaption{grid-area:caption;display:flex;flex-direction:column;align-items:star
  #hero{padding-top:6px}
  h1{font-size:clamp(36px,6.6vh,54px)}
  #lead{margin-bottom:20px}
- #lead p{margin-top:8px;max-width:66ch;font-size:16px}
+ #lead p{margin-top:8px;font-size:16px}
  #flow{--track:44px}
  #product{padding-block:12px}
  #prints{width:clamp(65px,10.5vh,88px)}
@@ -443,7 +452,6 @@ window.addEventListener('storage',e=>{if(e.key===toneKey||e.key===null)syncMode(
 window.addEventListener('pageshow',e=>{if(e.persisted)syncMode()});
 const cycle=q('.guide-cycle');
 q('h1').textContent=cycle.querySelector('h2').textContent;
-q('#lead>p').innerHTML=cycle.querySelector('p').innerHTML;
 @proofScript
 const {comparisons}=catalog;
 const anchors=[...document.querySelectorAll('#principles,section,article')];

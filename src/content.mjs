@@ -23,6 +23,10 @@ export function editions(source){
     const anchors=new Set()
     const ids=new Set()
     if(cycle.items.length!==6)throw Error('The cycle needs six stages')
+    for(const {step,words} of cycle.intro){
+      if(!Number.isInteger(step)||!cycle.items[step-1]||!words)throw Error('Invalid cycle phrase for step '+step)
+    }
+    if(new Set(cycle.intro.map(part=>part.step)).size!==cycle.items.length)throw Error('Explain every stage of the cycle')
     for(const section of [cycle,...groups,notes]){
       for(const entry of [section,...section.items]){
         const {anchor,title,comparison}=entry
@@ -54,8 +58,10 @@ export function markdown({name,tagline,description,cycle,groups,notes,url,t}){
   const link=(label,hash='')=>'['+label+']('+url+hash+')'
   for(const section of [cycle,...groups,notes]){
     parts.push('## '+link(section.title,'#'+section.anchor))
-    if(section.intro)parts.push(section.intro)
-    if(section===cycle)parts.push(link(t('Try the print order','Druckauftrag ausprobieren')))
+    if(section===cycle){
+      parts.push(cycle.intro.map(({step,words})=>link(words,'#'+cycle.items[step-1].anchor)).join(' '))
+      parts.push(link(t('Try the print order','Druckauftrag ausprobieren')))
+    }
     for(const {anchor,title,text,comparison,try:action} of section.items){
       parts.push('### '+link(title,'#'+anchor),text)
       if(comparison){
@@ -95,11 +101,13 @@ export function html({name,status,tagline,cycle,groups,notes,t},template){
         ${note?copy:`<div class="advice">${copy}${forward}</div>`}
       </article>`
   }
-  function section({anchor,translation,formerAnchor,title,intro,items},kind){
+  function section({anchor,translation,formerAnchor,title,items},kind){
     const alias=formerAnchor?` id="${formerAnchor}"`:''
+    const intro=kind==='guide-cycle'?'<p>'+cycle.intro.map(({step,words})=>
+      `<a data-step="${step}" href="#${items[step-1].anchor}">${escape(words)}</a>`).join(' ')+'</p>':''
     return `<section class="${kind}" id="${anchor}" data-translation="${translation}">
       <h2${alias}><a href="#${anchor}">${escape(title)}</a></h2>
-      ${intro?marked.parse(intro):''}${items.map(item=>article(item,kind==='notes')).join('\n')}</section>`
+      ${intro}${items.map(item=>article(item,kind==='notes')).join('\n')}</section>`
   }
   return template
     .replace(/{{([^|]+)\|([^}]+)}}/g,(_,en,de)=>t(en,de))

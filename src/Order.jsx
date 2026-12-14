@@ -1,8 +1,8 @@
-import {useEffect, useState, useRef, useLayoutEffect} from 'react'
+import {Fragment, useEffect, useState, useRef, useLayoutEffect} from 'react'
 import {useOrderZoom} from './useOrderZoom.js'
 import {ServerFlight} from './ServerFlight.jsx'
 import {createRoot} from 'react-dom/client'
-import {flushSync} from 'react-dom'
+import {createPortal, flushSync} from 'react-dom'
 import {NumberInput, NumberInputGroup, NumberInputControl, NumberInputIncrement, NumberInputDecrement} from '@ui-sdk/react/number-input'
 
 import {
@@ -17,6 +17,16 @@ const currency = new Intl.NumberFormat(de?'de-DE':'en-IE',{style:'currency',curr
 const touchScreen = matchMedia('(pointer:coarse)')
 const motion = matchMedia('(prefers-reduced-motion: reduce)')
 const stages = [...document.querySelectorAll('.guide-cycle article h3')].map(h=>h.textContent)
+const phrases = [...document.querySelectorAll('.guide-cycle > p a')].map((a,i)=>({
+  id:'phrase-'+(i+1),stage:Number(a.dataset.step)-1,words:a.textContent
+}))
+const descriptions = stages.map((_,i)=>phrases.filter(p=>p.stage===i).map(p=>p.id).join(' '))
+const sentences=[]
+for(const phrase of phrases){
+  if(!sentences.length||/[.!?]$/.test(sentences.at(-1).at(-1).words))sentences.push([])
+  sentences.at(-1).push(phrase)
+}
+const lead = document.querySelector('#lead p')
 const params = new URLSearchParams(location.search)
 const saved = Number(params.get('qty'))
 const example = timeline()
@@ -135,6 +145,22 @@ function Choice({action,control,lit,link,choose}){
 }
 
 function Cycle({order,step,choices,lit,link,onSeek,choose,send,found}){
+ // Reading the explanation never seeks the demo or sends a command.
+ const [pointed,point]=useState(null)
+ const [focused,focus]=useState(null)
+ const paired=pointed??focused
+ function explain(i){
+   return {
+     onPointerEnter:e=>{if(e.pointerType!=='touch')point(i)},
+     onPointerLeave:e=>{if(e.pointerType!=='touch')point(null)},
+     onPointerUp:e=>{if(e.pointerType==='touch')point(i)}
+   }
+ }
+ useEffect(()=>{
+   const clear=e=>{if(!e.target.closest('#lead [data-paired],#cycle li'))point(null)}
+   document.addEventListener('pointerdown',clear)
+   return ()=>document.removeEventListener('pointerdown',clear)
+ },[])
  const {leaving,last,active}=history(order)
  const complete=order.step===5
  const showActive=!complete||!!lit||found.some(Boolean)
@@ -153,10 +179,17 @@ function Cycle({order,step,choices,lit,link,onSeek,choose,send,found}){
    onSeek(target)
  }
  return <div id="flow" data-last={!!last} data-rolling={!!leaving} data-complete={complete}>
-   <div className="back" aria-hidden="true"/>
+   {createPortal(sentences.map((sentence,n)=><Fragment key={sentence[0].id}>
+     {n>0?' ':null}<span className="sentence">{sentence.map(({id,stage,words},i)=><Fragment key={id}>
+       {i>0?' ':null}<span id={id} data-paired={paired===stage} {...explain(stage)}>{words}</span>
+     </Fragment>)}</span>
+   </Fragment>),lead)}
+   <div className="back" aria-hidden="true" data-label={stages[paired]}/>
    <ol id="cycle" aria-label={t('Affordance cycle','Affordance Cycle')}>
-     {stages.map((name,i)=><li key={i} className={i===1?'fork':''}>
+     {stages.map((name,i)=><li key={i} className={i===1?'fork':''} {...explain(i)}
+       onFocus={e=>{if(e.target.matches(':focus-visible')){point(null);focus(i)}}} onBlur={()=>focus(null)}>
        <button className="phase-button" type="button" {...(i===1?link('all'):{})} aria-current={i===step?'step':undefined} aria-controls="stage caption"
+         data-paired={paired===i} aria-describedby={descriptions[i]}
          aria-label={t('Show step ','Schritt ')+(i+1)+' · '+name+(names[i]?' · '+names[i]:'')}
          onKeyDown={e=>navigate(e,i)} onClick={()=>onSeek(i)}>
          <span>{i+1}</span>{' '}<b>{name}</b>
