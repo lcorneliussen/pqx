@@ -14,9 +14,11 @@ test('the opening maps its phrases to the same stages on the page and in Markdow
     const text=markdown(guide)
     const page=html(guide,template)
     const {items,intro}=guide.cycle
+    const sequence=[...items,items[0],items[1]]
+    const opening=sequence.map(({anchor},i)=>'['+intro[i].words+']('+guide.url+'#'+anchor+')')
+    assert.ok(text.includes(opening.join(' ')))
     for(const {step,words} of intro){
       const {anchor}=items[step-1]
-      assert.ok(text.includes('['+words+']('+guide.url+'#'+anchor+')'))
       assert.ok(page.includes('data-step="'+step+'" href="#'+anchor+'">'+words+'</a>'))
     }
   }

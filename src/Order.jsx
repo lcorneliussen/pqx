@@ -148,12 +148,12 @@ function Cycle({order,step,choices,lit,link,onSeek,choose,send,found}){
  // Reading the explanation never seeks the demo or sends a command.
  const [pointed,point]=useState(null)
  const [focused,focus]=useState(null)
- const paired=pointed??focused
- function explain(i){
+ const paired=pointed?.stage??focused
+ function explain(stage,phrase){
    return {
-     onPointerEnter:e=>{if(e.pointerType!=='touch')point(i)},
+     onPointerEnter:e=>{if(e.pointerType!=='touch')point({stage,phrase})},
      onPointerLeave:e=>{if(e.pointerType!=='touch')point(null)},
-     onPointerUp:e=>{if(e.pointerType==='touch')point(i)}
+     onPointerUp:e=>{if(e.pointerType==='touch')point({stage,phrase})}
    }
  }
  useEffect(()=>{
@@ -181,7 +181,7 @@ function Cycle({order,step,choices,lit,link,onSeek,choose,send,found}){
  return <div id="flow" data-last={!!last} data-rolling={!!leaving} data-complete={complete}>
    {createPortal(sentences.map((sentence,n)=><Fragment key={sentence[0].id}>
      {n>0?' ':null}<span className="sentence">{sentence.map(({id,stage,words},i)=><Fragment key={id}>
-       {i>0?' ':null}<span id={id} data-paired={paired===stage} {...explain(stage)}>{words}</span>
+       {i>0?' ':null}<span id={id} data-paired={pointed?.phrase?pointed.phrase===id:paired===stage} {...explain(stage,id)}>{words}</span>
      </Fragment>)}</span>
    </Fragment>),lead)}
    <div className="back" aria-hidden="true" data-label={stages[paired]}/>

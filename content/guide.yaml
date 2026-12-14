@@ -17,7 +17,7 @@ cycle:
   title:
     en: The affordance cycle
     de: Der Affordance Cycle
-  # Sentence order can differ from the order of the stages.
+  # The result starts the next pass through the cycle.
   intro:
     - step: 1
       words:
@@ -35,14 +35,18 @@ cycle:
       words:
         en: and commit with confidence.
         de: kann sich bewusst dafür entscheiden.
-    - step: 6
-      words:
-        en: Let them follow
-        de: Lass Nutzer mitverfolgen,
     - step: 5
       words:
-        en: each change
-        de: was sich ändert,
+        en: Each change
+        de: Jede Änderung
+    - step: 6
+      words:
+        en: is easy to follow.
+        de: lässt sich leicht mitverfolgen.
+    - step: 1
+      words:
+        en: Users see the result
+        de: Nutzer sehen das Ergebnis
     - step: 2
       words:
         en: and discover what they can do next.

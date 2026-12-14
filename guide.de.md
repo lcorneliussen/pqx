@@ -6,7 +6,7 @@ UX-Prinzipien im Entwurf
 
 ## [Der Affordance Cycle](https://pqx.design/de.html#der-affordance-cycle)
 
-[Intuitives Design versteht man auf Anhieb.](https://pqx.design/de.html#darstellung) [Es weckt Neugier und zeigt, was möglich ist.](https://pqx.design/de.html#moeglichkeiten) [Wer weiß, was eine Handlung bewirkt,](https://pqx.design/de.html#handlung) [kann sich bewusst dafür entscheiden.](https://pqx.design/de.html#auftrag) [Lass Nutzer mitverfolgen,](https://pqx.design/de.html#uebergang) [was sich ändert,](https://pqx.design/de.html#ereignis) [und entdecken, was sie als Nächstes tun können.](https://pqx.design/de.html#moeglichkeiten)
+[Intuitives Design versteht man auf Anhieb.](https://pqx.design/de.html#darstellung) [Es weckt Neugier und zeigt, was möglich ist.](https://pqx.design/de.html#moeglichkeiten) [Wer weiß, was eine Handlung bewirkt,](https://pqx.design/de.html#handlung) [kann sich bewusst dafür entscheiden.](https://pqx.design/de.html#auftrag) [Jede Änderung](https://pqx.design/de.html#ereignis) [lässt sich leicht mitverfolgen.](https://pqx.design/de.html#uebergang) [Nutzer sehen das Ergebnis](https://pqx.design/de.html#darstellung) [und entdecken, was sie als Nächstes tun können.](https://pqx.design/de.html#moeglichkeiten)
 
 [Druckauftrag ausprobieren](https://pqx.design/de.html)
 
