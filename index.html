@@ -21,13 +21,20 @@ h3{font-size:23px;line-height:1.2;letter-spacing:-.03em}
 h3 a{text-decoration:none}
 small,.tag,footer{font:12px/1.5 monospace;letter-spacing:.07em;text-transform:uppercase}
 .tag{color:var(--green);font-weight:bold}
-#principles,.guide-cycle,.notes{margin-inline:auto;max-width:1010px}
-#principles{scroll-margin:20px}
-.catalog-heading{padding:18px 0 28px;border-bottom:1px solid var(--edge)}
-section{padding:30px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:30% minmax(0,1fr);column-gap:5%;scroll-margin-top:12px}
-section h2{font-size:clamp(26px,2.4vw,36px);position:sticky;top:24px;align-self:start;letter-spacing:-.04em;line-height:1.13;text-wrap:balance;padding:9px 0}
+#principles,.guide-cycle,.foundations,.notes{margin-inline:auto;max-width:1010px}
+#principles{scroll-margin-top:calc(20px + var(--bar,0px))}
+.catalog-heading{padding:18px 0 22px;border-bottom:1px solid var(--edge)}
+.group h2 a:is(:hover,:focus-visible){text-decoration:underline}
+.group h2[data-stage]::before{content:attr(data-stage);font:500 14px/1 monospace;color:var(--muted);margin-right:8px}
+.foundations dl{margin:0}
+.foundations dl div{display:grid;grid-template-columns:1fr 1fr;gap:6%;padding:12px 0}
+.foundations dl div+div{border-top:1px solid var(--line)}
+.foundations dd{margin:0;color:var(--green)}
+@media(max-width:600px){.foundations dl div{display:block}}
+section{padding:30px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:30% minmax(0,1fr);column-gap:5%;scroll-margin-top:calc(12px + var(--bar,0px))}
+section h2{font-size:clamp(26px,2.4vw,36px);position:sticky;top:calc(14px + var(--bar,0px));align-self:start;letter-spacing:-.04em;line-height:1.13;text-wrap:balance;padding:9px 0}
 section h2 a{text-decoration:none}
-article,section>p{grid-column:2;max-width:70ch;scroll-margin-top:18px}
+article,section>p{grid-column:2;max-width:70ch;scroll-margin-top:calc(18px + var(--bar,0px))}
 article+article{border-top:1px solid var(--line)}
 .notes article{padding:16px 0}
 .group h3,.guide-cycle h3{font-size:clamp(18px,1.55vw,20px);font-weight:550;line-height:1.35;letter-spacing:-.02em;color:var(--green);padding:18px 0 10px;text-wrap:balance}
@@ -84,16 +91,17 @@ h1{font-size:clamp(36px,5.3vw,72px);letter-spacing:-.055em}
 h1,h2,h3{hyphens:auto}
 #example figure{display:grid;grid-template-columns:30% minmax(0,1fr);grid-template-areas:"flow flow" "caption stage";column-gap:5%;max-width:1010px;margin:auto}
 #stage{grid-area:stage}
-#flow{grid-area:flow;--line-height:30px;--offset:0px;--tip:11px;--track:46px;--columns:1.04fr 1.15fr .85fr 1fr 1.12fr 1.04fr}
-#cycle{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:var(--columns);position:relative;height:var(--track)}
-#cycle li{margin:0;display:flex;flex-direction:column;align-items:center;min-width:0}
+#flow{grid-area:flow;--line-height:30px;--offset:0px}
+#flow,.catalog-index{--tip:11px;--track:46px;--columns:1.04fr 1.15fr .85fr 1fr 1.12fr 1.04fr}
+#cycle,.stage-links{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:var(--columns);position:relative;height:var(--track)}
+#cycle li,.stage-links li{margin:0;display:flex;flex-direction:column;align-items:center;min-width:0}
 #cycle button{border:0;border-radius:0;background:none;color:var(--muted);padding:0;line-height:1.2}
-#cycle .phase-button{width:100%;height:var(--track);position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;flex:none}
-#cycle .phase-button:before{content:"";position:absolute;inset:0 calc(1.5px - var(--tip)/2);background:var(--soft);clip-path:polygon(0 0,calc(100% - var(--tip)) 0,100% 50%,calc(100% - var(--tip)) 100%,0 100%,var(--tip) 50%);z-index:-1}
-#cycle li:first-child button:before{left:0;clip-path:polygon(0 0,calc(100% - var(--tip)) 0,100% 50%,calc(100% - var(--tip)) 100%,0 100%);border-radius:8px 0 0 8px}
-#cycle li:last-child button:before{right:0}
-.phase-button span{font:500 13px/1 monospace}
-.phase-button b{font-weight:550;letter-spacing:-.025em}
+#cycle .phase-button,.stage-links a{width:100%;height:var(--track);position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;flex:none}
+#cycle .phase-button:before,.stage-links a:before{content:"";position:absolute;inset:0 calc(1.5px - var(--tip)/2);background:var(--soft);clip-path:polygon(0 0,calc(100% - var(--tip)) 0,100% 50%,calc(100% - var(--tip)) 100%,0 100%,var(--tip) 50%);z-index:-1}
+#cycle li:first-child button:before,.stage-links li:first-child a:before{left:0;clip-path:polygon(0 0,calc(100% - var(--tip)) 0,100% 50%,calc(100% - var(--tip)) 100%,0 100%);border-radius:8px 0 0 8px}
+#cycle li:last-child button:before,.stage-links li:last-child a:before{right:0}
+.phase-button span,.stage-links span{font:500 13px/1 monospace}
+.phase-button b,.stage-links b{font-weight:550;letter-spacing:-.025em}
 #flow[data-last=true]{--offset:var(--line-height)}
 .fork{position:relative}
 .choices{position:absolute;left:0;top:calc(var(--track) + 5px + var(--offset));display:flex;flex-direction:column;gap:1px;width:100%}
@@ -275,12 +283,12 @@ figcaption{grid-area:caption;display:flex;flex-direction:column;align-items:star
 #phase{display:block;font-size:clamp(11px,1.3vw,13px);margin:5px 0 16px}
 #caption{display:block;font-size:clamp(18px,1.8vw,22px);line-height:1.4;text-wrap:pretty;letter-spacing:-.02em;min-height:7em}
 @media(max-width:1080px){
- #cycle .phase-button{font-size:clamp(12px,1.45vw,15px);gap:4px}
- #flow{--tip:9px}
+ #cycle .phase-button,.stage-links a{font-size:clamp(12px,1.45vw,15px);gap:4px}
+ #flow,.catalog-index{--tip:9px}
 }
 @media(min-width:760px) and (max-width:960px){#example figure{grid-template-columns:33% minmax(0,1fr);column-gap:4%}}
 @media(max-width:960px){
- #cycle .phase-button{flex-direction:column;font-size:12px}
+ #cycle .phase-button,.stage-links a{flex-direction:column;font-size:12px}
  #cycle .phase-button span:after{bottom:auto;top:-5px}
  #cycle .choices>*,.fact{font-size:12px}
 }
@@ -291,8 +299,9 @@ figcaption{grid-area:caption;display:flex;flex-direction:column;align-items:star
  #lead p{margin:8px 0 0;text-wrap:pretty;font-size:15px}
  /* Put the caption above the cycle. Leave the path to the order clear. */
  #example figure{grid-template-areas:"caption" "flow" "stage" "catalog";grid-template-columns:minmax(0,1fr)}
- #flow{margin:0 0 16px;--tip:8px}
- #cycle .phase-button,#cycle .choices>*,.fact{font-size:11px}
+ #flow{margin:0 0 16px}
+ #flow,.catalog-index{--tip:8px}
+ #cycle .phase-button,#cycle .choices>*,.fact,.stage-links a{font-size:11px}
  .back{height:13px;border-radius:8px 8px 0 0}
  figcaption{display:contents}
  figcaption>div{grid-area:caption;min-height:110px}
@@ -302,9 +311,9 @@ figcaption{grid-area:caption;display:flex;flex-direction:column;align-items:star
  #product{padding-block:12px}
 }
 @media(max-width:720px){
- #flow{--columns:repeat(6,1fr);--track:44px;--line-height:48px}
+ #flow,.catalog-index{--columns:repeat(6,1fr);--track:44px;--line-height:48px}
  #cycle .phase-button b,#cycle .choices>*>span:first-child,.fact span:first-child,.fact:nth-child(2){display:none}
- #cycle .phase-button span{font:600 16px/1 system-ui}
+ #cycle .phase-button span,.stage-links span{font:600 16px/1 system-ui}
  #cycle .phase-button span:after{top:auto;bottom:-4px}
  .fork{position:static}
  #cycle .choices{top:calc(var(--track) + var(--offset) + 26px);display:grid;grid-template-columns:repeat(3,1fr)}
@@ -355,7 +364,7 @@ figcaption{grid-area:caption;display:flex;flex-direction:column;align-items:star
  h1{font-size:clamp(36px,6.6vh,54px)}
  #lead{margin-bottom:20px}
  #lead p{margin-top:8px;font-size:16px}
- #flow{--track:44px}
+ #flow,.catalog-index{--track:44px}
  #product{padding-block:12px}
  #prints{width:clamp(65px,10.5vh,88px)}
  #order{--inset:clamp(16px,2.4vh,24px)}
@@ -386,7 +395,38 @@ figcaption{grid-area:caption;display:flex;flex-direction:column;align-items:star
  #product{padding-block:3px 6px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}#server-ball{display:none}}
-@media print{#hero,header{display:none}section{display:block}section h2{position:static}article{break-inside:avoid}}
+.catalog-index{padding-top:8px;background:var(--paper);--pair:color-mix(in srgb,var(--green) 25%,var(--soft))}
+.stage-links a{text-decoration:none;color:var(--muted);line-height:1.2}
+.stage-links a:is(:hover,:focus-visible,[aria-current]){color:var(--ink)}
+.stage-links a:is(:hover,:focus-visible):before{background:color-mix(in srgb,var(--green) 12%,var(--soft))}
+.stage-links a[aria-current]:before{background:var(--pair)}
+.stage-links a[aria-current] span{text-decoration:underline 2px var(--green);text-underline-offset:4px}
+.topic-links{display:flex;align-items:center;gap:18px;height:36px;font-size:14px;color:var(--muted)}
+.topic-links span{margin-right:auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.topic-links a{padding:6px 0;text-decoration:none}
+.topic-links a:is([aria-current],:hover,:focus-visible){color:var(--green);text-decoration:underline}
+@media screen{
+  main:has(#hero:not([hidden])){--bar:90px}
+  #hero:not([hidden])~#principles .catalog-index{
+    visibility:hidden;position:fixed;inset:0 0 auto;z-index:5;width:min(91%,1010px);
+    margin:auto;border-bottom:1px solid var(--line)
+  }
+  #hero:not([hidden])~#principles .catalog-index[data-pinned]{visibility:visible}
+  #hero:not([hidden])~#principles .catalog-index[data-pinned="demo"]{border:0}
+  .catalog-index[data-pinned="demo"] .topic-links{display:none}
+  #cycle .phase-button:focus-visible,#principles :focus-visible,.foundations :focus-visible,.guide-cycle :focus-visible{scroll-margin-top:var(--bar,0px)}
+}
+@media(max-width:759px){.catalog-index{max-width:640px}}
+@media(min-width:721px) and (max-width:960px){.stage-links a[aria-current] span{text-decoration-line:overline}}
+@media(max-width:720px){
+  #hero:not([hidden])~#principles .stage-links b{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  #hero[hidden]~#principles .stage-links{grid-template-columns:repeat(2,1fr);height:auto;gap:8px}
+  #hero[hidden]~#principles .stage-links a{font-size:14px}
+  .topic-links{gap:12px;font-size:13px}
+  .topic-links a{font-size:12px}
+}
+@media(prefers-reduced-motion:no-preference){.stage-links a::before{transition:background-color .28s ease}}
+@media print{#hero,header,.catalog-index{display:none}section{display:block}section h2{position:static}article{break-inside:avoid}}
 .proof-block{margin:8px 0 22px}
 .proof-heading{display:flex;align-items:center;justify-content:space-between;gap:6px 12px;flex-wrap:wrap;margin-bottom:12px}
 .proof-heading h4{margin:0;font:normal clamp(20px,2.1vw,25px)/1.15 Georgia,serif;letter-spacing:-.025em;text-wrap:balance;flex:1 1 124px}
@@ -929,9 +969,19 @@ paint();system.addEventListener('change',paint)
 <div id="example"></div>
 </div>
 <div id="principles">
-<h2 class="catalog-heading">Principles</h2>
-<section class="group" id="get-to-the-work" data-translation="direkt-zur-arbeit">
-      <h2 id="finding-the-work"><a href="#get-to-the-work">Get to the work</a></h2>
+<h2 id="catalog-heading" class="catalog-heading">Principles</h2>
+<nav class="catalog-index" aria-labelledby="catalog-heading">
+  <ol class="stage-links"><li><a href="#principles-representation" data-stage="1"><span>1</span> <b>Representation</b></a></li>
+<li><a href="#principles-affordances" data-stage="2"><span>2</span> <b>Affordances</b></a></li>
+<li><a href="#principles-action" data-stage="3"><span>3</span> <b>Action</b></a></li>
+<li><a href="#principles-command" data-stage="4"><span>4</span> <b>Command</b></a></li>
+<li><a href="#principles-event" data-stage="5"><span>5</span> <b>Event</b></a></li>
+<li><a href="#principles-transition" data-stage="6"><span>6</span> <b>Transition</b></a></li></ol>
+  <div class="topic-links"><span aria-hidden="true"></span><a href="#collaboration">Collaboration</a>
+<a href="#foundations">Foundations</a></div>
+</nav>
+<section class="group" id="principles-representation" data-translation="prinzipien-darstellung">
+      <h2 data-stage="1"><span id="get-to-the-work"></span><span id="finding-the-work"></span><a href="#principles-representation">Representation</a></h2>
       <article id="dont-start-a-funeral-with-logistics" data-translation="direkt-zur-sache">
         <h3><a class="permalink" href="#dont-start-a-funeral-with-logistics">Don’t start a funeral with logistics</a></h3>
         <div class="advice"><div class="proof-block" data-example="canvas" role="group" aria-labelledby="compare-canvas">
@@ -981,6 +1031,40 @@ paint();system.addEventListener('change',paint)
 <li>Ask for a name when I need one.</li>
 </ul>
 <p>Open the order. You can already change the quantity. <a class="try" href="#try-quantity-1">Try it ↑</a></p>
+<a class="next-principle" href="#before-align">Next principle ↓</a></div>
+      </article>
+<article id="show-what-belongs-together" data-translation="zeig-was-zusammengehoert">
+        <h3><a class="permalink" href="#show-what-belongs-together">Show what belongs together</a></h3>
+        <div class="advice"><div class="proof-block" data-example="align" role="group" aria-labelledby="compare-align">
+    <div class="proof-heading">
+      <h4 id="compare-align"><a class="permalink" href="#before-align">The recipe title belongs with the ingredients</a></h4>
+      <div class="proof-tools"><button type="button" class="flip" hidden>
+        <span>Show the fix →</span><span>← Show before</span>
+      </button></div>
+    </div>
+    <div class="proof">
+      <div class="proof-scene before-scene" aria-hidden="true"><div class="recipe">
+    <div class="recipe-tools"><b>Cookbook</b><span>Print</span></div>
+    <strong>Lemon cake</strong>
+    <div>2 lemons<small>Zest only</small>150 g sugar</div>
+  </div></div>
+      <p class="proof-note" id="before-align"><b>Before</b> “Lemon cake” sits closer to the app name than to the ingredients. “Print” stands out most.</p>
+      <div class="proof-scene after-scene" aria-hidden="true"><div class="recipe">
+    <div class="recipe-tools"><b>Cookbook</b><span>Print</span></div>
+    <strong>Lemon cake</strong>
+    <div>2 lemons<small>Zest only</small>150 g sugar</div>
+  </div></div>
+      <p class="proof-note" id="after-align"><b>After</b> Move the title closer to the ingredients. Give the recipe more space than the toolbar.</p>
+      <div class="proof-bar" aria-hidden="true" hidden>
+        <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10l-5 5 5 5m6-10 5 5-5 5"/></svg>
+      </div>
+      <input type="range" class="wipe" min="0" max="100" value="0" aria-label="Compare before and after" hidden>
+    </div>
+  </div><ul>
+<li>Put the title closer to the recipe than to the toolbar. Often you can just close the gap below the title.</li>
+<li>Line up the ingredients. Indent a note under the ingredient it belongs to.</li>
+<li>Make the recipe title stand out. A tall toolbar, a line across the page and a bold Print button all compete for attention. I came here to cook.</li>
+</ul>
 <a class="next-principle" href="#before-slides">Next principle ↓</a></div>
       </article>
 <article id="your-navigation-shouldnt-read-like-a-list-of-database-tables" data-translation="die-navigation-ist-kein-datenbankeditor">
@@ -1138,45 +1222,44 @@ paint();system.addEventListener('change',paint)
 <li>Search, sort and filter the whole list. Tell me how many items “Select all” includes.</li>
 <li>Let me jump to the end by keyboard. When I open an item and come back, keep my place.</li>
 </ul>
-<a class="next-principle" href="#before-align">Next principle ↓</a></div>
-      </article></section>
-<section class="group" id="see-whats-possible" data-translation="moeglichkeiten-entdecken">
-      <h2><a href="#see-whats-possible">See what’s possible</a></h2>
-      <article id="show-what-belongs-together" data-translation="zeig-was-zusammengehoert">
-        <h3><a class="permalink" href="#show-what-belongs-together">Show what belongs together</a></h3>
-        <div class="advice"><div class="proof-block" data-example="align" role="group" aria-labelledby="compare-align">
+<a class="next-principle" href="#before-theme">Next principle ↓</a></div>
+      </article>
+<article id="languages-and-themes" data-translation="sprachen-und-farbschemata">
+        <h3><span id="multiple-languages-and-light-and-dark-modes-by-day-two"></span><a class="permalink" href="#languages-and-themes">Test translations and contrast early</a></h3>
+        <div class="advice"><div class="proof-block" data-example="theme" role="group" aria-labelledby="compare-theme">
     <div class="proof-heading">
-      <h4 id="compare-align"><a class="permalink" href="#before-align">The recipe title belongs with the ingredients</a></h4>
+      <h4 id="compare-theme"><a class="permalink" href="#before-theme">One button for Auto, Light and Dark</a></h4>
       <div class="proof-tools"><button type="button" class="flip" hidden>
         <span>Show the fix →</span><span>← Show before</span>
       </button></div>
     </div>
     <div class="proof">
-      <div class="proof-scene before-scene" aria-hidden="true"><div class="recipe">
-    <div class="recipe-tools"><b>Cookbook</b><span>Print</span></div>
-    <strong>Lemon cake</strong>
-    <div>2 lemons<small>Zest only</small>150 g sugar</div>
+      <div class="proof-scene before-scene" aria-hidden="true"><div class="ex-appearance">
+    <div class="ex-mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg>Auto<span>⌄</span></div>
+    <div class="ex-choices"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg>Auto</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>Light</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 15A10 10 0 0 1 9 3a10 10 0 1 0 12 12Z"/></svg>Dark</span><svg class="ex-pointer" viewBox="0 0 36 44"><path d="M2 2L5 34 13 25 21 41 29 37 21 22 34 21Z" fill="#192523" stroke="white" stroke-width="3" stroke-linejoin="round"/><g><circle cx="18" cy="22" r="11"/><circle cx="18" cy="22" r="17"/></g></svg></div>
   </div></div>
-      <p class="proof-note" id="before-align"><b>Before</b> “Lemon cake” sits closer to the app name than to the ingredients. “Print” stands out most.</p>
-      <div class="proof-scene after-scene" aria-hidden="true"><div class="recipe">
-    <div class="recipe-tools"><b>Cookbook</b><span>Print</span></div>
-    <strong>Lemon cake</strong>
-    <div>2 lemons<small>Zest only</small>150 g sugar</div>
+      <p class="proof-note" id="before-theme"><b>Before</b> I have to open a menu and pick a mode.</p>
+      <div class="proof-scene after-scene" aria-hidden="true"><div class="ex-appearance">
+    <div class="ex-mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 15A10 10 0 0 1 9 3a10 10 0 1 0 12 12Z"/></svg>Dark<svg class="ex-pointer" viewBox="0 0 36 44"><path d="M2 2L5 34 13 25 21 41 29 37 21 22 34 21Z" fill="#192523" stroke="white" stroke-width="3" stroke-linejoin="round"/><g><circle cx="18" cy="22" r="11"/><circle cx="18" cy="22" r="17"/></g></svg></div>
+    <div class="ex-choices"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg>Auto</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>Light</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 15A10 10 0 0 1 9 3a10 10 0 1 0 12 12Z"/></svg>Dark</span></div>
   </div></div>
-      <p class="proof-note" id="after-align"><b>After</b> Move the title closer to the ingredients. Give the recipe more space than the toolbar.</p>
+      <p class="proof-note" id="after-theme"><b>After</b> The button shows the current mode. I press it to switch to the next one.</p>
       <div class="proof-bar" aria-hidden="true" hidden>
         <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10l-5 5 5 5m6-10 5 5-5 5"/></svg>
       </div>
       <input type="range" class="wipe" min="0" max="100" value="0" aria-label="Compare before and after" hidden>
     </div>
   </div><ul>
-<li>Put the title closer to the recipe than to the toolbar. Often you can just close the gap below the title.</li>
-<li>Line up the ingredients. Indent a note under the ingredient it belongs to.</li>
-<li>Make the recipe title stand out. A tall toolbar, a line across the page and a bold Print button all compete for attention. I came here to cook.</li>
+<li>Try a second language while you’re still working on the first screen. On this page, “Auto” becomes “Automatisch” in German. Leave room for both.</li>
+<li>Keep my text, selection and reading position when I switch languages. Check plurals, writing direction, dates and numbers.</li>
+<li>Check every color in light and dark mode. Make sure text, keyboard focus, selections and errors stand out in both.</li>
+<li>Use one button to cycle through Auto → Light → Dark → Auto. Show my current choice and remember it in this browser. Auto follows the system.</li>
 </ul>
 <a class="next-principle" href="#before-reach">Next principle ↓</a></div>
-      </article>
-<article id="read-first-invite-experimentation" data-translation="erst-lesen-dann-ausprobieren">
+      </article></section>
+<section class="group" id="principles-affordances" data-translation="prinzipien-moeglichkeiten">
+      <h2 data-stage="2"><span id="see-whats-possible"></span><a href="#principles-affordances">Affordances</a></h2>
+      <article id="read-first-invite-experimentation" data-translation="erst-lesen-dann-ausprobieren">
         <h3><a class="permalink" href="#read-first-invite-experimentation">Read first. Invite experimentation.</a></h3>
         <div class="advice"><div class="proof-block" data-example="reach" role="group" aria-labelledby="compare-reach">
     <div class="proof-heading">
@@ -1231,70 +1314,42 @@ paint();system.addEventListener('change',paint)
 <li>I can look around without changing anything. If I try a change, let me undo it.</li>
 </ul>
 <p><a class="try" href="#try-quantity-1">Try it ↑</a></p>
-<a class="next-principle" href="#before-quiet">Next principle ↓</a></div>
+<a class="next-principle" href="#before-toggle">Next principle ↓</a></div>
       </article>
-<article id="the-principle-of-least-movement" data-translation="so-wenig-bewegung-wie-moeglich">
-        <h3><a class="permalink" href="#the-principle-of-least-movement">The principle of least movement</a></h3>
-        <div class="advice"><div class="proof-block" data-example="quiet" role="group" aria-labelledby="compare-quiet">
+<article id="show-the-current-state" data-translation="zeig-was-gerade-gilt">
+        <h3><a class="permalink" href="#show-the-current-state">Make toggles unambiguous</a></h3>
+        <div class="advice"><div class="proof-block" data-example="toggle" role="group" aria-labelledby="compare-toggle">
     <div class="proof-heading">
-      <h4 id="compare-quiet"><a class="permalink" href="#before-quiet">Keep the link under my pointer</a></h4>
-      <div class="proof-tools"><button type="button" class="replay" title="Replay example" aria-label="Replay example" hidden>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 2.4 8.3"/><path d="m10 8 6 4-6 4Z" fill="currentColor" stroke="none"/></svg>
-      </button><button type="button" class="flip" hidden>
+      <h4 id="compare-toggle"><a class="permalink" href="#before-toggle">Which settings are on?</a></h4>
+      <div class="proof-tools"><button type="button" class="flip" hidden>
         <span>Show the fix →</span><span>← Show before</span>
       </button></div>
     </div>
     <div class="proof">
-      <div class="proof-scene before-scene" aria-hidden="true" inert><div class="ex-order">
-    <div class="ex-top"><div class="ex-nav"><button data-find="overview" aria-pressed="true"><span>Overview</span>
-      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button><button data-find="orders" aria-pressed="false"><span>Orders</span>
-      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button><button data-find="team" aria-pressed="false"><span>Team</span>
-      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></div></div>
-    <div class="ex-product">
-      <div class="ex-stack"><svg class="ex-print" viewBox="0 0 53 66">
-  <rect width="53" height="66" fill="#fed392"/><circle cx="32" cy="21" r="13" fill="#e5542e"/>
-  <path d="M0 37Q19 22 53 32V66H0Z" fill="#eb8850"/><path d="M0 42Q28 44 53 32V66H0Z" fill="#659891"/>
-  <path d="M0 42Q40 50 53 63V66H0Z" fill="#163f40"/><path d="M28 42h14m-19 4h16m-7 4h13" stroke="#ffedc5"/>
-</svg></div>
-      <div class="ex-name">Art prints<span>€50 each</span></div>
-      <div class="ex-quantity">
-        <b>8</b>
-      </div>
-    </div>
-    <div class="ex-bottom"><span>Total</span><b class="ex-total">€400</b></div><svg class="ex-pointer" viewBox="0 0 36 44"><path d="M2 2L5 34 13 25 21 41 29 37 21 22 34 21Z" fill="#192523" stroke="white" stroke-width="3" stroke-linejoin="round"/><g><circle cx="18" cy="22" r="11"/><circle cx="18" cy="22" r="17"/></g></svg>
+      <div class="proof-scene before-scene" aria-hidden="true"><div class="ex-settings">
+    <div><span>Notes</span><span class="ex-setting">Show notes</span></div>
+    <div><span>Alerts</span><span class="ex-setting">Off</span></div>
+    <div><span>View</span><span class="ex-setting ex-pair"><span>List</span><span>Grid</span></span></div>
   </div></div>
-      <p class="proof-note" id="before-quiet"><b>Before</b> Move from Overview to Orders. Each arrow pushes the next link aside. When it disappears, the link jumps back.</p>
-      <div class="proof-scene after-scene" aria-hidden="true" inert><div class="ex-order">
-    <div class="ex-top"><div class="ex-nav"><button data-find="overview" aria-pressed="true"><span>Overview</span>
-      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button><button data-find="orders" aria-pressed="false"><span>Orders</span>
-      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button><button data-find="team" aria-pressed="false"><span>Team</span>
-      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></div></div>
-    <div class="ex-product">
-      <div class="ex-stack"><svg class="ex-print" viewBox="0 0 53 66">
-  <rect width="53" height="66" fill="#fed392"/><circle cx="32" cy="21" r="13" fill="#e5542e"/>
-  <path d="M0 37Q19 22 53 32V66H0Z" fill="#eb8850"/><path d="M0 42Q28 44 53 32V66H0Z" fill="#659891"/>
-  <path d="M0 42Q40 50 53 63V66H0Z" fill="#163f40"/><path d="M28 42h14m-19 4h16m-7 4h13" stroke="#ffedc5"/>
-</svg></div>
-      <div class="ex-name">Art prints<span>€50 each</span></div>
-      <div class="ex-quantity">
-        <b>8</b>
-      </div>
-    </div>
-    <div class="ex-bottom"><span>Total</span><b class="ex-total">€400</b></div><svg class="ex-pointer" viewBox="0 0 36 44"><path d="M2 2L5 34 13 25 21 41 29 37 21 22 34 21Z" fill="#192523" stroke="white" stroke-width="3" stroke-linejoin="round"/><g><circle cx="18" cy="22" r="11"/><circle cx="18" cy="22" r="17"/></g></svg>
+      <p class="proof-note" id="before-toggle"><b>Before</b> Does “Off” tell me that alerts are off or offer to turn them off? Which view did I pick?</p>
+      <div class="proof-scene after-scene" aria-hidden="true" inert><div class="ex-settings">
+    <div><span>Notes</span><button class="ex-setting ex-label" role="checkbox" aria-checked="true"><i class="ex-tick" aria-hidden="true">✓</i>Show notes</button></div>
+    <div><span>Alerts</span><button class="ex-setting ex-alert" aria-label="Alerts" role="switch" aria-checked="false">
+      <i class="ex-switch"></i><span data-on="On" data-off="Off">Off</span></button></div>
+    <div><span>View</span><span class="ex-setting ex-pair"><button aria-pressed="true"><i class="ex-tick" aria-hidden="true">✓</i>List</button><button aria-pressed="false"><i class="ex-tick" aria-hidden="true">✓</i>Grid</button></span></div>
   </div></div>
-      <p class="proof-note" id="after-quiet"><b>After</b> Leave room for the arrow between the links. I can move across the menu without chasing a link.</p>
+      <p class="proof-note" id="after-toggle"><b>After</b> Use a checkbox for notes. Label the switch with its current state. Mark the selected view.</p>
       <div class="proof-bar" aria-hidden="true" hidden>
         <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10l-5 5 5 5m6-10 5 5-5 5"/></svg>
       </div>
       <input type="range" class="wipe" min="0" max="100" value="0" aria-label="Compare before and after" hidden>
     </div>
-  </div><p>I’m about to click “Orders” and it moves. Now I have to find it again.</p>
+  </div><p><del>Dark</del> — Is it dark now, or will it turn dark when I click?</p>
 <ul>
-<li>Keep links in place when I move the pointer, press Tab or choose a link. If bold text makes the active link wider, leave room for it or underline it.</li>
-<li>Place the content where it belongs when you’re reading. Fit the controls around it so nothing jumps when they appear or disappear.</li>
-<li>When something has to move, let me follow it. Keep the rest still.</li>
+<li>Mark the current choice even when there are only two. A check beside “Show notes” means I can see the notes.</li>
+<li>Name a command after what it does. “Hide notes” tells me what happens next.</li>
+<li>If I chose Auto, show Auto even when the screen looks dark. Give screen readers the same answer.</li>
 </ul>
-<p>The quantity stays put as + and − appear. <a class="try" href="#try-quantity-1">Try it ↑</a></p>
 <a class="next-principle" href="#before-actions">Next principle ↓</a></div>
       </article>
 <article id="show-me-what-i-can-do-next" data-translation="zeig-mir-was-ich-als-naechstes-tun-kann">
@@ -1346,79 +1401,10 @@ paint();system.addEventListener('change',paint)
 <li>Let me preview the result. Check permissions again when the command arrives.</li>
 </ul>
 <p>Point at the artwork, then at the total. On a phone, tap each one. With a keyboard, Tab from the quantity to “Send to print”. <a class="try" href="#try-quantity-1">Try it ↑</a></p>
-<a class="next-principle" href="#before-toggle">Next principle ↓</a></div>
-      </article>
-<article id="show-the-current-state" data-translation="zeig-was-gerade-gilt">
-        <h3><a class="permalink" href="#show-the-current-state">Make toggles unambiguous</a></h3>
-        <div class="advice"><div class="proof-block" data-example="toggle" role="group" aria-labelledby="compare-toggle">
-    <div class="proof-heading">
-      <h4 id="compare-toggle"><a class="permalink" href="#before-toggle">Which settings are on?</a></h4>
-      <div class="proof-tools"><button type="button" class="flip" hidden>
-        <span>Show the fix →</span><span>← Show before</span>
-      </button></div>
-    </div>
-    <div class="proof">
-      <div class="proof-scene before-scene" aria-hidden="true"><div class="ex-settings">
-    <div><span>Notes</span><span class="ex-setting">Show notes</span></div>
-    <div><span>Alerts</span><span class="ex-setting">Off</span></div>
-    <div><span>View</span><span class="ex-setting ex-pair"><span>List</span><span>Grid</span></span></div>
-  </div></div>
-      <p class="proof-note" id="before-toggle"><b>Before</b> Does “Off” tell me that alerts are off or offer to turn them off? Which view did I pick?</p>
-      <div class="proof-scene after-scene" aria-hidden="true" inert><div class="ex-settings">
-    <div><span>Notes</span><button class="ex-setting ex-label" role="checkbox" aria-checked="true"><i class="ex-tick" aria-hidden="true">✓</i>Show notes</button></div>
-    <div><span>Alerts</span><button class="ex-setting ex-alert" aria-label="Alerts" role="switch" aria-checked="false">
-      <i class="ex-switch"></i><span data-on="On" data-off="Off">Off</span></button></div>
-    <div><span>View</span><span class="ex-setting ex-pair"><button aria-pressed="true"><i class="ex-tick" aria-hidden="true">✓</i>List</button><button aria-pressed="false"><i class="ex-tick" aria-hidden="true">✓</i>Grid</button></span></div>
-  </div></div>
-      <p class="proof-note" id="after-toggle"><b>After</b> Use a checkbox for notes. Label the switch with its current state. Mark the selected view.</p>
-      <div class="proof-bar" aria-hidden="true" hidden>
-        <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10l-5 5 5 5m6-10 5 5-5 5"/></svg>
-      </div>
-      <input type="range" class="wipe" min="0" max="100" value="0" aria-label="Compare before and after" hidden>
-    </div>
-  </div><p><del>Dark</del> — Is it dark now, or will it turn dark when I click?</p>
-<ul>
-<li>Mark the current choice even when there are only two. A check beside “Show notes” means I can see the notes.</li>
-<li>Name a command after what it does. “Hide notes” tells me what happens next.</li>
-<li>If I chose Auto, show Auto even when the screen looks dark. Give screen readers the same answer.</li>
-</ul>
-<a class="next-principle" href="#before-theme">Next principle ↓</a></div>
-      </article>
-<article id="languages-and-themes" data-translation="sprachen-und-farbschemata">
-        <h3 id="multiple-languages-and-light-and-dark-modes-by-day-two"><a class="permalink" href="#languages-and-themes">Test translations and contrast early</a></h3>
-        <div class="advice"><div class="proof-block" data-example="theme" role="group" aria-labelledby="compare-theme">
-    <div class="proof-heading">
-      <h4 id="compare-theme"><a class="permalink" href="#before-theme">One button for Auto, Light and Dark</a></h4>
-      <div class="proof-tools"><button type="button" class="flip" hidden>
-        <span>Show the fix →</span><span>← Show before</span>
-      </button></div>
-    </div>
-    <div class="proof">
-      <div class="proof-scene before-scene" aria-hidden="true"><div class="ex-appearance">
-    <div class="ex-mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg>Auto<span>⌄</span></div>
-    <div class="ex-choices"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg>Auto</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>Light</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 15A10 10 0 0 1 9 3a10 10 0 1 0 12 12Z"/></svg>Dark</span><svg class="ex-pointer" viewBox="0 0 36 44"><path d="M2 2L5 34 13 25 21 41 29 37 21 22 34 21Z" fill="#192523" stroke="white" stroke-width="3" stroke-linejoin="round"/><g><circle cx="18" cy="22" r="11"/><circle cx="18" cy="22" r="17"/></g></svg></div>
-  </div></div>
-      <p class="proof-note" id="before-theme"><b>Before</b> I have to open a menu and pick a mode.</p>
-      <div class="proof-scene after-scene" aria-hidden="true"><div class="ex-appearance">
-    <div class="ex-mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 15A10 10 0 0 1 9 3a10 10 0 1 0 12 12Z"/></svg>Dark<svg class="ex-pointer" viewBox="0 0 36 44"><path d="M2 2L5 34 13 25 21 41 29 37 21 22 34 21Z" fill="#192523" stroke="white" stroke-width="3" stroke-linejoin="round"/><g><circle cx="18" cy="22" r="11"/><circle cx="18" cy="22" r="17"/></g></svg></div>
-    <div class="ex-choices"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg>Auto</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>Light</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 15A10 10 0 0 1 9 3a10 10 0 1 0 12 12Z"/></svg>Dark</span></div>
-  </div></div>
-      <p class="proof-note" id="after-theme"><b>After</b> The button shows the current mode. I press it to switch to the next one.</p>
-      <div class="proof-bar" aria-hidden="true" hidden>
-        <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10l-5 5 5 5m6-10 5 5-5 5"/></svg>
-      </div>
-      <input type="range" class="wipe" min="0" max="100" value="0" aria-label="Compare before and after" hidden>
-    </div>
-  </div><ul>
-<li>Try a second language while you’re still working on the first screen. On this page, “Auto” becomes “Automatisch” in German. Leave room for both.</li>
-<li>Keep my text, selection and reading position when I switch languages. Check plurals, writing direction, dates and numbers.</li>
-<li>Check every color in light and dark mode. Make sure text, keyboard focus, selections and errors stand out in both.</li>
-<li>Use one button to cycle through Auto → Light → Dark → Auto. Show my current choice and remember it in this browser. Auto follows the system.</li>
-</ul>
 <a class="next-principle" href="#before-edit">Next principle ↓</a></div>
       </article></section>
-<section class="group" id="make-a-change" data-translation="etwas-aendern">
-      <h2 id="shaping-an-action"><a href="#make-a-change">Make a change</a></h2>
+<section class="group" id="principles-action" data-translation="prinzipien-handlung">
+      <h2 data-stage="3"><span id="make-a-change"></span><span id="shaping-an-action"></span><a href="#principles-action">Action</a></h2>
       <article id="just-edit-it" data-translation="einfach-losbearbeiten">
         <h3><a class="permalink" href="#just-edit-it">Just edit it</a></h3>
         <div class="advice"><div class="proof-block" data-example="edit" role="group" aria-labelledby="compare-edit">
@@ -1481,9 +1467,114 @@ paint();system.addEventListener('change',paint)
 <li>If one edit changes twelve entries, say “Apply to all 12 entries”. That still fits beside the field.</li>
 </ul>
 <p><a class="try" href="#try-quantity-2">Try it ↑</a></p>
-<a class="next-principle" href="#before-commit">Next principle ↓</a></div>
+<a class="next-principle" href="#before-scope">Next principle ↓</a></div>
       </article>
-<article id="show-when-the-change-takes-effect" data-translation="sag-wann-die-aenderung-gilt">
+<article id="show-how-far-a-change-reaches" data-translation="zeig-wie-weit-eine-aenderung-reicht">
+        <h3><a class="permalink" href="#show-how-far-a-change-reaches">Show how far a change reaches</a></h3>
+        <div class="advice"><div class="proof-block" data-example="scope" role="group" aria-labelledby="compare-scope">
+    <div class="proof-heading">
+      <h4 id="compare-scope"><a class="permalink" href="#before-scope">One meeting or the whole series</a></h4>
+      <div class="proof-tools"><button type="button" class="flip" hidden>
+        <span>Show the fix →</span><span>← Show before</span>
+      </button></div>
+    </div>
+    <div class="proof">
+      <div class="proof-scene before-scene" aria-hidden="true"><div class="ex-series">
+    <div class="ex-meeting">Weekly meeting<span>10:00 → 11:00</span></div>
+    <div class="ex-dates"><div class="ex-date">
+    <span>7 May</span><b>10:00</b>
+  </div><div class="ex-date ex-selected">
+    <span>14 May</span><b>11:00</b>
+  </div><div class="ex-date">
+    <span>21 May</span><b>10:00</b>
+  </div></div>
+    <div class="ex-options"><span class="ex-button">Save</span></div>
+  </div></div>
+      <p class="proof-note" id="before-scope"><b>Before</b> I moved the meeting on 14 May to 11:00. Will “Save” move the other two as well?</p>
+      <div class="proof-scene after-scene" aria-hidden="true" inert><div class="ex-series">
+    <div class="ex-meeting">Weekly meeting<span>10:00 → 11:00</span></div>
+    <div class="ex-dates"><div class="ex-date">
+    <span>7 May</span><b>10:00</b>
+  </div><div class="ex-date ex-selected">
+    <span>14 May</span><b>11:00</b>
+  </div><div class="ex-date">
+    <span>21 May</span><b>10:00</b>
+  </div></div>
+    <div class="ex-options"><button class="ex-button" data-scope="one" aria-pressed="true">14 May only</button>
+      <button class="ex-button" data-scope="all" aria-pressed="false">All 3 meetings</button></div>
+  </div></div>
+      <p class="proof-note" id="after-scope"><b>After</b> Let me choose between 14 May and all three meetings. Show me which times will change before I confirm.</p>
+      <div class="proof-bar" aria-hidden="true" hidden>
+        <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10l-5 5 5 5m6-10 5 5-5 5"/></svg>
+      </div>
+      <input type="range" class="wipe" min="0" max="100" value="0" aria-label="Compare before and after" hidden>
+    </div>
+  </div><ul>
+<li>Before I confirm, show every appointment that will move. Let me change just one or the whole series.</li>
+<li>Make it clear which changes succeed or fail together. If one appointment conflicts with another booking, tell me whether the others can still move.</li>
+<li>Check the bookings again when the command arrives. With event sourcing, <a href="https://dcb.events/">dynamic consistency boundaries</a> let you check the facts this decision depends on across several entities.</li>
+</ul>
+<a class="next-principle" href="#before-undo">Next principle ↓</a></div>
+      </article>
+<article id="make-actions-reversible" data-translation="mach-aenderungen-rueckgaengig">
+        <h3><a class="permalink" href="#make-actions-reversible">Make actions reversible</a></h3>
+        <div class="advice"><div class="proof-block" data-example="undo" role="group" aria-labelledby="compare-undo">
+    <div class="proof-heading">
+      <h4 id="compare-undo"><a class="permalink" href="#before-undo">Undo a quantity change</a></h4>
+      <div class="proof-tools"><button type="button" class="flip" hidden>
+        <span>Show the fix →</span><span>← Show before</span>
+      </button></div>
+    </div>
+    <div class="proof">
+      <div class="proof-scene before-scene" aria-hidden="true"><div class="ex-order">
+    <div class="ex-top"><span>Draft</span><b class="ex-total">€550</b></div>
+    <div class="ex-product">
+      <div class="ex-stack"><svg class="ex-print" viewBox="0 0 53 66">
+  <rect width="53" height="66" fill="#fed392"/><circle cx="32" cy="21" r="13" fill="#e5542e"/>
+  <path d="M0 37Q19 22 53 32V66H0Z" fill="#eb8850"/><path d="M0 42Q28 44 53 32V66H0Z" fill="#659891"/>
+  <path d="M0 42Q40 50 53 63V66H0Z" fill="#163f40"/><path d="M28 42h14m-19 4h16m-7 4h13" stroke="#ffedc5"/>
+</svg></div>
+      <div class="ex-name">Art prints<span>€50 each</span></div>
+      <div class="ex-quantity">
+        <b>11</b>
+      </div>
+    </div>
+    <div class="ex-bottom"><span>Enter quantity</span><span class="ex-input">11</span></div>
+  </div></div>
+      <p class="proof-note" id="before-undo"><b>Before</b> I added three prints by mistake. Now I have to remember the old quantity and type it in again.</p>
+      <div class="proof-scene after-scene" aria-hidden="true"><div class="ex-order">
+    <div class="ex-top"><span>↶ Change undone</span><b class="ex-total">€400</b></div>
+    <div class="ex-product">
+      <div class="ex-stack"><svg class="ex-print" viewBox="0 0 53 66">
+  <rect width="53" height="66" fill="#fed392"/><circle cx="32" cy="21" r="13" fill="#e5542e"/>
+  <path d="M0 37Q19 22 53 32V66H0Z" fill="#eb8850"/><path d="M0 42Q28 44 53 32V66H0Z" fill="#659891"/>
+  <path d="M0 42Q40 50 53 63V66H0Z" fill="#163f40"/><path d="M28 42h14m-19 4h16m-7 4h13" stroke="#ffedc5"/>
+</svg></div>
+      <div class="ex-name">Art prints<span>€50 each</span></div>
+      <div class="ex-quantity">
+        <b>8</b>
+      </div>
+    </div>
+    <div class="ex-bottom"><span>8 → 11</span><span>11 → 8</span></div>
+  </div></div>
+      <p class="proof-note" id="after-undo"><b>After</b> Undo puts the eight back. The server records the change and its reversal.</p>
+      <div class="proof-bar" aria-hidden="true" hidden>
+        <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10l-5 5 5 5m6-10 5 5-5 5"/></svg>
+      </div>
+      <input type="range" class="wipe" min="0" max="100" value="0" aria-label="Compare before and after" hidden>
+    </div>
+  </div><p><del>×</del> — Cancel, archive or delete?</p>
+<ul>
+<li>Cancel drops my draft. Archive keeps the item around. Delete removes it.</li>
+<li>Let me undo my edit without overwriting someone else’s later work.</li>
+<li>Warn me about effects I can’t undo. I can revoke a link. I can’t take back a copy.</li>
+</ul>
+<p><a class="try" href="#try-undo-2">Try it ↑</a></p>
+<a class="next-principle" href="#before-commit">Next principle ↓</a></div>
+      </article></section>
+<section class="group" id="principles-command" data-translation="prinzipien-auftrag">
+      <h2 data-stage="4"><a href="#principles-command">Command</a></h2>
+      <article id="show-when-the-change-takes-effect" data-translation="sag-wann-die-aenderung-gilt">
         <h3><a class="permalink" href="#show-when-the-change-takes-effect">Show when the change takes effect</a></h3>
         <div class="advice"><div class="proof-block" data-example="commit" role="group" aria-labelledby="compare-commit">
     <div class="proof-heading">
@@ -1538,6 +1629,109 @@ paint();system.addEventListener('change',paint)
 <li>If the connection drops, let me check whether the command went through before I try again.</li>
 </ul>
 <p><a class="try" href="#try-quantity-2">Try it ↑</a></p>
+<a class="next-principle" href="#before-decision">Next principle ↓</a></div>
+      </article></section>
+<section class="group" id="principles-event" data-translation="prinzipien-ereignis">
+      <h2 data-stage="5"><a href="#principles-event">Event</a></h2>
+      <article id="say-who-decides" data-translation="sag-direkt-wer-entscheidet">
+        <h3><a class="permalink" href="#say-who-decides">Say who decides</a></h3>
+        <div class="advice"><div class="proof-block" data-example="decision" role="group" aria-labelledby="compare-decision">
+    <div class="proof-heading">
+      <h4 id="compare-decision"><a class="permalink" href="#before-decision">Accept an invitation</a></h4>
+      <div class="proof-tools"><button type="button" class="flip" hidden>
+        <span>Show the fix →</span><span>← Show before</span>
+      </button></div>
+    </div>
+    <div class="proof">
+      <div class="proof-scene before-scene" aria-hidden="true"><div class="ex-decision">
+    <div class="ex-title">Join the studio</div>
+    <div><span>Command</span><b>RecordAcceptance</b></div>
+    <div><span>Event</span><b>AcceptanceRecorded</b></div>
+  </div></div>
+      <p class="proof-note" id="before-decision"><b>Before</b> “RecordAcceptance” sounds like someone has already decided.</p>
+      <div class="proof-scene after-scene" aria-hidden="true"><div class="ex-decision">
+    <div class="ex-title">Join the studio</div>
+    <div><span>Command</span><b>Accept</b></div>
+    <div><span>Event</span><b>Accepted</b></div>
+  </div></div>
+      <p class="proof-note" id="after-decision"><b>After</b> I ask the system to accept. When it agrees, it records “Accepted”.</p>
+      <div class="proof-bar" aria-hidden="true" hidden>
+        <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10l-5 5 5 5m6-10 5 5-5 5"/></svg>
+      </div>
+      <input type="range" class="wipe" min="0" max="100" value="0" aria-label="Compare before and after" hidden>
+    </div>
+  </div><p><del><code>RecordAcceptance</code></del> → <code>Accept</code> → <code>Accepted</code></p>
+<ul>
+<li>Name the command after the action I want to take. Name the event after what happened. <code>AcceptInvitation</code> → <code>InvitationAccepted</code>.</li>
+<li>If another system already made the decision, use <code>ObserveAcceptance</code> → <code>AcceptanceObserved</code>. Check the report without deciding again.</li>
+</ul>
+<p>The app asks the server to <code>ChangeQuantity</code>. The server records <code>QuantityChanged</code>. <a class="try" href="#try-quantity-4">Try it ↑</a></p>
+<a class="next-principle" href="#before-quiet">Next principle ↓</a></div>
+      </article></section>
+<section class="group" id="principles-transition" data-translation="prinzipien-uebergang">
+      <h2 data-stage="6"><span id="follow-the-result"></span><span id="understanding-consequences"></span><a href="#principles-transition">Transition</a></h2>
+      <article id="the-principle-of-least-movement" data-translation="so-wenig-bewegung-wie-moeglich">
+        <h3><a class="permalink" href="#the-principle-of-least-movement">The principle of least movement</a></h3>
+        <div class="advice"><div class="proof-block" data-example="quiet" role="group" aria-labelledby="compare-quiet">
+    <div class="proof-heading">
+      <h4 id="compare-quiet"><a class="permalink" href="#before-quiet">Keep the link under my pointer</a></h4>
+      <div class="proof-tools"><button type="button" class="replay" title="Replay example" aria-label="Replay example" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 2.4 8.3"/><path d="m10 8 6 4-6 4Z" fill="currentColor" stroke="none"/></svg>
+      </button><button type="button" class="flip" hidden>
+        <span>Show the fix →</span><span>← Show before</span>
+      </button></div>
+    </div>
+    <div class="proof">
+      <div class="proof-scene before-scene" aria-hidden="true" inert><div class="ex-order">
+    <div class="ex-top"><div class="ex-nav"><button data-find="overview" aria-pressed="true"><span>Overview</span>
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button><button data-find="orders" aria-pressed="false"><span>Orders</span>
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button><button data-find="team" aria-pressed="false"><span>Team</span>
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></div></div>
+    <div class="ex-product">
+      <div class="ex-stack"><svg class="ex-print" viewBox="0 0 53 66">
+  <rect width="53" height="66" fill="#fed392"/><circle cx="32" cy="21" r="13" fill="#e5542e"/>
+  <path d="M0 37Q19 22 53 32V66H0Z" fill="#eb8850"/><path d="M0 42Q28 44 53 32V66H0Z" fill="#659891"/>
+  <path d="M0 42Q40 50 53 63V66H0Z" fill="#163f40"/><path d="M28 42h14m-19 4h16m-7 4h13" stroke="#ffedc5"/>
+</svg></div>
+      <div class="ex-name">Art prints<span>€50 each</span></div>
+      <div class="ex-quantity">
+        <b>8</b>
+      </div>
+    </div>
+    <div class="ex-bottom"><span>Total</span><b class="ex-total">€400</b></div><svg class="ex-pointer" viewBox="0 0 36 44"><path d="M2 2L5 34 13 25 21 41 29 37 21 22 34 21Z" fill="#192523" stroke="white" stroke-width="3" stroke-linejoin="round"/><g><circle cx="18" cy="22" r="11"/><circle cx="18" cy="22" r="17"/></g></svg>
+  </div></div>
+      <p class="proof-note" id="before-quiet"><b>Before</b> Move from Overview to Orders. Each arrow pushes the next link aside. When it disappears, the link jumps back.</p>
+      <div class="proof-scene after-scene" aria-hidden="true" inert><div class="ex-order">
+    <div class="ex-top"><div class="ex-nav"><button data-find="overview" aria-pressed="true"><span>Overview</span>
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button><button data-find="orders" aria-pressed="false"><span>Orders</span>
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button><button data-find="team" aria-pressed="false"><span>Team</span>
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></div></div>
+    <div class="ex-product">
+      <div class="ex-stack"><svg class="ex-print" viewBox="0 0 53 66">
+  <rect width="53" height="66" fill="#fed392"/><circle cx="32" cy="21" r="13" fill="#e5542e"/>
+  <path d="M0 37Q19 22 53 32V66H0Z" fill="#eb8850"/><path d="M0 42Q28 44 53 32V66H0Z" fill="#659891"/>
+  <path d="M0 42Q40 50 53 63V66H0Z" fill="#163f40"/><path d="M28 42h14m-19 4h16m-7 4h13" stroke="#ffedc5"/>
+</svg></div>
+      <div class="ex-name">Art prints<span>€50 each</span></div>
+      <div class="ex-quantity">
+        <b>8</b>
+      </div>
+    </div>
+    <div class="ex-bottom"><span>Total</span><b class="ex-total">€400</b></div><svg class="ex-pointer" viewBox="0 0 36 44"><path d="M2 2L5 34 13 25 21 41 29 37 21 22 34 21Z" fill="#192523" stroke="white" stroke-width="3" stroke-linejoin="round"/><g><circle cx="18" cy="22" r="11"/><circle cx="18" cy="22" r="17"/></g></svg>
+  </div></div>
+      <p class="proof-note" id="after-quiet"><b>After</b> Leave room for the arrow between the links. I can move across the menu without chasing a link.</p>
+      <div class="proof-bar" aria-hidden="true" hidden>
+        <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10l-5 5 5 5m6-10 5 5-5 5"/></svg>
+      </div>
+      <input type="range" class="wipe" min="0" max="100" value="0" aria-label="Compare before and after" hidden>
+    </div>
+  </div><p>I’m about to click “Orders” and it moves. Now I have to find it again.</p>
+<ul>
+<li>Keep links in place when I move the pointer, press Tab or choose a link. If bold text makes the active link wider, leave room for it or underline it.</li>
+<li>Place the content where it belongs when you’re reading. Fit the controls around it so nothing jumps when they appear or disappear.</li>
+<li>When something has to move, let me follow it. Keep the rest still.</li>
+</ul>
+<p>The quantity stays put as + and − appear. <a class="try" href="#try-quantity-1">Try it ↑</a></p>
 <a class="next-principle" href="#before-saving">Next principle ↓</a></div>
       </article>
 <article id="fake-it-until-you-make-it-but-be-true-to-what-you-promise" data-translation="fake-it-until-you-make-it-aber-halte-was-du-versprichst">
@@ -1595,90 +1789,6 @@ paint();system.addEventListener('change',paint)
 <li>Show “In print queue” only once the queue accepts the job.</li>
 </ul>
 <p>Press + to see what happens when the save fails. <a class="try" href="#try-failure-2">Try it ↑</a></p>
-<a class="next-principle" href="#before-scope">Next principle ↓</a></div>
-      </article>
-<article id="show-how-far-a-change-reaches" data-translation="zeig-wie-weit-eine-aenderung-reicht">
-        <h3><a class="permalink" href="#show-how-far-a-change-reaches">Show how far a change reaches</a></h3>
-        <div class="advice"><div class="proof-block" data-example="scope" role="group" aria-labelledby="compare-scope">
-    <div class="proof-heading">
-      <h4 id="compare-scope"><a class="permalink" href="#before-scope">One meeting or the whole series</a></h4>
-      <div class="proof-tools"><button type="button" class="flip" hidden>
-        <span>Show the fix →</span><span>← Show before</span>
-      </button></div>
-    </div>
-    <div class="proof">
-      <div class="proof-scene before-scene" aria-hidden="true"><div class="ex-series">
-    <div class="ex-meeting">Weekly meeting<span>10:00 → 11:00</span></div>
-    <div class="ex-dates"><div class="ex-date">
-    <span>7 May</span><b>10:00</b>
-  </div><div class="ex-date ex-selected">
-    <span>14 May</span><b>11:00</b>
-  </div><div class="ex-date">
-    <span>21 May</span><b>10:00</b>
-  </div></div>
-    <div class="ex-options"><span class="ex-button">Save</span></div>
-  </div></div>
-      <p class="proof-note" id="before-scope"><b>Before</b> I moved the meeting on 14 May to 11:00. Will “Save” move the other two as well?</p>
-      <div class="proof-scene after-scene" aria-hidden="true" inert><div class="ex-series">
-    <div class="ex-meeting">Weekly meeting<span>10:00 → 11:00</span></div>
-    <div class="ex-dates"><div class="ex-date">
-    <span>7 May</span><b>10:00</b>
-  </div><div class="ex-date ex-selected">
-    <span>14 May</span><b>11:00</b>
-  </div><div class="ex-date">
-    <span>21 May</span><b>10:00</b>
-  </div></div>
-    <div class="ex-options"><button class="ex-button" data-scope="one" aria-pressed="true">14 May only</button>
-      <button class="ex-button" data-scope="all" aria-pressed="false">All 3 meetings</button></div>
-  </div></div>
-      <p class="proof-note" id="after-scope"><b>After</b> Let me choose between 14 May and all three meetings. Show me which times will change before I confirm.</p>
-      <div class="proof-bar" aria-hidden="true" hidden>
-        <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10l-5 5 5 5m6-10 5 5-5 5"/></svg>
-      </div>
-      <input type="range" class="wipe" min="0" max="100" value="0" aria-label="Compare before and after" hidden>
-    </div>
-  </div><ul>
-<li>Before I confirm, show every appointment that will move. Let me change just one or the whole series.</li>
-<li>Make it clear which changes succeed or fail together. If one appointment conflicts with another booking, tell me whether the others can still move.</li>
-<li>Check the bookings again when the command arrives. With event sourcing, <a href="https://dcb.events/">dynamic consistency boundaries</a> let you check the facts this decision depends on across several entities.</li>
-</ul>
-<a class="next-principle" href="#before-decision">Next principle ↓</a></div>
-      </article></section>
-<section class="group" id="follow-the-result" data-translation="das-ergebnis-verstehen">
-      <h2 id="understanding-consequences"><a href="#follow-the-result">Follow the result</a></h2>
-      <article id="say-who-decides" data-translation="sag-direkt-wer-entscheidet">
-        <h3><a class="permalink" href="#say-who-decides">Say who decides</a></h3>
-        <div class="advice"><div class="proof-block" data-example="decision" role="group" aria-labelledby="compare-decision">
-    <div class="proof-heading">
-      <h4 id="compare-decision"><a class="permalink" href="#before-decision">Accept an invitation</a></h4>
-      <div class="proof-tools"><button type="button" class="flip" hidden>
-        <span>Show the fix →</span><span>← Show before</span>
-      </button></div>
-    </div>
-    <div class="proof">
-      <div class="proof-scene before-scene" aria-hidden="true"><div class="ex-decision">
-    <div class="ex-title">Join the studio</div>
-    <div><span>Command</span><b>RecordAcceptance</b></div>
-    <div><span>Event</span><b>AcceptanceRecorded</b></div>
-  </div></div>
-      <p class="proof-note" id="before-decision"><b>Before</b> “RecordAcceptance” sounds like someone has already decided.</p>
-      <div class="proof-scene after-scene" aria-hidden="true"><div class="ex-decision">
-    <div class="ex-title">Join the studio</div>
-    <div><span>Command</span><b>Accept</b></div>
-    <div><span>Event</span><b>Accepted</b></div>
-  </div></div>
-      <p class="proof-note" id="after-decision"><b>After</b> I ask the system to accept. When it agrees, it records “Accepted”.</p>
-      <div class="proof-bar" aria-hidden="true" hidden>
-        <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10l-5 5 5 5m6-10 5 5-5 5"/></svg>
-      </div>
-      <input type="range" class="wipe" min="0" max="100" value="0" aria-label="Compare before and after" hidden>
-    </div>
-  </div><p><del><code>RecordAcceptance</code></del> → <code>Accept</code> → <code>Accepted</code></p>
-<ul>
-<li>Name the command after the action I want to take. Name the event after what happened. <code>AcceptInvitation</code> → <code>InvitationAccepted</code>.</li>
-<li>If another system already made the decision, use <code>ObserveAcceptance</code> → <code>AcceptanceObserved</code>. Check the report without deciding again.</li>
-</ul>
-<p>The app asks the server to <code>ChangeQuantity</code>. The server records <code>QuantityChanged</code>. <a class="try" href="#try-quantity-4">Try it ↑</a></p>
 <a class="next-principle" href="#before-history">Next principle ↓</a></div>
       </article>
 <article id="let-me-follow-the-change" data-translation="lass-mich-der-aenderung-folgen">
@@ -1714,110 +1824,10 @@ paint();system.addEventListener('change',paint)
 <li>Keep my place, my input and my keyboard focus. Make the result clear even if I turn off motion.</li>
 </ul>
 <p>Choose “Approve as Mira” to see her decision on your order. <a class="try" href="#try-approval-6">Try it ↑</a></p>
-<a class="next-principle" href="#before-undo">Next principle ↓</a></div>
-      </article>
-<article id="make-actions-reversible" data-translation="mach-aenderungen-rueckgaengig">
-        <h3><a class="permalink" href="#make-actions-reversible">Make actions reversible</a></h3>
-        <div class="advice"><div class="proof-block" data-example="undo" role="group" aria-labelledby="compare-undo">
-    <div class="proof-heading">
-      <h4 id="compare-undo"><a class="permalink" href="#before-undo">Undo a quantity change</a></h4>
-      <div class="proof-tools"><button type="button" class="flip" hidden>
-        <span>Show the fix →</span><span>← Show before</span>
-      </button></div>
-    </div>
-    <div class="proof">
-      <div class="proof-scene before-scene" aria-hidden="true"><div class="ex-order">
-    <div class="ex-top"><span>Draft</span><b class="ex-total">€550</b></div>
-    <div class="ex-product">
-      <div class="ex-stack"><svg class="ex-print" viewBox="0 0 53 66">
-  <rect width="53" height="66" fill="#fed392"/><circle cx="32" cy="21" r="13" fill="#e5542e"/>
-  <path d="M0 37Q19 22 53 32V66H0Z" fill="#eb8850"/><path d="M0 42Q28 44 53 32V66H0Z" fill="#659891"/>
-  <path d="M0 42Q40 50 53 63V66H0Z" fill="#163f40"/><path d="M28 42h14m-19 4h16m-7 4h13" stroke="#ffedc5"/>
-</svg></div>
-      <div class="ex-name">Art prints<span>€50 each</span></div>
-      <div class="ex-quantity">
-        <b>11</b>
-      </div>
-    </div>
-    <div class="ex-bottom"><span>Enter quantity</span><span class="ex-input">11</span></div>
-  </div></div>
-      <p class="proof-note" id="before-undo"><b>Before</b> I added three prints by mistake. Now I have to remember the old quantity and type it in again.</p>
-      <div class="proof-scene after-scene" aria-hidden="true"><div class="ex-order">
-    <div class="ex-top"><span>↶ Change undone</span><b class="ex-total">€400</b></div>
-    <div class="ex-product">
-      <div class="ex-stack"><svg class="ex-print" viewBox="0 0 53 66">
-  <rect width="53" height="66" fill="#fed392"/><circle cx="32" cy="21" r="13" fill="#e5542e"/>
-  <path d="M0 37Q19 22 53 32V66H0Z" fill="#eb8850"/><path d="M0 42Q28 44 53 32V66H0Z" fill="#659891"/>
-  <path d="M0 42Q40 50 53 63V66H0Z" fill="#163f40"/><path d="M28 42h14m-19 4h16m-7 4h13" stroke="#ffedc5"/>
-</svg></div>
-      <div class="ex-name">Art prints<span>€50 each</span></div>
-      <div class="ex-quantity">
-        <b>8</b>
-      </div>
-    </div>
-    <div class="ex-bottom"><span>8 → 11</span><span>11 → 8</span></div>
-  </div></div>
-      <p class="proof-note" id="after-undo"><b>After</b> Undo puts the eight back. The server records the change and its reversal.</p>
-      <div class="proof-bar" aria-hidden="true" hidden>
-        <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10l-5 5 5 5m6-10 5 5-5 5"/></svg>
-      </div>
-      <input type="range" class="wipe" min="0" max="100" value="0" aria-label="Compare before and after" hidden>
-    </div>
-  </div><p><del>×</del> — Cancel, archive or delete?</p>
-<ul>
-<li>Cancel drops my draft. Archive keeps the item around. Delete removes it.</li>
-<li>Let me undo my edit without overwriting someone else’s later work.</li>
-<li>Warn me about effects I can’t undo. I can revoke a link. I can’t take back a copy.</li>
-</ul>
-<p><a class="try" href="#try-undo-2">Try it ↑</a></p>
-<a class="next-principle" href="#before-conflict">Next principle ↓</a></div>
-      </article>
-<article id="protect-each-contribution" data-translation="schuetze-jeden-beitrag">
-        <h3><a class="permalink" href="#protect-each-contribution">Protect each contribution</a></h3>
-        <div class="advice"><div class="proof-block" data-example="conflict" role="group" aria-labelledby="compare-conflict">
-    <div class="proof-heading">
-      <h4 id="compare-conflict"><a class="permalink" href="#before-conflict">We both changed the time</a></h4>
-      <div class="proof-tools"><button type="button" class="flip" hidden>
-        <span>Show the fix →</span><span>← Show before</span>
-      </button></div>
-    </div>
-    <div class="proof">
-      <div class="proof-scene before-scene" aria-hidden="true"><div class="co-scene"><div class="co-title">Pickup time</div>
-    <div class="co-row co-edit">
-    <span class="co-person"><span class="co-badge">Y</span>You</span>
-    <span class="co-time co-lost">10:00</span>
-    <span class="co-error">Overwritten</span>
-  </div><div class="co-row co-edit">
-    <span class="co-person"><span class="co-badge">M</span>Mira</span>
-    <span class="co-time">11:00</span>
-    <span class="co-saved">✓ Saved</span>
-  </div></div></div>
-      <p class="proof-note" id="before-conflict"><b>Before</b> Mira’s edit replaces mine. My pickup time disappears.</p>
-      <div class="proof-scene after-scene" aria-hidden="true"><div class="co-scene"><div class="co-title">Pickup time</div>
-    <div class="co-row co-edit">
-    <span class="co-person"><span class="co-badge">Y</span>You</span>
-    <span class="co-time">10:00</span>
-    <span class="co-keep">Keep</span>
-  </div><div class="co-row co-edit">
-    <span class="co-person"><span class="co-badge">M</span>Mira</span>
-    <span class="co-time">11:00</span>
-    <span class="co-keep">Keep</span>
-  </div></div></div>
-      <p class="proof-note" id="after-conflict"><b>After</b> Keep both times and let us choose which one to use.</p>
-      <div class="proof-bar" aria-hidden="true" hidden>
-        <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10l-5 5 5 5m6-10 5 5-5 5"/></svg>
-      </div>
-      <input type="range" class="wipe" min="0" max="100" value="0" aria-label="Compare before and after" hidden>
-    </div>
-  </div><ul>
-<li>Keep my draft and focus when someone else makes a change.</li>
-<li>Merge independent edits. If two edits conflict, keep both versions.</li>
-<li>Try it with two people. Let one go offline for a while.</li>
-</ul>
 <a class="next-principle" href="#before-share">Next principle ↓</a></div>
       </article></section>
-<section class="group" id="work-together" data-translation="zusammenarbeiten">
-      <h2 id="growing-together"><a href="#work-together">Work together</a></h2>
+<section class="group" id="collaboration" data-translation="zusammenarbeit">
+      <h2><span id="work-together"></span><span id="growing-together"></span><a href="#collaboration">Collaboration</a></h2>
       <article id="start-sharing-with-a-link" data-translation="teilen-faengt-mit-einem-link-an">
         <h3><a class="permalink" href="#start-sharing-with-a-link">Start sharing with a link</a></h3>
         <div class="advice"><div class="proof-block" data-example="share" role="group" aria-labelledby="compare-share">
@@ -1914,7 +1924,7 @@ paint();system.addEventListener('change',paint)
 <a class="next-principle" href="#before-second">Next principle ↓</a></div>
       </article>
 <article id="memberships" data-translation="mitgliedschaften">
-        <h3 id="plan-for-the-second-one"><a class="permalink" href="#memberships">Give each membership a role</a></h3>
+        <h3><span id="plan-for-the-second-one"></span><a class="permalink" href="#memberships">Give each membership a role</a></h3>
         <div class="advice"><div class="proof-block" data-example="second" role="group" aria-labelledby="compare-second">
     <div class="proof-heading">
       <h4 id="compare-second"><a class="permalink" href="#before-second">One person, two memberships</a></h4>
@@ -1949,6 +1959,50 @@ paint();system.addEventListener('change',paint)
 <li>Keep the role on the membership. I can run one organization and just read along in another.</li>
 </ul>
 <p>See <a href="https://blog.bullettrain.co/teams-should-be-an-mvp-feature/">Andrew Culver, <em>Teams should be an MVP feature!</em></a>.</p>
+<a class="next-principle" href="#before-conflict">Next principle ↓</a></div>
+      </article>
+<article id="protect-each-contribution" data-translation="schuetze-jeden-beitrag">
+        <h3><a class="permalink" href="#protect-each-contribution">Protect each contribution</a></h3>
+        <div class="advice"><div class="proof-block" data-example="conflict" role="group" aria-labelledby="compare-conflict">
+    <div class="proof-heading">
+      <h4 id="compare-conflict"><a class="permalink" href="#before-conflict">We both changed the time</a></h4>
+      <div class="proof-tools"><button type="button" class="flip" hidden>
+        <span>Show the fix →</span><span>← Show before</span>
+      </button></div>
+    </div>
+    <div class="proof">
+      <div class="proof-scene before-scene" aria-hidden="true"><div class="co-scene"><div class="co-title">Pickup time</div>
+    <div class="co-row co-edit">
+    <span class="co-person"><span class="co-badge">Y</span>You</span>
+    <span class="co-time co-lost">10:00</span>
+    <span class="co-error">Overwritten</span>
+  </div><div class="co-row co-edit">
+    <span class="co-person"><span class="co-badge">M</span>Mira</span>
+    <span class="co-time">11:00</span>
+    <span class="co-saved">✓ Saved</span>
+  </div></div></div>
+      <p class="proof-note" id="before-conflict"><b>Before</b> Mira’s edit replaces mine. My pickup time disappears.</p>
+      <div class="proof-scene after-scene" aria-hidden="true"><div class="co-scene"><div class="co-title">Pickup time</div>
+    <div class="co-row co-edit">
+    <span class="co-person"><span class="co-badge">Y</span>You</span>
+    <span class="co-time">10:00</span>
+    <span class="co-keep">Keep</span>
+  </div><div class="co-row co-edit">
+    <span class="co-person"><span class="co-badge">M</span>Mira</span>
+    <span class="co-time">11:00</span>
+    <span class="co-keep">Keep</span>
+  </div></div></div>
+      <p class="proof-note" id="after-conflict"><b>After</b> Keep both times and let us choose which one to use.</p>
+      <div class="proof-bar" aria-hidden="true" hidden>
+        <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10l-5 5 5 5m6-10 5 5-5 5"/></svg>
+      </div>
+      <input type="range" class="wipe" min="0" max="100" value="0" aria-label="Compare before and after" hidden>
+    </div>
+  </div><ul>
+<li>Keep my draft and focus when someone else makes a change.</li>
+<li>Merge independent edits. If two edits conflict, keep both versions.</li>
+<li>Try it with two people. Let one go offline for a while.</li>
+</ul>
 <a class="next-principle" href="#before-links">Next principle ↓</a></div>
       </article>
 <article id="keep-links-working-through-renames" data-translation="links-ueberleben-umbenennungen">
@@ -2016,6 +2070,12 @@ paint();system.addEventListener('change',paint)
 </div>
       </article></section>
 </div>
+<section class="foundations" id="foundations" data-translation="grundlagen">
+      <h2><a href="#foundations">Foundations</a></h2>
+      <dl><div><dt>A growing list</dt><dd><a href="#nobody-wants-paging">Nobody wants paging</a></dd></div>
+<div><dt>A second language or color scheme</dt><dd><a href="#languages-and-themes">Test translations and contrast early</a></dd></div>
+<div><dt>One person in several organizations</dt><dd><a href="#memberships">Give each membership a role</a></dd></div>
+<div><dt>Several people editing at once</dt><dd><a href="#protect-each-contribution">Protect each contribution</a></dd></div></dl></section>
 <section class="guide-cycle" id="the-affordance-cycle" data-translation="der-affordance-cycle">
       <h2><a href="#the-affordance-cycle">The affordance cycle</a></h2>
       <p><a data-step="1" href="#representation">Intuitive design makes sense at a glance.</a> <a data-step="2" href="#affordances">It sparks curiosity and reveals what’s possible.</a> <a data-step="3" href="#action">Users understand what an action will do</a> <a data-step="4" href="#command">and commit with confidence.</a> <a data-step="5" href="#event">Each change</a> <a data-step="6" href="#transition">is easy to follow.</a> <a data-step="1" href="#representation">Users see the result</a> <a data-step="2" href="#affordances">and discover what they can do next.</a></p><article id="representation" data-translation="darstellung">
@@ -2047,7 +2107,7 @@ paint();system.addEventListener('change',paint)
 </div>
       </article>
 <article id="transition" data-translation="uebergang">
-        <h3 id="representation-2"><a class="permalink" href="#transition">Transition</a></h3>
+        <h3><span id="representation-2"></span><a class="permalink" href="#transition">Transition</a></h3>
         <div class="advice"><p>Keep everything else in place so users can follow what happened, even when someone else acted.</p>
 <p>The dots turn into a checkmark. My draft now shows eleven prints for €550. I can ask Mira for approval, change the quantity again or undo my edit.</p>
 <p>That puts me back at step one. If I choose Undo, the cycle runs again. The server records a second change, from eleven prints back to eight. Both events stay in the history.</p>
@@ -2095,9 +2155,9 @@ window.addEventListener('storage',e=>{if(e.key===toneKey||e.key===null)syncMode(
 window.addEventListener('pageshow',e=>{if(e.persisted)syncMode()});
 const cycle=q('.guide-cycle');
 q('h1').textContent=cycle.querySelector('h2').textContent;
-var catalog=(()=>{var P=Object.defineProperty;var D=Object.getOwnPropertyDescriptor;var J=Object.getOwnPropertyNames;var K=Object.prototype.hasOwnProperty;var X=(t,r)=>{for(var g in r)P(t,g,{get:r[g],enumerable:!0})},Y=(t,r,g,o)=>{if(r&&typeof r=="object"||typeof r=="function")for(let m of J(r))!K.call(t,m)&&m!==g&&P(t,m,{get:()=>r[m],enumerable:!(o=D(r,m))||o.enumerable});return t};var j=t=>Y(P({},"__esModule",{value:!0}),t);var _={};X(_,{comparisons:()=>L});var R=t=>Number.isInteger(t)&&t>=1&&t<=99,I=t=>t*50>500;function F(t,r){if(!t.querySelector("[data-step]"))return;let g=document.documentElement.lang==="de",o=(a,x)=>g?x:a,m=a=>o("\u20AC"+a*50,a*50+" \u20AC"),v=t.dataset.example,d=v==="commit"||v==="saving",c=t.querySelectorAll("[data-step]"),f=t.querySelectorAll(".ex-send"),s=t.querySelectorAll(".ex-status,.after-scene .ex-top b:not(.ex-total)"),i=t.querySelector(".ex-check"),u=t.querySelector(".ex-delta"),p=t.querySelector("[data-target=row]"),y=t.querySelector("[data-target=total]")?.firstChild,A=[...t.querySelectorAll(".proof-scene")].filter(a=>a.querySelector(".ex-quantity")),w,h,C;function n(a){let x=a==="pending";if(a&&(t.dataset.saving=a),i&&i.setAttribute("aria-label",x?o("Saving","Speichern\u2026"):o("Saved","Gespeichert")),u){let q=h-w;u.textContent=q?(q>0?"+":"\u2212")+Math.abs(q):""}for(let q of A){let M=x&&u&&q.classList.contains("before-scene")?w:h;q.querySelector(".ex-quantity b").textContent=M,q.querySelector(".ex-total").textContent=m(M)}for(let q of c)q.setAttribute("aria-disabled",!R(h+Number(q.dataset.step)));if(p&&(p.textContent=h),!f.length)return;let b=I(h),T=t.hasAttribute("data-sent"),B=b?o("Awaiting approval","Wartet auf Freigabe"):o("In print queue","Druck vorgemerkt"),Q=T?B:o("Draft","Entwurf");for(let q of s)q.textContent=Q;y&&(y.nodeValue=Q);for(let q of f){let M=b?o("Request approval","Freigabe anfragen"):q.dataset.send,W=b?o("Withdraw request","Zur\xFCckziehen"):q.dataset.cancel;q.textContent=T?W:M,q.setAttribute("aria-disabled",x)}}function e(){d&&(clearTimeout(C),w=h=v==="commit"?8:9,n("ready"))}function l(a){if(R(h+a)){if(h+=a,!d){n();return}if(clearTimeout(C),h===w){n("ready");return}n("pending"),C=setTimeout(()=>{w=h,n("saved")},1450)}}function S(){t.hasAttribute("data-sent")&&(t.removeAttribute("data-sent"),n())}w=h=Number(A[0].querySelector(".ex-quantity b").textContent);for(let a of c)a.onfocus=()=>r("number"),a.onclick=()=>{r("number"),d&&!t.dataset.saving&&(w=h=Number(a.parentNode.querySelector("b").textContent)),l(Number(a.dataset.step))};for(let a of f)a.onfocus=()=>r("total"),a.onclick=()=>{a.getAttribute("aria-disabled")!=="true"&&(r("total"),t.toggleAttribute("data-sent"),n())};return{start:e,reset:S,change:l}}function H(t){let r=V(t),g=[...t.querySelectorAll(".proof-scene[inert]")],o=t.querySelector(".after-scene .gs-list");o&&o.addEventListener("wheel",c=>{if(!c.cancelable||c.ctrlKey||c.metaKey||c.shiftKey)return;let{deltaMode:f,deltaY:s,deltaX:i}=c;if(!s||Math.abs(i)>Math.abs(s))return;let u=o.scrollHeight-o.clientHeight;if(s>0?o.scrollTop>=u-.5:o.scrollTop<=0)return;let p=f===1?parseFloat(getComputedStyle(o).lineHeight):f===2?o.clientHeight:1;c.preventDefault(),o.scrollTop+=s*p},{passive:!1});let m=t.querySelector(".ex-label[role=checkbox]");if(m){m.onclick=()=>m.setAttribute("aria-checked",m.getAttribute("aria-checked")!=="true");let c=t.querySelector(".ex-alert"),f=c.querySelector("span");c.onclick=()=>{let i=c.getAttribute("aria-checked")!=="true";c.setAttribute("aria-checked",i),f.textContent=i?f.dataset.on:f.dataset.off};let s=t.querySelectorAll(".ex-pair button");for(let i of s)i.onclick=()=>{for(let u of s)u.setAttribute("aria-pressed",u===i)}}let v=t.querySelectorAll("[data-scope]");for(let c of v){let f=()=>{for(let s of v)s.setAttribute("aria-pressed",s===c);t.querySelectorAll(".after-scene .ex-date").forEach((s,i)=>{let u=i===1||c.dataset.scope==="all";s.classList.toggle("ex-selected",u),s.querySelector("b").textContent=u?"11:00":"10:00"})};c.onclick=f,c.onpointerenter=s=>{s.pointerType==="mouse"&&f()}}let d;return(c,f)=>{let s=c===100?"after":c===0?"before":"partial";if(s!==d){d=s,r(s,f),t.removeAttribute("data-interactive");for(let i of g){let u=i.classList.contains(s+"-scene");i.inert=!u,i.setAttribute("aria-hidden",!u),u&&(t.dataset.interactive=s)}}}}function z(t){if(t.dataset.example!=="links")return;let r=t.querySelector(".co-rename s").textContent,g=t.querySelector(".co-rename strong").textContent,o=t.querySelector(".co-bookmark .co-address>span").textContent,m=t.querySelector(".after-scene .co-location .co-address>span").textContent,v=t.querySelectorAll(".co-window");return d=>{let c=d==="resolved"||d==="rest";for(let f of v){let s=f.querySelector(".co-result"),i=f.querySelector(".co-missing"),u=c&&!!i,p=d==="original";f.querySelector(".co-location .co-address>span").textContent=p||d==="open"||u?o:m,s.querySelector("span").textContent=p?r:g,s.hidden=u,i&&(i.hidden=!u)}}}var G={links:[[0,"rename","original"],[800,null,"rename"],[630,"bookmark"],[560,null,"open"],[640,null,"resolved"],[540]],quiet:[[0,"overview","overview"],[650,"orders"],[490,null,"orders"],[470,"orders"],[490,"team"],[490,null,"team"],[420,"orders"],[500,null,"orders"],[470,"orders"],[580]],reach:[[0,"start","rest"],[450,"row"],[430,null,"row"],[1250,"number"],[460,null,"number"],[900,"row"],[490,null,"row"],[550]],actions:[[0,"start","rest"],[460,"row"],[390,null,"row"],[1250,"total"],[440,null,"total"],[1400]],edit:[[0,"start","rest"],[680,"row"],[360,null,"row"],[1250,"start"],[420,null,"rest"],[670]],commit:[[0,"row","rest"],[440,"plus"],[510,null,"press"],[140,null,"release"],[200,null,"press"],[140,null,"release"],[310,"row"],[1740]],saving:[[0,"row","rest"],[440,"plus"],[510,null,"press"],[140,null,"release"],[430,"row"],[1740]]};function V(t){let r=t.querySelector(".replay");if(!r)return()=>{};let g=t.dataset.example,o=G[g],m=[...t.querySelectorAll(".proof-scene")],v=matchMedia("(prefers-reduced-motion: reduce)"),d=!1,c,f=!1,s=t.querySelectorAll(".ex-nav button"),i=z(t);function u(n){t.dataset.cue=n,i?.(n);for(let e of s)e.setAttribute("aria-pressed",e.dataset.find===n)}function p(n){for(let e of m){let l=e.querySelector(".ex-pointer"),S={start:".ex-top,.ex-field",row:".ex-stack",number:".ex-quantity b",total:".ex-total",plus:".ex-plus"},x=(e.querySelector('[data-target="'+n+'"]')||e.querySelector(S[n]||'[data-find="'+n+'"] span')).getBoundingClientRect(),b=l.parentNode.getBoundingClientRect(),T=n==="plus";l.style.setProperty("--point-x",x.left-b.left+x.width*(T?.59:.55)+"px"),l.style.setProperty("--point-y",x.top-b.top+x.height*(T?.36:.65)+"px")}}function y(){clearTimeout(c),t.removeAttribute("data-playing")}function A(){y(),u(g==="quiet"?"overview":i?"rest":"row")}function w(){if(y(),f=!1,t.hasAttribute("data-sent")){u("total");return}for(let l of t.querySelectorAll(".co-page[aria-live]"))l.removeAttribute("aria-live");C?.start();let n=0;function e(){let[,l,S]=o[n++];if(S&&u(S),S==="press"&&C.change(1),l&&p(l),n===o.length){y();return}t.dataset.playing=String(n),c=setTimeout(e,o[n][0])}e()}function h(n){y(),f=!0,u(n)}for(let n of t.querySelectorAll(".co-bookmark"))n.onclick=()=>{n.closest(".co-window").querySelector(".co-page").setAttribute("aria-live","polite"),h("open"),c=setTimeout(()=>u("resolved"),640)};for(let n of t.querySelectorAll("[data-find]")){let e=()=>h(n.dataset.find);n.onfocus=n.onclick=e,n.onpointerenter=l=>{l.pointerType==="mouse"&&e()}}for(let n of t.querySelectorAll(".ex-product,.ex-bottom")){let e=function(){(n.matches(".ex-product")?["row","number"]:["total"]).includes(t.dataset.cue)&&u("rest")};n.onpointerleave=l=>{f&&l.pointerType==="mouse"&&!n.querySelector(":focus-visible")&&e()},n.onfocusout=l=>{!n.contains(l.relatedTarget)&&!n.matches(":hover")&&e()}}let C=F(t,h);return A(),r.hidden=!1,r.onclick=()=>{C?.reset(),w()},v.addEventListener("change",()=>v.matches?A():d&&w()),new IntersectionObserver(([n])=>{n.intersectionRatio>=.6&&!d&&(d=!0,!f&&!v.matches&&w()),!n.isIntersecting&&d&&(d=!1,y(),i&&u("rest"))},{threshold:[0,.6]}).observe(m[0]),(n,e)=>{n==="partial"||v.matches||(e==="button"||d)&&!t.querySelector(".proof-scene:focus-within")&&w()}}function Z(t){let r=t.querySelector(".wipe"),g=t.querySelector(".flip"),o=t.querySelectorAll(".proof-note"),m=o[0].querySelector("b").textContent,v=o[1].querySelector("b").textContent,d=t.querySelector(".permalink"),c=t.querySelector(".before-scene"),f=H(t),s=0,i=!1,u,p;function y(e,l){s=e,f(e,l);let S=e>=50,a=o[Number(S)];d.hash!=="#"+a.id&&d.setAttribute("href","#"+a.id),r.value=e,t.classList.toggle("swiping",l==="button"),t.classList.toggle("fixed",S),r.parentElement.style.setProperty("--reveal",e+"%"),r.setAttribute("aria-valuetext",e===0?m:e===100?v:r.value+"% "+v),r.setAttribute("aria-describedby",a.id),g.setAttribute("aria-describedby",a.id);for(let x of o)x.setAttribute("aria-hidden",x!==a)}function A(){let e=d.hash;location.hash!==e&&history.replaceState(history.state,"",e)}function w(){let e=t.closest("article"),S=o[0].getBoundingClientRect().top-e.getBoundingClientRect().top+parseFloat(getComputedStyle(e).scrollMarginTop);for(let a of o)a.style.scrollMarginTop=S+"px"}d.addEventListener("click",w);function h(){document.readyState!=="complete"||i||(s&&y(0),u=c.getBoundingClientRect().top-12)}function C(e){i=e===100,y(e),w(),h()}function n(e){if(i||p||t.matches(":focus-within"))return;let l=c.getBoundingClientRect();if(l.top>=innerHeight*.51&&(u=void 0),l.top>=innerHeight){s&&y(0);return}if(l.bottom<=0){s!==100&&y(100);return}let S=Math.min(u??1/0,innerHeight*.51),a=Math.min(S-112,innerHeight*.13),x=Math.max(0,Math.min(1,(S-l.top)/(S-a))),b=100*x*x*(3-2*x),T=b-s;if(T)if(Math.abs(T)<=e)y(b,"scroll");else return y(s+Math.sign(T)*e,"scroll"),!0}return r.onpointerdown=e=>{e.pointerType==="touch"?p={x:e.clientX,y:e.clientY,value:s}:i=!0},r.onpointerup=e=>{i&&e.pointerType!=="touch"&&A()},r.onpointermove=e=>{if(!p||p.dragging)return;let l=Math.abs(e.clientX-p.x);l>5&&l>Math.abs(e.clientY-p.y)&&(p.dragging=!0)},r.onpointercancel=r.ontouchcancel=()=>{p&&(y(p.value),p=null)},r.ontouchend=()=>{p&&(i=!0,y(r.valueAsNumber),A(),p=null)},r.oninput=()=>{p&&!p.dragging||(i=!0,y(r.valueAsNumber))},r.onchange=()=>{i&&!p&&A()},g.onclick=()=>{i=!0,y(r.valueAsNumber>=50?0:100,"button"),A()},y(0),t.classList.add("interactive"),g.hidden=r.hidden=t.querySelector(".proof-bar").hidden=!1,{open:C,follow:n,begin:h}}var L=new Map;for(let t of document.querySelectorAll("[data-example]"))L.set(t.dataset.example,Z(t));var U=matchMedia("(prefers-reduced-motion: reduce)"),N,E;function O(t){if(N=null,U.matches||window.visualViewport?.scale>1)return;let g=100*(E?Math.min(t-E,32):1e3/60)/260,o=!1;for(let m of L.values())m.follow(g)&&(o=!0);E=o?t:void 0,o&&(N=requestAnimationFrame(O))}window.addEventListener("scroll",()=>{N||(N=requestAnimationFrame(O))},{passive:!0});return j(_);})();
+var catalog=(()=>{var L=Object.defineProperty;var V=Object.getOwnPropertyDescriptor;var D=Object.getOwnPropertyNames;var J=Object.prototype.hasOwnProperty;var K=(e,r)=>{for(var p in r)L(e,p,{get:r[p],enumerable:!0})},X=(e,r,p,s)=>{if(r&&typeof r=="object"||typeof r=="function")for(let h of D(r))!J.call(e,h)&&h!==p&&L(e,h,{get:()=>r[h],enumerable:!(s=V(r,h))||s.enumerable});return e};var Y=e=>X(L({},"__esModule",{value:!0}),e);var $={};K($,{comparisons:()=>P,trackReading:()=>B});var E=e=>Number.isInteger(e)&&e>=1&&e<=99,Q=e=>e*50>500;function O(e,r){if(!e.querySelector("[data-step]"))return;let p=document.documentElement.lang==="de",s=(u,v)=>p?v:u,h=u=>s("\u20AC"+u*50,u*50+" \u20AC"),x=e.dataset.example,m=x==="commit"||x==="saving",c=e.querySelectorAll("[data-step]"),f=e.querySelectorAll(".ex-send"),o=e.querySelectorAll(".ex-status,.after-scene .ex-top b:not(.ex-total)"),a=e.querySelector(".ex-check"),i=e.querySelector(".ex-delta"),l=e.querySelector("[data-target=row]"),y=e.querySelector("[data-target=total]")?.firstChild,A=[...e.querySelectorAll(".proof-scene")].filter(u=>u.querySelector(".ex-quantity")),q,g,b;function t(u){let v=u==="pending";if(u&&(e.dataset.saving=u),a&&a.setAttribute("aria-label",v?s("Saving","Speichern\u2026"):s("Saved","Gespeichert")),i){let S=g-q;i.textContent=S?(S>0?"+":"\u2212")+Math.abs(S):""}for(let S of A){let T=v&&i&&S.classList.contains("before-scene")?q:g;S.querySelector(".ex-quantity b").textContent=T,S.querySelector(".ex-total").textContent=h(T)}for(let S of c)S.setAttribute("aria-disabled",!E(g+Number(S.dataset.step)));if(l&&(l.textContent=g),!f.length)return;let C=Q(g),M=e.hasAttribute("data-sent"),W=C?s("Awaiting approval","Wartet auf Freigabe"):s("In print queue","Druck vorgemerkt"),I=M?W:s("Draft","Entwurf");for(let S of o)S.textContent=I;y&&(y.nodeValue=I);for(let S of f){let T=C?s("Request approval","Freigabe anfragen"):S.dataset.send,z=C?s("Withdraw request","Zur\xFCckziehen"):S.dataset.cancel;S.textContent=M?z:T,S.setAttribute("aria-disabled",v)}}function n(){m&&(clearTimeout(b),q=g=x==="commit"?8:9,t("ready"))}function d(u){if(E(g+u)){if(g+=u,!m){t();return}if(clearTimeout(b),g===q){t("ready");return}t("pending"),b=setTimeout(()=>{q=g,t("saved")},1450)}}function w(){e.hasAttribute("data-sent")&&(e.removeAttribute("data-sent"),t())}q=g=Number(A[0].querySelector(".ex-quantity b").textContent);for(let u of c)u.onfocus=()=>r("number"),u.onclick=()=>{r("number"),m&&!e.dataset.saving&&(q=g=Number(u.parentNode.querySelector("b").textContent)),d(Number(u.dataset.step))};for(let u of f)u.onfocus=()=>r("total"),u.onclick=()=>{u.getAttribute("aria-disabled")!=="true"&&(r("total"),e.toggleAttribute("data-sent"),t())};return{start:n,reset:w,change:d}}function F(e){let r=Z(e),p=[...e.querySelectorAll(".proof-scene[inert]")],s=e.querySelector(".after-scene .gs-list");s&&s.addEventListener("wheel",c=>{if(!c.cancelable||c.ctrlKey||c.metaKey||c.shiftKey)return;let{deltaMode:f,deltaY:o,deltaX:a}=c;if(!o||Math.abs(a)>Math.abs(o))return;let i=s.scrollHeight-s.clientHeight;if(o>0?s.scrollTop>=i-.5:s.scrollTop<=0)return;let l=f===1?parseFloat(getComputedStyle(s).lineHeight):f===2?s.clientHeight:1;c.preventDefault(),s.scrollTop+=o*l},{passive:!1});let h=e.querySelector(".ex-label[role=checkbox]");if(h){h.onclick=()=>h.setAttribute("aria-checked",h.getAttribute("aria-checked")!=="true");let c=e.querySelector(".ex-alert"),f=c.querySelector("span");c.onclick=()=>{let a=c.getAttribute("aria-checked")!=="true";c.setAttribute("aria-checked",a),f.textContent=a?f.dataset.on:f.dataset.off};let o=e.querySelectorAll(".ex-pair button");for(let a of o)a.onclick=()=>{for(let i of o)i.setAttribute("aria-pressed",i===a)}}let x=e.querySelectorAll("[data-scope]");for(let c of x){let f=()=>{for(let o of x)o.setAttribute("aria-pressed",o===c);e.querySelectorAll(".after-scene .ex-date").forEach((o,a)=>{let i=a===1||c.dataset.scope==="all";o.classList.toggle("ex-selected",i),o.querySelector("b").textContent=i?"11:00":"10:00"})};c.onclick=f,c.onpointerenter=o=>{o.pointerType==="mouse"&&f()}}let m;return(c,f)=>{let o=c===100?"after":c===0?"before":"partial";if(o!==m){m=o,r(o,f),e.removeAttribute("data-interactive");for(let a of p){let i=a.classList.contains(o+"-scene");a.inert=!i,a.setAttribute("aria-hidden",!i),i&&(e.dataset.interactive=o)}}}}function j(e){if(e.dataset.example!=="links")return;let r=e.querySelector(".co-rename s").textContent,p=e.querySelector(".co-rename strong").textContent,s=e.querySelector(".co-bookmark .co-address>span").textContent,h=e.querySelector(".after-scene .co-location .co-address>span").textContent,x=e.querySelectorAll(".co-window");return m=>{let c=m==="resolved"||m==="rest";for(let f of x){let o=f.querySelector(".co-result"),a=f.querySelector(".co-missing"),i=c&&!!a,l=m==="original";f.querySelector(".co-location .co-address>span").textContent=l||m==="open"||i?s:h,o.querySelector("span").textContent=l?r:p,o.hidden=i,a&&(a.hidden=!i)}}}var G={links:[[0,"rename","original"],[800,null,"rename"],[630,"bookmark"],[560,null,"open"],[640,null,"resolved"],[540]],quiet:[[0,"overview","overview"],[650,"orders"],[490,null,"orders"],[470,"orders"],[490,"team"],[490,null,"team"],[420,"orders"],[500,null,"orders"],[470,"orders"],[580]],reach:[[0,"start","rest"],[450,"row"],[430,null,"row"],[1250,"number"],[460,null,"number"],[900,"row"],[490,null,"row"],[550]],actions:[[0,"start","rest"],[460,"row"],[390,null,"row"],[1250,"total"],[440,null,"total"],[1400]],edit:[[0,"start","rest"],[680,"row"],[360,null,"row"],[1250,"start"],[420,null,"rest"],[670]],commit:[[0,"row","rest"],[440,"plus"],[510,null,"press"],[140,null,"release"],[200,null,"press"],[140,null,"release"],[310,"row"],[1740]],saving:[[0,"row","rest"],[440,"plus"],[510,null,"press"],[140,null,"release"],[430,"row"],[1740]]};function Z(e){let r=e.querySelector(".replay");if(!r)return()=>{};let p=e.dataset.example,s=G[p],h=[...e.querySelectorAll(".proof-scene")],x=matchMedia("(prefers-reduced-motion: reduce)"),m=!1,c,f=!1,o=e.querySelectorAll(".ex-nav button"),a=j(e);function i(t){e.dataset.cue=t,a?.(t);for(let n of o)n.setAttribute("aria-pressed",n.dataset.find===t)}function l(t){for(let n of h){let d=n.querySelector(".ex-pointer"),w={start:".ex-top,.ex-field",row:".ex-stack",number:".ex-quantity b",total:".ex-total",plus:".ex-plus"},v=(n.querySelector('[data-target="'+t+'"]')||n.querySelector(w[t]||'[data-find="'+t+'"] span')).getBoundingClientRect(),C=d.parentNode.getBoundingClientRect(),M=t==="plus";d.style.setProperty("--point-x",v.left-C.left+v.width*(M?.59:.55)+"px"),d.style.setProperty("--point-y",v.top-C.top+v.height*(M?.36:.65)+"px")}}function y(){clearTimeout(c),e.removeAttribute("data-playing")}function A(){y(),i(p==="quiet"?"overview":a?"rest":"row")}function q(){if(y(),f=!1,e.hasAttribute("data-sent")){i("total");return}for(let d of e.querySelectorAll(".co-page[aria-live]"))d.removeAttribute("aria-live");b?.start();let t=0;function n(){let[,d,w]=s[t++];if(w&&i(w),w==="press"&&b.change(1),d&&l(d),t===s.length){y();return}e.dataset.playing=String(t),c=setTimeout(n,s[t][0])}n()}function g(t){y(),f=!0,i(t)}for(let t of e.querySelectorAll(".co-bookmark"))t.onclick=()=>{t.closest(".co-window").querySelector(".co-page").setAttribute("aria-live","polite"),g("open"),c=setTimeout(()=>i("resolved"),640)};for(let t of e.querySelectorAll("[data-find]")){let n=()=>g(t.dataset.find);t.onfocus=t.onclick=n,t.onpointerenter=d=>{d.pointerType==="mouse"&&n()}}for(let t of e.querySelectorAll(".ex-product,.ex-bottom")){let n=function(){(t.matches(".ex-product")?["row","number"]:["total"]).includes(e.dataset.cue)&&i("rest")};t.onpointerleave=d=>{f&&d.pointerType==="mouse"&&!t.querySelector(":focus-visible")&&n()},t.onfocusout=d=>{!t.contains(d.relatedTarget)&&!t.matches(":hover")&&n()}}let b=O(e,g);return A(),r.hidden=!1,r.onclick=()=>{b?.reset(),q()},x.addEventListener("change",()=>x.matches?A():m&&q()),new IntersectionObserver(([t])=>{t.intersectionRatio>=.6&&!m&&(m=!0,!f&&!x.matches&&q()),!t.isIntersecting&&m&&(m=!1,y(),a&&i("rest"))},{threshold:[0,.6]}).observe(h[0]),(t,n)=>{t==="partial"||x.matches||(n==="button"||m)&&!e.querySelector(".proof-scene:focus-within")&&q()}}function B(e){let r=document.querySelector("#cycle");if(!r)return;let p=document.querySelector(".catalog-index"),s=p.querySelector(".topic-links span"),h=[...p.querySelectorAll("[data-stage]")],x=[...p.querySelectorAll("a")],m=document.querySelector(".guide-cycle"),c=[...m.querySelectorAll("article")],f=matchMedia("(max-width:720px)");function o(){let a=r.getBoundingClientRect().top<=8&&(window.visualViewport?.scale??1)<=1,i=a?e():null,l=i?.closest("section");if(!a||l?.classList.contains("notes")){p.removeAttribute("data-pinned");return}let y;if(i)l===m?y=h[Math.max(0,c.indexOf(i))]:y=l?x.find(t=>t.hash==="#"+l.id):h[0];else{let t=[...r.querySelectorAll(".phase-button")];y=h[t.findIndex(n=>n.hasAttribute("aria-current"))]}let A=i?"reading":"demo";p.dataset.pinned!==A&&(p.dataset.pinned=A);for(let t of x)t===y?t.hasAttribute("aria-current")||t.setAttribute("aria-current","location"):t.hasAttribute("aria-current")&&t.removeAttribute("aria-current");let q=y?.querySelector("b")?.textContent,g=i?.matches("article")?i.querySelector("h3").textContent:"",b=f.matches?q:g;s.textContent!==(b||"")&&(s.textContent=b||"")}window.addEventListener("scroll",o,{passive:!0}),window.addEventListener("resize",o),window.visualViewport?.addEventListener("resize",o),new MutationObserver(o).observe(r,{subtree:!0,attributes:!0,attributeFilter:["aria-current"]}),o()}function U(e){let r=e.querySelector(".wipe"),p=e.querySelector(".flip"),s=e.querySelectorAll(".proof-note"),h=s[0].querySelector("b").textContent,x=s[1].querySelector("b").textContent,m=e.querySelector(".permalink"),c=e.querySelector(".before-scene"),f=F(e),o=0,a=!1,i,l;function y(n,d){o=n,f(n,d);let w=n>=50,u=s[Number(w)];m.hash!=="#"+u.id&&m.setAttribute("href","#"+u.id),r.value=n,e.classList.toggle("swiping",d==="button"),e.classList.toggle("fixed",w),r.parentElement.style.setProperty("--reveal",n+"%"),r.setAttribute("aria-valuetext",n===0?h:n===100?x:r.value+"% "+x),r.setAttribute("aria-describedby",u.id),p.setAttribute("aria-describedby",u.id);for(let v of s)v.setAttribute("aria-hidden",v!==u)}function A(){let n=m.hash;location.hash!==n&&history.replaceState(history.state,"",n)}function q(){let n=e.closest("article"),w=s[0].getBoundingClientRect().top-n.getBoundingClientRect().top+parseFloat(getComputedStyle(n).scrollMarginTop);for(let u of s)u.style.scrollMarginTop=w+"px"}m.addEventListener("click",q);function g(){document.readyState!=="complete"||a||(o&&y(0),i=c.getBoundingClientRect().top-12)}function b(n){a=n===100,y(n),q(),g()}function t(n){if(a||l||e.matches(":focus-within"))return;let d=c.getBoundingClientRect();if(d.top>=innerHeight*.51&&(i=void 0),d.top>=innerHeight){o&&y(0);return}if(d.bottom<=0){o!==100&&y(100);return}let w=Math.min(i??1/0,innerHeight*.51),u=Math.min(w-112,innerHeight*.13),v=Math.max(0,Math.min(1,(w-d.top)/(w-u))),C=100*v*v*(3-2*v),M=C-o;if(M)if(Math.abs(M)<=n)y(C,"scroll");else return y(o+Math.sign(M)*n,"scroll"),!0}return r.onpointerdown=n=>{n.pointerType==="touch"?l={x:n.clientX,y:n.clientY,value:o}:a=!0},r.onpointerup=n=>{a&&n.pointerType!=="touch"&&A()},r.onpointermove=n=>{if(!l||l.dragging)return;let d=Math.abs(n.clientX-l.x);d>5&&d>Math.abs(n.clientY-l.y)&&(l.dragging=!0)},r.onpointercancel=r.ontouchcancel=()=>{l&&(y(l.value),l=null)},r.ontouchend=()=>{l&&(a=!0,y(r.valueAsNumber),A(),l=null)},r.oninput=()=>{l&&!l.dragging||(a=!0,y(r.valueAsNumber))},r.onchange=()=>{a&&!l&&A()},p.onclick=()=>{a=!0,y(r.valueAsNumber>=50?0:100,"button"),A()},y(0),e.classList.add("interactive"),p.hidden=r.hidden=e.querySelector(".proof-bar").hidden=!1,{open:b,follow:t,begin:g}}var P=new Map;for(let e of document.querySelectorAll("[data-example]"))P.set(e.dataset.example,U(e));var _=matchMedia("(prefers-reduced-motion: reduce)"),R,N;function H(e){if(R=null,_.matches||window.visualViewport?.scale>1)return;let p=100*(N?Math.min(e-N,32):1e3/60)/260,s=!1;for(let h of P.values())h.follow(p)&&(s=!0);N=s?e:void 0,s&&(R=requestAnimationFrame(H))}window.addEventListener("scroll",()=>{R||(R=requestAnimationFrame(H))},{passive:!0});return Y($);})();
 
-const {comparisons}=catalog;
+const {comparisons,trackReading}=catalog;
 const anchors=[...document.querySelectorAll('#principles,section,article')];
 function followAnchor(){
  const name=location.hash.slice(1);
@@ -2116,6 +2176,7 @@ function followAnchor(){
 }
 window.addEventListener('load',()=>{
  followAnchor();
+ trackReading(readingAnchor);
  // Browsers can restore the old pixel offset after following a fragment on reload.
  const hash=location.hash;
  const aligned=scrollY;
@@ -2128,7 +2189,7 @@ window.addEventListener('load',()=>{
 });
 window.addEventListener('hashchange',followAnchor);
 function readingAnchor(){
- const line=Math.min(innerHeight*.3,220);
+ const line=Math.max(132,Math.min(innerHeight*.3,220));
  return anchors.findLast(a=>a.getBoundingClientRect().top<=line);
 }
 function rememberPlace(){
@@ -2139,7 +2200,7 @@ function rememberPlace(){
  if(linked){
    const top=linked.getBoundingClientRect().top;
    const atEnd=scrollY+innerHeight>=document.documentElement.scrollHeight-1;
-   if(linked===here||top>=0&&(top<=50||atEnd&&top<innerHeight))return;
+   if(linked===here||top>=0&&(top<=120||atEnd&&top<innerHeight))return;
  }
  if(!here&&scrollY&&url.hash.startsWith('#try-'))return;
  url.hash=here?.id||'';
