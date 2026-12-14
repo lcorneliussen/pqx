@@ -149,23 +149,9 @@ groups:
           de: Direkt zur Sache
         text:
           en: |-
-            If I came for a blank canvas, give me a blank canvas.
-
-            - ~~Create an account → Set up a team → Skip the tour~~
-            - Let me write, paste or drop a photo straight away.
-            - Ask for a name when I need one.
+            Let people get straight to what they came to do. Ask only for what they need to take the next step.
           de: |-
-            Wer ein leeres Blatt will, bekommt ein leeres Blatt.
-
-            - ~~Konto anlegen → Team einrichten → Einführung überspringen~~
-            - Lass mich sofort schreiben, etwas einfügen oder ein Foto ablegen.
-            - Frag erst nach einem Namen, wenn ich einen brauche.
-        try:
-          scene: quantity
-          step: 1
-          hint:
-            en: Open the order. You can already change the quantity.
-            de: Öffne die Bestellung. Du kannst sofort die Menge ändern.
+            Lass die Leute gleich mit dem anfangen, wofür sie gekommen sind. Frag nur nach dem, was sie für den nächsten Schritt brauchen.
         comparison:
           id: canvas
           title:
