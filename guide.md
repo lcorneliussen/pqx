@@ -58,7 +58,7 @@ If I came for a blank canvas, give me a blank canvas.
 - Let me write, paste or drop a photo straight away.
 - Ask for a name when I need one.
 
-> **[I came here to draw](https://pqx.design/#before-canvas)**
+> [I came here to draw](https://pqx.design/#before-canvas)
 >
 > **[Before](https://pqx.design/#before-canvas)** I have to get past three questions before I can draw a line.
 >
@@ -72,7 +72,7 @@ Open the order. You can already change the quantity. [Try it](https://pqx.design
 - Line up the ingredients. Indent a note under the ingredient it belongs to.
 - Make the recipe title stand out. A tall toolbar, a line across the page and a bold Print button all compete for attention. I came here to cook.
 
-> **[The recipe title belongs with the ingredients](https://pqx.design/#before-align)**
+> [The recipe title belongs with the ingredients](https://pqx.design/#before-align)
 >
 > **[Before](https://pqx.design/#before-align)** “Lemon cake” sits closer to the app name than to the ingredients. “Print” stands out most.
 >
@@ -86,7 +86,7 @@ Open the order. You can already change the quantity. [Try it](https://pqx.design
 - Give images their own place when I want to manage my image library.
 - Let me copy a slide with one API call. The app already knows which text boxes and pictures belong to it.
 
-> **[Change the slide title](https://pqx.design/#before-slides)**
+> [Change the slide title](https://pqx.design/#before-slides)
 >
 > **[Before](https://pqx.design/#before-slides)** To edit the title I have to leave the slide and find its text box.
 >
@@ -103,7 +103,7 @@ Change the quantity, check the price and ask for approval on the same order. [Tr
 - Search, sort and filter the whole list. Tell me how many items “Select all” includes.
 - Let me jump to the end by keyboard. When I open an item and come back, keep my place.
 
-> **[Keep scrolling past 25](https://pqx.design/#before-paging)**
+> [Keep scrolling past 25](https://pqx.design/#before-paging)
 >
 > **[Before](https://pqx.design/#before-paging)** The list stops at 25. I need another page to compare 25 and 26.
 >
@@ -116,7 +116,7 @@ Change the quantity, check the price and ask for approval on the same order. [Tr
 - Check every color in light and dark mode. Make sure text, keyboard focus, selections and errors stand out in both.
 - Use one button to cycle through Auto → Light → Dark → Auto. Show my current choice and remember it in this browser. Auto follows the system.
 
-> **[One button for Auto, Light and Dark](https://pqx.design/#before-theme)**
+> [One button for Auto, Light and Dark](https://pqx.design/#before-theme)
 >
 > **[Before](https://pqx.design/#before-theme)** I have to open a menu and pick a mode.
 >
@@ -130,7 +130,7 @@ Change the quantity, check the price and ask for approval on the same order. [Tr
 - Show the controls when I hover over the row or Tab to the number. On a phone, let me tap the row or zoom in.
 - I can look around without changing anything. If I try a change, let me undo it.
 
-> **[Reveal the controls anywhere on the row](https://pqx.design/#before-reach)**
+> [Reveal the controls anywhere on the row](https://pqx.design/#before-reach)
 >
 > **[Before](https://pqx.design/#before-reach)** Point at the artwork or tap it. Nothing happens. You have to aim right at the 8 to find the +.
 >
@@ -146,7 +146,7 @@ Change the quantity, check the price and ask for approval on the same order. [Tr
 - Name a command after what it does. “Hide notes” tells me what happens next.
 - If I chose Auto, show Auto even when the screen looks dark. Give screen readers the same answer.
 
-> **[Which settings are on?](https://pqx.design/#before-toggle)**
+> [Which settings are on?](https://pqx.design/#before-toggle)
 >
 > **[Before](https://pqx.design/#before-toggle)** Does “Off” tell me that alerts are off or offer to turn them off? Which view did I pick?
 >
@@ -158,7 +158,7 @@ Change the quantity, check the price and ask for approval on the same order. [Tr
 - Return the available actions with the current state. Say who can take each action, what input it needs and what it will change.
 - Let me preview the result. Check permissions again when the command arrives.
 
-> **[Edit the order where you read it](https://pqx.design/#before-actions)**
+> [Edit the order where you read it](https://pqx.design/#before-actions)
 >
 > **[Before](https://pqx.design/#before-actions)** I have to read through a form to find out what I ordered.
 >
@@ -182,7 +182,7 @@ Point at the artwork, then at the total. On a phone, tap each one. With a keyboa
 - Enter or a Save button beside the field often does the job.
 - If one edit changes twelve entries, say “Apply to all 12 entries”. That still fits beside the field.
 
-> **[Fit the controls around the content](https://pqx.design/#before-edit)**
+> [Fit the controls around the content](https://pqx.design/#before-edit)
 >
 > **[Before](https://pqx.design/#before-edit)** The + takes up space to the right of the 10. When it disappears, the gap stays.
 >
@@ -196,7 +196,7 @@ Point at the artwork, then at the total. On a phone, tap each one. With a keyboa
 - Make it clear which changes succeed or fail together. If one appointment conflicts with another booking, tell me whether the others can still move.
 - Check the bookings again when the command arrives. With event sourcing, [dynamic consistency boundaries](https://dcb.events/) let you check the facts this decision depends on across several entities.
 
-> **[One meeting or the whole series](https://pqx.design/#before-scope)**
+> [One meeting or the whole series](https://pqx.design/#before-scope)
 >
 > **[Before](https://pqx.design/#before-scope)** I moved the meeting on 14 May to 11:00. Will “Save” move the other two as well?
 >
@@ -210,7 +210,7 @@ Point at the artwork, then at the total. On a phone, tap each one. With a keyboa
 - Let me undo my edit without overwriting someone else’s later work.
 - Warn me about effects I can’t undo. I can revoke a link. I can’t take back a copy.
 
-> **[Undo a quantity change](https://pqx.design/#before-undo)**
+> [Undo a quantity change](https://pqx.design/#before-undo)
 >
 > **[Before](https://pqx.design/#before-undo)** I added three prints by mistake. Now I have to remember the old quantity and type it in again.
 >
@@ -226,7 +226,7 @@ Point at the artwork, then at the total. On a phone, tap each one. With a keyboa
 - If you reject my change, keep my input and show me what I can fix.
 - If the connection drops, let me check whether the command went through before I try again.
 
-> **[Saving the quantity and sending the order](https://pqx.design/#before-commit)**
+> [Saving the quantity and sending the order](https://pqx.design/#before-commit)
 >
 > **[Before](https://pqx.design/#before-commit)** I press + twice. Do I have to send the order to print to save the quantity?
 >
@@ -243,7 +243,7 @@ Point at the artwork, then at the total. On a phone, tap each one. With a keyboa
 - Name the command after the action I want to take. Name the event after what happened. `AcceptInvitation` → `InvitationAccepted`.
 - If another system already made the decision, use `ObserveAcceptance` → `AcceptanceObserved`. Check the report without deciding again.
 
-> **[Accept an invitation](https://pqx.design/#before-decision)**
+> [Accept an invitation](https://pqx.design/#before-decision)
 >
 > **[Before](https://pqx.design/#before-decision)** “RecordAcceptance” sounds like someone has already decided.
 >
@@ -261,7 +261,7 @@ I’m about to click “Orders” and it moves. Now I have to find it again.
 - Place the content where it belongs when you’re reading. Fit the controls around it so nothing jumps when they appear or disappear.
 - When something has to move, let me follow it. Keep the rest still.
 
-> **[Keep the link under my pointer](https://pqx.design/#before-quiet)**
+> [Keep the link under my pointer](https://pqx.design/#before-quiet)
 >
 > **[Before](https://pqx.design/#before-quiet)** Move from Overview to Orders. Each arrow pushes the next link aside. When it disappears, the link jumps back.
 >
@@ -275,7 +275,7 @@ The quantity stays put as + and − appear. [Try it](https://pqx.design/#try-qua
 - Show me when you’re saving. If the save fails, restore the previous quantity and price. Tell me what happened and let me try again.
 - Show “In print queue” only once the queue accepts the job.
 
-> **[Show the change while it saves](https://pqx.design/#before-saving)**
+> [Show the change while it saves](https://pqx.design/#before-saving)
 >
 > **[Before](https://pqx.design/#before-saving)** I press +. A separate “+1” appears. The quantity and price still show the old values.
 >
@@ -289,7 +289,7 @@ Press + to see what happens when the save fails. [Try it](https://pqx.design/#tr
 - When Mira approves it, “Awaiting approval” becomes “Approved.” Where I could withdraw the request, I can now send it to print.
 - Keep my place, my input and my keyboard focus. Make the result clear even if I turn off motion.
 
-> **[Print, then cancel](https://pqx.design/#before-history)**
+> [Print, then cancel](https://pqx.design/#before-history)
 >
 > **[Before](https://pqx.design/#before-history)** The label changes to “Cancel print job” while the event beside it still says “PrintJobQueued”.
 >
@@ -304,7 +304,7 @@ Choose “Approve as Mira” to see her decision on your order. [Try it](https:/
 - Let me check, change and revoke permissions for each link.
 - Reveal more settings as I need them. Let me add an organization later and keep the work and the links.
 
-> **[Let Mira see the order](https://pqx.design/#before-share)**
+> [Let Mira see the order](https://pqx.design/#before-share)
 >
 > **[Before](https://pqx.design/#before-share)** I have to create an account before I can show Mira the order.
 >
@@ -315,7 +315,7 @@ Choose “Approve as Mira” to see her decision on your order. [Try it](https:/
 - Let me check a link with the recipient’s permissions.
 - Apply those same permissions to previews, live updates, related content and exports.
 
-> **[Can Mira edit this?](https://pqx.design/#before-recipient)**
+> [Can Mira edit this?](https://pqx.design/#before-recipient)
 >
 > **[Before](https://pqx.design/#before-recipient)** My preview offers Edit. Mira opens the same link and can only read.
 >
@@ -328,7 +328,7 @@ Choose “Approve as Mira” to see her decision on your order. [Try it](https:/
 
 See [Andrew Culver, *Teams should be an MVP feature!*](https://blog.bullettrain.co/teams-should-be-an-mvp-feature/).
 
-> **[One person, two memberships](https://pqx.design/#before-second)**
+> [One person, two memberships](https://pqx.design/#before-second)
 >
 > **[Before](https://pqx.design/#before-second)** To join the museum, Mira has to leave the studio.
 >
@@ -340,7 +340,7 @@ See [Andrew Culver, *Teams should be an MVP feature!*](https://blog.bullettrain.
 - Merge independent edits. If two edits conflict, keep both versions.
 - Try it with two people. Let one go offline for a while.
 
-> **[We both changed the time](https://pqx.design/#before-conflict)**
+> [We both changed the time](https://pqx.design/#before-conflict)
 >
 > **[Before](https://pqx.design/#before-conflict)** Mira’s edit replaces mine. My pickup time disappears.
 >
@@ -351,7 +351,7 @@ See [Andrew Culver, *Teams should be an MVP feature!*](https://blog.bullettrain.
 - If the address includes a stable ID, use it to find the item. Update the name in the address when someone renames it.
 - If the name itself identifies the item, reserve its old names and redirect them. My old link should never open someone else’s work.
 
-> **[Open a bookmark after a rename](https://pqx.design/#before-links)**
+> [Open a bookmark after a rename](https://pqx.design/#before-links)
 >
 > **[Before](https://pqx.design/#before-links)** I renamed “Coast” to “Sunset”. Now my bookmark gives me a 404.
 >

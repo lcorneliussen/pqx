@@ -58,7 +58,7 @@ Wer ein leeres Blatt will, bekommt ein leeres Blatt.
 - Lass mich sofort schreiben, etwas einfügen oder ein Foto ablegen.
 - Frag erst nach einem Namen, wenn ich einen brauche.
 
-> **[Ich will zeichnen](https://pqx.design/de.html#before-canvas)**
+> [Ich will zeichnen](https://pqx.design/de.html#before-canvas)
 >
 > **[Vorher](https://pqx.design/de.html#before-canvas)** Ich muss erst drei Fragen wegklicken, bevor ich einen Strich ziehen kann.
 >
@@ -72,7 +72,7 @@ Wer ein leeres Blatt will, bekommt ein leeres Blatt.
 - Richte die Zutaten an derselben Kante aus. Rück eine Anmerkung unter der Zutat ein, zu der sie gehört.
 - Heb den Titel des Rezepts hervor. Eine hohe Leiste, eine durchgehende Linie und ein auffälliger „Drucken“-Button ziehen den Blick auf sich. Ich will erst mal kochen.
 
-> **[Der Titel gehört zum Rezept](https://pqx.design/de.html#before-align)**
+> [Der Titel gehört zum Rezept](https://pqx.design/de.html#before-align)
 >
 > **[Vorher](https://pqx.design/de.html#before-align)** „Zitronenkuchen“ steht näher am Namen der App als an den Zutaten. „Drucken“ fällt zuerst auf.
 >
@@ -86,7 +86,7 @@ Wer ein leeres Blatt will, bekommt ein leeres Blatt.
 - Gib den Bildern einen eigenen Platz, wenn ich meine Bildersammlung verwalten will.
 - Lass mich die Folie mit einem einzigen API-Aufruf kopieren. Die App weiß schon, welche Textfelder und Bilder dazugehören.
 
-> **[Den Folientitel ändern](https://pqx.design/de.html#before-slides)**
+> [Den Folientitel ändern](https://pqx.design/de.html#before-slides)
 >
 > **[Vorher](https://pqx.design/de.html#before-slides)** Ich muss die Folie verlassen und ihr Textfeld suchen.
 >
@@ -103,7 +103,7 @@ Wer ein leeres Blatt will, bekommt ein leeres Blatt.
 - Durchsuche, sortiere und filtere die ganze Liste. Sag mir, wie viele Einträge „Alle auswählen“ erfasst.
 - Lass mich per Tastatur ans Ende springen. Wenn ich einen Eintrag öffne und zurückkehre, will ich genau dort weiterlesen.
 
-> **[Nach 25 weiterscrollen](https://pqx.design/de.html#before-paging)**
+> [Nach 25 weiterscrollen](https://pqx.design/de.html#before-paging)
 >
 > **[Vorher](https://pqx.design/de.html#before-paging)** Die Liste endet bei 25. Für den Vergleich mit 26 muss ich umblättern.
 >
@@ -116,7 +116,7 @@ Wer ein leeres Blatt will, bekommt ein leeres Blatt.
 - Prüfe jede Farbe im hellen und im dunklen Modus. Text, Tastaturfokus, Auswahl und Fehler brauchen in beiden genug Kontrast.
 - Mit einem Knopf schalte ich von Automatisch zu Hell, zu Dunkel und zurück. Zeig meine aktuelle Wahl und merk sie dir in diesem Browser. „Automatisch“ folgt dem System.
 
-> **[Ein Knopf für Automatisch, Hell und Dunkel](https://pqx.design/de.html#before-theme)**
+> [Ein Knopf für Automatisch, Hell und Dunkel](https://pqx.design/de.html#before-theme)
 >
 > **[Vorher](https://pqx.design/de.html#before-theme)** Ich muss ein Menü öffnen und einen Modus auswählen.
 >
@@ -130,7 +130,7 @@ Wer ein leeres Blatt will, bekommt ein leeres Blatt.
 - Zeig die Knöpfe, sobald ich auf die Zeile zeige oder mit Tab zur Zahl gehe. Am Handy reicht Antippen oder Hineinzoomen.
 - Beim Umschauen ändere ich nichts. Wenn ich etwas ausprobiere, lass es mich rückgängig machen.
 
-> **[Die ganze Zeile reagiert](https://pqx.design/de.html#before-reach)**
+> [Die ganze Zeile reagiert](https://pqx.design/de.html#before-reach)
 >
 > **[Vorher](https://pqx.design/de.html#before-reach)** Zeig auf das Bild oder tipp es an. Nichts passiert. Erst wenn du die 8 triffst, erscheint das +.
 >
@@ -146,7 +146,7 @@ Wer ein leeres Blatt will, bekommt ein leeres Blatt.
 - Eine Schaltfläche für eine Aktion sagt, was sie tut. „Notizen ausblenden“.
 - Wenn ich „Automatisch“ wähle, zeig „Automatisch“, auch wenn es gerade dunkel ist. Gib dieselbe Auswahl an den Screenreader weiter.
 
-> **[Was ist gerade eingeschaltet?](https://pqx.design/de.html#before-toggle)**
+> [Was ist gerade eingeschaltet?](https://pqx.design/de.html#before-toggle)
 >
 > **[Vorher](https://pqx.design/de.html#before-toggle)** Sind die Hinweise aus oder schalte ich sie mit „Aus“ aus? Welche Ansicht habe ich gewählt?
 >
@@ -158,7 +158,7 @@ Wer ein leeres Blatt will, bekommt ein leeres Blatt.
 - Gib mit dem aktuellen Stand die möglichen Aktionen zurück. Sag dazu, wer sie ausführen darf, welche Angaben fehlen und was sich ändert.
 - Zeig mir die Folgen vorab. Prüfe die Rechte erneut, wenn der Auftrag eintrifft.
 
-> **[Die Bestellung direkt bearbeiten](https://pqx.design/de.html#before-actions)**
+> [Die Bestellung direkt bearbeiten](https://pqx.design/de.html#before-actions)
 >
 > **[Vorher](https://pqx.design/de.html#before-actions)** Um zu sehen, was ich bestellt habe, muss ich ein Formular durchgehen.
 >
@@ -182,7 +182,7 @@ Zeig erst auf das Bild, dann auf die Summe. Am Handy tippst du beides nacheinand
 - Enter oder „Speichern“ direkt am Feld reicht oft.
 - Ändere ich mit einer Zahl zwölf Einträge, schreib „Auf alle 12 Einträge anwenden“. Das passt noch neben das Feld.
 
-> **[Erst der Inhalt, dann die Knöpfe](https://pqx.design/de.html#before-edit)**
+> [Erst der Inhalt, dann die Knöpfe](https://pqx.design/de.html#before-edit)
 >
 > **[Vorher](https://pqx.design/de.html#before-edit)** Das + braucht Platz rechts neben der 10. Wenn es verschwindet, bleibt die Lücke.
 >
@@ -196,7 +196,7 @@ Zeig erst auf das Bild, dann auf die Summe. Am Handy tippst du beides nacheinand
 - Mach deutlich, welche Änderungen zusammen gelingen oder scheitern. Ist ein Termin schon belegt, sag mir, ob ich die anderen trotzdem verschieben kann.
 - Prüfe die Buchungen erneut, wenn der Auftrag eintrifft. Mit [dynamischen Konsistenzgrenzen](https://dcb.events/) kannst du bei Event Sourcing genau die Fakten prüfen, die für diese Entscheidung zählen, auch über mehrere Objekte hinweg.
 
-> **[Ein Termin oder die ganze Serie](https://pqx.design/de.html#before-scope)**
+> [Ein Termin oder die ganze Serie](https://pqx.design/de.html#before-scope)
 >
 > **[Vorher](https://pqx.design/de.html#before-scope)** Für den 14. Mai habe ich 11 Uhr gewählt. Ändert „Speichern“ auch die anderen beiden Termine?
 >
@@ -210,7 +210,7 @@ Zeig erst auf das Bild, dann auf die Summe. Am Handy tippst du beides nacheinand
 - Lass mich meine Änderung zurücknehmen, ohne spätere Beiträge anderer zu überschreiben.
 - Zeig mir vorher, was sich nicht zurückholen lässt. Einen Link kann ich sperren, eine Kopie bleibt.
 
-> **[Die Mengenänderung rückgängig machen](https://pqx.design/de.html#before-undo)**
+> [Die Mengenänderung rückgängig machen](https://pqx.design/de.html#before-undo)
 >
 > **[Vorher](https://pqx.design/de.html#before-undo)** Ich habe versehentlich drei Drucke hinzugefügt. Jetzt muss ich die alte Menge noch wissen und erneut eingeben.
 >
@@ -226,7 +226,7 @@ Zeig erst auf das Bild, dann auf die Summe. Am Handy tippst du beides nacheinand
 - Lehnst du die Änderung ab, behalte meine Eingabe und zeig mir, was ich korrigieren kann.
 - Bricht die Verbindung ab, lass mich vor einem zweiten Versuch prüfen, ob der Auftrag angekommen ist.
 
-> **[Menge speichern und Druck starten](https://pqx.design/de.html#before-commit)**
+> [Menge speichern und Druck starten](https://pqx.design/de.html#before-commit)
 >
 > **[Vorher](https://pqx.design/de.html#before-commit)** Ich drücke zweimal +. Muss ich auf „Drucken“ klicken, damit die Menge bleibt?
 >
@@ -243,7 +243,7 @@ Zeig erst auf das Bild, dann auf die Summe. Am Handy tippst du beides nacheinand
 - Benenne den Auftrag nach dem, was ich tun will, und das Ereignis nach dem, was passiert ist. `AcceptInvitation` → `InvitationAccepted`.
 - Hat ein anderes System bereits entschieden, verwende `ObserveAcceptance` → `AcceptanceObserved`. Prüfe die Meldung, ohne noch einmal zu entscheiden.
 
-> **[Eine Einladung annehmen](https://pqx.design/de.html#before-decision)**
+> [Eine Einladung annehmen](https://pqx.design/de.html#before-decision)
 >
 > **[Vorher](https://pqx.design/de.html#before-decision)** „RecordAcceptance“ klingt, als hätte jemand schon entschieden.
 >
@@ -261,7 +261,7 @@ Ich will gerade auf „Bestellungen“ klicken, da springt der Link weg. Jetzt m
 - Ordne den Inhalt so an, wie du ihn lesen möchtest. Beim Ein- und Ausblenden der Bedienelemente darf nichts springen.
 - Wenn sich etwas bewegen muss, lass mich der Bewegung folgen. Halte den Rest ruhig.
 
-> **[Lass den Link an Ort und Stelle](https://pqx.design/de.html#before-quiet)**
+> [Lass den Link an Ort und Stelle](https://pqx.design/de.html#before-quiet)
 >
 > **[Vorher](https://pqx.design/de.html#before-quiet)** Geh von „Übersicht“ zu „Bestellungen“. Jeder Pfeil schiebt den nächsten Link zur Seite. Verschwindet er, springt der Link zurück.
 >
@@ -275,7 +275,7 @@ Die Menge bleibt stehen, wenn + und − erscheinen. [Ausprobieren](https://pqx.d
 - Zeig mir, wenn du speicherst. Schlägt das Speichern fehl, stell die alte Menge und den alten Preis wieder her. Sag mir, was passiert ist, und lass mich es noch einmal versuchen.
 - Zeig „Druck vorgemerkt“ erst, wenn der Auftrag in der Warteschlange steht.
 
-> **[Zeig die Änderung schon beim Speichern](https://pqx.design/de.html#before-saving)**
+> [Zeig die Änderung schon beim Speichern](https://pqx.design/de.html#before-saving)
 >
 > **[Vorher](https://pqx.design/de.html#before-saving)** Ich drücke +. Neben der Menge erscheint „+1“. Menge und Preis bleiben erst mal beim alten Wert.
 >
@@ -289,7 +289,7 @@ Drück auf + und schau, was bei einem Fehler passiert. [Ausprobieren](https://pq
 - Wenn Mira die Bestellung freigibt, wechselt der Status zu „Freigegeben“. An derselben Stelle, an der ich die Anfrage zurückziehen konnte, kann ich jetzt drucken.
 - Behalte meine Leseposition, meine Eingaben und den Tastaturfokus. Auch ohne Animation muss ich erkennen, was jetzt gilt.
 
-> **[Erst drucken, dann abbrechen](https://pqx.design/de.html#before-history)**
+> [Erst drucken, dann abbrechen](https://pqx.design/de.html#before-history)
 >
 > **[Vorher](https://pqx.design/de.html#before-history)** Neben „PrintJobQueued“ steht plötzlich „Druck abbrechen“.
 >
@@ -304,7 +304,7 @@ Wähle „Als Mira freigeben“. Du siehst ihre Entscheidung direkt in deiner Be
 - Lass mich für jeden Link Rechte prüfen, ändern und entziehen.
 - Zeig weitere Einstellungen, sobald ich sie brauche. Auch wenn später eine Organisation dazukommt, bleiben Arbeit und Links erhalten.
 
-> **[Mira die Bestellung zeigen](https://pqx.design/de.html#before-share)**
+> [Mira die Bestellung zeigen](https://pqx.design/de.html#before-share)
 >
 > **[Vorher](https://pqx.design/de.html#before-share)** Ich brauche erst ein Konto, um Mira die Bestellung zu zeigen.
 >
@@ -315,7 +315,7 @@ Wähle „Als Mira freigeben“. Du siehst ihre Entscheidung direkt in deiner Be
 - Lass mich den Link mit den Rechten des Empfängers prüfen.
 - Prüfe dieselben Rechte bei Vorschauen, Live-Änderungen, verknüpften Inhalten und Exporten.
 
-> **[Kann Mira hier etwas ändern?](https://pqx.design/de.html#before-recipient)**
+> [Kann Mira hier etwas ändern?](https://pqx.design/de.html#before-recipient)
 >
 > **[Vorher](https://pqx.design/de.html#before-recipient)** Meine Vorschau zeigt „Bearbeiten“. Mira kann mit demselben Link nur lesen.
 >
@@ -328,7 +328,7 @@ Wähle „Als Mira freigeben“. Du siehst ihre Entscheidung direkt in deiner Be
 
 Dazu passt [Andrew Culver über Teams ab dem ersten Tag](https://blog.bullettrain.co/teams-should-be-an-mvp-feature/).
 
-> **[Eine Person, zwei Mitgliedschaften](https://pqx.design/de.html#before-second)**
+> [Eine Person, zwei Mitgliedschaften](https://pqx.design/de.html#before-second)
 >
 > **[Vorher](https://pqx.design/de.html#before-second)** Um ins Museum zu wechseln, muss Mira das Atelier verlassen.
 >
@@ -340,7 +340,7 @@ Dazu passt [Andrew Culver über Teams ab dem ersten Tag](https://blog.bullettrai
 - Führe unabhängige Änderungen zusammen. Bei einem Konflikt behalte beide Fassungen.
 - Probiere das mit zwei Personen aus. Eine davon geht kurz offline.
 
-> **[Wir ändern beide die Uhrzeit](https://pqx.design/de.html#before-conflict)**
+> [Wir ändern beide die Uhrzeit](https://pqx.design/de.html#before-conflict)
 >
 > **[Vorher](https://pqx.design/de.html#before-conflict)** Miras Änderung überschreibt meine. Meine Abholzeit verschwindet.
 >
@@ -351,7 +351,7 @@ Dazu passt [Andrew Culver über Teams ab dem ersten Tag](https://blog.bullettrai
 - Enthält die Adresse eine feste ID, ruf den Eintrag über diese ID auf. Nach einer Umbenennung aktualisiere den Namen in der Adresse.
 - Wenn der Name selbst den Eintrag identifiziert, reserviere die alten Namen und leite sie weiter. Mein alter Link darf nie bei jemand anderem landen.
 
-> **[Nach dem Umbenennen das alte Lesezeichen öffnen](https://pqx.design/de.html#before-links)**
+> [Nach dem Umbenennen das alte Lesezeichen öffnen](https://pqx.design/de.html#before-links)
 >
 > **[Vorher](https://pqx.design/de.html#before-links)** Aus „Küste“ wurde „Abendrot“. Mein Lesezeichen führt jetzt ins Leere.
 >
