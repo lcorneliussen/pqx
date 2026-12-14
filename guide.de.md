@@ -52,19 +52,13 @@ Damit bin ich wieder bei Schritt eins. Wähle ich „Rückgängig“, läuft der
 
 ### [Direkt zur Sache](https://pqx.design/de.html#direkt-zur-sache)
 
-Wer ein leeres Blatt will, bekommt ein leeres Blatt.
-
-- ~~Konto anlegen → Team einrichten → Einführung überspringen~~
-- Lass mich sofort schreiben, etwas einfügen oder ein Foto ablegen.
-- Frag erst nach einem Namen, wenn ich einen brauche.
+Lass die Leute gleich mit dem anfangen, wofür sie gekommen sind. Frag nur nach dem, was sie für den nächsten Schritt brauchen.
 
 > [Ich will zeichnen](https://pqx.design/de.html#before-canvas)
 >
 > **[Vorher](https://pqx.design/de.html#before-canvas)** Ich muss erst drei Fragen wegklicken, bevor ich einen Strich ziehen kann.
 >
 > **[Nachher](https://pqx.design/de.html#after-canvas)** Gib mir die Zeichenfläche. Frag nach einem Team, wenn ich jemanden einlade.
-
-Öffne die Bestellung. Du kannst sofort die Menge ändern. [Ausprobieren](https://pqx.design/de.html#try-quantity-1)
 
 ### [Zeig, was zusammengehört](https://pqx.design/de.html#zeig-was-zusammengehoert)
 

@@ -50,21 +50,15 @@ That puts me back at step one. If I choose Undo, the cycle runs again. The serve
 
 ## [Representation](https://pqx.design/#principles-representation)
 
-### [Don’t start a funeral with logistics](https://pqx.design/#dont-start-a-funeral-with-logistics)
+### [Skip the ceremony](https://pqx.design/#skip-the-ceremony)
 
-If I came for a blank canvas, give me a blank canvas.
-
-- ~~Create an account → Set up a team → Skip the tour~~
-- Let me write, paste or drop a photo straight away.
-- Ask for a name when I need one.
+Let people get straight to what they came to do. Ask only for what they need to take the next step.
 
 > [I came here to draw](https://pqx.design/#before-canvas)
 >
 > **[Before](https://pqx.design/#before-canvas)** I have to get past three questions before I can draw a line.
 >
 > **[After](https://pqx.design/#after-canvas)** Give me the canvas. Ask about a team when I invite someone.
-
-Open the order. You can already change the quantity. [Try it](https://pqx.design/#try-quantity-1)
 
 ### [Show what belongs together](https://pqx.design/#show-what-belongs-together)
 
