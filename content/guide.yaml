@@ -261,6 +261,9 @@ groups:
       - anchor:
           en: nobody-wants-paging
           de: niemand-will-blaettern
+        foundation:
+          en: A growing list
+          de: Eine wachsende Liste
         title:
           en: Nobody wants paging
           de: Niemand will blättern
@@ -323,6 +326,9 @@ groups:
       - anchor:
           en: languages-and-themes
           de: sprachen-und-farbschemata
+        foundation:
+          en: A second language or color scheme
+          de: Eine zweite Sprache oder ein zweites Farbschema
         title:
           en: Test translations and contrast early
           de: Prüfe Übersetzungen und Kontraste früh
@@ -744,6 +750,9 @@ groups:
       - anchor:
           en: memberships
           de: mitgliedschaften
+        foundation:
+          en: One person in several organizations
+          de: Eine Person in mehreren Organisationen
         title:
           en: Give each membership a role
           de: Gib jeder Mitgliedschaft eine Rolle
@@ -772,6 +781,9 @@ groups:
       - anchor:
           en: protect-each-contribution
           de: schuetze-jeden-beitrag
+        foundation:
+          en: Several people editing at once
+          de: Mehrere Personen bearbeiten gleichzeitig einen Entwurf
         title:
           en: Protect each contribution
           de: Schütze jeden Beitrag
@@ -819,6 +831,13 @@ groups:
           after:
             en: Open the same print by its ID, 18. Update the address to “sunset”.
             de: Öffne denselben Druck über die ID 18. Aktualisiere die Adresse auf „abendrot“.
+foundations:
+  anchor:
+    en: foundations
+    de: grundlagen
+  title:
+    en: Foundations
+    de: Grundlagen
 notes:
   anchor:
     en: field-notes

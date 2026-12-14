@@ -45,6 +45,20 @@ test('the first six catalog groups follow the stage names and order in both lang
   assert.throws(()=>editions(source.replace('groups:\n  - step: 1','groups:\n  - step: 3')),/Missing principles/)
 })
 
+test('Foundations points to existing principles without copying their content',()=>{
+  for(const guide of guides){
+    const text=markdown(guide)
+    const page=html(guide,template)
+    const {links,anchor}=guide.foundations
+    assert.ok(page.includes('href="#'+anchor+'"'))
+    assert.deepEqual(links.map(entry=>entry.comparison.id),['paging','theme','second','conflict'])
+    for(const entry of links){
+      assert.ok(text.includes(entry.foundation+' → ['+entry.title+']('+guide.url+'#'+entry.anchor+')'))
+      assert.equal(page.split('id="'+entry.anchor+'"').length,2)
+    }
+  }
+})
+
 test('both Markdown downloads come from the same content as the corresponding page',()=>{
   for(const guide of guides){
     const text=markdown(guide)

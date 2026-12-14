@@ -1,4 +1,5 @@
 import {prepareInteraction} from './interactions.js'
+export {trackReading} from './reading.js'
 
 // The range lives entirely in the article. Only an explicit “Try it” link opens the order.
 function prepareComparison(block){

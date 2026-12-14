@@ -58,14 +58,15 @@ test('the catalog follows the cycle and a link opens the requested principle', a
   await expect(page.locator('#principles .advice:visible')).toHaveCount(21)
 })
 
-for(const [file,collaboration] of [['index.html','Collaboration'],['de.html','Zusammenarbeit']]){
+for(const [file,collaboration,foundations] of [['index.html','Collaboration','Foundations'],['de.html','Zusammenarbeit','Grundlagen']]){
   test(file+' lets readers jump to each stage and to collaboration without changing the order',async({page})=>{
     await page.setViewportSize({width:360,height:800})
     await openOrder(page,file+'?qty=7#principles')
-    const links=page.locator('.catalog-index a')
+    const nav=page.locator('.catalog-index')
+    const links=nav.locator('a')
     const stages=await page.locator('#cycle .phase-button b').allTextContents()
     expect(stages).toHaveLength(6)
-    await expect(links).toHaveText([...stages,collaboration])
+    await expect(links).toHaveText([...stages.map((s,i)=>(i+1)+' '+s),collaboration,foundations])
     await expect(page.locator('.catalog-index [data-stage]')).toHaveCount(6)
     await expect(page.locator('#principles h2[data-stage]')).toHaveCount(6)
     for(const link of await links.all()){
@@ -74,9 +75,52 @@ for(const [file,collaboration] of [['index.html','Collaboration'],['de.html','Zu
       await expect(page).toHaveURL(url=>url.hash===hash)
       const heading=page.locator(hash+' h2')
       await expect(heading).toBeInViewport()
-      await expect(heading).toHaveText(await link.textContent())
+      await expect(heading).toHaveText((await link.textContent()).replace(/^\d /,''))
+      await expect(link).toHaveAttribute('aria-current','location')
+      await expect(nav.locator('[aria-current]')).toHaveCount(1)
+      const bar=await nav.boundingBox()
+      expect((await heading.boundingBox()).y).toBeGreaterThanOrEqual(bar.y+bar.height)
       await expect(page.locator('#qty')).toHaveValue('7')
     }
+    await page.locator('.foundations dd a').first().click()
+    await expect(nav.locator('[data-stage="1"]')).toHaveAttribute('aria-current','location')
+    await expect(page.locator('article:has([data-example=paging]) h3')).toBeInViewport()
+  })
+}
+
+for(const width of [1280,820,390]){
+  test('the cycle stays aligned and follows the reader both ways at '+width+'px',async({page})=>{
+    await page.setViewportSize({width,height:800})
+    await page.goto(new URL('../../dist/index.html?qty=7',import.meta.url).href)
+    const nav=page.locator('.catalog-index')
+    await expect(nav).toBeHidden()
+    const buttons=page.locator('#cycle .phase-button')
+    const positions=locator=>locator.evaluateAll(nodes=>nodes.map(el=>{
+      const {x,width,height}=el.getBoundingClientRect()
+      return [x,width,height]
+    }))
+    const original=await positions(buttons)
+    await page.locator('#cycle').evaluate(el=>scrollBy(0,el.getBoundingClientRect().top-6))
+    await expect(nav).toHaveAttribute('data-pinned','demo')
+    const links=nav.locator('.stage-links a')
+    const pinned=await positions(links)
+    // Centering against the viewport can differ by a browser layout unit (1/64 px).
+    expect(pinned).toEqual(original.map(([x,w,h])=>[expect.closeTo(x,1),w,h]))
+    const groups=page.locator('.group,.foundations')
+    for(const i of [0,1,2,3,4,5,6,7,5,3,1,0]){
+      const group=groups.nth(i)
+      const id=await group.getAttribute('id')
+      await group.evaluate(el=>scrollBy(0,el.getBoundingClientRect().top-100))
+      await expect(nav).toHaveAttribute('data-pinned','reading')
+      await expect(nav.locator('[aria-current]')).toHaveAttribute('href','#'+id)
+      expect((await nav.boundingBox()).y).toBe(0)
+      expect(await positions(links)).toEqual(pinned)
+      if(width<720&&i<6)await expect(nav.locator('.topic-links span')).toHaveText(await group.locator('h2').textContent())
+    }
+    await page.evaluate(()=>scrollTo(0,0))
+    await expect(nav).toBeHidden()
+    await expect(page.locator('#qty')).toHaveValue('7')
+    expect(await positions(buttons)).toEqual(original)
   })
 }
 

@@ -19,7 +19,7 @@ export function editions(source){
   const canonical=parse(source)
   return ['en','de'].map(lang=>{
     const edition=translate(canonical,lang)
-    const {cycle,groups,notes}=edition
+    const {cycle,groups,notes,foundations}=edition
     const anchors=new Set()
     const ids=new Set()
     if(cycle.items.length!==6)throw Error('The cycle needs six stages')
@@ -38,8 +38,9 @@ export function editions(source){
       group.translation=other+stage.translation
     }
     if(groups.slice(cycle.items.length).some(group=>group.step!==undefined))throw Error('Unexpected cycle stage')
-    for(const section of [cycle,...groups,notes]){
-      for(const entry of [section,...section.items]){
+    foundations.links=groups.flatMap(group=>group.items).filter(item=>item.foundation)
+    for(const section of [cycle,...groups,foundations,notes]){
+      for(const entry of [section,...(section.items??[])]){
         const {anchor,title,comparison}=entry
         entry.aliases=[].concat(edition.formerAnchors?.[anchor]??[])
         for(const id of [anchor,...entry.aliases]){
@@ -63,15 +64,19 @@ export function editions(source){
 const target=action=>'#try-'+action.scene+'-'+action.step
 const escape=text=>text.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 
-export function markdown({name,tagline,description,cycle,groups,notes,url,t}){
+export function markdown({name,tagline,description,cycle,groups,foundations,notes,url,t}){
   const parts=['# '+name,tagline,description]
   const link=(label,hash='')=>'['+label+']('+url+hash+')'
-  for(const section of [cycle,...groups,notes]){
+  for(const section of [cycle,...groups,foundations,notes]){
     if(section===groups[0]){
       parts.push('**'+link(t('Principles','Prinzipien'),'#principles')+'**\n\n'+
-        groups.map(({anchor,title,step})=>link((step?step+' ':'')+title,'#'+anchor)).join(' · '))
+        [...groups,foundations].map(({anchor,title,step})=>link((step?step+' ':'')+title,'#'+anchor)).join(' · '))
     }
     parts.push('## '+link(section.title,'#'+section.anchor))
+    if(section===foundations){
+      parts.push(foundations.links.map(({anchor,title,foundation})=>'- '+foundation+' → '+link(title,'#'+anchor)).join('\n'))
+      continue
+    }
     if(section===cycle){
       parts.push(cycle.intro.map(({step,words})=>link(words,'#'+cycle.items[step-1].anchor)).join(' '))
       parts.push(link(t('Try the print order','Druckauftrag ausprobieren')))
@@ -95,7 +100,7 @@ export function markdown({name,tagline,description,cycle,groups,notes,url,t}){
   return parts.join('\n\n')+'\n'
 }
 
-export function html({name,status,tagline,cycle,groups,notes,t},template){
+export function html({name,status,tagline,cycle,groups,foundations,notes,t},template){
   const principles=groups.flatMap(group=>group.items)
   const nextId=new Map(principles.map((item,i)=>[item.anchor,principles[i+1]?.comparison.id]))
   const bookmarks=aliases=>aliases.map(id=>`<span id="${id}"></span>`).join('')
@@ -115,22 +120,29 @@ export function html({name,status,tagline,cycle,groups,notes,t},template){
         ${note?copy:`<div class="advice">${copy}${forward}</div>`}
       </article>`
   }
-  function section({anchor,translation,aliases,title,items,step},kind){
+  function section({anchor,translation,aliases,title,items,step,links},kind){
     const intro=kind==='guide-cycle'?'<p>'+cycle.intro.map(({step,words})=>
       `<a data-step="${step}" href="#${items[step-1].anchor}">${escape(words)}</a>`).join(' ')+'</p>':''
+    const body=links?'<dl>'+links.map(({anchor,title,foundation})=>
+      `<div><dt>${escape(foundation)}</dt><dd><a href="#${anchor}">${escape(title)}</a></dd></div>`
+    ).join('\n')+'</dl>':items.map(item=>article(item,kind==='notes')).join('\n')
     return `<section class="${kind}" id="${anchor}" data-translation="${translation}">
       <h2${step?` data-stage="${step}"`:''}>${bookmarks(aliases)}<a href="#${anchor}">${escape(title)}</a></h2>
-      ${intro}${items.map(item=>article(item,kind==='notes')).join('\n')}</section>`
+      ${intro}${body}</section>`
   }
-  const index=groups.map(({anchor,title,step})=>
-    `<a href="#${anchor}"${step?` data-stage="${step}"`:''}>${escape(title)}</a>`).join('\n')
+  const stages=groups.filter(g=>g.step).map(({anchor,title,step})=>
+    `<li><a href="#${anchor}" data-stage="${step}"><span>${step}</span> <b>${escape(title)}</b></a></li>`).join('\n')
+  const topics=[...groups,foundations].filter(g=>!g.step).map(({anchor,title})=>
+    `<a href="#${anchor}">${escape(title)}</a>`).join('\n')
   return template
     .replace(/{{([^|]+)\|([^}]+)}}/g,(_,en,de)=>t(en,de))
     .replaceAll('@name',()=>escape(name))
     .replace('@status',()=>escape(status))
     .replace('@tagline',()=>escape(tagline))
-    .replace('@groupLinks',()=>index)
+    .replace('@stageLinks',()=>stages)
+    .replace('@topicLinks',()=>topics)
     .replace('@catalog',()=>groups.map(group=>section(group,'group')).join('\n'))
+    .replace('@foundations',()=>section(foundations,'foundations'))
     .replace('@cycle',()=>section(cycle,'guide-cycle'))
     .replace('@notes',()=>section(notes,'notes'))
 }

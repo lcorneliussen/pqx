@@ -46,7 +46,7 @@ Damit bin ich wieder bei Schritt eins. Wähle ich „Rückgängig“, läuft der
 
 **[Prinzipien](https://pqx.design/de.html#principles)**
 
-[1 Darstellung](https://pqx.design/de.html#prinzipien-darstellung) · [2 Möglichkeiten](https://pqx.design/de.html#prinzipien-moeglichkeiten) · [3 Handlung](https://pqx.design/de.html#prinzipien-handlung) · [4 Auftrag](https://pqx.design/de.html#prinzipien-auftrag) · [5 Ereignis](https://pqx.design/de.html#prinzipien-ereignis) · [6 Übergang](https://pqx.design/de.html#prinzipien-uebergang) · [Zusammenarbeit](https://pqx.design/de.html#zusammenarbeit)
+[1 Darstellung](https://pqx.design/de.html#prinzipien-darstellung) · [2 Möglichkeiten](https://pqx.design/de.html#prinzipien-moeglichkeiten) · [3 Handlung](https://pqx.design/de.html#prinzipien-handlung) · [4 Auftrag](https://pqx.design/de.html#prinzipien-auftrag) · [5 Ereignis](https://pqx.design/de.html#prinzipien-ereignis) · [6 Übergang](https://pqx.design/de.html#prinzipien-uebergang) · [Zusammenarbeit](https://pqx.design/de.html#zusammenarbeit) · [Grundlagen](https://pqx.design/de.html#grundlagen)
 
 ## [Darstellung](https://pqx.design/de.html#prinzipien-darstellung)
 
@@ -356,6 +356,13 @@ Dazu passt [Andrew Culver über Teams ab dem ersten Tag](https://blog.bullettrai
 > **[Vorher](https://pqx.design/de.html#before-links)** Aus „Küste“ wurde „Abendrot“. Mein Lesezeichen führt jetzt ins Leere.
 >
 > **[Nachher](https://pqx.design/de.html#after-links)** Öffne denselben Druck über die ID 18. Aktualisiere die Adresse auf „abendrot“.
+
+## [Grundlagen](https://pqx.design/de.html#grundlagen)
+
+- Eine wachsende Liste → [Niemand will blättern](https://pqx.design/de.html#niemand-will-blaettern)
+- Eine zweite Sprache oder ein zweites Farbschema → [Prüfe Übersetzungen und Kontraste früh](https://pqx.design/de.html#sprachen-und-farbschemata)
+- Eine Person in mehreren Organisationen → [Gib jeder Mitgliedschaft eine Rolle](https://pqx.design/de.html#mitgliedschaften)
+- Mehrere Personen bearbeiten gleichzeitig einen Entwurf → [Schütze jeden Beitrag](https://pqx.design/de.html#schuetze-jeden-beitrag)
 
 ## [Feldnotizen](https://pqx.design/de.html#feldnotizen)
 

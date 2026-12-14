@@ -21,26 +21,20 @@ h3{font-size:23px;line-height:1.2;letter-spacing:-.03em}
 h3 a{text-decoration:none}
 small,.tag,footer{font:12px/1.5 monospace;letter-spacing:.07em;text-transform:uppercase}
 .tag{color:var(--green);font-weight:bold}
-#principles,.guide-cycle,.notes{margin-inline:auto;max-width:1010px}
-#principles{scroll-margin:20px}
-.catalog-heading{padding:18px 0 16px}
-.catalog-index{display:flex;flex-wrap:wrap;gap:4px 24px;padding-bottom:18px;border-bottom:1px solid var(--edge)}
-.catalog-index a{padding:6px 0;color:var(--green);font-size:16px;text-decoration:none}
-.catalog-index a:is(:hover,:focus-visible),.group h2 a:is(:hover,:focus-visible){text-decoration:underline}
-.catalog-index a[data-stage]::before,.group h2[data-stage]::before{content:attr(data-stage);font:500 14px/1 monospace;color:var(--muted);margin-right:8px}
-.catalog-index a:not([data-stage]){margin-left:auto}
-@media(max-width:980px){
-  .catalog-index{column-gap:18px}
-  .catalog-index a:not([data-stage]){margin-left:0}
-}
-@media(max-width:660px){
-  .catalog-index{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
-  .catalog-index a{font-size:15px}
-}
-section{padding:30px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:30% minmax(0,1fr);column-gap:5%;scroll-margin-top:12px}
-section h2{font-size:clamp(26px,2.4vw,36px);position:sticky;top:24px;align-self:start;letter-spacing:-.04em;line-height:1.13;text-wrap:balance;padding:9px 0}
+#principles,.guide-cycle,.foundations,.notes{margin-inline:auto;max-width:1010px}
+#principles{scroll-margin-top:calc(20px + var(--bar,0px))}
+.catalog-heading{padding:18px 0 22px;border-bottom:1px solid var(--edge)}
+.group h2 a:is(:hover,:focus-visible){text-decoration:underline}
+.group h2[data-stage]::before{content:attr(data-stage);font:500 14px/1 monospace;color:var(--muted);margin-right:8px}
+.foundations dl{margin:0}
+.foundations dl div{display:grid;grid-template-columns:1fr 1fr;gap:6%;padding:12px 0}
+.foundations dl div+div{border-top:1px solid var(--line)}
+.foundations dd{margin:0;color:var(--green)}
+@media(max-width:600px){.foundations dl div{display:block}}
+section{padding:30px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:30% minmax(0,1fr);column-gap:5%;scroll-margin-top:calc(12px + var(--bar,0px))}
+section h2{font-size:clamp(26px,2.4vw,36px);position:sticky;top:calc(14px + var(--bar,0px));align-self:start;letter-spacing:-.04em;line-height:1.13;text-wrap:balance;padding:9px 0}
 section h2 a{text-decoration:none}
-article,section>p{grid-column:2;max-width:70ch;scroll-margin-top:18px}
+article,section>p{grid-column:2;max-width:70ch;scroll-margin-top:calc(18px + var(--bar,0px))}
 article+article{border-top:1px solid var(--line)}
 .notes article{padding:16px 0}
 .group h3,.guide-cycle h3{font-size:clamp(18px,1.55vw,20px);font-weight:550;line-height:1.35;letter-spacing:-.02em;color:var(--green);padding:18px 0 10px;text-wrap:balance}
@@ -97,16 +91,17 @@ h1{font-size:clamp(36px,5.3vw,72px);letter-spacing:-.055em}
 h1,h2,h3{hyphens:auto}
 #example figure{display:grid;grid-template-columns:30% minmax(0,1fr);grid-template-areas:"flow flow" "caption stage";column-gap:5%;max-width:1010px;margin:auto}
 #stage{grid-area:stage}
-#flow{grid-area:flow;--line-height:30px;--offset:0px;--tip:11px;--track:46px;--columns:1.04fr 1.15fr .85fr 1fr 1.12fr 1.04fr}
-#cycle{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:var(--columns);position:relative;height:var(--track)}
-#cycle li{margin:0;display:flex;flex-direction:column;align-items:center;min-width:0}
+#flow{grid-area:flow;--line-height:30px;--offset:0px}
+#flow,.catalog-index{--tip:11px;--track:46px;--columns:1.04fr 1.15fr .85fr 1fr 1.12fr 1.04fr}
+#cycle,.stage-links{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:var(--columns);position:relative;height:var(--track)}
+#cycle li,.stage-links li{margin:0;display:flex;flex-direction:column;align-items:center;min-width:0}
 #cycle button{border:0;border-radius:0;background:none;color:var(--muted);padding:0;line-height:1.2}
-#cycle .phase-button{width:100%;height:var(--track);position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;flex:none}
-#cycle .phase-button:before{content:"";position:absolute;inset:0 calc(1.5px - var(--tip)/2);background:var(--soft);clip-path:polygon(0 0,calc(100% - var(--tip)) 0,100% 50%,calc(100% - var(--tip)) 100%,0 100%,var(--tip) 50%);z-index:-1}
-#cycle li:first-child button:before{left:0;clip-path:polygon(0 0,calc(100% - var(--tip)) 0,100% 50%,calc(100% - var(--tip)) 100%,0 100%);border-radius:8px 0 0 8px}
-#cycle li:last-child button:before{right:0}
-.phase-button span{font:500 13px/1 monospace}
-.phase-button b{font-weight:550;letter-spacing:-.025em}
+#cycle .phase-button,.stage-links a{width:100%;height:var(--track);position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;flex:none}
+#cycle .phase-button:before,.stage-links a:before{content:"";position:absolute;inset:0 calc(1.5px - var(--tip)/2);background:var(--soft);clip-path:polygon(0 0,calc(100% - var(--tip)) 0,100% 50%,calc(100% - var(--tip)) 100%,0 100%,var(--tip) 50%);z-index:-1}
+#cycle li:first-child button:before,.stage-links li:first-child a:before{left:0;clip-path:polygon(0 0,calc(100% - var(--tip)) 0,100% 50%,calc(100% - var(--tip)) 100%,0 100%);border-radius:8px 0 0 8px}
+#cycle li:last-child button:before,.stage-links li:last-child a:before{right:0}
+.phase-button span,.stage-links span{font:500 13px/1 monospace}
+.phase-button b,.stage-links b{font-weight:550;letter-spacing:-.025em}
 #flow[data-last=true]{--offset:var(--line-height)}
 .fork{position:relative}
 .choices{position:absolute;left:0;top:calc(var(--track) + 5px + var(--offset));display:flex;flex-direction:column;gap:1px;width:100%}
@@ -288,12 +283,12 @@ figcaption{grid-area:caption;display:flex;flex-direction:column;align-items:star
 #phase{display:block;font-size:clamp(11px,1.3vw,13px);margin:5px 0 16px}
 #caption{display:block;font-size:clamp(18px,1.8vw,22px);line-height:1.4;text-wrap:pretty;letter-spacing:-.02em;min-height:7em}
 @media(max-width:1080px){
- #cycle .phase-button{font-size:clamp(12px,1.45vw,15px);gap:4px}
- #flow{--tip:9px}
+ #cycle .phase-button,.stage-links a{font-size:clamp(12px,1.45vw,15px);gap:4px}
+ #flow,.catalog-index{--tip:9px}
 }
 @media(min-width:760px) and (max-width:960px){#example figure{grid-template-columns:33% minmax(0,1fr);column-gap:4%}}
 @media(max-width:960px){
- #cycle .phase-button{flex-direction:column;font-size:12px}
+ #cycle .phase-button,.stage-links a{flex-direction:column;font-size:12px}
  #cycle .phase-button span:after{bottom:auto;top:-5px}
  #cycle .choices>*,.fact{font-size:12px}
 }
@@ -304,8 +299,9 @@ figcaption{grid-area:caption;display:flex;flex-direction:column;align-items:star
  #lead p{margin:8px 0 0;text-wrap:pretty;font-size:15px}
  /* Put the caption above the cycle. Leave the path to the order clear. */
  #example figure{grid-template-areas:"caption" "flow" "stage" "catalog";grid-template-columns:minmax(0,1fr)}
- #flow{margin:0 0 16px;--tip:8px}
- #cycle .phase-button,#cycle .choices>*,.fact{font-size:11px}
+ #flow{margin:0 0 16px}
+ #flow,.catalog-index{--tip:8px}
+ #cycle .phase-button,#cycle .choices>*,.fact,.stage-links a{font-size:11px}
  .back{height:13px;border-radius:8px 8px 0 0}
  figcaption{display:contents}
  figcaption>div{grid-area:caption;min-height:110px}
@@ -315,9 +311,9 @@ figcaption{grid-area:caption;display:flex;flex-direction:column;align-items:star
  #product{padding-block:12px}
 }
 @media(max-width:720px){
- #flow{--columns:repeat(6,1fr);--track:44px;--line-height:48px}
+ #flow,.catalog-index{--columns:repeat(6,1fr);--track:44px;--line-height:48px}
  #cycle .phase-button b,#cycle .choices>*>span:first-child,.fact span:first-child,.fact:nth-child(2){display:none}
- #cycle .phase-button span{font:600 16px/1 system-ui}
+ #cycle .phase-button span,.stage-links span{font:600 16px/1 system-ui}
  #cycle .phase-button span:after{top:auto;bottom:-4px}
  .fork{position:static}
  #cycle .choices{top:calc(var(--track) + var(--offset) + 26px);display:grid;grid-template-columns:repeat(3,1fr)}
@@ -368,7 +364,7 @@ figcaption{grid-area:caption;display:flex;flex-direction:column;align-items:star
  h1{font-size:clamp(36px,6.6vh,54px)}
  #lead{margin-bottom:20px}
  #lead p{margin-top:8px;font-size:16px}
- #flow{--track:44px}
+ #flow,.catalog-index{--track:44px}
  #product{padding-block:12px}
  #prints{width:clamp(65px,10.5vh,88px)}
  #order{--inset:clamp(16px,2.4vh,24px)}
@@ -399,7 +395,38 @@ figcaption{grid-area:caption;display:flex;flex-direction:column;align-items:star
  #product{padding-block:3px 6px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}#server-ball{display:none}}
-@media print{#hero,header{display:none}section{display:block}section h2{position:static}article{break-inside:avoid}}
+.catalog-index{padding-top:8px;background:var(--paper);--pair:color-mix(in srgb,var(--green) 25%,var(--soft))}
+.stage-links a{text-decoration:none;color:var(--muted);line-height:1.2}
+.stage-links a:is(:hover,:focus-visible,[aria-current]){color:var(--ink)}
+.stage-links a:is(:hover,:focus-visible):before{background:color-mix(in srgb,var(--green) 12%,var(--soft))}
+.stage-links a[aria-current]:before{background:var(--pair)}
+.stage-links a[aria-current] span{text-decoration:underline 2px var(--green);text-underline-offset:4px}
+.topic-links{display:flex;align-items:center;gap:18px;height:36px;font-size:14px;color:var(--muted)}
+.topic-links span{margin-right:auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.topic-links a{padding:6px 0;text-decoration:none}
+.topic-links a:is([aria-current],:hover,:focus-visible){color:var(--green);text-decoration:underline}
+@media screen{
+  main:has(#hero:not([hidden])){--bar:90px}
+  #hero:not([hidden])~#principles .catalog-index{
+    visibility:hidden;position:fixed;inset:0 0 auto;z-index:5;width:min(91%,1010px);
+    margin:auto;border-bottom:1px solid var(--line)
+  }
+  #hero:not([hidden])~#principles .catalog-index[data-pinned]{visibility:visible}
+  #hero:not([hidden])~#principles .catalog-index[data-pinned="demo"]{border:0}
+  .catalog-index[data-pinned="demo"] .topic-links{display:none}
+  #cycle .phase-button:focus-visible,#principles :focus-visible,.foundations :focus-visible,.guide-cycle :focus-visible{scroll-margin-top:var(--bar,0px)}
+}
+@media(max-width:759px){.catalog-index{max-width:640px}}
+@media(min-width:721px) and (max-width:960px){.stage-links a[aria-current] span{text-decoration-line:overline}}
+@media(max-width:720px){
+  #hero:not([hidden])~#principles .stage-links b{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  #hero[hidden]~#principles .stage-links{grid-template-columns:repeat(2,1fr);height:auto;gap:8px}
+  #hero[hidden]~#principles .stage-links a{font-size:14px}
+  .topic-links{gap:12px;font-size:13px}
+  .topic-links a{font-size:12px}
+}
+@media(prefers-reduced-motion:no-preference){.stage-links a::before{transition:background-color .28s ease}}
+@media print{#hero,header,.catalog-index{display:none}section{display:block}section h2{position:static}article{break-inside:avoid}}
 @proofStyles
 </style>
 <script>
@@ -436,9 +463,13 @@ paint();system.addEventListener('change',paint)
 </div>
 <div id="principles">
 <h2 id="catalog-heading" class="catalog-heading">{{Principles|Prinzipien}}</h2>
-<nav class="catalog-index" aria-labelledby="catalog-heading">@groupLinks</nav>
+<nav class="catalog-index" aria-labelledby="catalog-heading">
+  <ol class="stage-links">@stageLinks</ol>
+  <div class="topic-links"><span aria-hidden="true"></span>@topicLinks</div>
+</nav>
 @catalog
 </div>
+@foundations
 @cycle
 @notes
 </main>
@@ -467,7 +498,7 @@ window.addEventListener('pageshow',e=>{if(e.persisted)syncMode()});
 const cycle=q('.guide-cycle');
 q('h1').textContent=cycle.querySelector('h2').textContent;
 @proofScript
-const {comparisons}=catalog;
+const {comparisons,trackReading}=catalog;
 const anchors=[...document.querySelectorAll('#principles,section,article')];
 function followAnchor(){
  const name=location.hash.slice(1);
@@ -486,6 +517,7 @@ function followAnchor(){
 }
 window.addEventListener('load',()=>{
  followAnchor();
+ trackReading(readingAnchor);
  // Browsers can restore the old pixel offset after following a fragment on reload.
  const hash=location.hash;
  const aligned=scrollY;
@@ -498,7 +530,7 @@ window.addEventListener('load',()=>{
 });
 window.addEventListener('hashchange',followAnchor);
 function readingAnchor(){
- const line=Math.min(innerHeight*.3,220);
+ const line=Math.max(132,Math.min(innerHeight*.3,220));
  return anchors.findLast(a=>a.getBoundingClientRect().top<=line);
 }
 function rememberPlace(){
@@ -509,7 +541,7 @@ function rememberPlace(){
  if(linked){
    const top=linked.getBoundingClientRect().top;
    const atEnd=scrollY+innerHeight>=document.documentElement.scrollHeight-1;
-   if(linked===here||top>=0&&(top<=50||atEnd&&top<innerHeight))return;
+   if(linked===here||top>=0&&(top<=120||atEnd&&top<innerHeight))return;
  }
  if(!here&&scrollY&&url.hash.startsWith('#try-'))return;
  url.hash=here?.id||'';

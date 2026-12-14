@@ -32,6 +32,10 @@ Edit [content/guide.yaml](content/guide.yaml). It holds the cycle, groups, princ
 
 The first six groups use `step` to take their names from the corresponding stages of the cycle. Collaboration follows them as a separate group. Keep a principle with the decision it helps someone make. Move its whole entry, including the comparison and links, when you change its place. Keep previous addresses in `formerAnchors`, using a list for headings with more than one earlier address.
 
+Foundations links back to principles that matter as a product grows. Add a translated `foundation` label to an existing principle to include it in that index. The guide and the site take the title and address from the principle.
+
+The six controls above the order belong to the demo. When they reach the top of the window, the [reading bar](src/reading.js) pins the matching links. Scrolling and following these links leave the order alone. Check that the labels stay aligned and the bar leaves headings visible on narrow screens.
+
 Use `try.scene` and `try.step` to open an order at a particular step. The scene names come from `scene` in `src/order.mjs`. An optional `hint` introduces the interaction.
 
 The whole catalog stays visible. Link to a principle by its heading. If an address has to change, add the old anchor under the new one in `formerAnchors` so bookmarks still work.

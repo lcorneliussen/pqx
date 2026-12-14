@@ -46,7 +46,7 @@ That puts me back at step one. If I choose Undo, the cycle runs again. The serve
 
 **[Principles](https://pqx.design/#principles)**
 
-[1 Representation](https://pqx.design/#principles-representation) · [2 Affordances](https://pqx.design/#principles-affordances) · [3 Action](https://pqx.design/#principles-action) · [4 Command](https://pqx.design/#principles-command) · [5 Event](https://pqx.design/#principles-event) · [6 Transition](https://pqx.design/#principles-transition) · [Collaboration](https://pqx.design/#collaboration)
+[1 Representation](https://pqx.design/#principles-representation) · [2 Affordances](https://pqx.design/#principles-affordances) · [3 Action](https://pqx.design/#principles-action) · [4 Command](https://pqx.design/#principles-command) · [5 Event](https://pqx.design/#principles-event) · [6 Transition](https://pqx.design/#principles-transition) · [Collaboration](https://pqx.design/#collaboration) · [Foundations](https://pqx.design/#foundations)
 
 ## [Representation](https://pqx.design/#principles-representation)
 
@@ -356,6 +356,13 @@ See [Andrew Culver, *Teams should be an MVP feature!*](https://blog.bullettrain.
 > **[Before](https://pqx.design/#before-links)** I renamed “Coast” to “Sunset”. Now my bookmark gives me a 404.
 >
 > **[After](https://pqx.design/#after-links)** Open the same print by its ID, 18. Update the address to “sunset”.
+
+## [Foundations](https://pqx.design/#foundations)
+
+- A growing list → [Nobody wants paging](https://pqx.design/#nobody-wants-paging)
+- A second language or color scheme → [Test translations and contrast early](https://pqx.design/#languages-and-themes)
+- One person in several organizations → [Give each membership a role](https://pqx.design/#memberships)
+- Several people editing at once → [Protect each contribution](https://pqx.design/#protect-each-contribution)
 
 ## [Field notes](https://pqx.design/#field-notes)
 
