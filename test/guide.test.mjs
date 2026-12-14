@@ -32,8 +32,8 @@ test('the first six catalog groups follow the stage names and order in both lang
     assert.deepEqual(groups.slice(0,6).map(g=>g.title),guide.cycle.items.map(s=>s.title))
     assert.deepEqual(groups.map(g=>g.step),[1,2,3,4,5,6,undefined])
     assert.deepEqual(groups.map(g=>g.items.map(i=>i.comparison.id)),[
-      ['canvas','align','slides','paging','toggle','theme'],
-      ['reach','actions'],['edit','scope','undo'],['commit'],['decision'],
+      ['canvas','align','slides','paging','theme'],
+      ['reach','toggle','actions'],['edit','scope','undo'],['commit'],['decision'],
       ['quiet','saving','history'],['share','recipient','second','conflict','links']
     ])
     for(const group of groups){

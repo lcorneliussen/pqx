@@ -294,36 +294,6 @@ groups:
             en: I can scroll straight from 25 to 26 and see both at once.
             de: Ich scrolle von 25 zu 26 und sehe beide Drucke auf einmal.
       - anchor:
-          en: show-the-current-state
-          de: zeig-was-gerade-gilt
-        title:
-          en: Make toggles unambiguous
-          de: Zeig bei Schaltern eindeutig, was gerade gilt
-        text:
-          en: |-
-            ~~Dark~~ — Is it dark now, or will it turn dark when I click?
-
-            - Mark the current choice even when there are only two. A check beside “Show notes” means I can see the notes.
-            - Name a command after what it does. “Hide notes” tells me what happens next.
-            - If I chose Auto, show Auto even when the screen looks dark. Give screen readers the same answer.
-          de: |-
-            ~~Dunkel~~ – Ist es jetzt dunkel oder wird es dunkel, wenn ich drücke?
-
-            - Markiere die aktuelle Wahl, auch bei nur zwei Möglichkeiten. Ein Häkchen bei „Notizen anzeigen“ heißt, dass ich die Notizen sehe.
-            - Eine Schaltfläche für eine Aktion sagt, was sie tut. „Notizen ausblenden“.
-            - Wenn ich „Automatisch“ wähle, zeig „Automatisch“, auch wenn es gerade dunkel ist. Gib dieselbe Auswahl an den Screenreader weiter.
-        comparison:
-          id: toggle
-          title:
-            en: Which settings are on?
-            de: Was ist gerade eingeschaltet?
-          before:
-            en: Does “Off” tell me that alerts are off or offer to turn them off? Which view did I pick?
-            de: Sind die Hinweise aus oder schalte ich sie mit „Aus“ aus? Welche Ansicht habe ich gewählt?
-          after:
-            en: Use a checkbox for notes. Label the switch with its current state. Mark the selected view.
-            de: Nimm ein Kontrollkästchen für die Notizen. Beschrifte den Schalter mit dem aktuellen Zustand. Markiere die gewählte Ansicht.
-      - anchor:
           en: languages-and-themes
           de: sprachen-und-farbschemata
         foundation:
@@ -385,6 +355,36 @@ groups:
         try:
           scene: quantity
           step: 1
+      - anchor:
+          en: show-the-current-state
+          de: zeig-was-gerade-gilt
+        title:
+          en: Make toggles unambiguous
+          de: Zeig bei Schaltern eindeutig, was gerade gilt
+        text:
+          en: |-
+            ~~Dark~~ — Is it dark now, or will it turn dark when I click?
+
+            - Mark the current choice even when there are only two. A check beside “Show notes” means I can see the notes.
+            - Name a command after what it does. “Hide notes” tells me what happens next.
+            - If I chose Auto, show Auto even when the screen looks dark. Give screen readers the same answer.
+          de: |-
+            ~~Dunkel~~ – Ist es jetzt dunkel oder wird es dunkel, wenn ich drücke?
+
+            - Markiere die aktuelle Wahl, auch bei nur zwei Möglichkeiten. Ein Häkchen bei „Notizen anzeigen“ heißt, dass ich die Notizen sehe.
+            - Eine Schaltfläche für eine Aktion sagt, was sie tut. „Notizen ausblenden“.
+            - Wenn ich „Automatisch“ wähle, zeig „Automatisch“, auch wenn es gerade dunkel ist. Gib dieselbe Auswahl an den Screenreader weiter.
+        comparison:
+          id: toggle
+          title:
+            en: Which settings are on?
+            de: Was ist gerade eingeschaltet?
+          before:
+            en: Does “Off” tell me that alerts are off or offer to turn them off? Which view did I pick?
+            de: Sind die Hinweise aus oder schalte ich sie mit „Aus“ aus? Welche Ansicht habe ich gewählt?
+          after:
+            en: Use a checkbox for notes. Label the switch with its current state. Mark the selected view.
+            de: Nimm ein Kontrollkästchen für die Notizen. Beschrifte den Schalter mit dem aktuellen Zustand. Markiere die gewählte Ansicht.
       - anchor:
           en: show-me-what-i-can-do-next
           de: zeig-mir-was-ich-als-naechstes-tun-kann

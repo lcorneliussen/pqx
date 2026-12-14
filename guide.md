@@ -109,20 +109,6 @@ Change the quantity, check the price and ask for approval on the same order. [Tr
 >
 > **[After](https://pqx.design/#after-paging)** I can scroll straight from 25 to 26 and see both at once.
 
-### [Make toggles unambiguous](https://pqx.design/#show-the-current-state)
-
-~~Dark~~ — Is it dark now, or will it turn dark when I click?
-
-- Mark the current choice even when there are only two. A check beside “Show notes” means I can see the notes.
-- Name a command after what it does. “Hide notes” tells me what happens next.
-- If I chose Auto, show Auto even when the screen looks dark. Give screen readers the same answer.
-
-> **[Which settings are on?](https://pqx.design/#before-toggle)**
->
-> **[Before](https://pqx.design/#before-toggle)** Does “Off” tell me that alerts are off or offer to turn them off? Which view did I pick?
->
-> **[After](https://pqx.design/#after-toggle)** Use a checkbox for notes. Label the switch with its current state. Mark the selected view.
-
 ### [Test translations and contrast early](https://pqx.design/#languages-and-themes)
 
 - Try a second language while you’re still working on the first screen. On this page, “Auto” becomes “Automatisch” in German. Leave room for both.
@@ -151,6 +137,20 @@ Change the quantity, check the price and ask for approval on the same order. [Tr
 > **[After](https://pqx.design/#after-reach)** Point anywhere in the row or tap it. The + and − appear without moving the 8.
 
 [Try it](https://pqx.design/#try-quantity-1)
+
+### [Make toggles unambiguous](https://pqx.design/#show-the-current-state)
+
+~~Dark~~ — Is it dark now, or will it turn dark when I click?
+
+- Mark the current choice even when there are only two. A check beside “Show notes” means I can see the notes.
+- Name a command after what it does. “Hide notes” tells me what happens next.
+- If I chose Auto, show Auto even when the screen looks dark. Give screen readers the same answer.
+
+> **[Which settings are on?](https://pqx.design/#before-toggle)**
+>
+> **[Before](https://pqx.design/#before-toggle)** Does “Off” tell me that alerts are off or offer to turn them off? Which view did I pick?
+>
+> **[After](https://pqx.design/#after-toggle)** Use a checkbox for notes. Label the switch with its current state. Mark the selected view.
 
 ### [Show me what I can do next](https://pqx.design/#show-me-what-i-can-do-next)
 

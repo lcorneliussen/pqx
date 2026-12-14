@@ -109,20 +109,6 @@ Wer ein leeres Blatt will, bekommt ein leeres Blatt.
 >
 > **[Nachher](https://pqx.design/de.html#after-paging)** Ich scrolle von 25 zu 26 und sehe beide Drucke auf einmal.
 
-### [Zeig bei Schaltern eindeutig, was gerade gilt](https://pqx.design/de.html#zeig-was-gerade-gilt)
-
-~~Dunkel~~ – Ist es jetzt dunkel oder wird es dunkel, wenn ich drücke?
-
-- Markiere die aktuelle Wahl, auch bei nur zwei Möglichkeiten. Ein Häkchen bei „Notizen anzeigen“ heißt, dass ich die Notizen sehe.
-- Eine Schaltfläche für eine Aktion sagt, was sie tut. „Notizen ausblenden“.
-- Wenn ich „Automatisch“ wähle, zeig „Automatisch“, auch wenn es gerade dunkel ist. Gib dieselbe Auswahl an den Screenreader weiter.
-
-> **[Was ist gerade eingeschaltet?](https://pqx.design/de.html#before-toggle)**
->
-> **[Vorher](https://pqx.design/de.html#before-toggle)** Sind die Hinweise aus oder schalte ich sie mit „Aus“ aus? Welche Ansicht habe ich gewählt?
->
-> **[Nachher](https://pqx.design/de.html#after-toggle)** Nimm ein Kontrollkästchen für die Notizen. Beschrifte den Schalter mit dem aktuellen Zustand. Markiere die gewählte Ansicht.
-
 ### [Prüfe Übersetzungen und Kontraste früh](https://pqx.design/de.html#sprachen-und-farbschemata)
 
 - Probier schon beim ersten Entwurf eine zweite Sprache aus. Auf dieser Seite wird aus „Auto“ auf Deutsch „Automatisch“. Lass für beides Platz.
@@ -151,6 +137,20 @@ Wer ein leeres Blatt will, bekommt ein leeres Blatt.
 > **[Nachher](https://pqx.design/de.html#after-reach)** Zeig irgendwo auf die Zeile oder tipp sie an. Das + und das − erscheinen. Die 8 bleibt an ihrem Platz.
 
 [Ausprobieren](https://pqx.design/de.html#try-quantity-1)
+
+### [Zeig bei Schaltern eindeutig, was gerade gilt](https://pqx.design/de.html#zeig-was-gerade-gilt)
+
+~~Dunkel~~ – Ist es jetzt dunkel oder wird es dunkel, wenn ich drücke?
+
+- Markiere die aktuelle Wahl, auch bei nur zwei Möglichkeiten. Ein Häkchen bei „Notizen anzeigen“ heißt, dass ich die Notizen sehe.
+- Eine Schaltfläche für eine Aktion sagt, was sie tut. „Notizen ausblenden“.
+- Wenn ich „Automatisch“ wähle, zeig „Automatisch“, auch wenn es gerade dunkel ist. Gib dieselbe Auswahl an den Screenreader weiter.
+
+> **[Was ist gerade eingeschaltet?](https://pqx.design/de.html#before-toggle)**
+>
+> **[Vorher](https://pqx.design/de.html#before-toggle)** Sind die Hinweise aus oder schalte ich sie mit „Aus“ aus? Welche Ansicht habe ich gewählt?
+>
+> **[Nachher](https://pqx.design/de.html#after-toggle)** Nimm ein Kontrollkästchen für die Notizen. Beschrifte den Schalter mit dem aktuellen Zustand. Markiere die gewählte Ansicht.
 
 ### [Zeig mir, was ich als Nächstes tun kann](https://pqx.design/de.html#zeig-mir-was-ich-als-naechstes-tun-kann)
 
