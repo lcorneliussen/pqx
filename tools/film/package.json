@@ -1,0 +1,10 @@
+{
+  "name": "pqx-film",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "gsap": "3.15.1",
+    "hyperframes": "0.10.44",
+    "postcss": "8.5.35"
+  }
+}

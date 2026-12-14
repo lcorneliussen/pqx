@@ -12,6 +12,20 @@ Install Chromium with `npx playwright install chromium --only-shell` and make su
 
 The [exporter](tools/export-cycle.mjs) builds the guide and hovers each phrase on the page. Edit the words and their stage numbers once in `cycle.intro` in [content/guide.yaml](content/guide.yaml). The site and the animation use the same pairings. [The framing styles](tools/cycle.css) only apply during capture.
 
+### Try the narrated version
+
+The [HyperFrames exporter](tools/film/render.mjs) reads the English introduction from the built page. Kokoro turns that text into speech locally. Whisper times the highlights. The exporter checks the spoken words against the guide, then renders a narrated MP4 and a silent copy with the same timing.
+
+Use the Chromium and FFmpeg setup above, Node 22.19 or later, and uv. Install the optional film tools once from the repository root.
+
+```sh
+npm ci --prefix tools/film
+uv venv --python 3.12 exports/film/venv
+uv pip install --python exports/film/venv/bin/python kokoro-onnx==0.6.1 soundfile==0.14.0
+```
+
+Run `npm run film`. The first run downloads speech models and can compile whisper.cpp with CMake and a C++ compiler. The generated HyperFrames project lives in `exports/film/cycle/`. Compare `exports/affordance-cycle-voice.mp4` and `exports/affordance-cycle-quick.mp4`. Both files play in a browser without the film tools.
+
 ## Edit the catalog
 
 Edit [content/guide.yaml](content/guide.yaml). It holds the cycle, groups, principles, examples and reading links. Each entry has one place in the sequence and a pair of translations. Use Markdown for lists, emphasis and links inside the text. Keep existing anchors when you reword a title.
