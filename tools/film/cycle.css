@@ -1,0 +1,19 @@
+/* The MP4 uses the same proportions as the GIF. HyperFrames seeks the colors. */
+html, body, #frame {width: 1920px; height: 960px; overflow: hidden}
+#frame {display: grid; place-items: center}
+#hero {transform: scale(1.5)}
+#cycle .phase-button > * {position: relative; z-index: 1}
+#hero #lead p [data-paired], #hero #cycle .phase-button, #hero #cycle .phase-button:before {
+  transition: none !important;
+  color: color-mix(in srgb, var(--ink) var(--lit, 0%), var(--muted));
+}
+#hero #lead p [data-paired] {
+  --marker: color-mix(in srgb, var(--pair) var(--lit, 0%), transparent);
+  background: var(--marker);
+  box-shadow: 0 0 0 3px var(--marker);
+  text-decoration-color: color-mix(in srgb, var(--green) var(--lit, 0%), transparent);
+}
+#hero #cycle .phase-button:before {
+  --active: color-mix(in srgb, var(--green) 37%, var(--soft));
+  background: color-mix(in srgb, var(--active) var(--lit, 0%), var(--soft));
+}

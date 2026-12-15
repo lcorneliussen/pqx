@@ -1,0 +1,120 @@
+name: pqx
+cycle:
+  anchor:
+    en: the-affordance-cycle
+    de: der-affordance-cycle
+  title:
+    en: The affordance cycle
+    de: Der Affordance Cycle
+  intro:
+    - step: 1
+      words:
+        en: Intuitive design makes sense at a glance.
+        de: Intuitives Design versteht man auf Anhieb.
+    - step: 2
+      words:
+        en: It sparks curiosity and reveals what’s possible.
+        de: Es weckt Neugier und zeigt, was möglich ist.
+    - step: 3
+      words:
+        en: Users understand what an action will do
+        de: Wer weiß, was eine Handlung bewirkt,
+    - step: 4
+      words:
+        en: and commit with confidence.
+        de: kann sich bewusst dafür entscheiden.
+    - step: 5
+      words:
+        en: Each change
+        de: Jede Änderung
+    - step: 6
+      words:
+        en: is easy to follow.
+        de: lässt sich leicht mitverfolgen.
+    - step: 1
+      words:
+        en: Users see the result
+        de: Nutzer sehen das Ergebnis
+    - step: 2
+      words:
+        en: and discover what they can do next.
+        de: und entdecken, was sie als Nächstes tun können.
+  items:
+    - anchor:
+        en: representation
+        de: darstellung
+      title:
+        en: Representation
+        de: Darstellung
+      text:
+        en: |-
+          My draft order lists eight art prints at €50 each. The total is €400.
+        de: |-
+          In meinem Entwurf stehen acht Kunstdrucke zu je 50 €. Zusammen kosten sie 400 €.
+    - anchor:
+        en: affordances
+        de: moeglichkeiten
+      title:
+        en: Affordances
+        de: Möglichkeiten
+      text:
+        en: |-
+          An affordance is the availability of an action. I can change the quantity or send the order to print.
+
+          I point at the row or press Tab to reach the 8. On my phone I tap the row or zoom in. A + appears above the 8 and a − below it.
+        de: |-
+          Eine Affordanz ist die Möglichkeit, hier und jetzt etwas zu tun. Ich kann die Menge ändern oder den Druck starten.
+
+          Ich zeige auf die Zeile oder gehe mit Tab zur 8. Am Handy tippe ich auf die Zeile oder zoome hinein. Über der 8 erscheint ein +, darunter ein −.
+    - anchor:
+        en: action
+        de: handlung
+      title:
+        en: Action
+        de: Handlung
+      text:
+        en: |-
+          I press + three times. The quantity goes from 8 to 11 and the total rises to €550. I now need Mira’s approval to print. She hasn’t received a request yet.
+        de: |-
+          Ich drücke dreimal auf +. Die Menge steigt von 8 auf 11, die Summe auf 550 €. Jetzt brauche ich zum Drucken Miras Freigabe. Eine Anfrage hat sie noch nicht bekommen.
+    - anchor:
+        en: command
+        de: auftrag
+      title:
+        en: Command
+        de: Auftrag
+      text:
+        en: |-
+          When I stop pressing +, the app sends one `ChangeQuantity` command for eleven prints. Three dots beside the number show that the app is saving.
+
+          To ask Mira, I have to choose “Request approval”. That sends a separate command.
+        de: |-
+          Sobald ich aufhöre, + zu drücken, schickt die App einen einzigen Auftrag für elf Drucke ab (`ChangeQuantity`). Drei Punkte neben der Zahl zeigen mir, dass die App speichert.
+
+          Mit „Freigabe anfragen“ schicke ich Mira die Anfrage. Das ist ein eigener Auftrag.
+    - anchor:
+        en: event
+        de: ereignis
+      title:
+        en: Event
+        de: Ereignis
+      text:
+        en: |-
+          The server checks the command and accepts the change. The `QuantityChanged` event is the primary record of that decision.
+        de: |-
+          Der Server prüft den Auftrag und nimmt die Änderung an. Er hält seine Entscheidung im Ereignis `QuantityChanged` fest.
+    - anchor:
+        en: transition
+        de: uebergang
+      title:
+        en: Transition
+        de: Übergang
+      text:
+        en: |-
+          The dots turn into a checkmark. My draft now shows eleven prints for €550. I can ask Mira for approval, change the quantity again or undo my edit.
+
+          That puts me back at step one. If I choose Undo, the cycle runs again. The server records a second change, from eleven prints back to eight. Both events stay in the history.
+        de: |-
+          Aus den Punkten wird ein Häkchen. Im Entwurf stehen jetzt elf Drucke für 550 €. Ich kann Mira um Freigabe bitten, die Menge erneut ändern oder die Änderung zurücknehmen.
+
+          Damit bin ich wieder bei Schritt eins. Wähle ich „Rückgängig“, läuft der Zyklus erneut. Der Server hält die zweite Änderung fest, von elf Drucken zurück auf acht. Beide Ereignisse bleiben im Verlauf.

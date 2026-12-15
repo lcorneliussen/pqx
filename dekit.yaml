@@ -1,0 +1,4 @@
+tasks:
+  preview/server:
+    cmd: [npm, run, preview]
+    ready: {log: "Serving pqx", timeout: 90s}

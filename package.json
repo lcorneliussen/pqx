@@ -1,0 +1,26 @@
+{
+  "private": true,
+  "scripts": {
+    "build": "node build.mjs",
+    "export:cycle": "npm run build && node tools/export-cycle.mjs",
+    "film": "npm run build && node tools/film/render.mjs",
+    "test": "npm run test:unit && npm run test:ui",
+    "test:unit": "node --test test/*.test.mjs",
+    "test:ui": "npm run build && playwright test",
+    "preview": "node build.mjs --watch"
+  },
+  "dependencies": {
+    "@ui-sdk/core": "0.1.0-beta.25",
+    "@ui-sdk/react": "0.1.0-beta.25",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "name": "pqx",
+  "devDependencies": {
+    "@playwright/test": "1.66.0",
+    "esbuild": "0.28.2",
+    "marked": "18.4.1",
+    "sirv": "3.0.2",
+    "yaml": "2.9.1"
+  }
+}
