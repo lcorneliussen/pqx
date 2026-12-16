@@ -60,3 +60,8 @@ Damit bin ich wieder bei Schritt eins. Wähle ich „Rückgängig“, läuft der
 - **[Benenne die Absicht](https://pqx.design/de.html#benenne-die-absicht)** — Sag genau, was der Nutzer erreichen will
 - **[Mach klar, wann es verbindlich wird](https://pqx.design/de.html#mach-klar-wann-es-verbindlich-wird)** — Zeig deutlich, wann es kein Zurück mehr gibt
 - **[Hilf bei Fehlern weiter](https://pqx.design/de.html#hilf-bei-fehlern-weiter)** — Behalte das Ziel des Nutzers im Blick und zeig, wie es weitergeht
+
+## Prinzipien · 5 [Ereignis](https://pqx.design/de.html#prinzipien-ereignis)
+
+- **[Halte fest, was passiert ist](https://pqx.design/de.html#halte-fest-was-passiert-ist)** — Beschreibe die Entscheidung in der Sprache der Nutzer
+- **[Nutze Event Sourcing, wenn möglich](https://pqx.design/de.html#nutze-event-sourcing-wenn-moeglich)** — Unveränderliche Entscheidungen als maßgeblicher Beleg für jede Änderung

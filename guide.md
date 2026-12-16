@@ -60,3 +60,8 @@ That puts me back at step one. If I choose Undo, the cycle runs again. The serve
 - **[Express intent](https://pqx.design/#express-intent)** — Be explicit about what the user wants
 - **[Make commitment unmistakable](https://pqx.design/#make-commitment-unmistakable)** — Make it clear when there’s no way back
 - **[Recover gracefully from errors](https://pqx.design/#recover-gracefully-from-errors)** — Preserve the user's intent and provide a way forward
+
+## Principles · 5 [Event](https://pqx.design/#principles-event)
+
+- **[Record what happened](https://pqx.design/#record-what-happened)** — Capture the decision in the language of the user
+- **[Use event sourcing when possible](https://pqx.design/#use-event-sourcing-when-possible)** — Immutable decisions as the primary record of change

@@ -196,6 +196,21 @@ cycle:
           The server checks the command and accepts the change. The `QuantityChanged` event is the primary record of that decision.
         de: |-
           Der Server prüft den Auftrag und nimmt die Änderung an. Er hält seine Entscheidung im Ereignis `QuantityChanged` fest.
+      principles:
+        - anchor: {en: record-what-happened, de: halte-fest-was-passiert-ist}
+          title:
+            en: Record what happened
+            de: Halte fest, was passiert ist
+          focus:
+            en: Capture the decision in the language of the user
+            de: Beschreibe die Entscheidung in der Sprache der Nutzer
+        - anchor: {en: use-event-sourcing-when-possible, de: nutze-event-sourcing-wenn-moeglich}
+          title:
+            en: Use event sourcing when possible
+            de: Nutze Event Sourcing, wenn möglich
+          focus:
+            en: Immutable decisions as the primary record of change
+            de: Unveränderliche Entscheidungen als maßgeblicher Beleg für jede Änderung
     - anchor:
         en: transition
         de: uebergang
