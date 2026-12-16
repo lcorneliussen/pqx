@@ -54,3 +54,9 @@ That puts me back at step one. If I choose Undo, the cycle runs again. The serve
 - **[Make experimentation safe](https://pqx.design/#make-experimentation-safe)** — Give users confidence to try
 - **[Reveal the consequences](https://pqx.design/#reveal-the-consequences)** — Make the scope and impact of an action apparent
 - **[Escalate as needed](https://pqx.design/#escalate-as-needed)** — Let the interaction grow as circumstances require
+
+## Principles · 4 [Command](https://pqx.design/#principles-command)
+
+- **[Express intent](https://pqx.design/#express-intent)** — Be explicit about what the user wants
+- **[Make commitment unmistakable](https://pqx.design/#make-commitment-unmistakable)** — Make it clear when there’s no way back
+- **[Recover gracefully from errors](https://pqx.design/#recover-gracefully-from-errors)** — Preserve the user's intent and provide a way forward

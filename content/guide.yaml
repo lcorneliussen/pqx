@@ -163,6 +163,28 @@ cycle:
           Sobald ich aufhöre, + zu drücken, schickt die App einen einzigen Auftrag für elf Drucke ab (`ChangeQuantity`). Drei Punkte neben der Zahl zeigen mir, dass die App speichert.
 
           Mit „Freigabe anfragen“ schicke ich Mira die Anfrage. Das ist ein eigener Auftrag.
+      principles:
+        - anchor: {en: express-intent, de: benenne-die-absicht}
+          title:
+            en: Express intent
+            de: Benenne die Absicht
+          focus:
+            en: Be explicit about what the user wants
+            de: Sag genau, was der Nutzer erreichen will
+        - anchor: {en: make-commitment-unmistakable, de: mach-klar-wann-es-verbindlich-wird}
+          title:
+            en: Make commitment unmistakable
+            de: Mach klar, wann es verbindlich wird
+          focus:
+            en: Make it clear when there’s no way back
+            de: Zeig deutlich, wann es kein Zurück mehr gibt
+        - anchor: {en: recover-gracefully-from-errors, de: hilf-bei-fehlern-weiter}
+          title:
+            en: Recover gracefully from errors
+            de: Hilf bei Fehlern weiter
+          focus:
+            en: Preserve the user's intent and provide a way forward
+            de: Behalte das Ziel des Nutzers im Blick und zeig, wie es weitergeht
     - anchor:
         en: event
         de: ereignis

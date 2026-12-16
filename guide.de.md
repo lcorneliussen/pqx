@@ -54,3 +54,9 @@ Damit bin ich wieder bei Schritt eins. Wähle ich „Rückgängig“, läuft der
 - **[Ermögliche sicheres Ausprobieren](https://pqx.design/de.html#sicheres-ausprobieren)** — Gib Nutzern das Vertrauen, etwas auszuprobieren
 - **[Zeig die Folgen](https://pqx.design/de.html#zeig-die-folgen)** — Mach deutlich, was eine Handlung bewirkt und wie weit sie reicht
 - **[Erweitere die Interaktion bei Bedarf](https://pqx.design/de.html#bei-bedarf-erweitern)** — Frag nur dann nach mehr, wenn die Situation es erfordert
+
+## Prinzipien · 4 [Auftrag](https://pqx.design/de.html#prinzipien-auftrag)
+
+- **[Benenne die Absicht](https://pqx.design/de.html#benenne-die-absicht)** — Sag genau, was der Nutzer erreichen will
+- **[Mach klar, wann es verbindlich wird](https://pqx.design/de.html#mach-klar-wann-es-verbindlich-wird)** — Zeig deutlich, wann es kein Zurück mehr gibt
+- **[Hilf bei Fehlern weiter](https://pqx.design/de.html#hilf-bei-fehlern-weiter)** — Behalte das Ziel des Nutzers im Blick und zeig, wie es weitergeht
