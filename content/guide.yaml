@@ -248,3 +248,103 @@ cycle:
           focus:
             en: Make the resulting state an invitation to act again
             de: Mach das Ergebnis zur Einladung, erneut zu handeln
+topics:
+  - slug: crud
+    title:
+      en: Some words on CRUD
+      de: Ein paar Worte zu CRUD
+    text:
+      en: |-
+        I want to change the title of a slide. Why do I have to find the right text box in a list of text boxes?
+
+        ## Your navigation shouldn’t read like a list of database tables
+
+        Create, read, update and delete describe what happens to a record. Let me work on the slide. I can see the title, the picture and the caption together. I can tell which caption goes with which picture.
+
+        Give me a list of fields instead and I have to piece the slide together in my head. Inline editing and autosave won’t fix that.
+
+        ## Nobody wants paging
+
+        ~~1–25 of 12,480 · Previous · Next~~
+
+        I want to compare slides 25 and 26. Let me scroll. Load the next batch in the background and keep the slide I’m looking at in place.
+      de: |-
+        Ich will den Titel einer Folie ändern. Warum muss ich dafür in einer Liste von Textfeldern das richtige suchen?
+
+        ## Deine Navigation sollte sich nicht wie eine Liste von Datenbanktabellen lesen
+
+        Anlegen, Lesen, Ändern und Löschen beschreiben, was mit einem Datensatz passiert. Lass mich direkt auf der Folie arbeiten. Dort sehe ich Titel, Bild und Bildunterschrift zusammen. Ich erkenne, welcher Text zu welchem Bild gehört.
+
+        Bei einer Liste von Feldern muss ich mir die Folie im Kopf zusammensetzen. Daran ändern auch direkt bearbeitbare Felder und automatisches Speichern nichts.
+
+        ## Niemand will blättern
+
+        ~~1–25 von 12.480 · Zurück · Weiter~~
+
+        Ich will Folie 25 und 26 vergleichen. Lass mich scrollen. Lade im Hintergrund nach und lass die Folie, die ich gerade anschaue, an ihrem Platz.
+  - slug: collaboration
+    title:
+      en: Sharing & Collaboration
+      de: Teilen & Zusammenarbeit
+    text:
+      en: |-
+        I’ve drawn something worth sharing. Let me send you a link.
+
+        ## Start sharing with a link
+
+        Let me decide whether you can view or edit the drawing. Let me change those permissions or revoke the link. We can set up a team when we start working together regularly.
+
+        ## Make links recognizable
+
+        I sent you three drawings yesterday. Can you pick out the one called “Coast” from the links in our conversation? Include the name in the address and keep the link working if I rename the drawing. See [URL design](./url-design.html).
+
+        ## Show the recipient’s view
+
+        I can edit the drawing because I own it. When I preview your link, show me the drawing with your permissions. Can you leave a comment?
+      de: |-
+        Ich habe etwas gezeichnet, das ich dir zeigen möchte. Lass mich dir einen Link schicken.
+
+        ## Teilen fängt mit einem Link an
+
+        Lass mich entscheiden, ob du die Zeichnung ansehen oder bearbeiten kannst. Ich möchte die Rechte später ändern und den Link widerrufen können. Ein Team können wir einrichten, wenn wir regelmäßig zusammenarbeiten.
+
+        ## Mach Links erkennbar
+
+        Gestern habe ich dir drei Zeichnungen geschickt. Erkennst du an den Links in unserem Chat, welche davon „Küste“ heißt? Nimm den Namen in die Adresse auf. Der Link soll auch nach einer Umbenennung funktionieren. Siehe [URL-Design](./url-design.de.html).
+
+        ## Zeig mir, was bei dir ankommt
+
+        Ich kann die Zeichnung bearbeiten, weil sie mir gehört. Zeig mir in der Vorschau deines Links die Zeichnung mit deinen Rechten. Kannst du einen Kommentar hinterlassen?
+  - slug: url-design
+    title:
+      en: URL design
+      de: URL-Design
+    text:
+      en: |-
+        I bookmarked a drawing called “Coast”. You renamed it “Sunset”. My bookmark should still open the drawing.
+
+        ## Make links recognizable
+
+        `/drawings/18/coast`
+
+        The name helps me recognize the drawing when I paste the link into a message. The ID lets the app find the drawing even if the name changes.
+
+        ## Keep old links working
+
+        Open the drawing by its ID and update the address to `/drawings/18/sunset`. The next person I share it with gets the current name.
+
+        If the name itself identifies the drawing, reserve the old name and redirect it. My bookmark should never open somebody else’s drawing.
+      de: |-
+        Ich habe ein Lesezeichen für die Zeichnung „Küste“ gesetzt. Du hast sie in „Abendrot“ umbenannt. Mein Lesezeichen soll weiterhin die Zeichnung öffnen.
+
+        ## Mach Links erkennbar
+
+        `/zeichnungen/18/kueste`
+
+        Wenn ich den Link in eine Nachricht einfüge, erkenne ich die Zeichnung am Namen. Über die ID findet die App sie auch nach einer Umbenennung.
+
+        ## Lass alte Links weiter funktionieren
+
+        Öffne die Zeichnung über ihre ID und aktualisiere die Adresse auf `/zeichnungen/18/abendrot`. Wenn ich den Link wieder teile, steht schon der neue Name darin.
+
+        Falls der Name selbst die Zeichnung identifiziert, reserviere den alten Namen und leite ihn weiter. Mein Lesezeichen darf nie die Zeichnung einer anderen Person öffnen.

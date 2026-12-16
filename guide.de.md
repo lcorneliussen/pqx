@@ -71,3 +71,7 @@ Damit bin ich wieder bei Schritt eins. Wähle ich „Rückgängig“, läuft der
 - **[So wenig Bewegung wie möglich](https://pqx.design/de.html#so-wenig-bewegung-wie-moeglich)** — Hilf Nutzern, bei Änderungen die Orientierung zu behalten
 - **[Fake it until you make it](https://pqx.design/de.html#fake-it-until-you-make-it)** — Zeig beim Auftrag das erwartete Ergebnis und gleiche es beim Übergang mit dem tatsächlichen ab
 - **[Zeig, was als Nächstes möglich ist](https://pqx.design/de.html#zeig-was-als-naechstes-moeglich-ist)** — Mach das Ergebnis zur Einladung, erneut zu handeln
+
+---
+
+[Ein paar Worte zu CRUD](https://pqx.design/crud.de.html) · [Teilen & Zusammenarbeit](https://pqx.design/collaboration.de.html) · [URL-Design](https://pqx.design/url-design.de.html)

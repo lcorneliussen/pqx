@@ -77,3 +77,24 @@ test('publish the principles for all six stages in the agreed order',()=>{
   }
   assert.throws(()=>editions(source.replace('Optimize for understanding','""')),/Missing en translation/)
 })
+
+test('each footer topic has a distinct bilingual page and Markdown link',()=>{
+  for(const guide of guides){
+    const opposite=guides.find(item=>item.lang!==guide.lang)
+    const home=html(guide,template)
+    assert.equal(guide.topics.length,3)
+    for(const [index,topic] of guide.topics.entries()){
+      const title=topic.title.replaceAll('&','&amp;')
+      assert.equal(topic.translation,opposite.topics[index].file)
+      assert.ok(home.split('<footer>')[1].includes('href="./'+topic.file+'">'+title+'</a>'))
+      assert.ok(markdown(guide).includes(new URL(topic.file,guide.url).href))
+      const page=html(guide,template,topic)
+      assert.ok(page.includes('<h1>'+title+'</h1>'))
+      assert.ok(page.includes('href="./'+topic.download+'"'))
+      assert.doesNotMatch(page,/order\.js|id="hero"|@(?:main|topics|translation|home|download|orderScript)/)
+    }
+  }
+  for(const slug of ['../crud','index','de','guide','collaboration']){
+    assert.throws(()=>editions(source.replace('slug: crud','slug: '+slug)),/Invalid topic slug/)
+  }
+})

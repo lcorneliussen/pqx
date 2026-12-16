@@ -109,3 +109,37 @@ for(const [index,count,en,de] of [
     await expect(page).toHaveURL(url=>url.pathname.endsWith('/de.html')&&url.hash==='#'+de)
   })
 }
+
+for(const [file,titles] of [
+  ['index.html',['Some words on CRUD','Sharing & Collaboration','URL design']],
+  ['de.html',['Ein paar Worte zu CRUD','Teilen & Zusammenarbeit','URL-Design']]
+]){
+  test(file+' links to three standalone topics and preserves the topic across languages',async({page})=>{
+    const home=new URL('../../dist/'+file,import.meta.url).href
+    await page.goto(home)
+    const links=page.locator('footer nav a')
+    await expect(links).toHaveText(titles)
+    for(const [i,title] of titles.entries()){
+      await links.nth(i).click()
+      await expect(page.locator('h1')).toHaveText(title)
+      await expect(page.locator('footer [aria-current=page]')).toHaveText(title)
+      await expect(page.locator('#order')).toHaveCount(0)
+      if(i===1){
+        await expect(page.locator('.topic h2')).toHaveCount(3)
+        await expect(page.locator('.topic p a')).toHaveAttribute('href',await links.nth(2).getAttribute('href'))
+      }
+      const topic=page.url()
+      for(const width of [1280,320]){
+        await page.setViewportSize({width,height:800})
+        expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
+      }
+      await page.locator('#language').click()
+      await expect(page.locator('h1')).not.toHaveText(title)
+      await expect(links.nth(i)).toHaveAttribute('aria-current','page')
+      await page.locator('#language').click()
+      await expect(page).toHaveURL(topic)
+      await page.locator('.back-link').click()
+      await expect(page).toHaveURL(home)
+    }
+  })
+}

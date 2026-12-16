@@ -28,10 +28,14 @@ function build(){
   </script>` : ''
   for(const guide of guides){
     const text=markdown(guide)
-    const page=html(guide,template).replace('@bundle',hash).replace('<!--reload-->',refresh)
-      if(!existsSync(guide.download)||read(guide.download)!==text)writeFileSync(guide.download,text)
+    const render=topic=>html(guide,template,topic).replace('@bundle',hash).replace('<!--reload-->',refresh)
+    if(!existsSync(guide.download)||read(guide.download)!==text)writeFileSync(guide.download,text)
     write(guide.download,text)
-    write(guide.file,page)
+    write(guide.file,render())
+    for(const topic of guide.topics){
+      write(topic.file,render(topic))
+      write(topic.download,'# '+topic.title+'\n\n'+topic.text+'\n')
+    }
   }
   copyFileSync('src/favicon.svg',dir+'/favicon.svg')
   copyFileSync('node_modules/@ui-sdk/react/LICENSE',dir+'/ui-sdk-license.txt')
