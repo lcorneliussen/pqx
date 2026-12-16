@@ -93,6 +93,28 @@ cycle:
           Eine Affordanz ist die Möglichkeit, hier und jetzt etwas zu tun. Ich kann die Menge ändern oder den Druck starten.
 
           Ich zeige auf die Zeile oder gehe mit Tab zur 8. Am Handy tippe ich auf die Zeile oder zoome hinein. Über der 8 erscheint ein +, darunter ein −.
+      principles:
+        - anchor: {en: keep-it-calm, de: bring-ruhe-ins-bild}
+          title:
+            en: Keep it calm
+            de: Bring Ruhe ins Bild
+          focus:
+            en: Preserve readability and spatial stability
+            de: Halte den Inhalt gut lesbar und die Elemente an ihrem Platz
+        - anchor: {en: reward-curiosity, de: belohne-neugier}
+          title:
+            en: Reward curiosity
+            de: Belohne Neugier
+          focus:
+            en: Turn exploration into discovery
+            de: Lass Menschen beim Erkunden etwas entdecken
+        - anchor: {en: reveal-progressively, de: zeig-nach-und-nach-mehr}
+          title:
+            en: Reveal progressively
+            de: Zeig nach und nach mehr
+          focus:
+            en: Expose opportunities as interest grows
+            de: Zeig mit wachsendem Interesse weitere Möglichkeiten
     - anchor:
         en: action
         de: handlung

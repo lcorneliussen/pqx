@@ -42,3 +42,9 @@ Damit bin ich wieder bei Schritt eins. Wähle ich „Rückgängig“, läuft der
 - **[Erst lesen, dann bearbeiten](https://pqx.design/de.html#erst-lesen-dann-bearbeiten)** — Mach es so leicht wie möglich, den Inhalt zu verstehen
 - **[Bewahre die visuelle Hierarchie](https://pqx.design/de.html#visuelle-hierarchie)** — Lenke die Aufmerksamkeit durch Gewichtung und Struktur
 - **[Spiel mit Nähe und Distanz](https://pqx.design/de.html#spiel-mit-naehe-und-distanz)** — Fein abgestimmte Abstände zeigen, was zusammengehört
+
+## Prinzipien · 2 [Möglichkeiten](https://pqx.design/de.html#prinzipien-moeglichkeiten)
+
+- **[Bring Ruhe ins Bild](https://pqx.design/de.html#bring-ruhe-ins-bild)** — Halte den Inhalt gut lesbar und die Elemente an ihrem Platz
+- **[Belohne Neugier](https://pqx.design/de.html#belohne-neugier)** — Lass Menschen beim Erkunden etwas entdecken
+- **[Zeig nach und nach mehr](https://pqx.design/de.html#zeig-nach-und-nach-mehr)** — Zeig mit wachsendem Interesse weitere Möglichkeiten

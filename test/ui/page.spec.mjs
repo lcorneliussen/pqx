@@ -85,18 +85,23 @@ for(const mode of ['print','no JavaScript']){
   })
 }
 
-test('Representation stays readable and links to the same principle in German',async({page})=>{
-  await openOrder(page,'index.html#dance-the-proximity-dance')
-  for(const file of ['index.html','de.html']){
-    const group=page.locator('.principles')
-    await expect(group.locator('dt')).toHaveCount(4)
-    await expect(group.locator('dd')).toHaveCount(4)
-    for(const width of [1280,320]){
-      await page.setViewportSize({width,height:800})
-      expect(await group.evaluate(el=>el.scrollWidth<=el.clientWidth)).toBe(true)
+for(const [index,count,en,de] of [
+  [0,4,'dance-the-proximity-dance','spiel-mit-naehe-und-distanz'],
+  [1,3,'reveal-progressively','zeig-nach-und-nach-mehr']
+]){
+  test(en+' stays readable and links to the same principle in German',async({page})=>{
+    await openOrder(page,'index.html#'+en)
+    for(const anchor of [en,de]){
+      const group=page.locator('.principles').nth(index)
+      await expect(group.locator('dt')).toHaveCount(count)
+      await expect(group.locator('dd')).toHaveCount(count)
+      for(const width of [1280,320]){
+        await page.setViewportSize({width,height:800})
+        expect(await group.evaluate(el=>el.scrollWidth<=el.clientWidth)).toBe(true)
+      }
+      await expect(group.locator('dl>div:last-child')).toHaveAttribute('id',anchor)
+      if(anchor===en)await page.locator('#language').click()
     }
-    await expect(group.locator('dl>div:last-child')).toHaveAttribute('id',new URL(page.url()).hash.slice(1))
-    if(file==='index.html')await page.locator('#language').click()
-  }
-  await expect(page).toHaveURL(/de\.html#spiel-mit-naehe-und-distanz$/)
-})
+    await expect(page).toHaveURL(url=>url.pathname.endsWith('/de.html')&&url.hash==='#'+de)
+  })
+}

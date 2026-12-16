@@ -50,17 +50,20 @@ test('reject unpublished sections, incomplete translations and duplicate stage l
   assert.throws(()=>editions(source.replace('en: transition','en: representation')),/Invalid guide anchor/)
 })
 
-test('publish only the four Representation principles in the agreed order',()=>{
+test('publish Representation and Affordances in the agreed order',()=>{
   for(const guide of guides){
     const page=html(guide,template)
     const text=markdown(guide)
-    const principles=guide.cycle.items[0].principles
-    assert.deepEqual(principles.map(p=>guide.lang==='en'?p.anchor:p.translation),[
-      'skip-the-ceremony','read-first-edit-second','maintain-visual-hierarchy','dance-the-proximity-dance'
+    const groups=guide.cycle.items.filter(item=>item.principles.length)
+    const english=entry=>guide.lang==='en'?entry.anchor:entry.translation
+    assert.deepEqual(groups.map(english),['representation','affordances'])
+    assert.deepEqual(groups.map(group=>group.principles.map(english)),[
+      ['skip-the-ceremony','read-first-edit-second','maintain-visual-hierarchy','dance-the-proximity-dance'],
+      ['keep-it-calm','reward-curiosity','reveal-progressively']
     ])
-    assert.equal(page.match(/class="principles"/g).length,1)
+    assert.equal(page.match(/class="principles"/g).length,groups.length)
     let offset=0
-    for(const p of principles){
+    for(const p of groups.flatMap(group=>group.principles)){
       assert.ok(page.includes('id="'+p.anchor+'" data-translation="'+p.translation+'"'))
       assert.ok(page.includes('<dd>'+p.focus+'</dd>'))
       const position=text.indexOf('['+p.title+']('+guide.url+'#'+p.anchor+')** — '+p.focus)

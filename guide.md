@@ -42,3 +42,9 @@ That puts me back at step one. If I choose Undo, the cycle runs again. The serve
 - **[Read first, edit second](https://pqx.design/#read-first-edit-second)** — Optimize for understanding
 - **[Maintain visual hierarchy](https://pqx.design/#maintain-visual-hierarchy)** — Guide attention through emphasis and structure
 - **[Dance the proximity dance](https://pqx.design/#dance-the-proximity-dance)** — Fine-tuning spacing communicates relationships
+
+## Principles · 2 [Affordances](https://pqx.design/#principles-affordances)
+
+- **[Keep it calm](https://pqx.design/#keep-it-calm)** — Preserve readability and spatial stability
+- **[Reward curiosity](https://pqx.design/#reward-curiosity)** — Turn exploration into discovery
+- **[Reveal progressively](https://pqx.design/#reveal-progressively)** — Expose opportunities as interest grows
