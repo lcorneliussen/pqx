@@ -126,6 +126,28 @@ cycle:
           I press + three times. The quantity goes from 8 to 11 and the total rises to €550. I now need Mira’s approval to print. She hasn’t received a request yet.
         de: |-
           Ich drücke dreimal auf +. Die Menge steigt von 8 auf 11, die Summe auf 550 €. Jetzt brauche ich zum Drucken Miras Freigabe. Eine Anfrage hat sie noch nicht bekommen.
+      principles:
+        - anchor: {en: make-experimentation-safe, de: sicheres-ausprobieren}
+          title:
+            en: Make experimentation safe
+            de: Ermögliche sicheres Ausprobieren
+          focus:
+            en: Give users confidence to try
+            de: Gib Nutzern das Vertrauen, etwas auszuprobieren
+        - anchor: {en: reveal-the-consequences, de: zeig-die-folgen}
+          title:
+            en: Reveal the consequences
+            de: Zeig die Folgen
+          focus:
+            en: Make the scope and impact of an action apparent
+            de: Mach deutlich, was eine Handlung bewirkt und wie weit sie reicht
+        - anchor: {en: escalate-as-needed, de: bei-bedarf-erweitern}
+          title:
+            en: Escalate as needed
+            de: Erweitere die Interaktion bei Bedarf
+          focus:
+            en: Let the interaction grow as circumstances require
+            de: Frag nur dann nach mehr, wenn die Situation es erfordert
     - anchor:
         en: command
         de: auftrag

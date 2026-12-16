@@ -48,3 +48,9 @@ Damit bin ich wieder bei Schritt eins. Wähle ich „Rückgängig“, läuft der
 - **[Bring Ruhe ins Bild](https://pqx.design/de.html#bring-ruhe-ins-bild)** — Halte den Inhalt gut lesbar und die Elemente an ihrem Platz
 - **[Belohne Neugier](https://pqx.design/de.html#belohne-neugier)** — Lass Menschen beim Erkunden etwas entdecken
 - **[Zeig nach und nach mehr](https://pqx.design/de.html#zeig-nach-und-nach-mehr)** — Zeig mit wachsendem Interesse weitere Möglichkeiten
+
+## Prinzipien · 3 [Handlung](https://pqx.design/de.html#prinzipien-handlung)
+
+- **[Ermögliche sicheres Ausprobieren](https://pqx.design/de.html#sicheres-ausprobieren)** — Gib Nutzern das Vertrauen, etwas auszuprobieren
+- **[Zeig die Folgen](https://pqx.design/de.html#zeig-die-folgen)** — Mach deutlich, was eine Handlung bewirkt und wie weit sie reicht
+- **[Erweitere die Interaktion bei Bedarf](https://pqx.design/de.html#bei-bedarf-erweitern)** — Frag nur dann nach mehr, wenn die Situation es erfordert

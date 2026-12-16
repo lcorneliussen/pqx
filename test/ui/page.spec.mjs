@@ -87,7 +87,8 @@ for(const mode of ['print','no JavaScript']){
 
 for(const [index,count,en,de] of [
   [0,4,'dance-the-proximity-dance','spiel-mit-naehe-und-distanz'],
-  [1,3,'reveal-progressively','zeig-nach-und-nach-mehr']
+  [1,3,'reveal-progressively','zeig-nach-und-nach-mehr'],
+  [2,3,'escalate-as-needed','bei-bedarf-erweitern']
 ]){
   test(en+' stays readable and links to the same principle in German',async({page})=>{
     await openOrder(page,'index.html#'+en)

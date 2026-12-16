@@ -50,16 +50,17 @@ test('reject unpublished sections, incomplete translations and duplicate stage l
   assert.throws(()=>editions(source.replace('en: transition','en: representation')),/Invalid guide anchor/)
 })
 
-test('publish Representation and Affordances in the agreed order',()=>{
+test('publish Representation, Affordances and Action in the agreed order',()=>{
   for(const guide of guides){
     const page=html(guide,template)
     const text=markdown(guide)
     const groups=guide.cycle.items.filter(item=>item.principles.length)
     const english=entry=>guide.lang==='en'?entry.anchor:entry.translation
-    assert.deepEqual(groups.map(english),['representation','affordances'])
+    assert.deepEqual(groups.map(english),['representation','affordances','action'])
     assert.deepEqual(groups.map(group=>group.principles.map(english)),[
       ['skip-the-ceremony','read-first-edit-second','maintain-visual-hierarchy','dance-the-proximity-dance'],
-      ['keep-it-calm','reward-curiosity','reveal-progressively']
+      ['keep-it-calm','reward-curiosity','reveal-progressively'],
+      ['make-experimentation-safe','reveal-the-consequences','escalate-as-needed']
     ])
     assert.equal(page.match(/class="principles"/g).length,groups.length)
     let offset=0
