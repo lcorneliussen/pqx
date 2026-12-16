@@ -37,8 +37,13 @@ export function editions(source){
       return {step:part.step,words:translate(part.words)}
     })
     const items=cycle.items.map(item=>{
-      fields(item,'anchor title text')
-      return {...heading(item),text:translate(item.text)}
+      fields(item,'principles' in item?'anchor title text principles':'anchor title text')
+      const {principles=[]}=item
+      if(!Array.isArray(principles))throw Error('Expected a list of principles')
+      return {...heading(item),text:translate(item.text),principles:principles.map(entry=>{
+        fields(entry,'anchor title focus')
+        return {...heading(entry),focus:translate(entry.focus)}
+      })}
     })
     return {name,lang,cycle:{...heading(cycle),intro,items},
       file:de?'de.html':'index.html',download:de?'guide.de.md':'guide.md',
@@ -47,12 +52,24 @@ export function editions(source){
   })
 }
 
+function groups(cycle,t){
+  return cycle.items.flatMap(({title,anchor,translation,principles},i)=>principles.length?[{
+    title,step:i+1,principles,
+    anchor:t('principles-','prinzipien-')+anchor,
+    translation:t('prinzipien-','principles-')+translation
+  }]:[])
+}
+
 export function markdown({name,cycle,url,t}){
   const link=({title,anchor})=>'['+title+']('+url+'#'+anchor+')'
   const phrases=cycle.intro.map(({step,words})=>link({title:words,anchor:cycle.items[step-1].anchor}))
   return ['# '+name,'## '+link(cycle),phrases.join(' '),
     '['+t('Try the print order','Druckauftrag ausprobieren')+']('+url+')',
-    ...cycle.items.flatMap(item=>['### '+link(item),item.text])].join('\n\n')+'\n'
+    ...cycle.items.flatMap(item=>['### '+link(item),item.text]),
+    ...groups(cycle,t).flatMap(group=>[
+      '## '+t('Principles','Prinzipien')+' · '+group.step+' '+link(group),
+      group.principles.map(p=>'- **'+link(p)+'** — '+p.focus).join('\n')
+    ])].join('\n\n')+'\n'
 }
 
 const escape=text=>text.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
@@ -66,7 +83,17 @@ export function html({name,cycle,t},template){
     `<article id="${item.anchor}" data-translation="${item.translation}">
       <h3>${legacy[item.anchor]?`<span id="${legacy[item.anchor]}"></span>`:''}<a class="permalink" href="#${item.anchor}">${escape(item.title)}</a></h3>
       ${marked.parse(item.text)}</article>`).join('\n')
+  const principles=groups(cycle,t).map(group=>
+    `<section class="principles" id="${group.anchor}" data-translation="${group.translation}">
+      <h2><span>${t('Principles','Prinzipien')} · 0${group.step}</span>${escape(group.title)}</h2>
+      <dl>${group.principles.map(p=>
+        `<div id="${p.anchor}" data-translation="${p.translation}">
+          <dt><a class="permalink" href="#${p.anchor}">${escape(p.title)}</a></dt>
+          <dd>${escape(p.focus)}</dd>
+        </div>`).join('\n')}</dl>
+    </section>`).join('\n')
   return template
+    .replace('@principles',()=>principles)
     .replace(/{{([^|]+)\|([^}]+)}}/g,(_,en,de)=>t(en,de))
     .replaceAll('@name',()=>escape(name))
     .replace('@title',()=>escape(title))

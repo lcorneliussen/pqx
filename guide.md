@@ -35,3 +35,10 @@ The server checks the command and accepts the change. The `QuantityChanged` even
 The dots turn into a checkmark. My draft now shows eleven prints for €550. I can ask Mira for approval, change the quantity again or undo my edit.
 
 That puts me back at step one. If I choose Undo, the cycle runs again. The server records a second change, from eleven prints back to eight. Both events stay in the history.
+
+## Principles · 1 [Representation](https://pqx.design/#principles-representation)
+
+- **[Skip the ceremony](https://pqx.design/#skip-the-ceremony)** — Facilitate immediate productive interaction
+- **[Read first, edit second](https://pqx.design/#read-first-edit-second)** — Optimize for understanding
+- **[Maintain visual hierarchy](https://pqx.design/#maintain-visual-hierarchy)** — Guide attention through emphasis and structure
+- **[Dance the proximity dance](https://pqx.design/#dance-the-proximity-dance)** — Fine-tuning spacing communicates relationships

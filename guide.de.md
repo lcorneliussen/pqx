@@ -35,3 +35,10 @@ Der Server prüft den Auftrag und nimmt die Änderung an. Er hält seine Entsche
 Aus den Punkten wird ein Häkchen. Im Entwurf stehen jetzt elf Drucke für 550 €. Ich kann Mira um Freigabe bitten, die Menge erneut ändern oder die Änderung zurücknehmen.
 
 Damit bin ich wieder bei Schritt eins. Wähle ich „Rückgängig“, läuft der Zyklus erneut. Der Server hält die zweite Änderung fest, von elf Drucken zurück auf acht. Beide Ereignisse bleiben im Verlauf.
+
+## Prinzipien · 1 [Darstellung](https://pqx.design/de.html#prinzipien-darstellung)
+
+- **[Komm direkt zur Sache](https://pqx.design/de.html#direkt-zur-sache)** — Ermögliche es, sofort produktiv loszulegen
+- **[Erst lesen, dann bearbeiten](https://pqx.design/de.html#erst-lesen-dann-bearbeiten)** — Mach es so leicht wie möglich, den Inhalt zu verstehen
+- **[Bewahre die visuelle Hierarchie](https://pqx.design/de.html#visuelle-hierarchie)** — Lenke die Aufmerksamkeit durch Gewichtung und Struktur
+- **[Spiel mit Nähe und Distanz](https://pqx.design/de.html#spiel-mit-naehe-und-distanz)** — Fein abgestimmte Abstände zeigen, was zusammengehört

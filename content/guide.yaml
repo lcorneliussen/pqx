@@ -51,6 +51,33 @@ cycle:
           My draft order lists eight art prints at €50 each. The total is €400.
         de: |-
           In meinem Entwurf stehen acht Kunstdrucke zu je 50 €. Zusammen kosten sie 400 €.
+      principles:
+        - anchor: {en: skip-the-ceremony, de: direkt-zur-sache}
+          title: {en: Skip the ceremony, de: Komm direkt zur Sache}
+          focus:
+            en: Facilitate immediate productive interaction
+            de: Ermögliche es, sofort produktiv loszulegen
+        - anchor: {en: read-first-edit-second, de: erst-lesen-dann-bearbeiten}
+          title:
+            en: Read first, edit second
+            de: Erst lesen, dann bearbeiten
+          focus:
+            en: Optimize for understanding
+            de: Mach es so leicht wie möglich, den Inhalt zu verstehen
+        - anchor: {en: maintain-visual-hierarchy, de: visuelle-hierarchie}
+          title:
+            en: Maintain visual hierarchy
+            de: Bewahre die visuelle Hierarchie
+          focus:
+            en: Guide attention through emphasis and structure
+            de: Lenke die Aufmerksamkeit durch Gewichtung und Struktur
+        - anchor: {en: dance-the-proximity-dance, de: spiel-mit-naehe-und-distanz}
+          title:
+            en: Dance the proximity dance
+            de: Spiel mit Nähe und Distanz
+          focus:
+            en: Fine-tuning spacing communicates relationships
+            de: Fein abgestimmte Abstände zeigen, was zusammengehört
     - anchor:
         en: affordances
         de: moeglichkeiten
