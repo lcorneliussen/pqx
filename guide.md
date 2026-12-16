@@ -65,3 +65,9 @@ That puts me back at step one. If I choose Undo, the cycle runs again. The serve
 
 - **[Record what happened](https://pqx.design/#record-what-happened)** — Capture the decision in the language of the user
 - **[Use event sourcing when possible](https://pqx.design/#use-event-sourcing-when-possible)** — Immutable decisions as the primary record of change
+
+## Principles · 6 [Transition](https://pqx.design/#principles-transition)
+
+- **[The principle of least movement](https://pqx.design/#the-principle-of-least-movement)** — Preserve orientation as things change
+- **[Fake it until you make it](https://pqx.design/#fake-it-until-you-make-it)** — Anticipate the result on command, reconcile it on transition
+- **[Reveal what’s possible next](https://pqx.design/#reveal-whats-possible-next)** — Make the resulting state an invitation to act again
