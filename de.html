@@ -26,7 +26,7 @@ small,.tag,footer{font:12px/1.5 monospace;letter-spacing:.07em;text-transform:up
 .guide-cycle h3{font-size:20px;line-height:1.35;color:var(--green)}
 .permalink{text-decoration:none}
 .permalink::after{
-  content:"\00a0";margin-inline-start:.3em;padding-inline:.3em;opacity:.7;background-color:currentColor;
+  content:"\00a0";margin-inline-start:.3em;padding-inline:.3em;opacity:0;background-color:currentColor;
   mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M9 15l6-6M12 5l1-1a5 5 0 0 1 7 7l-4 4a5 5 0 0 1-3 1M12 19l-1 1a5 5 0 0 1-7-7l4-4a5 5 0 0 1 3-1'/%3E%3C/svg%3E") center/.8em .8em no-repeat
 }
 .permalink:is(:hover,:focus-visible){text-decoration:underline;text-decoration-thickness:1px}
@@ -38,9 +38,14 @@ small,.tag,footer{font:12px/1.5 monospace;letter-spacing:.07em;text-transform:up
 .guide-cycle h3:before{counter-increment:phase;content:counter(phase);font:500 14px/1 monospace;color:var(--green);margin-right:15px}
 article p{margin-top:12px}
 code{background:var(--soft);overflow-wrap:anywhere}
-footer{justify-content:space-between;max-width:1010px;margin:auto;color:var(--muted)}
-.topics{flex-basis:100%;display:flex;flex-wrap:wrap;gap:0 36px;padding:14px 0;border-block:1px solid var(--line);font:600 17px/1.4 system-ui,sans-serif;letter-spacing:normal;text-transform:none;color:var(--green)}
-.topics a,.back-link{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+footer{justify-content:space-between;max-width:1010px;margin:auto;color:var(--muted);padding:0 0 28px;border:0}
+.topics{flex-basis:100%;display:grid;grid-template-columns:35% 1fr;padding:24px 0;border-top:1px solid var(--edge);border-bottom:1px solid var(--line);font:600 17px/1.4 system-ui,sans-serif;letter-spacing:normal;text-transform:none;color:var(--green)}
+.topics h2{color:var(--ink);font-size:clamp(28px,2.7vw,34px);padding-top:6px}
+.topics a,.back-link{display:flex;align-items:center;min-height:44px;text-decoration:none}
+.back-link{display:inline-flex}
+.topics a{grid-column:2;justify-content:space-between;gap:12px;padding:12px 0}
+.topics a+a{border-top:1px solid var(--line)}
+.topics a:not([aria-current])::after{content:"→" / "";font:normal 22px/1 system-ui}
 .topics a:hover,.topics [aria-current],.back-link:hover{text-decoration:underline}
 .topic{max-width:66ch;margin:clamp(12px,4vw,56px) auto 60px}
 .topic .back-link{color:var(--green);font-size:15px}
@@ -49,7 +54,12 @@ footer{justify-content:space-between;max-width:1010px;margin:auto;color:var(--mu
 .topic h2{margin-top:34px;padding-top:20px;border-top:1px solid var(--line);font:600 clamp(20px,2vw,24px)/1.25 system-ui,sans-serif;letter-spacing:-.025em;color:var(--green);text-wrap:balance}
 .topic p{overflow-wrap:anywhere}
 .topic code{padding:3px 6px}
-@media(max-width:640px){.topics{flex-direction:column;align-items:flex-start}}
+@media(max-width:900px){
+ footer{max-width:640px;gap:16px 10px}
+ .topics{display:block;padding:24px 0 12px}
+ .topics h2{padding:0 0 10px}
+}
+@media(max-width:620px){footer>a{flex-basis:46%}footer>a:nth-of-type(even){text-align:right}}
 #example{scroll-margin-top:24px}
 [hidden]{display:none!important}
 :root{color-scheme:light;--soft:#e5eee7;--card:#fffef9;--muted:#465953;--edge:#73847d}
@@ -379,13 +389,13 @@ figcaption{grid-area:caption;display:flex;flex-direction:column;align-items:star
  #product{padding-block:3px 6px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}#server-ball{display:none}}
-.principles{max-width:1010px;margin:auto;padding:36px 0 52px;border-top:1px solid var(--edge);display:grid;grid-template-columns:35% 1fr;scroll-margin-top:16px}
+.principles{max-width:1010px;margin:auto;padding:36px 0 40px;border-top:1px solid var(--edge);display:grid;grid-template-columns:35% 1fr;scroll-margin-top:16px}
 .principles h2{font-size:clamp(34px,3.6vw,46px)}
 .principles h2 span{display:block;color:var(--green);font:600 13px/1.5 monospace;text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
 .principles dl,.principles dd{margin:0}
 .principles dl>div{break-inside:avoid;scroll-margin-top:16px}
 .principles dl>div+div{margin-top:20px;padding-top:20px;border-top:1px solid var(--line)}
-.principles dt{font-weight:600;font-size:20px;letter-spacing:-.02em;color:var(--green)}
+.principles dt{font-weight:600;font-size:20px;letter-spacing:-.02em;color:var(--ink)}
 .principles dd{color:var(--muted);margin-top:2px}
 @media(max-width:900px){.principles{display:block;max-width:640px;padding:24px 0 36px}.principles h2{margin-bottom:24px}}
 @media screen{#hero:not([hidden])~.guide-cycle{display:none}}
@@ -541,7 +551,7 @@ paint();system.addEventListener('change',paint)
         </div></dl>
     </section></main>
 <footer>
-<nav class="topics" aria-label="Zum Weiterlesen"><a href="./crud.de.html">Ein paar Worte zu CRUD</a>
+<nav class="topics" aria-labelledby="reading"><h2 id="reading">Zum Weiterlesen</h2><a href="./crud.de.html">Ein paar Worte zu CRUD</a>
 <a href="./collaboration.de.html">Teilen &amp; Zusammenarbeit</a>
 <a href="./url-design.de.html">URL-Design</a></nav>
 <a href="./ui-sdk-license.txt">UI SDK · Lizenz</a><a href="./react-license.txt">React · Lizenz</a><a href="#top">Nach oben ↑</a><a href="./guide.de.md">Markdown ↗</a></footer>
