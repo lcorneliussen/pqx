@@ -48,3 +48,9 @@ That puts me back at step one. If I choose Undo, the cycle runs again. The serve
 - **[Keep it calm](https://pqx.design/#keep-it-calm)** — Preserve readability and spatial stability
 - **[Reward curiosity](https://pqx.design/#reward-curiosity)** — Turn exploration into discovery
 - **[Reveal progressively](https://pqx.design/#reveal-progressively)** — Expose opportunities as interest grows
+
+## Principles · 3 [Action](https://pqx.design/#principles-action)
+
+- **[Make experimentation safe](https://pqx.design/#make-experimentation-safe)** — Give users confidence to try
+- **[Reveal the consequences](https://pqx.design/#reveal-the-consequences)** — Make the scope and impact of an action apparent
+- **[Escalate as needed](https://pqx.design/#escalate-as-needed)** — Let the interaction grow as circumstances require
