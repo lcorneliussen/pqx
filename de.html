@@ -368,6 +368,15 @@ figcaption{grid-area:caption;display:flex;flex-direction:column;align-items:star
  #product{padding-block:3px 6px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}#server-ball{display:none}}
+.principles{max-width:1010px;margin:auto;padding:36px 0 52px;border-top:1px solid var(--edge);display:grid;grid-template-columns:35% 1fr;scroll-margin-top:16px}
+.principles h2{font-size:clamp(34px,3.6vw,46px)}
+.principles h2 span{display:block;color:var(--green);font:600 13px/1.5 monospace;text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
+.principles dl,.principles dd{margin:0}
+.principles dl>div{break-inside:avoid;scroll-margin-top:16px}
+.principles dl>div+div{margin-top:20px;padding-top:20px;border-top:1px solid var(--line)}
+.principles dt{font-weight:600;font-size:20px;letter-spacing:-.02em;color:var(--green)}
+.principles dd{color:var(--muted);margin-top:2px}
+@media(max-width:900px){.principles{display:block;max-width:640px;padding:24px 0 36px}.principles h2{margin-bottom:24px}}
 @media screen{#hero:not([hidden])~.guide-cycle{display:none}}
 @media print{#hero,header,footer{display:none}article{break-inside:avoid}}
 </style>
@@ -433,6 +442,25 @@ paint();system.addEventListener('change',paint)
       <p>Aus den Punkten wird ein Häkchen. Im Entwurf stehen jetzt elf Drucke für 550 €. Ich kann Mira um Freigabe bitten, die Menge erneut ändern oder die Änderung zurücknehmen.</p>
 <p>Damit bin ich wieder bei Schritt eins. Wähle ich „Rückgängig“, läuft der Zyklus erneut. Der Server hält die zweite Änderung fest, von elf Drucken zurück auf acht. Beide Ereignisse bleiben im Verlauf.</p>
 </article></section>
+<section class="principles" id="prinzipien-darstellung" data-translation="principles-representation">
+      <h2><span>Prinzipien · 01</span>Darstellung</h2>
+      <dl><div id="direkt-zur-sache" data-translation="skip-the-ceremony">
+          <dt><a class="permalink" href="#direkt-zur-sache">Komm direkt zur Sache</a></dt>
+          <dd>Ermögliche es, sofort produktiv loszulegen</dd>
+        </div>
+<div id="erst-lesen-dann-bearbeiten" data-translation="read-first-edit-second">
+          <dt><a class="permalink" href="#erst-lesen-dann-bearbeiten">Erst lesen, dann bearbeiten</a></dt>
+          <dd>Mach es so leicht wie möglich, den Inhalt zu verstehen</dd>
+        </div>
+<div id="visuelle-hierarchie" data-translation="maintain-visual-hierarchy">
+          <dt><a class="permalink" href="#visuelle-hierarchie">Bewahre die visuelle Hierarchie</a></dt>
+          <dd>Lenke die Aufmerksamkeit durch Gewichtung und Struktur</dd>
+        </div>
+<div id="spiel-mit-naehe-und-distanz" data-translation="dance-the-proximity-dance">
+          <dt><a class="permalink" href="#spiel-mit-naehe-und-distanz">Spiel mit Nähe und Distanz</a></dt>
+          <dd>Fein abgestimmte Abstände zeigen, was zusammengehört</dd>
+        </div></dl>
+    </section>
 </main>
 <footer><a href="./ui-sdk-license.txt">UI SDK · Lizenz</a><a href="./react-license.txt">React · Lizenz</a><a href="#top">Nach oben ↑</a><a href="./guide.de.md">Markdown ↗</a></footer>
 <script>
