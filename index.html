@@ -38,7 +38,18 @@ small,.tag,footer{font:12px/1.5 monospace;letter-spacing:.07em;text-transform:up
 .guide-cycle h3:before{counter-increment:phase;content:counter(phase);font:500 14px/1 monospace;color:var(--green);margin-right:15px}
 article p{margin-top:12px}
 code{background:var(--soft);overflow-wrap:anywhere}
-footer{justify-content:space-between}
+footer{justify-content:space-between;max-width:1010px;margin:auto;color:var(--muted)}
+.topics{flex-basis:100%;display:flex;flex-wrap:wrap;gap:0 36px;padding:14px 0;border-block:1px solid var(--line);font:600 17px/1.4 system-ui,sans-serif;letter-spacing:normal;text-transform:none;color:var(--green)}
+.topics a,.back-link{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+.topics a:hover,.topics [aria-current],.back-link:hover{text-decoration:underline}
+.topic{max-width:66ch;margin:clamp(12px,4vw,56px) auto 60px}
+.topic .back-link{color:var(--green);font-size:15px}
+.topic h1{margin:12px 0 24px;text-wrap:balance}
+.topic h1+p{font:normal clamp(23px,2.4vw,31px)/1.32 Georgia,serif;letter-spacing:-.02em;text-wrap:pretty}
+.topic h2{margin-top:34px;padding-top:20px;border-top:1px solid var(--line);font:600 clamp(20px,2vw,24px)/1.25 system-ui,sans-serif;letter-spacing:-.025em;color:var(--green);text-wrap:balance}
+.topic p{overflow-wrap:anywhere}
+.topic code{padding:3px 6px}
+@media(max-width:640px){.topics{flex-direction:column;align-items:flex-start}}
 #example{scroll-margin-top:24px}
 [hidden]{display:none!important}
 :root{color-scheme:light;--soft:#e5eee7;--card:#fffef9;--muted:#465953;--edge:#73847d}
@@ -270,7 +281,7 @@ figcaption{grid-area:caption;display:flex;flex-direction:column;align-items:star
 @media(max-width:640px){
  header{gap:0 12px;padding:8px 0;font-size:13px}
  header .grow{order:1;flex-basis:100%;justify-content:center;border-block:1px solid var(--line)}
- header b{margin-right:auto}
+ header>a:first-child{margin-right:auto}
 }
 @media(max-width:759px){
  #hero{padding:12px 0 28px;max-width:640px;margin:auto}
@@ -378,7 +389,7 @@ figcaption{grid-area:caption;display:flex;flex-direction:column;align-items:star
 .principles dd{color:var(--muted);margin-top:2px}
 @media(max-width:900px){.principles{display:block;max-width:640px;padding:24px 0 36px}.principles h2{margin-bottom:24px}}
 @media screen{#hero:not([hidden])~.guide-cycle{display:none}}
-@media print{#hero,header,footer{display:none}article{break-inside:avoid}}
+@media print{#hero,header,footer,.back-link{display:none}.guide-cycle article{break-inside:avoid}}
 </style>
 <script>
 const q=s=>document.querySelector(s), system=matchMedia('(prefers-color-scheme: dark)');
@@ -396,7 +407,7 @@ function paint(){
 }
 paint();system.addEventListener('change',paint)
 </script>
-<header id="top"><b>pqx</b>
+<header id="top"><a href="./index.html"><b>pqx</b></a>
 <a class="grow" href="https://github.com/lcorneliussen/pqx/issues">Contribute on GitHub<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
 <a href="./guide.md">Markdown ↗</a>
 <a id="language" href="./de.html" lang="de">Deutsch</a>
@@ -405,14 +416,11 @@ paint();system.addEventListener('change',paint)
 <span data-mode="light"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>Light</span>
 <span data-mode="dark"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 15A10 10 0 0 1 9 3a10 10 0 1 0 12 12Z"/></svg>Dark</span>
 </button></header>
-<main>
-<div id="hero" hidden>
-<div id="lead">
-<h1></h1><p></p>
-</div>
-<div id="example"></div>
-</div>
-<section class="guide-cycle" id="the-affordance-cycle" data-translation="der-affordance-cycle">
+<main><div id="hero" hidden>
+      <div id="lead"><h1>The affordance cycle</h1><p></p></div>
+      <div id="example"></div>
+    </div>
+    <section class="guide-cycle" id="the-affordance-cycle" data-translation="der-affordance-cycle">
       <h2>The affordance cycle</h2>
       <p><a data-step="1" href="#representation">Intuitive design makes sense at a glance.</a> <a data-step="2" href="#affordances">It sparks curiosity and reveals what’s possible.</a> <a data-step="3" href="#action">Users understand what an action will do</a> <a data-step="4" href="#command">and commit with confidence.</a> <a data-step="5" href="#event">Each change</a> <a data-step="6" href="#transition">is easy to follow.</a> <a data-step="1" href="#representation">Users see the result</a> <a data-step="2" href="#affordances">and discover what they can do next.</a></p>
       <article id="representation" data-translation="darstellung">
@@ -442,7 +450,7 @@ paint();system.addEventListener('change',paint)
       <p>The dots turn into a checkmark. My draft now shows eleven prints for €550. I can ask Mira for approval, change the quantity again or undo my edit.</p>
 <p>That puts me back at step one. If I choose Undo, the cycle runs again. The server records a second change, from eleven prints back to eight. Both events stay in the history.</p>
 </article></section>
-<section class="principles" id="principles-representation" data-translation="prinzipien-darstellung">
+    <section class="principles" id="principles-representation" data-translation="prinzipien-darstellung">
       <h2><span>Principles · 01</span>Representation</h2>
       <dl><div id="skip-the-ceremony" data-translation="direkt-zur-sache">
           <dt><a class="permalink" href="#skip-the-ceremony">Skip the ceremony</a></dt>
@@ -531,9 +539,12 @@ paint();system.addEventListener('change',paint)
           <dt><a class="permalink" href="#reveal-whats-possible-next">Reveal what’s possible next</a></dt>
           <dd>Make the resulting state an invitation to act again</dd>
         </div></dl>
-    </section>
-</main>
-<footer><a href="./ui-sdk-license.txt">UI SDK · License</a><a href="./react-license.txt">React · License</a><a href="#top">Back to top ↑</a><a href="./guide.md">Markdown ↗</a></footer>
+    </section></main>
+<footer>
+<nav class="topics" aria-label="Further reading"><a href="./crud.html">Some words on CRUD</a>
+<a href="./collaboration.html">Sharing &amp; Collaboration</a>
+<a href="./url-design.html">URL design</a></nav>
+<a href="./ui-sdk-license.txt">UI SDK · License</a><a href="./react-license.txt">React · License</a><a href="#top">Back to top ↑</a><a href="./guide.md">Markdown ↗</a></footer>
 <script>
 const theme=q('#theme');
 theme.hidden=false;
@@ -555,8 +566,6 @@ function syncMode(){
 }
 window.addEventListener('storage',e=>{if(e.key===toneKey||e.key===null)syncMode()});
 window.addEventListener('pageshow',e=>{if(e.persisted)syncMode()});
-const cycle=q('.guide-cycle');
-q('h1').textContent=cycle.querySelector('h2').textContent;
 q('#language').onclick=e=>{
  if(!location.hash){e.currentTarget.hash='';return}
  const target=document.getElementById(location.hash.slice(1))?.closest('[data-translation]');

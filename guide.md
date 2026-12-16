@@ -71,3 +71,7 @@ That puts me back at step one. If I choose Undo, the cycle runs again. The serve
 - **[The principle of least movement](https://pqx.design/#the-principle-of-least-movement)** — Preserve orientation as things change
 - **[Fake it until you make it](https://pqx.design/#fake-it-until-you-make-it)** — Anticipate the result on command, reconcile it on transition
 - **[Reveal what’s possible next](https://pqx.design/#reveal-whats-possible-next)** — Make the resulting state an invitation to act again
+
+---
+
+[Some words on CRUD](https://pqx.design/crud.html) · [Sharing & Collaboration](https://pqx.design/collaboration.html) · [URL design](https://pqx.design/url-design.html)
