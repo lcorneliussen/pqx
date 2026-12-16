@@ -65,3 +65,9 @@ Damit bin ich wieder bei Schritt eins. Wähle ich „Rückgängig“, läuft der
 
 - **[Halte fest, was passiert ist](https://pqx.design/de.html#halte-fest-was-passiert-ist)** — Beschreibe die Entscheidung in der Sprache der Nutzer
 - **[Nutze Event Sourcing, wenn möglich](https://pqx.design/de.html#nutze-event-sourcing-wenn-moeglich)** — Unveränderliche Entscheidungen als maßgeblicher Beleg für jede Änderung
+
+## Prinzipien · 6 [Übergang](https://pqx.design/de.html#prinzipien-uebergang)
+
+- **[So wenig Bewegung wie möglich](https://pqx.design/de.html#so-wenig-bewegung-wie-moeglich)** — Hilf Nutzern, bei Änderungen die Orientierung zu behalten
+- **[Fake it until you make it](https://pqx.design/de.html#fake-it-until-you-make-it)** — Zeig beim Auftrag das erwartete Ergebnis und gleiche es beim Übergang mit dem tatsächlichen ab
+- **[Zeig, was als Nächstes möglich ist](https://pqx.design/de.html#zeig-was-als-naechstes-moeglich-ist)** — Mach das Ergebnis zur Einladung, erneut zu handeln

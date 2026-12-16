@@ -50,19 +50,20 @@ test('reject unpublished sections, incomplete translations and duplicate stage l
   assert.throws(()=>editions(source.replace('en: transition','en: representation')),/Invalid guide anchor/)
 })
 
-test('publish the principles for the first five stages in the agreed order',()=>{
+test('publish the principles for all six stages in the agreed order',()=>{
   for(const guide of guides){
     const page=html(guide,template)
     const text=markdown(guide)
     const groups=guide.cycle.items.filter(item=>item.principles.length)
     const english=entry=>guide.lang==='en'?entry.anchor:entry.translation
-    assert.deepEqual(groups.map(english),['representation','affordances','action','command','event'])
+    assert.deepEqual(groups.map(english),['representation','affordances','action','command','event','transition'])
     assert.deepEqual(groups.map(group=>group.principles.map(english)),[
       ['skip-the-ceremony','read-first-edit-second','maintain-visual-hierarchy','dance-the-proximity-dance'],
       ['keep-it-calm','reward-curiosity','reveal-progressively'],
       ['make-experimentation-safe','reveal-the-consequences','escalate-as-needed'],
       ['express-intent','make-commitment-unmistakable','recover-gracefully-from-errors'],
-      ['record-what-happened','use-event-sourcing-when-possible']
+      ['record-what-happened','use-event-sourcing-when-possible'],
+      ['the-principle-of-least-movement','fake-it-until-you-make-it','reveal-whats-possible-next']
     ])
     assert.equal(page.match(/class="principles"/g).length,groups.length)
     let offset=0

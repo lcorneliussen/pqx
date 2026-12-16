@@ -226,3 +226,25 @@ cycle:
           Aus den Punkten wird ein Häkchen. Im Entwurf stehen jetzt elf Drucke für 550 €. Ich kann Mira um Freigabe bitten, die Menge erneut ändern oder die Änderung zurücknehmen.
 
           Damit bin ich wieder bei Schritt eins. Wähle ich „Rückgängig“, läuft der Zyklus erneut. Der Server hält die zweite Änderung fest, von elf Drucken zurück auf acht. Beide Ereignisse bleiben im Verlauf.
+      principles:
+        - anchor: {en: the-principle-of-least-movement, de: so-wenig-bewegung-wie-moeglich}
+          title:
+            en: The principle of least movement
+            de: So wenig Bewegung wie möglich
+          focus:
+            en: Preserve orientation as things change
+            de: Hilf Nutzern, bei Änderungen die Orientierung zu behalten
+        - anchor: {en: fake-it-until-you-make-it, de: fake-it-until-you-make-it}
+          title:
+            en: Fake it until you make it
+            de: Fake it until you make it
+          focus:
+            en: Anticipate the result on command, reconcile it on transition
+            de: Zeig beim Auftrag das erwartete Ergebnis und gleiche es beim Übergang mit dem tatsächlichen ab
+        - anchor: {en: reveal-whats-possible-next, de: zeig-was-als-naechstes-moeglich-ist}
+          title:
+            en: Reveal what’s possible next
+            de: Zeig, was als Nächstes möglich ist
+          focus:
+            en: Make the resulting state an invitation to act again
+            de: Mach das Ergebnis zur Einladung, erneut zu handeln
