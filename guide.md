@@ -2,11 +2,11 @@
 
 ## [The affordance cycle](https://pqx.design/#the-affordance-cycle)
 
-[Intuitive design makes sense at a glance.](https://pqx.design/#representation) [It sparks curiosity and reveals what’s possible.](https://pqx.design/#affordances) [Users understand what an action will do](https://pqx.design/#action) [and commit with confidence.](https://pqx.design/#command) [Each change](https://pqx.design/#event) [is easy to follow.](https://pqx.design/#transition) [Users see the result](https://pqx.design/#representation) [and discover what they can do next.](https://pqx.design/#affordances)
+[Intuitive design makes sense at a glance.](https://pqx.design/#presentation) [It sparks curiosity and reveals what’s possible.](https://pqx.design/#affordances) [Users understand what an action will do](https://pqx.design/#action) [and commit with confidence.](https://pqx.design/#command) [Each change](https://pqx.design/#event) [is easy to follow.](https://pqx.design/#transition) [Users see the result](https://pqx.design/#presentation) [and discover what they can do next.](https://pqx.design/#affordances)
 
 [Try the print order](https://pqx.design/)
 
-### [Representation](https://pqx.design/#representation)
+### [Presentation](https://pqx.design/#presentation)
 
 My draft order lists eight art prints at €50 each. The total is €400.
 
@@ -36,7 +36,7 @@ The dots turn into a checkmark. My draft now shows eleven prints for €550. I c
 
 That puts me back at step one. If I choose Undo, the cycle runs again. The server records a second change, from eleven prints back to eight. Both events stay in the history.
 
-## Principles · 1 [Representation](https://pqx.design/#principles-representation)
+## Principles · 1 [Presentation](https://pqx.design/#principles-presentation)
 
 - **[Skip the ceremony](https://pqx.design/#skip-the-ceremony)** — Facilitate immediate productive interaction
 - **[Read first, edit second](https://pqx.design/#read-first-edit-second)** — Optimize for understanding

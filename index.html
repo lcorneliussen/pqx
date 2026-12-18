@@ -353,6 +353,7 @@ figcaption{grid-area:caption;display:flex;flex-direction:column;align-items:star
  #product div>span{font-size:12px}
  #order small{letter-spacing:0;font-size:10px}
  #hint{max-width:40%}
+ #order .controls{min-height:63px} /* Four lines of German autosave guidance. */
  #play{font-size:13px;gap:3px}
  #phase{font-size:11px;letter-spacing:.045em}
 }
@@ -432,9 +433,9 @@ paint();system.addEventListener('change',paint)
     </div>
     <section class="guide-cycle" id="the-affordance-cycle" data-translation="der-affordance-cycle">
       <h2>The affordance cycle</h2>
-      <p><a data-step="1" href="#representation">Intuitive design makes sense at a glance.</a> <a data-step="2" href="#affordances">It sparks curiosity and reveals what’s possible.</a> <a data-step="3" href="#action">Users understand what an action will do</a> <a data-step="4" href="#command">and commit with confidence.</a> <a data-step="5" href="#event">Each change</a> <a data-step="6" href="#transition">is easy to follow.</a> <a data-step="1" href="#representation">Users see the result</a> <a data-step="2" href="#affordances">and discover what they can do next.</a></p>
-      <article id="representation" data-translation="darstellung">
-      <h3><a class="permalink" href="#representation">Representation</a></h3>
+      <p><a data-step="1" href="#presentation">Intuitive design makes sense at a glance.</a> <a data-step="2" href="#affordances">It sparks curiosity and reveals what’s possible.</a> <a data-step="3" href="#action">Users understand what an action will do</a> <a data-step="4" href="#command">and commit with confidence.</a> <a data-step="5" href="#event">Each change</a> <a data-step="6" href="#transition">is easy to follow.</a> <a data-step="1" href="#presentation">Users see the result</a> <a data-step="2" href="#affordances">and discover what they can do next.</a></p>
+      <article id="presentation" data-translation="darstellung">
+      <h3><span id="representation"></span><a class="permalink" href="#presentation">Presentation</a></h3>
       <p>My draft order lists eight art prints at €50 each. The total is €400.</p>
 </article>
 <article id="affordances" data-translation="moeglichkeiten">
@@ -460,8 +461,8 @@ paint();system.addEventListener('change',paint)
       <p>The dots turn into a checkmark. My draft now shows eleven prints for €550. I can ask Mira for approval, change the quantity again or undo my edit.</p>
 <p>That puts me back at step one. If I choose Undo, the cycle runs again. The server records a second change, from eleven prints back to eight. Both events stay in the history.</p>
 </article></section>
-    <section class="principles" id="principles-representation" data-translation="prinzipien-darstellung">
-      <h2><span>Principles · 01</span>Representation</h2>
+    <section class="principles" id="principles-presentation" data-translation="prinzipien-darstellung">
+      <h2><span id="principles-representation">Principles · 01</span>Presentation</h2>
       <dl><div id="skip-the-ceremony" data-translation="direkt-zur-sache">
           <dt><a class="permalink" href="#skip-the-ceremony">Skip the ceremony</a></dt>
           <dd>Facilitate immediate productive interaction</dd>
