@@ -1,0 +1,65 @@
+/* Frame the actual guide. Only its introduction and the six stages are in shot. */
+body {
+  width: 100%;
+  height: 100vh;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(ellipse at 87% 2%, #f5ebd7, transparent 62%),
+    radial-gradient(ellipse at 8% 94%, #82b8ac, transparent 68%),
+    #bed9cc;
+}
+body > :not(main), main > :not(#hero), #example figure > :not(#flow),
+#flow > :not(.back, #cycle), #cycle .choices {display: none}
+#hero {
+  width: 1168px;
+  padding: 60px 52px 64px;
+  background: var(--paper);
+  border-radius: 28px;
+  box-shadow: inset 0 1px 0 #ffffffbf, 0 18px 36px -10px #0e463737, 0 2px 6px #163a3010;
+}
+#lead {max-width: none; margin-bottom: 46px}
+#lead h1 {font-size: 72px}
+#lead p {
+  max-width: 100%;
+  font-size: 25px;
+  letter-spacing: -.008em;
+  line-height: 1.68;
+  margin-top: 28px;
+}
+#lead p [data-paired] {
+  text-decoration: underline 1.5px transparent;
+  text-underline-offset: 4px;
+  border-radius: 4px;
+}
+#lead p [data-paired=true] {
+  text-decoration-color: var(--green);
+  box-shadow: 0 0 0 3px var(--pair);
+}
+#example figure {display: block; max-width: none}
+#flow {--track: 60px; --tip: 14px}
+.back {height: 20px; margin-bottom: 5px}
+#cycle .phase-button {font-size: 18px}
+#cycle .phase-button span {font-size: 15px}
+#cycle .phase-button span:after {display: none}
+#cycle .phase-button[data-paired=false] {color: var(--muted)}
+#cycle .phase-button[data-paired=false]:before {background: var(--soft)}
+#cycle .phase-button[data-paired=true]:before {background: color-mix(in srgb, var(--green) 37%, var(--soft))}
+
+/* Trace the existing return arrow when the result becomes the next starting point. */
+.back:after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border: 2px solid var(--green);
+  border-bottom: 0;
+  border-radius: inherit;
+  --x: var(--trace, 130%);
+  mask-image: linear-gradient(90deg, transparent calc(var(--x) - 14%), black var(--x), transparent calc(var(--x) + 32%));
+}
+
+/* Hold transitions until the renderer seeks to the exact frame. */
+#lead p [data-paired], #cycle .phase-button, #cycle .phase-button:before {
+  transition: color 1s ease-in-out 60s, background-color 1s ease-in-out 60s,
+              box-shadow 1s ease-in-out 60s, text-decoration-color 1s ease-in-out 60s !important;
+}

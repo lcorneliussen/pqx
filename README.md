@@ -1,3 +1,3 @@
-# pqx
+# [pqx](https://pqx.design/)
 
-Personal UX principles for people and coding agents.
+[The affordance cycle](guide.md) · [Der Affordance Cycle](guide.de.md) · [Contribute on GitHub](https://github.com/lcorneliussen/pqx/issues)

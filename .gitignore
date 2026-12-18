@@ -1,0 +1,6 @@
+/dist/
+/exports/
+/node_modules/
+/.preview/
+/test-results/
+/playwright-report/

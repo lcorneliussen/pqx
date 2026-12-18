@@ -1,0 +1,350 @@
+name: pqx
+cycle:
+  anchor:
+    en: the-affordance-cycle
+    de: der-affordance-cycle
+  title:
+    en: The affordance cycle
+    de: Der Affordance Cycle
+  intro:
+    - step: 1
+      words:
+        en: Intuitive design makes sense at a glance.
+        de: Intuitives Design versteht man auf Anhieb.
+    - step: 2
+      words:
+        en: It sparks curiosity and reveals what’s possible.
+        de: Es weckt Neugier und zeigt, was möglich ist.
+    - step: 3
+      words:
+        en: Users understand what an action will do
+        de: Wer weiß, was eine Handlung bewirkt,
+    - step: 4
+      words:
+        en: and commit with confidence.
+        de: kann sich bewusst dafür entscheiden.
+    - step: 5
+      words:
+        en: Each change
+        de: Jede Änderung
+    - step: 6
+      words:
+        en: is easy to follow.
+        de: lässt sich leicht mitverfolgen.
+    - step: 1
+      words:
+        en: Users see the result
+        de: Nutzer sehen das Ergebnis
+    - step: 2
+      words:
+        en: and discover what they can do next.
+        de: und entdecken, was sie als Nächstes tun können.
+  items:
+    - anchor:
+        en: presentation
+        de: darstellung
+      title:
+        en: Presentation
+        de: Darstellung
+      text:
+        en: |-
+          My draft order lists eight art prints at €50 each. The total is €400.
+        de: |-
+          In meinem Entwurf stehen acht Kunstdrucke zu je 50 €. Zusammen kosten sie 400 €.
+      principles:
+        - anchor: {en: skip-the-ceremony, de: direkt-zur-sache}
+          title: {en: Skip the ceremony, de: Komm direkt zur Sache}
+          focus:
+            en: Facilitate immediate productive interaction
+            de: Ermögliche es, sofort produktiv loszulegen
+        - anchor: {en: read-first-edit-second, de: erst-lesen-dann-bearbeiten}
+          title:
+            en: Read first, edit second
+            de: Erst lesen, dann bearbeiten
+          focus:
+            en: Optimize for understanding
+            de: Mach es so leicht wie möglich, den Inhalt zu verstehen
+        - anchor: {en: maintain-visual-hierarchy, de: visuelle-hierarchie}
+          title:
+            en: Maintain visual hierarchy
+            de: Bewahre die visuelle Hierarchie
+          focus:
+            en: Guide attention through emphasis and structure
+            de: Lenke die Aufmerksamkeit durch Gewichtung und Struktur
+        - anchor: {en: dance-the-proximity-dance, de: spiel-mit-naehe-und-distanz}
+          title:
+            en: Dance the proximity dance
+            de: Spiel mit Nähe und Distanz
+          focus:
+            en: Fine-tuning spacing communicates relationships
+            de: Fein abgestimmte Abstände zeigen, was zusammengehört
+    - anchor:
+        en: affordances
+        de: moeglichkeiten
+      title:
+        en: Affordances
+        de: Möglichkeiten
+      text:
+        en: |-
+          An affordance is the availability of an action. I can change the quantity or send the order to print.
+
+          I point at the row or press Tab to reach the 8. On my phone I tap the row or zoom in. A + appears above the 8 and a − below it.
+        de: |-
+          Eine Affordanz ist die Möglichkeit, hier und jetzt etwas zu tun. Ich kann die Menge ändern oder den Druck starten.
+
+          Ich zeige auf die Zeile oder gehe mit Tab zur 8. Am Handy tippe ich auf die Zeile oder zoome hinein. Über der 8 erscheint ein +, darunter ein −.
+      principles:
+        - anchor: {en: keep-it-calm, de: bring-ruhe-ins-bild}
+          title:
+            en: Keep it calm
+            de: Bring Ruhe ins Bild
+          focus:
+            en: Preserve readability and spatial stability
+            de: Halte den Inhalt gut lesbar und die Elemente an ihrem Platz
+        - anchor: {en: reward-curiosity, de: belohne-neugier}
+          title:
+            en: Reward curiosity
+            de: Belohne Neugier
+          focus:
+            en: Turn exploration into discovery
+            de: Lass Menschen beim Erkunden etwas entdecken
+        - anchor: {en: reveal-progressively, de: zeig-nach-und-nach-mehr}
+          title:
+            en: Reveal progressively
+            de: Zeig nach und nach mehr
+          focus:
+            en: Expose opportunities as interest grows
+            de: Zeig mit wachsendem Interesse weitere Möglichkeiten
+    - anchor:
+        en: action
+        de: handlung
+      title:
+        en: Action
+        de: Handlung
+      text:
+        en: |-
+          I press + three times. The quantity goes from 8 to 11 and the total rises to €550. I now need Mira’s approval to print. She hasn’t received a request yet.
+        de: |-
+          Ich drücke dreimal auf +. Die Menge steigt von 8 auf 11, die Summe auf 550 €. Jetzt brauche ich zum Drucken Miras Freigabe. Eine Anfrage hat sie noch nicht bekommen.
+      principles:
+        - anchor: {en: make-experimentation-safe, de: sicheres-ausprobieren}
+          title:
+            en: Make experimentation safe
+            de: Ermögliche sicheres Ausprobieren
+          focus:
+            en: Give users confidence to try
+            de: Gib Nutzern das Vertrauen, etwas auszuprobieren
+        - anchor: {en: reveal-the-consequences, de: zeig-die-folgen}
+          title:
+            en: Reveal the consequences
+            de: Zeig die Folgen
+          focus:
+            en: Make the scope and impact of an action apparent
+            de: Mach deutlich, was eine Handlung bewirkt und wie weit sie reicht
+        - anchor: {en: escalate-as-needed, de: bei-bedarf-erweitern}
+          title:
+            en: Escalate as needed
+            de: Erweitere die Interaktion bei Bedarf
+          focus:
+            en: Let the interaction grow as circumstances require
+            de: Frag nur dann nach mehr, wenn die Situation es erfordert
+    - anchor:
+        en: command
+        de: auftrag
+      title:
+        en: Command
+        de: Auftrag
+      text:
+        en: |-
+          When I stop pressing +, the app sends one `ChangeQuantity` command for eleven prints. Three dots beside the number show that the app is saving.
+
+          To ask Mira, I have to choose “Request approval”. That sends a separate command.
+        de: |-
+          Sobald ich aufhöre, + zu drücken, schickt die App einen einzigen Auftrag für elf Drucke ab (`ChangeQuantity`). Drei Punkte neben der Zahl zeigen mir, dass die App speichert.
+
+          Mit „Freigabe anfragen“ schicke ich Mira die Anfrage. Das ist ein eigener Auftrag.
+      principles:
+        - anchor: {en: express-intent, de: benenne-die-absicht}
+          title:
+            en: Express intent
+            de: Benenne die Absicht
+          focus:
+            en: Be explicit about what the user wants
+            de: Sag genau, was der Nutzer erreichen will
+        - anchor: {en: make-commitment-unmistakable, de: mach-klar-wann-es-verbindlich-wird}
+          title:
+            en: Make commitment unmistakable
+            de: Mach klar, wann es verbindlich wird
+          focus:
+            en: Make it clear when there’s no way back
+            de: Zeig deutlich, wann es kein Zurück mehr gibt
+        - anchor: {en: recover-gracefully-from-errors, de: hilf-bei-fehlern-weiter}
+          title:
+            en: Recover gracefully from errors
+            de: Hilf bei Fehlern weiter
+          focus:
+            en: Preserve the user's intent and provide a way forward
+            de: Behalte das Ziel des Nutzers im Blick und zeig, wie es weitergeht
+    - anchor:
+        en: event
+        de: ereignis
+      title:
+        en: Event
+        de: Ereignis
+      text:
+        en: |-
+          The server checks the command and accepts the change. The `QuantityChanged` event is the primary record of that decision.
+        de: |-
+          Der Server prüft den Auftrag und nimmt die Änderung an. Er hält seine Entscheidung im Ereignis `QuantityChanged` fest.
+      principles:
+        - anchor: {en: record-what-happened, de: halte-fest-was-passiert-ist}
+          title:
+            en: Record what happened
+            de: Halte fest, was passiert ist
+          focus:
+            en: Capture the decision in the language of the user
+            de: Beschreibe die Entscheidung in der Sprache der Nutzer
+        - anchor: {en: use-event-sourcing-when-possible, de: nutze-event-sourcing-wenn-moeglich}
+          title:
+            en: Use event sourcing when possible
+            de: Nutze Event Sourcing, wenn möglich
+          focus:
+            en: Immutable decisions as the primary record of change
+            de: Unveränderliche Entscheidungen als maßgeblicher Beleg für jede Änderung
+    - anchor:
+        en: transition
+        de: uebergang
+      title:
+        en: Transition
+        de: Übergang
+      text:
+        en: |-
+          The dots turn into a checkmark. My draft now shows eleven prints for €550. I can ask Mira for approval, change the quantity again or undo my edit.
+
+          That puts me back at step one. If I choose Undo, the cycle runs again. The server records a second change, from eleven prints back to eight. Both events stay in the history.
+        de: |-
+          Aus den Punkten wird ein Häkchen. Im Entwurf stehen jetzt elf Drucke für 550 €. Ich kann Mira um Freigabe bitten, die Menge erneut ändern oder die Änderung zurücknehmen.
+
+          Damit bin ich wieder bei Schritt eins. Wähle ich „Rückgängig“, läuft der Zyklus erneut. Der Server hält die zweite Änderung fest, von elf Drucken zurück auf acht. Beide Ereignisse bleiben im Verlauf.
+      principles:
+        - anchor: {en: the-principle-of-least-movement, de: so-wenig-bewegung-wie-moeglich}
+          title:
+            en: The principle of least movement
+            de: So wenig Bewegung wie möglich
+          focus:
+            en: Preserve orientation as things change
+            de: Hilf Nutzern, bei Änderungen die Orientierung zu behalten
+        - anchor: {en: fake-it-until-you-make-it, de: fake-it-until-you-make-it}
+          title:
+            en: Fake it until you make it
+            de: Fake it until you make it
+          focus:
+            en: Anticipate the result on command, reconcile it on transition
+            de: Zeig beim Auftrag das erwartete Ergebnis und gleiche es beim Übergang mit dem tatsächlichen ab
+        - anchor: {en: reveal-whats-possible-next, de: zeig-was-als-naechstes-moeglich-ist}
+          title:
+            en: Reveal what’s possible next
+            de: Zeig, was als Nächstes möglich ist
+          focus:
+            en: Make the resulting state an invitation to act again
+            de: Mach das Ergebnis zur Einladung, erneut zu handeln
+topics:
+  - slug: crud
+    title:
+      en: Some words on CRUD
+      de: Ein paar Worte zu CRUD
+    text:
+      en: |-
+        I want to change the title of a slide. Why do I have to find the right text box in a list of text boxes?
+
+        ## Your navigation shouldn’t read like a list of database tables
+
+        Create, read, update and delete describe what happens to a record. Let me work on the slide. I can see the title, the picture and the caption together. I can tell which caption goes with which picture.
+
+        Give me a list of fields instead and I have to piece the slide together in my head. Inline editing and autosave won’t fix that.
+
+        ## Nobody wants paging
+
+        ~~1–25 of 12,480 · Previous · Next~~
+
+        I want to compare slides 25 and 26. Let me scroll. Load the next batch in the background and keep the slide I’m looking at in place.
+      de: |-
+        Ich will den Titel einer Folie ändern. Warum muss ich dafür in einer Liste von Textfeldern das richtige suchen?
+
+        ## Deine Navigation sollte sich nicht wie eine Liste von Datenbanktabellen lesen
+
+        Anlegen, Lesen, Ändern und Löschen beschreiben, was mit einem Datensatz passiert. Lass mich direkt auf der Folie arbeiten. Dort sehe ich Titel, Bild und Bildunterschrift zusammen. Ich erkenne, welcher Text zu welchem Bild gehört.
+
+        Bei einer Liste von Feldern muss ich mir die Folie im Kopf zusammensetzen. Daran ändern auch direkt bearbeitbare Felder und automatisches Speichern nichts.
+
+        ## Niemand will blättern
+
+        ~~1–25 von 12.480 · Zurück · Weiter~~
+
+        Ich will Folie 25 und 26 vergleichen. Lass mich scrollen. Lade im Hintergrund nach und lass die Folie, die ich gerade anschaue, an ihrem Platz.
+  - slug: collaboration
+    title:
+      en: Sharing & Collaboration
+      de: Teilen & Zusammenarbeit
+    text:
+      en: |-
+        I’ve drawn something worth sharing. Let me send you a link.
+
+        ## Start sharing with a link
+
+        Let me decide whether you can view or edit the drawing. Let me change those permissions or revoke the link. We can set up a team when we start working together regularly.
+
+        ## Make links recognizable
+
+        I sent you three drawings yesterday. Can you pick out the one called “Coast” from the links in our conversation? Include the name in the address and keep the link working if I rename the drawing. See [URL design](./url-design.html).
+
+        ## Show the recipient’s view
+
+        I can edit the drawing because I own it. When I preview your link, show me the drawing with your permissions. Can you leave a comment?
+      de: |-
+        Ich habe etwas gezeichnet, das ich dir zeigen möchte. Lass mich dir einen Link schicken.
+
+        ## Teilen fängt mit einem Link an
+
+        Lass mich entscheiden, ob du die Zeichnung ansehen oder bearbeiten kannst. Ich möchte die Rechte später ändern und den Link widerrufen können. Ein Team können wir einrichten, wenn wir regelmäßig zusammenarbeiten.
+
+        ## Mach Links erkennbar
+
+        Gestern habe ich dir drei Zeichnungen geschickt. Erkennst du an den Links in unserem Chat, welche davon „Küste“ heißt? Nimm den Namen in die Adresse auf. Der Link soll auch nach einer Umbenennung funktionieren. Siehe [URL-Design](./url-design.de.html).
+
+        ## Zeig mir, was bei dir ankommt
+
+        Ich kann die Zeichnung bearbeiten, weil sie mir gehört. Zeig mir in der Vorschau deines Links die Zeichnung mit deinen Rechten. Kannst du einen Kommentar hinterlassen?
+  - slug: url-design
+    title:
+      en: URL design
+      de: URL-Design
+    text:
+      en: |-
+        I bookmarked a drawing called “Coast”. You renamed it “Sunset”. My bookmark should still open the drawing.
+
+        ## Make links recognizable
+
+        `/drawings/18/coast`
+
+        The name helps me recognize the drawing when I paste the link into a message. The ID lets the app find the drawing even if the name changes.
+
+        ## Keep old links working
+
+        Open the drawing by its ID and update the address to `/drawings/18/sunset`. The next person I share it with gets the current name.
+
+        If the name itself identifies the drawing, reserve the old name and redirect it. My bookmark should never open somebody else’s drawing.
+      de: |-
+        Ich habe ein Lesezeichen für die Zeichnung „Küste“ gesetzt. Du hast sie in „Abendrot“ umbenannt. Mein Lesezeichen soll weiterhin die Zeichnung öffnen.
+
+        ## Mach Links erkennbar
+
+        `/zeichnungen/18/kueste`
+
+        Wenn ich den Link in eine Nachricht einfüge, erkenne ich die Zeichnung am Namen. Über die ID findet die App sie auch nach einer Umbenennung.
+
+        ## Lass alte Links weiter funktionieren
+
+        Öffne die Zeichnung über ihre ID und aktualisiere die Adresse auf `/zeichnungen/18/abendrot`. Wenn ich den Link wieder teile, steht schon der neue Name darin.
+
+        Falls der Name selbst die Zeichnung identifiziert, reserviere den alten Namen und leite ihn weiter. Mein Lesezeichen darf nie die Zeichnung einer anderen Person öffnen.
