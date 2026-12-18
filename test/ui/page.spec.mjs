@@ -44,6 +44,17 @@ for(const [file, language] of [['index.html','en'], ['de.html','de']]){
   })
 }
 
+test('old Representation bookmarks still reach Presentation',async({page})=>{
+  await openOrder(page,'index.html#representation')
+  await expect(page.locator('#phase')).toHaveText('1 / 6 · Presentation')
+  await page.goto(new URL('../../dist/index.html#principles-representation',import.meta.url).href)
+  const title=page.locator('#principles-presentation h2')
+  await expect(title).toContainText('Presentation')
+  await expect(title).toBeInViewport()
+  await page.locator('#language').click()
+  await expect(page).toHaveURL(/#prinzipien-darstellung$/)
+})
+
 test('the original Transition bookmark opens the last stage',async({page})=>{
   await openOrder(page,'index.html#representation-2')
   await expect(page.locator('#phase')).toHaveText('6 / 6 · Transition')

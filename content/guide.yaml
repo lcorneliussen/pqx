@@ -41,10 +41,10 @@ cycle:
         de: und entdecken, was sie als Nächstes tun können.
   items:
     - anchor:
-        en: representation
+        en: presentation
         de: darstellung
       title:
-        en: Representation
+        en: Presentation
         de: Darstellung
       text:
         en: |-

@@ -47,7 +47,7 @@ test('the published downloads and fallback pages share the same six translated s
 test('reject unpublished sections, incomplete translations and duplicate stage links',()=>{
   assert.throws(()=>editions(source+'backlog: []\n'),/Expected fields/)
   assert.throws(()=>editions(source.replace('de: Darstellung','de: ""')),/Missing de translation/)
-  assert.throws(()=>editions(source.replace('en: transition','en: representation')),/Invalid guide anchor/)
+  assert.throws(()=>editions(source.replace('en: transition','en: presentation')),/Invalid guide anchor/)
 })
 
 test('publish the principles for all six stages in the agreed order',()=>{
@@ -56,7 +56,7 @@ test('publish the principles for all six stages in the agreed order',()=>{
     const text=markdown(guide)
     const groups=guide.cycle.items.filter(item=>item.principles.length)
     const english=entry=>guide.lang==='en'?entry.anchor:entry.translation
-    assert.deepEqual(groups.map(english),['representation','affordances','action','command','event','transition'])
+    assert.deepEqual(groups.map(english),['presentation','affordances','action','command','event','transition'])
     assert.deepEqual(groups.map(group=>group.principles.map(english)),[
       ['skip-the-ceremony','read-first-edit-second','maintain-visual-hierarchy','dance-the-proximity-dance'],
       ['keep-it-calm','reward-curiosity','reveal-progressively'],

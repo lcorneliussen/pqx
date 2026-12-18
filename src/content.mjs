@@ -90,14 +90,14 @@ function cycleContent({cycle,t}){
   const {anchor,translation,title,items,intro}=cycle
   const phrases=intro.map(({step,words})=>
     `<a data-step="${step}" href="#${items[step-1].anchor}">${escape(words)}</a>`).join(' ')
-  const legacy={transition:'representation-2',uebergang:'darstellung-2',moeglichkeiten:'mglichkeiten'}
+  const legacy={presentation:'representation',transition:'representation-2',uebergang:'darstellung-2',moeglichkeiten:'mglichkeiten'}
   const articles=items.map(item=>
     `<article id="${item.anchor}" data-translation="${item.translation}">
       <h3>${legacy[item.anchor]?`<span id="${legacy[item.anchor]}"></span>`:''}<a class="permalink" href="#${item.anchor}">${escape(item.title)}</a></h3>
       ${marked.parse(item.text)}</article>`).join('\n')
   const principles=groups(cycle,t).map(group=>
     `<section class="principles" id="${group.anchor}" data-translation="${group.translation}">
-      <h2><span>${t('Principles','Prinzipien')} · 0${group.step}</span>${escape(group.title)}</h2>
+      <h2><span${group.anchor==='principles-presentation'?' id="principles-representation"':''}>${t('Principles','Prinzipien')} · 0${group.step}</span>${escape(group.title)}</h2>
       <dl>${group.principles.map(p=>
         `<div id="${p.anchor}" data-translation="${p.translation}">
           <dt><a class="permalink" href="#${p.anchor}">${escape(p.title)}</a></dt>
