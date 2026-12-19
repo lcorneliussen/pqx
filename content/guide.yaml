@@ -321,54 +321,62 @@ topics:
       de: URL-Design
     text:
       en: |-
-        I bookmarked a drawing called “Coast”. You renamed it “Sunset”. My bookmark should still open the drawing.
+        An address can identify something, describe it, or do both. The design follows from which part carries the identity.
 
-        ## Make links recognizable
+        ## An ID identifies. A slug describes.
 
         `/drawings/18-coast`
 
-        The name helps me recognize the drawing when I paste the link into a message. The ID lets the app find the drawing even if the name changes.
+        Only the ID is authoritative. The slug mirrors the current title so people can recognize the link. It may be missing, outdated or shared by other drawings. None of that affects the destination.
 
-        ## The address moves to the current name
+        ## A rename replaces the description, not the identity
 
-        My old link still opens the drawing, because the ID on its own is enough. My browser then moves to `/drawings/18-sunset`, with the rest of the address unchanged. The next person I share the link with sees the current name.
+        After a rename to “Sunset”, the old address still resolves by ID. It redirects to the canonical `/drawings/18-sunset`, keeping the rest of the address. Shared links gradually converge on the current name.
 
-        The move happens only once the app knows I may see the drawing. That way the current name in the new address tells nothing to somebody who may not see it.
+        The redirect follows the access check. Until then, it would reveal the current name and confirm that the drawing exists.
 
-        Nothing ever looks the old name up. It needs no reservation, and it can never open the wrong drawing.
+        The old slug needs no reservation because it was never used to find the drawing. It cannot later send a link to a different one.
 
-        ## When the name itself is the address
+        ## When the slug is the address, it is the identity
 
-        A workspace can live at `/harbor`. There is no ID next to the name. The name itself identifies the workspace, and people often choose it themselves and care about it.
+        `/harbor`
 
-        When the workspace gets a new name, the old one stays reserved and redirects, the way GitHub redirects a moved repository. It never passes to another workspace, so my bookmark can never land on somebody else’s work.
+        Here the slug is the main part of the address. There is no separate ID. Such names are often chosen by their owners and carry meaning, reputation and memory.
 
-        Names such as `settings` and `new` stay out of circulation from the start. An address can then never collide with a page of the app itself.
+        A rename is therefore a move, not a relabeling. The old slug stays reserved and redirects to the new one, as GitHub handles a moved repository. It is never reassigned, so an old link cannot land on someone else’s work.
 
-        With an ID beside it, a name can change freely. When the name is the address, people type it, say it and remember it, and a rename costs a reservation.
+        ## The namespace belongs to both the app and its users
+
+        User-chosen slugs share the address space with the app’s own pages. Words such as `settings` and `new` therefore stay reserved. A slug can never take the place of a function.
+
+        `<id>-<slug>` fits when a title is useful description but may change. `<slug>` fits when the name itself is the durable public identity and is worth the cost of keeping every former name.
       de: |-
-        Ich habe ein Lesezeichen für die Zeichnung „Küste“ gesetzt. Du hast sie in „Abendrot“ umbenannt. Mein Lesezeichen soll weiterhin die Zeichnung öffnen.
+        Eine Adresse kann etwas identifizieren, es beschreiben oder beides. Die Gestaltung folgt daraus, welcher Teil die Identität trägt.
 
-        ## Mach Links erkennbar
+        ## Eine ID identifiziert. Ein Slug beschreibt.
 
         `/zeichnungen/18-kueste`
 
-        Wenn ich den Link in eine Nachricht einfüge, erkenne ich die Zeichnung am Namen. Über die ID findet die App sie auch nach einer Umbenennung.
+        Nur die ID ist maßgeblich. Der Slug spiegelt den aktuellen Titel, damit Menschen den Link erkennen. Er darf fehlen, veraltet sein oder auch bei anderen Zeichnungen vorkommen. Am Ziel ändert das nichts.
 
-        ## Die Adresse wechselt zum aktuellen Namen
+        ## Eine Umbenennung ersetzt die Beschreibung, nicht die Identität
 
-        Mein alter Link öffnet die Zeichnung weiterhin, weil die ID allein genügt. Mein Browser wechselt dann auf `/zeichnungen/18-abendrot`, und der Rest der Adresse bleibt gleich. Wer den Link als Nächstes von mir bekommt, sieht den aktuellen Namen.
+        Nach der Umbenennung in „Abendrot“ findet die alte Adresse die Zeichnung weiterhin über ihre ID. Sie leitet auf die kanonische Adresse `/zeichnungen/18-abendrot` weiter und behält den Rest der Adresse. Geteilte Links laufen so allmählich auf den aktuellen Namen zu.
 
-        Der Wechsel geschieht erst, wenn die App weiß, dass ich die Zeichnung sehen darf. So verrät der aktuelle Name in der neuen Adresse nichts an jemanden, der sie nicht sehen darf.
+        Die Weiterleitung folgt erst nach der Zugriffsprüfung. Vorher würde sie den aktuellen Namen verraten und bestätigen, dass die Zeichnung existiert.
 
-        Den alten Namen schlägt nichts und niemand nach. Er braucht keine Reservierung und kann nie die falsche Zeichnung öffnen.
+        Der alte Slug braucht keine Reservierung, weil er nie zum Finden der Zeichnung diente. Er kann einen Link später nicht auf eine andere Zeichnung lenken.
 
-        ## Wenn der Name selbst die Adresse ist
+        ## Wenn der Slug die Adresse ist, ist er die Identität
 
-        Ein Arbeitsbereich kann unter `/hafen` liegen. Neben dem Namen steht keine ID. Der Name selbst identifiziert den Arbeitsbereich, und Menschen wählen ihn oft selbst und hängen an ihm.
+        `/hafen`
 
-        Bekommt der Arbeitsbereich einen neuen Namen, bleibt der alte reserviert und leitet weiter, so wie GitHub ein verschobenes Repository weiterleitet. Er geht nie an einen anderen Arbeitsbereich über, also kann mein Lesezeichen nie bei fremder Arbeit landen.
+        Hier ist der Slug der Hauptteil der Adresse. Es gibt keine gesonderte ID. Solche Namen werden oft von ihren Besitzern gewählt und tragen Bedeutung, Ruf und Erinnerung.
 
-        Namen wie `einstellungen` und `neu` bleiben von Anfang an frei. So kann eine Adresse nie mit einer Seite der App selbst zusammenstoßen.
+        Eine Umbenennung ist deshalb ein Umzug und keine neue Beschriftung. Der alte Slug bleibt reserviert und leitet auf den neuen weiter, so wie GitHub ein verschobenes Repository behandelt. Er wird nie neu vergeben, also kann ein alter Link nicht bei fremder Arbeit landen.
 
-        Neben einer ID darf sich ein Name frei ändern. Ist der Name selbst die Adresse, tippen Menschen ihn, sagen ihn und merken ihn sich, und eine Umbenennung kostet eine Reservierung.
+        ## Der Namensraum gehört der App und ihren Nutzern
+
+        Selbst gewählte Slugs teilen sich den Adressraum mit den Seiten der App. Wörter wie `einstellungen` und `neu` bleiben deshalb reserviert. Ein Slug kann nie den Platz einer Funktion einnehmen.
+
+        `<id>-<slug>` passt, wenn ein Titel nützlich beschreibt, sich aber ändern darf. `<slug>` passt, wenn der Name selbst die dauerhafte öffentliche Identität ist und es wert ist, jeden früheren Namen zu behalten.
