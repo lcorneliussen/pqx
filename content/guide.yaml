@@ -321,9 +321,15 @@ topics:
       de: URLs sind Teil der Erfahrung
     text:
       en: |-
-        ## Keep them short
+        ## Keep them short and shallow
 
-        A short address is easier to read, say, copy and remember. Hierarchy and decoration earn their place only when they help identify or describe the destination. Short does not mean cryptic. A readable word can carry more than a shorter string of random characters.
+        A short address is easier to read, say, copy and remember. Short does not mean cryptic. A readable word can carry more than a shorter string of random characters.
+
+        A shallow address carries only the ancestry it needs. `/article/<article-guid>/comments/<comment-guid>` repeats the family tree after the comment already has a globally unique ID. `/article/comments/<comment-guid>` keeps the kind of thing in view, and `/comments/<comment-guid>` goes straight to it.
+
+        The parent stays where it defines the collection. `/article/<article-guid>/comments` means the comments on this article. That relationship belongs in the path, where it can be seen, rather than in `/comments?article=<article-guid>`.
+
+        Andrew Culver makes the case for shallow nesting in [My Method for Rails Model Namespacing](https://blog.bullettrain.co/rails-model-namespacing/).
 
         ## Understand a link just from the looks
 
@@ -357,9 +363,15 @@ topics:
 
         `<id>-<slug>` fits when a title is useful description but may change. `<slug>` fits when the name itself is the durable public identity and is worth the cost of keeping every former name.
       de: |-
-        ## Halte sie kurz
+        ## Halte sie kurz und flach
 
-        Eine kurze Adresse lässt sich leichter lesen, sagen, kopieren und merken. Hierarchie und Dekoration verdienen ihren Platz nur, wenn sie helfen, das Ziel zu identifizieren oder zu beschreiben. Kurz heißt nicht kryptisch. Ein lesbares Wort kann mehr tragen als eine kürzere Folge zufälliger Zeichen.
+        Eine kurze Adresse lässt sich leichter lesen, sagen, kopieren und merken. Kurz heißt nicht kryptisch. Ein lesbares Wort kann mehr tragen als eine kürzere Folge zufälliger Zeichen.
+
+        Eine flache Adresse enthält nur so viel Herkunft, wie sie braucht. `/artikel/<artikel-guid>/kommentare/<kommentar-guid>` wiederholt den Stammbaum, nachdem der Kommentar schon eine global eindeutige ID hat. `/artikel/kommentare/<kommentar-guid>` lässt die Art der Sache sichtbar, und `/kommentare/<kommentar-guid>` führt direkt zu ihr.
+
+        Das Elternteil bleibt, wo es die Sammlung bestimmt. `/artikel/<artikel-guid>/kommentare` meint die Kommentare zu diesem Artikel. Diese Beziehung gehört sichtbar in den Pfad statt in `/kommentare?artikel=<artikel-guid>`.
+
+        Andrew Culver begründet flache Verschachtelung in [My Method for Rails Model Namespacing](https://blog.bullettrain.co/rails-model-namespacing/).
 
         ## Verstehe einen Link schon am Aussehen
 
