@@ -124,8 +124,8 @@ for(const [index,count,en,de] of [
 }
 
 for(const [file,titles] of [
-  ['index.html',['Some words on CRUD','Sharing & Collaboration','URL design']],
-  ['de.html',['Ein paar Worte zu CRUD','Teilen & Zusammenarbeit','URL-Design']]
+  ['index.html',['Some words on CRUD','Sharing & Collaboration','URLs are part of the experience']],
+  ['de.html',['Ein paar Worte zu CRUD','Teilen & Zusammenarbeit','URLs sind Teil der Erfahrung']]
 ]){
   test(file+' links to three standalone topics and preserves the topic across languages',async({page})=>{
     const home=new URL('../../dist/'+file,import.meta.url).href
