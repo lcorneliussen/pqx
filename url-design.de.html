@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>pqx · URL-Design</title>
+<title>pqx · URLs sind Teil der Erfahrung</title>
 <link rel="icon" href="./favicon.svg" type="image/svg+xml" sizes="any">
 <link rel="alternate" type="text/markdown" href="./url-design.de.md">
 <style>
@@ -429,20 +429,31 @@ paint();system.addEventListener('change',paint)
 </button></header>
 <main><article class="topic">
     <a class="back-link" href="./de.html">← Der Affordance Cycle</a>
-    <h1>URL-Design</h1>
-    <p>Ich habe ein Lesezeichen für die Zeichnung „Küste“ gesetzt. Du hast sie in „Abendrot“ umbenannt. Mein Lesezeichen soll weiterhin die Zeichnung öffnen.</p>
-<h2>Mach Links erkennbar</h2>
-<p><code>/zeichnungen/18/kueste</code></p>
-<p>Wenn ich den Link in eine Nachricht einfüge, erkenne ich die Zeichnung am Namen. Über die ID findet die App sie auch nach einer Umbenennung.</p>
-<h2>Lass alte Links weiter funktionieren</h2>
-<p>Öffne die Zeichnung über ihre ID und aktualisiere die Adresse auf <code>/zeichnungen/18/abendrot</code>. Wenn ich den Link wieder teile, steht schon der neue Name darin.</p>
-<p>Falls der Name selbst die Zeichnung identifiziert, reserviere den alten Namen und leite ihn weiter. Mein Lesezeichen darf nie die Zeichnung einer anderen Person öffnen.</p>
+    <h1>URLs sind Teil der Erfahrung</h1>
+    <h2>Verstehe einen Link schon am Aussehen</h2>
+<p>Ein Link gibt einen fairen Hinweis auf sein Ziel, bevor ihm jemand folgt. Lesbare Wörter verraten den Gegenstand. Undurchsichtige Parameter verraten nichts. In eine Nachricht eingefügt steht der Link für sich, und das Ziel hält das Versprechen seiner Adresse.</p>
+<h2>Eine ID identifiziert. Ein Slug beschreibt.</h2>
+<p><code>/zeichnungen/18-kueste</code></p>
+<p>Nur die ID ist maßgeblich. Der Slug spiegelt den aktuellen Titel, damit Menschen den Link erkennen. Er darf fehlen, veraltet sein oder auch bei anderen Zeichnungen vorkommen. Am Ziel ändert das nichts.</p>
+<h2>Eine Umbenennung ersetzt die Beschreibung, nicht die Identität</h2>
+<p>Nach der Umbenennung in „Abendrot“ findet die alte Adresse die Zeichnung weiterhin über ihre ID. Sie leitet auf die kanonische Adresse <code>/zeichnungen/18-abendrot</code> weiter und behält den Rest der Adresse. Geteilte Links laufen so allmählich auf den aktuellen Namen zu.</p>
+<p>Die Weiterleitung folgt erst nach der Zugriffsprüfung. Vorher würde sie den aktuellen Namen verraten und bestätigen, dass die Zeichnung existiert.</p>
+<p>Der alte Slug braucht keine Reservierung, weil er nie zum Finden der Zeichnung diente. Er kann einen Link später nicht auf eine andere Zeichnung lenken.</p>
+<h2>Wenn der Slug die Adresse ist, ist er die Identität</h2>
+<p><code>/hafen</code></p>
+<p>Hier ist der Slug der Hauptteil der Adresse. Es gibt keine gesonderte ID. Solche Namen werden oft von ihren Besitzern gewählt und tragen Bedeutung, Ruf und Erinnerung.</p>
+<p>Eine Umbenennung ist deshalb ein Umzug und keine neue Beschriftung. Der alte Slug bleibt reserviert und leitet auf den neuen weiter, so wie GitHub ein verschobenes Repository behandelt. Er wird nie neu vergeben, also kann ein alter Link nicht bei fremder Arbeit landen.</p>
+<h2>Halte sie kurz und flach</h2>
+<p>Verschachtele nur, wo die Eltern-Entität die Sammlung bestimmt. Sonst bleibt die Adresse flach im Namensraum des Modells.</p>
+<p>Nicht <code>/artikel/&lt;artikel-typeid&gt;/kommentare/&lt;kommentar-typeid&gt;</code>, sondern <code>/artikel/kommentare/&lt;kommentar-typeid&gt;</code></p>
+<p>Nicht <code>/kommentare?artikel=&lt;artikel-typeid&gt;</code>, sondern <code>/artikel/&lt;artikel-typeid&gt;/kommentare</code></p>
+<p>Flache Verschachtelung nach Andrew Culver, <a href="https://blog.bullettrain.co/rails-model-namespacing/">My Method for Rails Model Namespacing</a>.</p>
 
   </article></main>
 <footer>
 <nav class="topics" aria-labelledby="reading"><h2 id="reading">Zum Weiterlesen</h2><a href="./crud.de.html">Ein paar Worte zu CRUD</a>
 <a href="./collaboration.de.html">Teilen &amp; Zusammenarbeit</a>
-<a href="./url-design.de.html" aria-current="page">URL-Design</a></nav>
+<a href="./url-design.de.html" aria-current="page">URLs sind Teil der Erfahrung</a></nav>
 <a href="./ui-sdk-license.txt">UI SDK · Lizenz</a><a href="./react-license.txt">React · Lizenz</a><a href="#top">Nach oben ↑</a><a href="./url-design.de.md">Markdown ↗</a></footer>
 <script>
 const theme=q('#theme');

@@ -1,15 +1,37 @@
-# URL design
+# URLs are part of the experience
 
-I bookmarked a drawing called “Coast”. You renamed it “Sunset”. My bookmark should still open the drawing.
+## Understand a link just from the looks
 
-## Make links recognizable
+A link gives a fair hint of its destination before anyone follows it. Readable words reveal the subject. Opaque parameters reveal nothing. Pasted into a message, the link stands on its own, and the destination keeps the promise its address made.
 
-`/drawings/18/coast`
+## An ID identifies. A slug describes.
 
-The name helps me recognize the drawing when I paste the link into a message. The ID lets the app find the drawing even if the name changes.
+`/drawings/18-coast`
 
-## Keep old links working
+Only the ID is authoritative. The slug mirrors the current title so people can recognize the link. It may be missing, outdated or shared by other drawings. None of that affects the destination.
 
-Open the drawing by its ID and update the address to `/drawings/18/sunset`. The next person I share it with gets the current name.
+## A rename replaces the description, not the identity
 
-If the name itself identifies the drawing, reserve the old name and redirect it. My bookmark should never open somebody else’s drawing.
+After a rename to “Sunset”, the old address still resolves by ID. It redirects to the canonical `/drawings/18-sunset`, keeping the rest of the address. Shared links gradually converge on the current name.
+
+The redirect follows the access check. Until then, it would reveal the current name and confirm that the drawing exists.
+
+The old slug needs no reservation because it was never used to find the drawing. It cannot later send a link to a different one.
+
+## When the slug is the address, it is the identity
+
+`/harbor`
+
+Here the slug is the main part of the address. There is no separate ID. Such names are often chosen by their owners and carry meaning, reputation and memory.
+
+A rename is therefore a move, not a relabeling. The old slug stays reserved and redirects to the new one, as GitHub handles a moved repository. It is never reassigned, so an old link cannot land on someone else’s work.
+
+## Keep them short and shallow
+
+Nest only where the parent scopes the collection. Otherwise keep the address flat in the model’s namespace.
+
+Not `/articles/<article-typeid>/comments/<comment-typeid>`, but `/articles/comments/<comment-typeid>`
+
+Not `/comments?article=<article-typeid>`, but `/articles/<article-typeid>/comments`
+
+Shallow nesting after Andrew Culver, [My Method for Rails Model Namespacing](https://blog.bullettrain.co/rails-model-namespacing/).

@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>pqx · URL design</title>
+<title>pqx · URLs are part of the experience</title>
 <link rel="icon" href="./favicon.svg" type="image/svg+xml" sizes="any">
 <link rel="alternate" type="text/markdown" href="./url-design.md">
 <style>
@@ -429,20 +429,31 @@ paint();system.addEventListener('change',paint)
 </button></header>
 <main><article class="topic">
     <a class="back-link" href="./index.html">← The affordance cycle</a>
-    <h1>URL design</h1>
-    <p>I bookmarked a drawing called “Coast”. You renamed it “Sunset”. My bookmark should still open the drawing.</p>
-<h2>Make links recognizable</h2>
-<p><code>/drawings/18/coast</code></p>
-<p>The name helps me recognize the drawing when I paste the link into a message. The ID lets the app find the drawing even if the name changes.</p>
-<h2>Keep old links working</h2>
-<p>Open the drawing by its ID and update the address to <code>/drawings/18/sunset</code>. The next person I share it with gets the current name.</p>
-<p>If the name itself identifies the drawing, reserve the old name and redirect it. My bookmark should never open somebody else’s drawing.</p>
+    <h1>URLs are part of the experience</h1>
+    <h2>Understand a link just from the looks</h2>
+<p>A link gives a fair hint of its destination before anyone follows it. Readable words reveal the subject. Opaque parameters reveal nothing. Pasted into a message, the link stands on its own, and the destination keeps the promise its address made.</p>
+<h2>An ID identifies. A slug describes.</h2>
+<p><code>/drawings/18-coast</code></p>
+<p>Only the ID is authoritative. The slug mirrors the current title so people can recognize the link. It may be missing, outdated or shared by other drawings. None of that affects the destination.</p>
+<h2>A rename replaces the description, not the identity</h2>
+<p>After a rename to “Sunset”, the old address still resolves by ID. It redirects to the canonical <code>/drawings/18-sunset</code>, keeping the rest of the address. Shared links gradually converge on the current name.</p>
+<p>The redirect follows the access check. Until then, it would reveal the current name and confirm that the drawing exists.</p>
+<p>The old slug needs no reservation because it was never used to find the drawing. It cannot later send a link to a different one.</p>
+<h2>When the slug is the address, it is the identity</h2>
+<p><code>/harbor</code></p>
+<p>Here the slug is the main part of the address. There is no separate ID. Such names are often chosen by their owners and carry meaning, reputation and memory.</p>
+<p>A rename is therefore a move, not a relabeling. The old slug stays reserved and redirects to the new one, as GitHub handles a moved repository. It is never reassigned, so an old link cannot land on someone else’s work.</p>
+<h2>Keep them short and shallow</h2>
+<p>Nest only where the parent scopes the collection. Otherwise keep the address flat in the model’s namespace.</p>
+<p>Not <code>/articles/&lt;article-typeid&gt;/comments/&lt;comment-typeid&gt;</code>, but <code>/articles/comments/&lt;comment-typeid&gt;</code></p>
+<p>Not <code>/comments?article=&lt;article-typeid&gt;</code>, but <code>/articles/&lt;article-typeid&gt;/comments</code></p>
+<p>Shallow nesting after Andrew Culver, <a href="https://blog.bullettrain.co/rails-model-namespacing/">My Method for Rails Model Namespacing</a>.</p>
 
   </article></main>
 <footer>
 <nav class="topics" aria-labelledby="reading"><h2 id="reading">Further reading</h2><a href="./crud.html">Some words on CRUD</a>
 <a href="./collaboration.html">Sharing &amp; Collaboration</a>
-<a href="./url-design.html" aria-current="page">URL design</a></nav>
+<a href="./url-design.html" aria-current="page">URLs are part of the experience</a></nav>
 <a href="./ui-sdk-license.txt">UI SDK · License</a><a href="./react-license.txt">React · License</a><a href="#top">Back to top ↑</a><a href="./url-design.md">Markdown ↗</a></footer>
 <script>
 const theme=q('#theme');

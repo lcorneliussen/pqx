@@ -74,4 +74,4 @@ That puts me back at step one. If I choose Undo, the cycle runs again. The serve
 
 ---
 
-[Some words on CRUD](https://pqx.design/crud.html) · [Sharing & Collaboration](https://pqx.design/collaboration.html) · [URL design](https://pqx.design/url-design.html)
+[Some words on CRUD](https://pqx.design/crud.html) · [Sharing & Collaboration](https://pqx.design/collaboration.html) · [URLs are part of the experience](https://pqx.design/url-design.html)

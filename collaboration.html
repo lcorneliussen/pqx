@@ -430,19 +430,30 @@ paint();system.addEventListener('change',paint)
 <main><article class="topic">
     <a class="back-link" href="./index.html">← The affordance cycle</a>
     <h1>Sharing &amp; Collaboration</h1>
-    <p>I’ve drawn something worth sharing. Let me send you a link.</p>
-<h2>Start sharing with a link</h2>
-<p>Let me decide whether you can view or edit the drawing. Let me change those permissions or revoke the link. We can set up a team when we start working together regularly.</p>
-<h2>Make links recognizable</h2>
-<p>I sent you three drawings yesterday. Can you pick out the one called “Coast” from the links in our conversation? Include the name in the address and keep the link working if I rename the drawing. See <a href="./url-design.html">URL design</a>.</p>
+    <h2>Start sharing with a link</h2>
+<p>Sharing begins without sign-up, invitations or a team setup. Anyone with the link can view — or edit, if the link allows it.</p>
+<p>Accounts and teams come later, when people work together regularly. Existing work moves into an account without breaking links already in use. The account adds member roles and lets work default to private: visible only to members or through explicit share links.</p>
+<h2>Give each link its own scope</h2>
+<p>Sharing is not a single public-or-private switch. Each link defines what its holder may see and do: view or edit, which internal details stay hidden, which linked items are included, and whether it follows live changes or stays pinned to a snapshot.</p>
+<p>Delegation never widens access. Someone editing through a share link can only pass on what their own link permits — never extra rights, hidden details or ungranted linked items.</p>
+<h2>Name and save every link you hand out</h2>
+<p>A link should not vanish into a chat thread the moment it is copied. Give each link a name that says who or what it is for, and list all active links with a clear summary of what each permits.</p>
+<p>From that list, editors can copy a link again, adjust its scope without changing its address, or advance a pinned link to the latest version. Widening a link to allow editing calls for a clear warning, because everyone who already holds it gains write access.</p>
+<h2>Revoke one link, or reset them all</h2>
+<p>Because each link is saved on its own, revoking one cuts off that audience immediately without breaking anyone else’s link.</p>
+<p>Only full editors or account members can list, change and revoke links — never someone working through a delegated share link. When access has leaked widely, replacing the main edit link invalidates every shared link at once.</p>
 <h2>Show the recipient’s view</h2>
-<p>I can edit the drawing because I own it. When I preview your link, show me the drawing with your permissions. Can you leave a comment?</p>
+<p>Make preview and copy the default sharing action. Seeing the shared page as you copy the link lets you verify what the recipient will actually get before you paste it anywhere.</p>
+<p>When an owner or member opens a share link, render the work strictly under that link’s permissions: the same read-only state, hidden details, pinned version and linked scope. Personal privileges stay separate.</p>
+<p>Mark the preview with the link’s name and offer a direct way to copy it or return to the original. Enforce the same boundaries everywhere, not just on the initial page — when changes arrive live, when someone opens a linked page, and when another app fetches metadata for the link.</p>
+<h2>Make links recognizable</h2>
+<p>Pasted into a message, a link should tell the recipient which work it points to — and keep working when that work is renamed. See <a href="./url-design.html">URLs are part of the experience</a>.</p>
 
   </article></main>
 <footer>
 <nav class="topics" aria-labelledby="reading"><h2 id="reading">Further reading</h2><a href="./crud.html">Some words on CRUD</a>
 <a href="./collaboration.html" aria-current="page">Sharing &amp; Collaboration</a>
-<a href="./url-design.html">URL design</a></nav>
+<a href="./url-design.html">URLs are part of the experience</a></nav>
 <a href="./ui-sdk-license.txt">UI SDK · License</a><a href="./react-license.txt">React · License</a><a href="#top">Back to top ↑</a><a href="./collaboration.md">Markdown ↗</a></footer>
 <script>
 const theme=q('#theme');
