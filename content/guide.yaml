@@ -329,23 +329,23 @@ topics:
 
         The name helps me recognize the drawing when I paste the link into a message. The ID lets the app find the drawing even if the name changes.
 
-        ## Redirect to the current name
+        ## The address moves to the current name
 
-        Open the drawing by its ID and redirect my browser to `/drawings/18-sunset`. Keep the rest of the address. The next person I share it with gets the current name.
+        My old link still opens the drawing, because the ID on its own is enough. My browser then moves to `/drawings/18-sunset`, with the rest of the address unchanged. The next person I share the link with sees the current name.
 
-        Redirect only after you have checked that I may see the drawing. The current name in the new address should not leak to somebody who may not.
+        The move happens only once the app knows I may see the drawing. That way the current name in the new address tells nothing to somebody who may not see it.
 
-        Nothing looks the old name up, so it needs no reservation. It can never open the wrong drawing.
+        Nothing ever looks the old name up. It needs no reservation, and it can never open the wrong drawing.
 
         ## When the name itself is the address
 
         A workspace can live at `/harbor`. There is no ID next to the name. The name itself identifies the workspace, and people often choose it themselves and care about it.
 
-        If you rename it, reserve the old name and redirect it, the way GitHub redirects a moved repository. Never give the old name to another workspace. My bookmark should never open somebody else’s work.
+        When the workspace gets a new name, the old one stays reserved and redirects, the way GitHub redirects a moved repository. It never passes to another workspace, so my bookmark can never land on somebody else’s work.
 
-        Keep names such as `settings` and `new` out of circulation from the start, so an address can never collide with a page of the app itself.
+        Names such as `settings` and `new` stay out of circulation from the start. An address can then never collide with a page of the app itself.
 
-        Carry a name next to an ID when names may change freely. Let the name be the address when people type it, say it and remember it — and reserve the old name on every rename.
+        With an ID beside it, a name can change freely. When the name is the address, people type it, say it and remember it, and a rename costs a reservation.
       de: |-
         Ich habe ein Lesezeichen für die Zeichnung „Küste“ gesetzt. Du hast sie in „Abendrot“ umbenannt. Mein Lesezeichen soll weiterhin die Zeichnung öffnen.
 
@@ -355,20 +355,20 @@ topics:
 
         Wenn ich den Link in eine Nachricht einfüge, erkenne ich die Zeichnung am Namen. Über die ID findet die App sie auch nach einer Umbenennung.
 
-        ## Leite auf den aktuellen Namen weiter
+        ## Die Adresse wechselt zum aktuellen Namen
 
-        Öffne die Zeichnung über ihre ID und leite meinen Browser auf `/zeichnungen/18-abendrot` weiter. Behalte den Rest der Adresse. Wenn ich den Link wieder teile, steht schon der neue Name darin.
+        Mein alter Link öffnet die Zeichnung weiterhin, weil die ID allein genügt. Mein Browser wechselt dann auf `/zeichnungen/18-abendrot`, und der Rest der Adresse bleibt gleich. Wer den Link als Nächstes von mir bekommt, sieht den aktuellen Namen.
 
-        Leite erst weiter, wenn du geprüft hast, dass ich die Zeichnung sehen darf. Der aktuelle Name in der neuen Adresse darf nichts an jemanden verraten, der sie nicht sehen darf.
+        Der Wechsel geschieht erst, wenn die App weiß, dass ich die Zeichnung sehen darf. So verrät der aktuelle Name in der neuen Adresse nichts an jemanden, der sie nicht sehen darf.
 
-        Den alten Namen schlägt niemand nach. Er braucht keine Reservierung und kann nie die falsche Zeichnung öffnen.
+        Den alten Namen schlägt nichts und niemand nach. Er braucht keine Reservierung und kann nie die falsche Zeichnung öffnen.
 
         ## Wenn der Name selbst die Adresse ist
 
         Ein Arbeitsbereich kann unter `/hafen` liegen. Neben dem Namen steht keine ID. Der Name selbst identifiziert den Arbeitsbereich, und Menschen wählen ihn oft selbst und hängen an ihm.
 
-        Benennst du ihn um, reserviere den alten Namen und leite ihn weiter, so wie GitHub ein verschobenes Repository weiterleitet. Gib den alten Namen nie an einen anderen Arbeitsbereich. Mein Lesezeichen darf nie bei fremder Arbeit landen.
+        Bekommt der Arbeitsbereich einen neuen Namen, bleibt der alte reserviert und leitet weiter, so wie GitHub ein verschobenes Repository weiterleitet. Er geht nie an einen anderen Arbeitsbereich über, also kann mein Lesezeichen nie bei fremder Arbeit landen.
 
-        Halte Namen wie `einstellungen` und `neu` von Anfang an frei, damit eine Adresse nie mit einer Seite der App selbst zusammenstößt.
+        Namen wie `einstellungen` und `neu` bleiben von Anfang an frei. So kann eine Adresse nie mit einer Seite der App selbst zusammenstoßen.
 
-        Trag einen Namen neben einer ID, wenn sich Namen frei ändern dürfen. Lass den Namen selbst die Adresse sein, wenn Menschen ihn tippen, sagen und sich merken — und reserviere bei jeder Umbenennung den alten Namen.
+        Neben einer ID darf sich ein Name frei ändern. Ist der Name selbst die Adresse, tippen Menschen ihn, sagen ihn und merken ihn sich, und eine Umbenennung kostet eine Reservierung.
