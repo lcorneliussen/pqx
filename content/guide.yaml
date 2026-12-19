@@ -323,13 +323,16 @@ topics:
       en: |-
         ## Keep them short and shallow
 
-        A short address is easier to read, say, copy and remember. Short does not mean cryptic. A readable word can carry more than a shorter string of random characters.
+        Readable words, not random strings.
 
-        A shallow address carries only the ancestry it needs. `/article/<article-guid>/comments/<comment-guid>` repeats the family tree after the comment already has a globally unique ID. `/article/comments/<comment-guid>` keeps the kind of thing in view, and `/comments/<comment-guid>` goes straight to it.
+        ~~`/article/<article-guid>/comments/<comment-guid>`~~
+        `/article/comments/<comment-guid>` · `/comments/<comment-guid>`
 
-        The parent stays where it defines the collection. `/article/<article-guid>/comments` means the comments on this article. That relationship belongs in the path, where it can be seen, rather than in `/comments?article=<article-guid>`.
+        An ID makes ancestry unnecessary. It stays where it defines the collection:
 
-        Andrew Culver makes the case for shallow nesting in [My Method for Rails Model Namespacing](https://blog.bullettrain.co/rails-model-namespacing/).
+        `/article/<article-guid>/comments`, not ~~`/comments?article=<article-guid>`~~
+
+        Shallow nesting after Andrew Culver, [My Method for Rails Model Namespacing](https://blog.bullettrain.co/rails-model-namespacing/).
 
         ## Understand a link just from the looks
 
@@ -365,13 +368,16 @@ topics:
       de: |-
         ## Halte sie kurz und flach
 
-        Eine kurze Adresse lässt sich leichter lesen, sagen, kopieren und merken. Kurz heißt nicht kryptisch. Ein lesbares Wort kann mehr tragen als eine kürzere Folge zufälliger Zeichen.
+        Lesbare Wörter statt Zufallszeichen.
 
-        Eine flache Adresse enthält nur so viel Herkunft, wie sie braucht. `/artikel/<artikel-guid>/kommentare/<kommentar-guid>` wiederholt den Stammbaum, nachdem der Kommentar schon eine global eindeutige ID hat. `/artikel/kommentare/<kommentar-guid>` lässt die Art der Sache sichtbar, und `/kommentare/<kommentar-guid>` führt direkt zu ihr.
+        ~~`/artikel/<artikel-guid>/kommentare/<kommentar-guid>`~~
+        `/artikel/kommentare/<kommentar-guid>` · `/kommentare/<kommentar-guid>`
 
-        Das Elternteil bleibt, wo es die Sammlung bestimmt. `/artikel/<artikel-guid>/kommentare` meint die Kommentare zu diesem Artikel. Diese Beziehung gehört sichtbar in den Pfad statt in `/kommentare?artikel=<artikel-guid>`.
+        Eine ID macht Herkunft überflüssig. Sie bleibt, wo sie die Sammlung bestimmt:
 
-        Andrew Culver begründet flache Verschachtelung in [My Method for Rails Model Namespacing](https://blog.bullettrain.co/rails-model-namespacing/).
+        `/artikel/<artikel-guid>/kommentare`, nicht ~~`/kommentare?artikel=<artikel-guid>`~~
+
+        Flache Verschachtelung nach Andrew Culver, [My Method for Rails Model Namespacing](https://blog.bullettrain.co/rails-model-namespacing/).
 
         ## Verstehe einen Link schon am Aussehen
 
