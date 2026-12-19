@@ -318,7 +318,7 @@ topics:
 
         When an owner or member opens a share link, render the work strictly under that link’s permissions: the same read-only state, hidden details, pinned version and linked scope. Personal privileges stay separate.
 
-        Mark the preview with the link’s name and offer a direct way to copy it or return to the original. Apply the same access boundaries everywhere — to live updates, linked items and link previews alike.
+        Mark the preview with the link’s name and offer a direct way to copy it or return to the original. Enforce the same boundaries everywhere, not just on the initial page — when changes arrive live, when someone opens a linked page, and when another app fetches metadata for the link.
 
         ## Make links recognizable
 
@@ -328,7 +328,7 @@ topics:
 
         Teilen beginnt ohne Registrierung, Einladungen oder Team-Einrichtung. Wer den Link hat, kann die Arbeit ansehen – oder bearbeiten, wenn der Link es erlaubt.
 
-        Konten und Teams kommen später, wenn Menschen regelmäßig zusammenarbeiten. Bestehende Arbeit zieht in ein Konto um, ohne bereits verteilte Links zu brechen. Das Konto bringt Rollen für Mitglieder mit und erlaubt es, Arbeit standardmäßig privat zu halten: sichtbar nur für Mitglieder oder über gezielte Freigabelinks.
+        Konten und Teams kommen später, wenn Menschen regelmäßig zusammenarbeiten. Bestehende Arbeit zieht in ein Konto um, ohne dass bereits verteilte Links ungültig werden. Das Konto bringt Rollen für Mitglieder mit und erlaubt es, Arbeit standardmäßig privat zu halten: sichtbar nur für Mitglieder oder über gezielte Freigabelinks.
 
         ## Jeder Link trägt seinen eigenen Umfang
 
@@ -344,9 +344,9 @@ topics:
 
         ## Widerrufe einzelne Links – oder setze alle zurück
 
-        Weil jeder Link einzeln gespeichert ist, entzieht sein Widerruf genau dieser Gruppe sofort den Zugriff, ohne die Links anderer zu unterbrechen.
+        Weil jeder Link einzeln gespeichert ist, entzieht sein Widerruf den Empfängern dieses Links sofort den Zugriff, ohne die Links anderer zu unterbrechen.
 
-        Nur volle Bearbeiter oder Kontomitglieder dürfen Links einsehen, ändern und widerrufen – niemals jemand, der selbst nur über einen weitergegebenen Freigabelink arbeitet. Wurde Zugriff weit gestreut, macht das Erneuern des Haupt-Bearbeitungslinks alle geteilten Links auf einmal ungültig.
+        Nur Bearbeiter mit vollen Rechten oder Kontomitglieder dürfen Links einsehen, ändern und widerrufen – niemals jemand, der selbst nur über einen weitergegebenen Freigabelink arbeitet. Wurde der Zugriff weit gestreut, macht das Erneuern des Haupt-Bearbeitungslinks alle geteilten Links auf einmal ungültig.
 
         ## Zeig die Sicht der Empfänger
 
@@ -354,7 +354,7 @@ topics:
 
         Öffnet ein Eigentümer oder Mitglied einen Freigabelink, zeigt die App die Arbeit strikt mit den Rechten dieses Links: denselben Lesemodus, dieselben verborgenen Details, dieselbe fixierte Version und denselben verknüpften Umfang. Persönliche Rechte bleiben außen vor.
 
-        Kennzeichne die Vorschau mit dem Namen des Links und biete einen direkten Weg zum Kopieren oder zurück zum Original. Dieselben Zugriffsgrenzen gelten überall – auch für Live-Updates, verknüpfte Inhalte und Link-Vorschauen.
+        Kennzeichne die Vorschau mit dem Namen des Links und biete einen direkten Weg zum Kopieren oder zurück zum Original. Setze dieselben Grenzen überall durch, nicht nur beim ersten Laden – wenn Änderungen live eintreffen, wenn jemand eine verknüpfte Seite öffnet und wenn eine andere App Metadaten zum Link abruft.
 
         ## Mach Links erkennbar
 
@@ -393,7 +393,7 @@ topics:
 
         ## Keep them short and shallow
 
-        Nest only where the parent scopes the collection. Otherwise keep the address flat in the model's namespace.
+        Nest only where the parent scopes the collection. Otherwise keep the address flat in the model’s namespace.
 
         Not `/articles/<article-typeid>/comments/<comment-typeid>`, but `/articles/comments/<comment-typeid>`
 
