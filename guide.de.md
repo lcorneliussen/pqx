@@ -74,4 +74,4 @@ Damit bin ich wieder bei Schritt eins. Wähle ich „Rückgängig“, läuft der
 
 ---
 
-[Ein paar Worte zu CRUD](https://pqx.design/crud.de.html) · [Teilen & Zusammenarbeit](https://pqx.design/collaboration.de.html) · [URL-Design](https://pqx.design/url-design.de.html)
+[Ein paar Worte zu CRUD](https://pqx.design/crud.de.html) · [Teilen & Zusammenarbeit](https://pqx.design/collaboration.de.html) · [URLs sind Teil der Erfahrung](https://pqx.design/url-design.de.html)
