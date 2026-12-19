@@ -317,11 +317,19 @@ topics:
         Ich kann die Zeichnung bearbeiten, weil sie mir gehört. Zeig mir in der Vorschau deines Links die Zeichnung mit deinen Rechten. Kannst du einen Kommentar hinterlassen?
   - slug: url-design
     title:
-      en: URL design
-      de: URL-Design
+      en: URLs are part of the experience
+      de: URLs sind Teil der Erfahrung
     text:
       en: |-
         An address can identify something, describe it, or do both. The design follows from which part carries the identity.
+
+        ## Keep them short
+
+        A short address is easier to read, say, copy and remember. Hierarchy and decoration earn their place only when they help identify or describe the destination. Short does not mean cryptic. A readable word can carry more than a shorter string of random characters.
+
+        ## Understand a link just from the looks
+
+        A link gives a fair hint of its destination before anyone follows it. Readable words reveal the subject. Opaque parameters reveal nothing. Pasted into a message, the link stands on its own, and the destination keeps the promise its address made.
 
         ## An ID identifies. A slug describes.
 
@@ -352,6 +360,14 @@ topics:
         `<id>-<slug>` fits when a title is useful description but may change. `<slug>` fits when the name itself is the durable public identity and is worth the cost of keeping every former name.
       de: |-
         Eine Adresse kann etwas identifizieren, es beschreiben oder beides. Die Gestaltung folgt daraus, welcher Teil die Identität trägt.
+
+        ## Halte sie kurz
+
+        Eine kurze Adresse lässt sich leichter lesen, sagen, kopieren und merken. Hierarchie und Dekoration verdienen ihren Platz nur, wenn sie helfen, das Ziel zu identifizieren oder zu beschreiben. Kurz heißt nicht kryptisch. Ein lesbares Wort kann mehr tragen als eine kürzere Folge zufälliger Zeichen.
+
+        ## Verstehe einen Link schon am Aussehen
+
+        Ein Link gibt einen fairen Hinweis auf sein Ziel, bevor ihm jemand folgt. Lesbare Wörter verraten den Gegenstand. Undurchsichtige Parameter verraten nichts. In eine Nachricht eingefügt steht der Link für sich, und das Ziel hält das Versprechen seiner Adresse.
 
         ## Eine ID identifiziert. Ein Slug beschreibt.
 
