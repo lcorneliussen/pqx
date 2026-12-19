@@ -138,7 +138,7 @@ for(const [file,titles] of [
       await expect(page.locator('footer [aria-current=page]')).toHaveText(title)
       await expect(page.locator('#order')).toHaveCount(0)
       if(i===1){
-        await expect(page.locator('.topic h2')).toHaveCount(3)
+        await expect(page.locator('.topic h2')).toHaveCount(6)
         await expect(page.locator('.topic p a')).toHaveAttribute('href',await links.nth(2).getAttribute('href'))
       }
       const topic=page.url()
