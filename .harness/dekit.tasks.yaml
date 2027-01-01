@@ -1,4 +1,6 @@
 tasks:
   preview/server:
     cmd: [npm, run, preview]
+    autostart: true
     ready: {log: "Serving pqx", timeout: 90s}
+    x-wtc: {port_env: PQX_PORT}
