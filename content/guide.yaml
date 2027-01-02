@@ -320,6 +320,28 @@ topics:
 
         Mark the preview with the link’s name and offer a direct way to copy it or return to the original. Enforce the same boundaries everywhere, not just on the initial page — when changes arrive live, when someone opens a linked page, and when another app fetches metadata for the link.
 
+        ## Show who is here
+
+        Presence tells people they are not alone. Show editors by name, and show where each one is working, so two people don't type into the same field. People who only read need less: a count of who else is here.
+
+        ## Say how sure each name is
+
+        A name on screen is a claim. Show how strong it is. A signed-in member appears with their account name. A guest who named themselves appears with that name and a guest mark. A guest who didn't gets a generated name, different in each piece of work, so their visits cannot be linked.
+
+        Only the app sets the mark. A guest who calls herself Mira never looks like the member Mira: not in the list of who is here, not in the history, not anywhere the name travels.
+
+        ## Let guests name themselves
+
+        A generated name works for a glance, not for a conversation. Let guests choose a name in one step, right where they see the name they have now. Remember it on their device, so it survives a restart, and say where it applies.
+
+        Offer a way back. Resetting the name returns the generated one. "Not you?" starts a fresh guest on a shared computer.
+
+        ## Show names only to those who may know them
+
+        Member names belong to the team. Someone working through a share link sees members under generated names too. A guest's chosen name is visible to everyone, because the guest chose to show it.
+
+        The history keeps the name and the mark from the moment of each change. Renaming later doesn't rewrite it.
+
         ## Make links recognizable
 
         Pasted into a message, a link should tell the recipient which work it points to — and keep working when that work is renamed. See [URLs are part of the experience](./url-design.html).
@@ -355,6 +377,28 @@ topics:
         Öffnet ein Eigentümer oder Mitglied einen Freigabelink, zeigt die App die Arbeit strikt mit den Rechten dieses Links: denselben Lesemodus, dieselben verborgenen Details, dieselbe fixierte Version und denselben verknüpften Umfang. Persönliche Rechte bleiben außen vor.
 
         Kennzeichne die Vorschau mit dem Namen des Links und biete einen direkten Weg zum Kopieren oder zurück zum Original. Setze dieselben Grenzen überall durch, nicht nur beim ersten Laden – wenn Änderungen live eintreffen, wenn jemand eine verknüpfte Seite öffnet und wenn eine andere App Metadaten zum Link abruft.
+
+        ## Zeig, wer da ist
+
+        Präsenz zeigt, dass niemand allein arbeitet. Zeig Bearbeiter mit Namen und zeig, wo jeder gerade arbeitet, damit nicht zwei Menschen ins selbe Feld tippen. Wer nur liest, braucht weniger: wie viele sonst noch da sind.
+
+        ## Zeig, wie sicher jeder Name ist
+
+        Ein Name auf dem Bildschirm ist eine Behauptung. Zeig, wie viel sie wert ist. Ein angemeldetes Mitglied erscheint mit dem Namen seines Kontos. Ein Gast, der sich selbst benannt hat, erscheint mit diesem Namen und einer Gast-Markierung. Ein Gast ohne eigenen Namen bekommt einen erzeugten Namen, in jeder Arbeit einen anderen, damit sich seine Besuche nicht verknüpfen lassen.
+
+        Nur die App setzt die Markierung. Ein Gast, der sich Mira nennt, sieht nie aus wie das Mitglied Mira: nicht in der Liste der Anwesenden, nicht im Verlauf, nirgends, wo der Name auftaucht.
+
+        ## Lass Gäste sich selbst benennen
+
+        Ein erzeugter Name reicht für einen Blick, nicht für ein Gespräch. Lass Gäste in einem Schritt einen Namen wählen, genau dort, wo sie ihren jetzigen Namen sehen. Merk ihn dir auf ihrem Gerät, damit er einen Neustart übersteht, und sag, wo er gilt.
+
+        Biete einen Weg zurück. Zurücksetzen bringt den erzeugten Namen wieder. „Nicht du?“ beginnt auf einem geteilten Rechner als neuer Gast.
+
+        ## Zeig Namen nur denen, die sie kennen dürfen
+
+        Die Namen der Mitglieder gehören dem Team. Wer über einen Freigabelink arbeitet, sieht auch Mitglieder unter erzeugten Namen. Den selbst gewählten Namen eines Gasts sehen alle, denn der Gast hat sich entschieden, ihn zu zeigen.
+
+        Der Verlauf behält Namen und Markierung aus dem Moment jeder Änderung. Eine spätere Umbenennung schreibt ihn nicht um.
 
         ## Mach Links erkennbar
 
